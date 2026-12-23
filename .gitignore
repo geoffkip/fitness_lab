@@ -1,0 +1,29 @@
+# Private health data & databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+health.db*
+
+# Credentials, tokens & local config
+.health_tokens/
+*token*.json
+*pkce*.json
+email_config.json
+.env
+.env.*
+
+# Raw exports & uploads
+*.csv
+*.zip
+*.jpg
+*.jpeg
+*.png
+upload/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/

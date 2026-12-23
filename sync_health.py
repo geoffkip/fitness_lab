@@ -508,7 +508,7 @@ WHOOP_SCOPES = [
 ]
 
 
-def generate_whoop_auth_url(redirect_uri: str = "http://127.0.0.1:3000/whoop/callback") -> None:
+def generate_whoop_auth_url(redirect_uri: str = "http://localhost:3000/callback") -> None:
     client_id = os.environ.get("WHOOP_CLIENT_ID")
     if not client_id:
         print("WHOOP_CLIENT_ID is not set.")
@@ -527,7 +527,7 @@ def generate_whoop_auth_url(redirect_uri: str = "http://127.0.0.1:3000/whoop/cal
     print("\nThen run: python3 sync_health.py --whoop-code '<CODE_OR_REDIRECT_URL>'")
 
 
-def exchange_whoop_code(code_or_url: str, redirect_uri: str = "http://127.0.0.1:3000/whoop/callback") -> None:
+def exchange_whoop_code(code_or_url: str, redirect_uri: str = "http://localhost:3000/callback") -> None:
     client_id = os.environ.get("WHOOP_CLIENT_ID", "")
     client_secret = os.environ.get("WHOOP_CLIENT_SECRET_RAW", "")
     code = code_or_url.strip()

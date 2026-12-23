@@ -2,9 +2,10 @@
 
 > 463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope & Google Health nutrition modeling.
 
-- **Updated:** `2026-12-23 13:18 UTC`
+- **Updated:** `2026-12-23 13:53 UTC`
 - **Modules Succeeded:** `5/5`
 - **Interactive HTML Version:** [`physiology_nutrition.html`](physiology_nutrition.html)
+- **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb)
 
 ## Module Execution Summary
@@ -23,9 +24,18 @@
 
 **Module:** `fitness_health.physiology.analyze_hr_dec9` | **Status:** `success` | **Duration:** `4.4s`
 
-Intraday heart-rate zones and circadian dynamics snapshot.
+- **Question:** Outside of workouts, when did my heart rate spike during the day on Dec 9, indicating non-exercise physiological stress?
+- **Data Used:** 20,942 cached 2-second Pixel Watch HR samples from 2026-12-09 paired with logged cycling workout (17:46–18:31 EST).
+- **How the Model Works:** Masks out workout windows (±5 min buffer), establishes an overnight sleep HR baseline, and detects the top 15-minute non-workout stress windows.
 
-### Key Findings & Metrics
+> **What the Results Mean:** After masking the 45-min evening ride, daytime non-workout stress peaked between 15:08–15:22 (mean 78 bpm, +27.8 bpm above sleep baseline) and 12:41–12:55 (76.9 bpm), showing how 2-second HR pinpoints workday sympathetic arousal.
+
+### Generated Figures
+
+![hr stress dec9](figures/physiology/analyze_hr_dec9__hr_stress_dec9.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `workouts_est [#1]: type=cycling, start_est=17:46, end_est=18:31`
 - `peak_non_workout_1min: time=17:11, mean_bpm=96.1, max_raw_bpm=120`
@@ -46,9 +56,7 @@ Intraday heart-rate zones and circadian dynamics snapshot.
 - `hourly_breakdown [#10]: hour_est=19:00, n_mins=49, mean_bpm=66.3, min_bpm=48, max_bpm=102, p90_bpm=78.9, has_workout=False`
 - `hourly_breakdown [#11]: hour_est=20:00, n_mins=60, mean_bpm=59.6, min_bpm=48, max_bpm=87, p90_bpm=70.5, has_workout=False`
 
-### Generated Figures
-
-![hr stress dec9](figures/physiology/analyze_hr_dec9__hr_stress_dec9.png)
+</details>
 
 ---
 
@@ -56,9 +64,18 @@ Intraday heart-rate zones and circadian dynamics snapshot.
 
 **Module:** `fitness_health.physiology.analyze_hr_today` | **Status:** `success` | **Duration:** `4.5s`
 
-Intraday heart-rate dynamics and stress profile from Google Health API.
+- **Question:** What did my latest full day's high-resolution 2-second heart-rate profile, workout load, and peak stress windows look like?
+- **Data Used:** 33,365 cached 2-second Pixel Watch HR samples from the most recent complete cached day (2026-12-22) + Garmin/WHOOP workout logs.
+- **How the Model Works:** Aggregates 2-second samples to 1-minute and hourly percentiles (p10/mean/p90) and identifies peak 1-min, 5-min, and 15-min windows above sleep RHR.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Captures the full 45-minute run cleanly (peak 1-min HR 170 bpm, max 172 bpm, avg 156–161 bpm) alongside quiet daytime recovery bands, giving a granular autonomic view of exercise vs. resting tone.
+
+### Generated Figures
+
+![hr stress dec7](figures/physiology/analyze_hr_today__hr_stress_dec7.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `workouts_logged_today [#1]: source=whoop, activity_type=running, duration_min=45.8, avg_hr=156, max_hr=172`
 - `workouts_logged_today [#2]: source=garmin, activity_type=running, duration_min=43.2, avg_hr=161, max_hr=172`
@@ -79,9 +96,7 @@ Intraday heart-rate dynamics and stress profile from Google Health API.
 - `hourly_breakdown [#8]: hour_est=07:00, n_mins=60, mean_bpm=41.8, min_bpm=37, max_bpm=80, p90_bpm=48.5`
 - `hourly_breakdown [#9]: hour_est=08:00, n_mins=29, mean_bpm=53.4, min_bpm=39, max_bpm=95, p90_bpm=61.9`
 
-### Generated Figures
-
-![hr stress dec7](figures/physiology/analyze_hr_today__hr_stress_dec7.png)
+</details>
 
 ---
 
@@ -89,9 +104,18 @@ Intraday heart-rate dynamics and stress profile from Google Health API.
 
 **Module:** `fitness_health.physiology.analyze_post_run_hrr` | **Status:** `success` | **Duration:** `9.2s`
 
-Computes 1-min and 2-min post-run HR recovery kinetics from 2-second Pixel HR.
+- **Question:** How quickly does my heart rate drop 1 minute and 2 minutes after finishing a run (Heart Rate Recovery — a key cardiovascular fitness marker)?
+- **Data Used:** Recent 2025–2026 Garmin runs matched against 2-second Pixel Watch HR windows immediately after run end.
+- **How the Model Works:** Computes aerobic cardiac drift during each run plus exact 60-second (HRR-60) and 120-second (HRR-120) heart-rate drop post-finish.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Tracks cardiovascular recovery speed (e.g., 16–25 bpm drop at 120s on brisk efforts vs. slower cooldowns after high-drift runs of 7–8.5% cardiac drift), offering a sensitive marker of aerobic conditioning and heat/fatigue load.
+
+### Generated Figures
+
+![pixel post run hrr](figures/physiology/analyze_post_run_hrr__pixel_post_run_hrr.png)
+
+<details>
+<summary>Supporting technical metrics (12 lines)</summary>
 
 - `runs [2025-10-01]: date=2025-10-01, dist_mi=5.01, pace=9.45, garmin_avg_hr=153, end_hr=160, drift_pct=3.39, hrr_120s=15.9`
 - `runs [2025-10-04]: date=2025-10-04, dist_mi=1.28, pace=10.5, garmin_avg_hr=159, end_hr=167, drift_pct=5.89, hrr_120s=24.9`
@@ -106,9 +130,7 @@ Computes 1-min and 2-min post-run HR recovery kinetics from 2-second Pixel HR.
 - `runs [2026-10-25]: date=2026-10-25, dist_mi=5, pace=9.08, garmin_avg_hr=162, end_hr=167, drift_pct=3.25, hrr_120s=25.7`
 - `runs [2026-11-20]: date=2026-11-20, dist_mi=5.01, pace=9.44, garmin_avg_hr=160, end_hr=169, drift_pct=4.92, hrr_120s=41.4`
 
-### Generated Figures
-
-![pixel post run hrr](figures/physiology/analyze_post_run_hrr__pixel_post_run_hrr.png)
+</details>
 
 ---
 
@@ -116,9 +138,20 @@ Computes 1-min and 2-min post-run HR recovery kinetics from 2-second Pixel HR.
 
 **Module:** `fitness_health.physiology.run_nutrition_5way` | **Status:** `success` | **Duration:** `5.3s`
 
-Macros, meal timing (after-8pm penalty), micronutrients, clusters, and recovery links.
+- **Question:** How do calories, macros, sodium, fiber, and late-night eating relate to next-night sleep duration and next-day WHOOP recovery?
+- **Data Used:** 186–192 matched nutrition + WHOOP days (127 Macroscope + 65 Google Health nutrition days).
+- **How the Model Works:** Runs a 5-way analytics suite: sleep/recovery correlations, late-eating (>8 PM) comparisons, macro ratios, meal-pattern clusters, and outlier days.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Adequate daily energy and carbohydrate intake correlate modestly and positively with longer next-night sleep (kcal r = +0.199, p = 0.0065; carbs r = +0.199, p = 0.0064; protein r = +0.174, p = 0.0175), indicating that severe under-fueling can shorten sleep.
+
+### Generated Figures
+
+![nut5 performance form](figures/physiology/run_nutrition_5way__nut5_performance_form.png)
+
+![nut5 sleep recovery hr](figures/physiology/run_nutrition_5way__nut5_sleep_recovery_hr.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `source_counts: macroscope=127, google_health=65`
 - `1_sleep_correlations · next_sleep_hrs · kcal: r=0.199, p=0.0065, n=186`
@@ -139,11 +172,7 @@ Macros, meal timing (after-8pm penalty), micronutrients, clusters, and recovery 
 - `1_sleep_correlations · next_deep_min · last_meal_hr: r=0.012, p=0.874, n=186`
 - `1_sleep_correlations · next_rem_min · kcal: r=0.11, p=0.136, n=186`
 
-### Generated Figures
-
-![nut5 performance form](figures/physiology/run_nutrition_5way__nut5_performance_form.png)
-
-![nut5 sleep recovery hr](figures/physiology/run_nutrition_5way__nut5_sleep_recovery_hr.png)
+</details>
 
 ---
 
@@ -151,9 +180,20 @@ Macros, meal timing (after-8pm penalty), micronutrients, clusters, and recovery 
 
 **Module:** `fitness_health.physiology.run_pixel_2s_6models` | **Status:** `success` | **Duration:** `36.2s`
 
-Six high-frequency signal & ML models on 458k+ 2-second Pixel Watch HR samples.
+- **Question:** What hidden autonomic patterns live inside 463k+ 2-second heart-rate samples (micro-kinetics of stress spikes, cooldown slopes, and jitter)?
+- **Data Used:** Multi-day 2-second Pixel Watch HR streams (latest 7-day window in health.db / Google Health).
+- **How the Model Works:** Runs 6 high-frequency signal/ML models: non-workout spike detection (>74.5 bpm threshold), spike rise-rate & cooldown-slope clustering, beat-to-beat jitter, and circadian decomposition.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Detected 22 non-workout daytime spikes clustering cleanly into two physiological signatures: gradual moderate arousal (+1.93 bpm/s rise, −1.02 bpm/min cooldown) vs. sharper sympathetic surges (+2.79 bpm/s rise, faster −1.49 bpm/min recovery).
+
+### Generated Figures
+
+![pixel2s cnn hawkes](figures/physiology/run_pixel_2s_6models__pixel2s_cnn_hawkes.png)
+
+![pixel2s runs nocturnal](figures/physiology/run_pixel_2s_6models__pixel2s_runs_nocturnal.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1_Micro_Kinetics: n_nonworkout_spikes=22, spike_threshold_bpm=74.5`
 - `1_Micro_Kinetics · kinetics_clusters · 0: rise_bpm_per_s=1.93, jitter_2s_bpm=2.12, cool_slope_bpm_per_min=-1.02, peak_5m=79.6`
@@ -174,8 +214,4 @@ Six high-frequency signal & ML models on 458k+ 2-second Pixel Watch HR samples.
 - `4_and_6_Nocturnal_Arousals_Nadir [2026-12-22]: date=2026-12-22, n_samples_2s=8396, micro_arousals=18, nadir_5m_bpm=37.1, overnight_median_bpm=39, overnight_2s_jitter=0.89, recovery_score=71`
 - `5_1DCNN_Patch_AE: n_15m_patches=441, recon_mse_norm=0.146`
 
-### Generated Figures
-
-![pixel2s cnn hawkes](figures/physiology/run_pixel_2s_6models__pixel2s_cnn_hawkes.png)
-
-![pixel2s runs nocturnal](figures/physiology/run_pixel_2s_6models__pixel2s_runs_nocturnal.png)
+</details>

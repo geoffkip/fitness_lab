@@ -157,23 +157,25 @@ def _nb_02_causal() -> nbformat.NotebookNode:
             "plt.tight_layout(); plt.show()"
         ),
         new_code_cell(
+            "from fitness_health.reporting.explanations import MODULE_EXPLANATIONS\n"
+            "pd.set_option('display.max_colwidth', 160)\n"
             "store = OutputStore(settings)\n"
             "causal_runs = store.list_runs(domain='causal')\n"
             "summary = pd.DataFrame([\n"
             "    {\n"
             "        'module': r.name,\n"
-            "        'status': r.status,\n"
-            "        'figures': len(r.figures),\n"
-            "        'key_finding': r.highlights[0] if r.highlights else '',\n"
+            "        'question': MODULE_EXPLANATIONS[r.name].question if r.name in MODULE_EXPLANATIONS else r.title,\n"
+            "        'plain_english_finding': MODULE_EXPLANATIONS[r.name].interpretation if r.name in MODULE_EXPLANATIONS else (r.highlights[0] if r.highlights else ''),\n"
             "    }\n"
             "    for r in causal_runs\n"
             "])\n"
             "display(summary)"
         ),
         new_markdown_cell(
-            "### Key Takeaways\n"
-            "- Cross-fitted AIPW/DML, RDD, Synthetic Control, CausalImpact, and Cox survival models provide consistent directional evidence beyond simple correlations.\n"
-            "- Full causal estimator outputs and charts are archived in [`reports/causal_inference.html`](../reports/causal_inference.html) and [`reports/causal_inference.md`](../reports/causal_inference.md)."
+            "### Plain-English Summary & Caveats\n"
+            "- **Why causal models instead of simple correlations?** Naive averages get fooled by reverse causation (you run more when you already feel great). Double Machine Learning (DML/AIPW) strips out baseline health, sleep, strain, and calendar effects first.\n"
+            "- **Key levers:** Hard running days causally lower next-morning recovery by **−4.1% pts** and raise RHR by **+1.45 bpm**, while Strength days trend positive (**+1.75%**) and **+1h sleep** adds **+1.23 ms HRV**. Across 95k WHOOP Journal entries, social connection (**+3.84%**) and vacations (**+2.81%**) boost recovery, while WFH (**−4.36%**) and video calls (**−4.32%**, almost entirely direct autonomic stress) are the largest drags.\n"
+            "- See [`reports/causal_inference.html`](../reports/causal_inference.html) and the [`Plain-English Data & Methods Guide`](../reports/GUIDE.md)."
         ),
     ])
 
@@ -183,8 +185,9 @@ def _nb_03_glucose() -> nbformat.NotebookNode:
         new_markdown_cell(
             "# 03 — Dexcom Stelo CGM Analytics & Non-Invasive Glycemic AI\n\n"
             "Explores continuous glucose readings from Dexcom Stelo (`google_data_points`), clinical glycemic metrics "
-            "(Mean Glucose, GMI, Time-in-Range 70–140 mg/dL, CV%), diurnal patterns, meal-level postprandial responses, "
-            "and benchmark results from non-invasive 2-second Pixel HR glucose models."
+            "(**Mean Glucose**, **GMI** = estimated HbA1c, **TIR 70–140** = % time in optimal range, **CV%** = stability), "
+            "diurnal curves, meal-level postprandial responses, and non-invasive wearable glucose models.\n\n"
+            "> **New to CGM or ML terms?** See the [`Plain-English Data & Methods Guide`](../reports/GUIDE.md)."
         ),
         new_code_cell(
             "import json\n"
@@ -243,17 +246,23 @@ def _nb_03_glucose() -> nbformat.NotebookNode:
             "plt.tight_layout(); plt.show()"
         ),
         new_code_cell(
+            "from fitness_health.reporting.explanations import MODULE_EXPLANATIONS\n"
+            "pd.set_option('display.max_colwidth', 160)\n"
             "store = OutputStore(settings)\n"
             "g_runs = store.list_runs(domain='glucose')\n"
             "pd.DataFrame([\n"
-            "    {'module': r.name, 'status': r.status, 'figures': len(r.figures), 'highlight': r.highlights[0] if r.highlights else ''}\n"
+            "    {\n"
+            "        'module': r.name,\n"
+            "        'plain_english_finding': MODULE_EXPLANATIONS[r.name].interpretation if r.name in MODULE_EXPLANATIONS else (r.highlights[0] if r.highlights else ''),\n"
+            "    }\n"
             "    for r in g_runs\n"
             "])"
         ),
         new_markdown_cell(
-            "### Key Takeaways\n"
-            "- Clinical CGM metrics confirm strong overall glycemic stability alongside clear meal-driven postprandial excursions.\n"
-            "- High-frequency 2-second Pixel Watch HR features capture autonomic shifts correlated with glucose transitions.\n"
+            "### Plain-English Summary & Caveats\n"
+            "- **Strong baseline health:** Mean glucose **109.8 mg/dL**, **91.4% TIR (70–140 mg/dL)**, and **5.94% GMI** across 37,444 readings.\n"
+            "- **Food sensitivity:** Rice/Noodles/Pasta (**+52.8 mg/dL**, +18.2 mg/dL excess above expectation) and Liquid Sugar/Juice (**+43.7 mg/dL**) are the sharpest personal spikers.\n"
+            "- **Honest caveat on wearable prediction:** Daily Pixel RHR tracks glucose strongly across multi-month eras (`r = +0.886`, daily LOOCV `R² = 0.873`, `MAE = 4.21 mg/dL`), while within-era daily variation is much smaller (`r = +0.11–0.13`). Intraday, 15-min lagged 2-second HR genuinely tracks live post-meal rises (`r = +0.498`), reaching `MAE = 12.25 mg/dL` at 5-minute resolution when paired with meal logs.\n"
             "- See [`reports/glucose_cgm.html`](../reports/glucose_cgm.html) for every CGM & AI benchmark chart."
         ),
     ])
@@ -263,9 +272,10 @@ def _nb_04_mmm() -> nbformat.NotebookNode:
     return _make_nb([
         new_markdown_cell(
             "# 04 — Health Marketing Mix Modeling (MMM) & Weekly Training Budget Optimization\n\n"
-            "Applies Marketing Mix Modeling math (**Geometric Adstock Carryover** + **Hill Diminishing-Returns Saturation**) "
-            "to weekly training modalities (Running, Cycling, Strength, Walking) to model **Garmin VO2 Max** and **WHOOP Recovery**, "
-            "and solves for the optimal allocation of a weekly training time budget."
+            "Applies Marketing Mix Modeling math (**Geometric Adstock Carryover** = how fitness from this week's workouts persists into future weeks + "
+            "**Hill Saturation** = diminishing returns at very high volume) to Running, Cycling, Strength, and Walking to model **Garmin VO2 Max** "
+            "and solve for the optimal weekly 6.0-hour training allocation.\n\n"
+            "> **New to Adstock, Hill Saturation, or Bayesian MCMC?** See [`reports/GUIDE.md`](../reports/GUIDE.md)."
         ),
         new_code_cell(
             "import numpy as np\n"
@@ -299,18 +309,21 @@ def _nb_04_mmm() -> nbformat.NotebookNode:
             "plt.tight_layout(); plt.show()"
         ),
         new_code_cell(
+            "from fitness_health.reporting.explanations import MODULE_EXPLANATIONS\n"
             "store = OutputStore(settings)\n"
             "mmm_runs = store.list_runs(domain='mmm')\n"
             "for r in mmm_runs:\n"
             "    print(f'=== {r.title} [{r.status}] ===')\n"
-            "    for h in r.highlights[:10]:\n"
-            "        print(' ', h)"
+            "    if r.name in MODULE_EXPLANATIONS:\n"
+            "        print('  Plain English:', MODULE_EXPLANATIONS[r.name].interpretation)\n"
+            "    for h in r.highlights[:5]:\n"
+            "        print('  [metric]', h)"
         ),
         new_markdown_cell(
-            "### Key Takeaways\n"
-            "- Adstock decay captures multi-week aerobic adaptation carryover while Hill curves quantify diminishing marginal VO2 Max returns per modality.\n"
-            "- Bayesian non-negative HalfNormal priors stabilize channel attribution compared to unconstrained Ridge.\n"
-            "- Full MMM response curves and budget optimization charts are in [`reports/health_mmm.html`](../reports/health_mmm.html)."
+            "### Plain-English Summary & Caveats\n"
+            "- **Why Bayesian Non-Negative MMM matters:** Unconstrained Ridge regression can assign artificial negative weights to strength/cycling when they substitute for running weeks. HalfNormal priors enforce physical realism (β ≥ 0).\n"
+            "- **Takeaway:** Running has an **8.2-week** aerobic carryover half-life and Walking **3.6 weeks**. For pure VO2 Max on a 6.0 hr/wk budget, the Bayesian optimum is **3.70h Running + 2.30h Walking** — while retaining strength & cycling for injury resilience, cadence (+1.69 spm), and recovery balance.\n"
+            "- Full MMM response curves and PyMC-Marketing MCMC posteriors are in [`reports/health_mmm.html`](../reports/health_mmm.html)."
         ),
     ])
 
@@ -319,9 +332,10 @@ def _nb_05_ml_shap() -> nbformat.NotebookNode:
     return _make_nb([
         new_markdown_cell(
             "# 05 — Predictive ML, SHAP Explainability & Multi-Algorithm Benchmarks\n\n"
-            "Trains a leak-free `TimeSeriesSplit` XGBoost model predicting next-day **WHOOP Recovery Score** from "
-            "multi-wearable physiology, sleep, and training load, explains predictions with **SHAP**, and aggregates "
-            "results across the entire ML, RL, DL, Graph, ABM, and Signal Processing suite."
+            "Trains a leak-free `TimeSeriesSplit` XGBoost model (always training on the past and testing on the future) "
+            "to predict next-day **WHOOP Recovery Score**, explains feature contributions via **SHAP**, and summarizes plain-English findings "
+            "across all 16 ML, Offline RL, Deep Learning, HMM, ABM, Graph, and Foundation Model suites.\n\n"
+            "> **New to SHAP, Offline RL, HMM, or Conformal Prediction?** See [`reports/GUIDE.md`](../reports/GUIDE.md)."
         ),
         new_code_cell(
             "import numpy as np\n"
@@ -368,17 +382,23 @@ def _nb_05_ml_shap() -> nbformat.NotebookNode:
             "plt.tight_layout(); plt.show()"
         ),
         new_code_cell(
+            "from fitness_health.reporting.explanations import MODULE_EXPLANATIONS\n"
+            "pd.set_option('display.max_colwidth', 160)\n"
             "store = OutputStore(settings)\n"
             "ml_runs = store.list_runs(domain='modeling')\n"
             "pd.DataFrame([\n"
-            "    {'module': r.name, 'status': r.status, 'duration_s': r.duration_sec, 'figures': len(r.figures), 'highlight': r.highlights[0] if r.highlights else ''}\n"
+            "    {\n"
+            "        'module': r.name,\n"
+            "        'figures': len(r.figures),\n"
+            "        'plain_english_finding': MODULE_EXPLANATIONS[r.name].interpretation if r.name in MODULE_EXPLANATIONS else (r.highlights[0] if r.highlights else ''),\n"
+            "    }\n"
             "    for r in ml_runs\n"
             "])"
         ),
         new_markdown_cell(
-            "### Key Takeaways\n"
-            "- Time-series cross-validation prevents temporal leakage while identifying autonomic baseline (`hrv_rmssd_ms`, `rhr_vs_med`), acute strain, and sleep duration as dominant next-day recovery drivers.\n"
-            "- Full outputs across all 16 ML/RL/DL/Graph/ABM/GenAI modules are available in [`reports/ml_modeling.html`](../reports/ml_modeling.html)."
+            "### Plain-English Summary & Caveats\n"
+            "- **What is predictable vs. intrinsically noisy?** Medium-horizon fitness (**14d VO2 Max: `R² = 0.702`**, Conformal 90% band **±1.12 pts**) and binary **next-day RHR spikes ≥2 bpm** (**RNN/GRU `ROC-AUC = 0.807`**) are reliably predictable. Raw next-day recovery % has high night-to-night biological variance (`MAE ≈ 12.6%`), which is why causal estimators, HMM latent states, and Safe RL policies are far more actionable than chasing single-point recovery forecasts.\n"
+            "- Full plain-English guides and all 43 charts across the 16 ML/RL/DL/Graph/ABM/GenAI/SOTA modules live in [`reports/ml_modeling.html`](../reports/ml_modeling.html)."
         ),
     ])
 

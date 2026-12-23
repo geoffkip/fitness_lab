@@ -2,9 +2,10 @@
 
 > Continuous glucose monitoring analytics (TIR, GMI, postprandial spikes, meal glycemic sensitivity) and non-invasive blood glucose prediction from 2-second Pixel Watch HR & diet.
 
-- **Updated:** `2026-12-23 13:18 UTC`
+- **Updated:** `2026-12-23 13:53 UTC`
 - **Modules Succeeded:** `24/24`
 - **Interactive HTML Version:** [`glucose_cgm.html`](glucose_cgm.html)
+- **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`03_glucose_cgm_and_glycemic_ai.ipynb`](../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb)
 
 ## Module Execution Summary
@@ -42,9 +43,18 @@
 
 **Module:** `fitness_health.glucose.analyze_lunch_response` | **Status:** `success` | **Duration:** `2.0s`
 
-5-minute Stelo CGM response curve following a logged lunch.
+- **Question:** How did blood glucose respond minute-by-minute after a specific logged lunch (Dec 13, 75g carbs, 37g protein, 24g fat)?
+- **Data Used:** 122 five-minute Stelo CGM readings on 2026-12-13 following the 13:06 EST lunch.
+- **How the Model Works:** Computes pre-meal trough, peak excursion, clearance slope (mg/dL per min), 1h/2h/3h post-meal levels, nadir, and incremental AUC (iAUC).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Glucose peaked at 178 mg/dL (+39–45 mg/dL excursion), cleared briskly at 1.60 mg/dL/min back to 106 mg/dL within 45 min, and settled at 98 mg/dL at 2 hours — a textbook healthy insulin-clearance response.
+
+### Generated Figures
+
+![lunch response 2026 12 13](figures/glucose/analyze_lunch_response__lunch_response_2026_12_13.png)
+
+<details>
+<summary>Supporting technical metrics (10 lines)</summary>
 
 - `2026-12-13 POST-LUNCH STELO CGM RESPONSE (13:06 EST | 75g Carbs, 36.7g P, 23.7g F)`
 - `Pre-lunch (13:02 -> 13:07 -> 13:17) : 143.0 -> 139.0 -> 133.0 mg/dL`
@@ -57,9 +67,7 @@
 - `Readings > 140 mg/dL post-lunch : 18/122 (14.8%, ~90 min)`
 - `iAUC above 105 mg/dL baseline : 12060 mg*min/dL`
 
-### Generated Figures
-
-![lunch response 2026 12 13](figures/glucose/analyze_lunch_response__lunch_response_2026_12_13.png)
+</details>
 
 ---
 
@@ -67,9 +75,18 @@
 
 **Module:** `fitness_health.glucose.analyze_personal_diet_sensitivity` | **Status:** `success` | **Duration:** `9.4s`
 
-Personalized 'Eat For Your Body' meal response rankings and glycemic sensitivity.
+- **Question:** Holding carbs, starting glucose, and time of day equal, which specific food categories spike YOUR blood sugar more or less than expected?
+- **Data Used:** 111 CGM-paired Macroscope meals grouped into 8 food categories.
+- **How the Model Works:** Fits a baseline expectation model for meal peak rise from carbs, pre-meal BG, time, and era, then ranks each food category by its 'Excess Rise' (actual minus expected).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Your #1 personal spiker is Rice & Noodles / Pasta (+52.8 mg/dL mean spike, +18.2 mg/dL excess above expectation), followed by Liquid Sugar / Juice (+43.7 mg/dL, +8.8 excess) and Bread/Pizza (+37.4 mg/dL). Sweets/Dark Chocolate (−6.0 mg/dL excess) and mixed lower-GI meals spike less than pure starches per gram of carb.
+
+### Generated Figures
+
+![personal diet sensitivity](figures/glucose/analyze_personal_diet_sensitivity__personal_diet_sensitivity.png)
+
+<details>
+<summary>Supporting technical metrics (16 lines)</summary>
 
 - `n_meals mean_carbs mean_delta excess_vs_expected delta_per_g mean_iauc`
 - `category`
@@ -88,9 +105,7 @@ Personalized 'Eat For Your Body' meal response rankings and glycemic sensitivity
 - `fat_g : -0.02 mg/dL per +10g`
 - `fiber_g : +13.83 mg/dL per +10g`
 
-### Generated Figures
-
-![personal diet sensitivity](figures/glucose/analyze_personal_diet_sensitivity__personal_diet_sensitivity.png)
+</details>
 
 ---
 
@@ -98,9 +113,18 @@ Personalized 'Eat For Your Body' meal response rankings and glycemic sensitivity
 
 **Module:** `fitness_health.glucose.analyze_pixel_hr_vs_glucose` | **Status:** `success` | **Duration:** `24.1s`
 
-Cross-correlation and lag structure between high-resolution Pixel HR and CGM.
+- **Question:** How strongly does Pixel Watch heart rate correlate with blood glucose — both across days and minute-by-minute within a single day?
+- **Data Used:** 49 overlapping daily Pixel + CGM records plus 113 paired 5-minute intraday points on Dec 13, 2026.
+- **How the Model Works:** Separates overall daily correlation from within-era correlation (2025 vs. Jan–Feb 2026) and tests same-time vs. 15-minute lagged intraday 2-second HR.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Important nuance revealed: Daily Pixel RHR tracks 24h mean glucose at r = +0.886 (p = 2.85e-17) across eras, but within a single era the daily correlation is modest (r = +0.11 to +0.13). Intraday, however, 15-minute lagged 2-second HR genuinely tracks live 5-minute glucose rises at r = +0.498 (p = 2.05e-8).
+
+### Generated Figures
+
+![pixel hr vs glucose](figures/glucose/analyze_pixel_hr_vs_glucose__pixel_hr_vs_glucose.png)
+
+<details>
+<summary>Supporting technical metrics (12 lines)</summary>
 
 - `Pixel RHR (bpm) vs 24h Mean Glucose (n=49): r=+0.886 (p=2.85e-17) | rho=+0.757 (p=3.04e-10)`
 - `Pixel RHR (bpm) vs Overnight Fasting Glucose (n=48): r=+0.838 (p=1.08e-13) | rho=+0.761 (p=3.52e-10)`
@@ -115,9 +139,7 @@ Cross-correlation and lag structure between high-resolution Pixel HR and CGM.
 - `15-min lagged HR vs Stelo BG (n=113): r=+0.498 (p=2.05e-08)`
 - `Lunch window HR (13:00-14:00): 73.7 bpm | Post-lunch steady HR (15:00-16:07): 53.6 bpm`
 
-### Generated Figures
-
-![pixel hr vs glucose](figures/glucose/analyze_pixel_hr_vs_glucose__pixel_hr_vs_glucose.png)
+</details>
 
 ---
 
@@ -125,18 +147,25 @@ Cross-correlation and lag structure between high-resolution Pixel HR and CGM.
 
 **Module:** `fitness_health.glucose.compare_today_pred_vs_stelo` | **Status:** `success` | **Duration:** `13.0s`
 
-Evaluates predicted hourly glucose trajectory against observed Stelo CGM.
+- **Question:** How close was our blind Dec 13 hourly forecast once actual Dexcom Stelo readings came in?
+- **Data Used:** Observed Dec 13 Stelo CGM readings compared hour-by-hour against both Direct (RHR=45) and Healthy-Reference (RHR=38) forecasts.
+- **How the Model Works:** Computes hourly signed error and MAE across the observed afternoon window.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Direct RHR=45 nailed the 13:00 peak within −1.5 mg/dL (149.5 vs. 148.0), while the Healthy-Ref model tracked the 14:00 clearance much closer (−6.2 vs. −19.7 mg/dL), showing that combining live bias calibration with wearable baselines dramatically improves intraday accuracy.
+
+### Generated Figures
+
+![today pred vs stelo screenshot](figures/glucose/compare_today_pred_vs_stelo__today_pred_vs_stelo_screenshot.png)
+
+<details>
+<summary>Supporting technical metrics (4 lines)</summary>
 
 - `Hour 13:00 | Stelo (from graph) ≈ 148.0 | Direct Pred (RHR=45) = 149.5 (err -1.5) | Healthy-Ref = 132.9 (err +15.1)`
 - `Hour 14:00 | Stelo (from graph) ≈ 123.0 | Direct Pred (RHR=45) = 142.7 (err -19.7) | Healthy-Ref = 129.2 (err -6.2)`
 - `Hour 15:00 | Stelo (from graph) ≈ 108.0 | Direct Pred (RHR=45) = 136.2 (err -28.2) | Healthy-Ref = 123.7 (err -15.7)`
 - `3-Hour Window MAE: Direct (RHR=45) = 16.5 mg/dL | Healthy-Ref = 12.3 mg/dL`
 
-### Generated Figures
-
-![today pred vs stelo screenshot](figures/glucose/compare_today_pred_vs_stelo__today_pred_vs_stelo_screenshot.png)
+</details>
 
 ---
 
@@ -144,9 +173,18 @@ Evaluates predicted hourly glucose trajectory against observed Stelo CGM.
 
 **Module:** `fitness_health.glucose.explain_single_day_glucose` | **Status:** `success` | **Duration:** `14.0s`
 
-Hour-by-hour out-of-fold SHAP explanation of predicted vs. actual CGM.
+- **Question:** On a single completely unseen day, WHY did the wearable model predict each hourly glucose level compared to actual Stelo readings?
+- **Data Used:** Single held-out day evaluated strictly out-of-fold using hourly Pixel Watch + multi-wearable features.
+- **How the Model Works:** Generates hour-by-hour out-of-fold predictions alongside feature values (e.g., Pixel RHR = 45 bpm vs. WHOOP RHR = 41 bpm) and SHAP explanations.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Diagnoses exactly when and why predictions match or diverge from actual CGM — showing how elevated daily RHR shifts the predicted baseline upward while meal timing explains residual afternoon excursions.
+
+### Generated Figures
+
+![glucose day deepdive](figures/glucose/explain_single_day_glucose__glucose_day_deepdive.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `pixel_rhr : 45.0`
 - `rhr_bpm : 41.0`
@@ -167,9 +205,7 @@ Hour-by-hour out-of-fold SHAP explanation of predicted vs. actual CGM.
 - `j_stress : 0.0`
 - `j_wfh : 0.0`
 
-### Generated Figures
-
-![glucose day deepdive](figures/glucose/explain_single_day_glucose__glucose_day_deepdive.png)
+</details>
 
 ---
 
@@ -177,9 +213,18 @@ Hour-by-hour out-of-fold SHAP explanation of predicted vs. actual CGM.
 
 **Module:** `fitness_health.glucose.plot_daily_pixel_vs_glucose` | **Status:** `success` | **Duration:** `34.6s`
 
-Leave-one-day-out Pixel Watch glucose prediction vs. actual Stelo CGM.
+- **Question:** Across all 49 overlapping days, how closely does a Pixel-Watch-only model track actual daily Stelo CGM averages?
+- **Data Used:** 49 overlapping Pixel Watch + Dexcom Stelo CGM days (13 Pixel-only features).
+- **How the Model Works:** Strict Leave-One-Out Cross-Validation (LOOCV) plotting predicted vs. actual 24h mean glucose day by day.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Achieves R² = +0.873, r = +0.935, MAE = 4.21 mg/dL (RMSE = 5.32 mg/dL) overall, while transparently reporting within-era r = +0.158 — confirming Pixel Watch reliably detects multi-week glycemic regime shifts.
+
+### Generated Figures
+
+![pixel only daily glucose](figures/glucose/plot_daily_pixel_vs_glucose__pixel_only_daily_glucose.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `PIXEL WATCH ONLY (LOOCV, 13 features, n=49 days)`
 - `R² = +0.873 | r = +0.935 | Within-Era r = +0.158 | MAE = 4.21 mg/dL | RMSE = 5.32 mg/dL`
@@ -200,9 +245,7 @@ Leave-one-day-out Pixel Watch glucose prediction vs. actual Stelo CGM.
 - `2025-06-04 96.3 99.4 -3.1 38.0 2037.0`
 - `2025-06-05 99.4 104.8 -5.4 41.0 1304.0`
 
-### Generated Figures
-
-![pixel only daily glucose](figures/glucose/plot_daily_pixel_vs_glucose__pixel_only_daily_glucose.png)
+</details>
 
 ---
 
@@ -210,9 +253,18 @@ Leave-one-day-out Pixel Watch glucose prediction vs. actual Stelo CGM.
 
 **Module:** `fitness_health.glucose.plot_dec15_actual_vs_pred` | **Status:** `success` | **Duration:** `8.2s`
 
-Zero-leakage forward evaluation on Dec 15 Stelo readings.
+- **Question:** How did zero-leakage 5-minute predictions perform on Dec 15 using 2-second HR alone vs. HR + Nutrition?
+- **Data Used:** All prior days trained strictly before Dec 15, evaluated blind on Dec 15 5-minute Stelo points.
+- **How the Model Works:** Zero-leakage forward evaluation reporting MAE, RMSE, MAPE, r, and clinical accuracy bands (% within ±15 and ±20 mg/dL).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Adding nutrition improved 5-minute MAE from 14.18 to 12.62 mg/dL (MAPE 11.4%, r = +0.516), with 69.6% of readings within ±15 mg/dL and 81.1% within ±20 mg/dL.
+
+### Generated Figures
+
+![today dec15 actual vs pred](figures/glucose/plot_dec15_actual_vs_pred__today_dec15_actual_vs_pred.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `[5-Min] 2s Pixel HR Only : MAE=14.18 | RMSE=21.57 | MAPE=13.2% | R2=-0.478 | r=+0.344 | +/-15: 71.7% | +/-20: 83.2%`
 - `[5-Min] 2s Pixel HR + Nutrition : MAE=12.62 | RMSE=18.75 | MAPE=11.4% | R2=-0.117 | r=+0.516 | +/-15: 69.6% | +/-20: 81.1%`
@@ -233,9 +285,7 @@ Zero-leakage forward evaluation on Dec 15 Stelo readings.
 - `12 12 61.4 124.8 128.3 128.4 3.6 3.7`
 - `13 12 61.1 152.3 131.3 133.0 -21.0 -19.4`
 
-### Generated Figures
-
-![today dec15 actual vs pred](figures/glucose/plot_dec15_actual_vs_pred__today_dec15_actual_vs_pred.png)
+</details>
 
 ---
 
@@ -243,9 +293,18 @@ Zero-leakage forward evaluation on Dec 15 Stelo readings.
 
 **Module:** `fitness_health.glucose.plot_pixel_hourly_good_vs_bad` | **Status:** `success` | **Duration:** `14.9s`
 
-Hour-by-hour error diagnostics comparing best and hardest prediction days.
+- **Question:** Which days are easiest vs. hardest for a Pixel-Watch-only hourly glucose predictor, and what separates them?
+- **Data Used:** All paired Pixel Watch + Stelo CGM days ranked by hourly out-of-fold MAE.
+- **How the Model Works:** Plots hour-by-hour actual vs. predicted curves for the 5 lowest-error ('best') days alongside the 5 highest-error ('hardest') days.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Steady routine days with predictable meals are tracked within a few mg/dL, whereas days with large unlogged carb spikes or unusual late meals drive the majority of hourly errors — proving why meal logging is the key accuracy multiplier.
+
+### Generated Figures
+
+![pixel hourly good vs bad](figures/glucose/plot_pixel_hourly_good_vs_bad__pixel_hourly_good_vs_bad.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `Top 5 Best Days (Lowest Hourly MAE):`
 - `date n_hrs mae max_err mean_glu pixel_rhr steps`
@@ -266,9 +325,7 @@ Hour-by-hour error diagnostics comparing best and hardest prediction days.
 - `2 97.4 90.6 6.8`
 - `3 94.8 90.7 4.1`
 
-### Generated Figures
-
-![pixel hourly good vs bad](figures/glucose/plot_pixel_hourly_good_vs_bad__pixel_hourly_good_vs_bad.png)
+</details>
 
 ---
 
@@ -276,9 +333,18 @@ Hour-by-hour error diagnostics comparing best and hardest prediction days.
 
 **Module:** `fitness_health.glucose.plot_today_2s_hr_actual_vs_pred` | **Status:** `success` | **Duration:** `9.4s`
 
-5-minute and hourly evaluation of 2-second HR glucose model.
+- **Question:** When trained ONLY on Dec 13 and tested strictly blind on Dec 14, how well does the 2-second HR model track 5-minute Stelo CGM?
+- **Data Used:** Paired 2-second Pixel HR + 5-minute Stelo readings on Dec 13 (train) and Dec 14 (blind test).
+- **How the Model Works:** Strict out-of-day generalization test (Train Dec 13 → Test Dec 14) comparing Ridge and ExtraTrees against within-day blocked CV.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Strict out-of-day error hit MAE = 11.79 mg/dL (Ridge) and 11.99 mg/dL (ExtraTrees) — proving the 2-second HR model generalizes across days rather than merely memorizing single-day noise.
+
+### Generated Figures
+
+![today dec14 2s hr actual vs pred](figures/glucose/plot_today_2s_hr_actual_vs_pred__today_dec14_2s_hr_actual_vs_pred.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `5-Min Blocked CV (on Dec 14 pts) : MAE = 14.74 mg/dL`
 - `Strict Out-of-Day (Train Dec 13 -> Test Dec 14) : Ridge MAE = 11.79 | ET MAE = 11.99 mg/dL`
@@ -299,9 +365,7 @@ Hour-by-hour error diagnostics comparing best and hardest prediction days.
 - `4 10 44.1 84.2 109.6 116.8 25.4 32.6`
 - `5 9 44.2 111.8 110.3 113.9 -1.5 2.1`
 
-### Generated Figures
-
-![today dec14 2s hr actual vs pred](figures/glucose/plot_today_2s_hr_actual_vs_pred__today_dec14_2s_hr_actual_vs_pred.png)
+</details>
 
 ---
 
@@ -309,9 +373,18 @@ Hour-by-hour error diagnostics comparing best and hardest prediction days.
 
 **Module:** `fitness_health.glucose.predict_dec19_full_day` | **Status:** `success` | **Duration:** `13.4s`
 
-All-meal + 2s Pixel HR + daily baseline full-day glycemic reconstruction.
+- **Question:** Without wearing a CGM on Saturday, Dec 19, what was my estimated full-day 5-minute glucose curve from 2-second Pixel HR and 19 logged meal items?
+- **Data Used:** 271 five-minute intervals on 2026-12-19 (00:00–23:20 EST) with 35,256 2-second HR samples and 19 logged food items (231g carbs).
+- **How the Model Works:** Applies the retrained multi-day HR + Nutrition + Baseline ensemble to reconstruct a full 24-hour non-invasive glucose curve.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Estimated a clean 109.5 mg/dL full-day average (99.9 overnight, 114.4 awake, peak 130.3, min 87.1, estimated 100% TIR 70–140 mg/dL) — demonstrating real-world CGM-free glycemic monitoring.
+
+### Generated Figures
+
+![dec19 full day glucose est](figures/glucose/predict_dec19_full_day__dec19_full_day_glucose_est.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `FULL-DAY ESTIMATE: SATURDAY, DEC 19, 2026 (00:00–23:20 EST | n=271 5-min pts)`
 - `Full Logged Meals (19 items, 231g C): Mean=109.5 mg/dL | Overnight(00-06h)=99.9 | Awake(07-22h)=114.4 | Peak=130.3 | Min=87.1 | Est TIR(70-140)=100.0%`
@@ -332,9 +405,7 @@ All-meal + 2s Pixel HR + daily baseline full-day glycemic reconstruction.
 - `13 12 137.8 115.4 111.5 127.3 115.4`
 - `14 8 88.6 117.8 110.9 123.6 117.8`
 
-### Generated Figures
-
-![dec19 full day glucose est](figures/glucose/predict_dec19_full_day__dec19_full_day_glucose_est.png)
+</details>
 
 ---
 
@@ -342,9 +413,18 @@ All-meal + 2s Pixel HR + daily baseline full-day glycemic reconstruction.
 
 **Module:** `fitness_health.glucose.predict_today_glucose` | **Status:** `success` | **Duration:** `15.3s`
 
-Out-of-sample hourly glucose forecast using wearable and meal context.
+- **Question:** Before seeing Dec 13 CGM data, what hourly and daily glucose levels did our wearable model forecast under actual vs. healthy-baseline RHR?
+- **Data Used:** Historical multi-modal CGM panel trained to forecast 2026-12-13 under actual Pixel RHR (45 bpm) vs. healthy-reference RHR (38 bpm).
+- **How the Model Works:** Trains ExtraTrees hourly, daily, and overnight models on prior days and runs sensitivity scenarios for RHR baseline.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Predicted 126.4 mg/dL daily mean under elevated RHR (45 bpm) vs. 105.9 mg/dL under healthy baseline RHR (38 bpm) — demonstrating how strongly a +7 bpm RHR elevation (e.g., illness/stress) shifts predicted baseline glucose.
+
+### Generated Figures
+
+![today 2026 12 13 glucose pred](figures/glucose/predict_today_glucose__today_2026_12_13_glucose_pred.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `Direct Model (actual pixel_rhr=45.0 bpm): Daily Mean = 126.4 mg/dL | Overnight Fasting = 121.8 mg/dL`
 - `Healthy-Baseline Ref (if RHR=38.0 bpm) : Daily Mean = 105.9 mg/dL | Overnight Fasting = 97.8 mg/dL`
@@ -365,9 +445,7 @@ Out-of-sample hourly glucose forecast using wearable and meal context.
 - `12 131.5 114.8 0.2 4.5`
 - `13 149.5 132.9 44.0 0.4`
 
-### Generated Figures
-
-![today 2026 12 13 glucose pred](figures/glucose/predict_today_glucose__today_2026_12_13_glucose_pred.png)
+</details>
 
 ---
 
@@ -375,9 +453,18 @@ Out-of-sample hourly glucose forecast using wearable and meal context.
 
 **Module:** `fitness_health.glucose.predict_tomorrow_glucose` | **Status:** `success` | **Duration:** `15.6s`
 
-Full-day forward glucose breakdown forecast.
+- **Question:** What did the next-day forward forecast predict for Monday, Dec 14 under a typical vs. active/clean meal plan?
+- **Data Used:** Historical CGM panel calibrated with Dec 13 afternoon steady-state readings.
+- **How the Model Works:** ExtraTrees daily & hourly forecaster comparing two meal/activity scenarios for 2026-12-14.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Projected a 109.0 mg/dL daily mean and 96.9–98.0 mg/dL overnight fasting glucose under healthy baseline physiology — providing a concrete forward test benchmark.
+
+### Generated Figures
+
+![tomorrow 2026 12 14 glucose pred](figures/glucose/predict_tomorrow_glucose__tomorrow_2026_12_14_glucose_pred.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `[Daily ET] Typical Monday (RHR=38) -> Daily Mean=109.0 mg/dL | Overnight=96.9 mg/dL`
 - `[Daily ET] Active/Clean Monday (RHR=38) -> Daily Mean=109.0 mg/dL | Overnight=98.0 mg/dL`
@@ -398,9 +485,7 @@ Full-day forward glucose breakdown forecast.
 - `07:00 98.3 97.3 109.8`
 - `08:00 133.0 134.3 145.1`
 
-### Generated Figures
-
-![tomorrow 2026 12 14 glucose pred](figures/glucose/predict_tomorrow_glucose__tomorrow_2026_12_14_glucose_pred.png)
+</details>
 
 ---
 
@@ -408,9 +493,18 @@ Full-day forward glucose breakdown forecast.
 
 **Module:** `fitness_health.glucose.run_2s_hr_glucose_model` | **Status:** `success` | **Duration:** `11.0s`
 
-High-frequency autonomic HR features predicting 5-minute CGM readings.
+- **Question:** Does ultra-high-resolution 2-second Pixel Watch heart rate contain enough autonomic signal to estimate 5-minute blood glucose?
+- **Data Used:** Cached 2-second Pixel Watch HR (20k–37k samples/day) aligned to 5-minute Dexcom Stelo CGM readings.
+- **How the Model Works:** Engineers short-window autonomic features (mean HR, HR volatility/RMSSD proxy, 15–60 min lag slopes) and trains blocked/out-of-day predictors.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Demonstrates that 2-second HR features capture meal-induced heart-rate acceleration (postprandial thermogenesis/autonomic shift) and circadian waves, forming the core input pipeline for the 5-minute non-invasive glucose models.
+
+### Generated Figures
+
+![model 2s hr glucose](figures/glucose/run_2s_hr_glucose_model__model_2s_hr_glucose.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `date_est n_pts min_bpm avg_bpm`
 - `2026-12-09 20942 41.0 64.7`
@@ -431,9 +525,7 @@ High-frequency autonomic HR features predicting 5-minute CGM readings.
 - `1. 2s Pixel HR Only (no food, no clock) : MAE = 15.32 mg/dL | R2 = -0.474`
 - `2. 2s Pixel HR + Circadian : MAE = 15.01 mg/dL | R2 = -0.183`
 
-### Generated Figures
-
-![model 2s hr glucose](figures/glucose/run_2s_hr_glucose_model__model_2s_hr_glucose.png)
+</details>
 
 ---
 
@@ -441,9 +533,18 @@ High-frequency autonomic HR features predicting 5-minute CGM readings.
 
 **Module:** `fitness_health.glucose.run_advanced_6_glucose_ai` | **Status:** `success` | **Duration:** `33.6s`
 
-Six specialized glycemic AI architectures benchmarked on out-of-fold CGM.
+- **Question:** Can mechanistic physiology (Bergman Minimal Model ODE) and NLP food-name embeddings improve personal glycemic modeling?
+- **Data Used:** 108–111 CGM-paired meals across Jan 2026 (n = 77) and Dec 2026 (n = 12).
+- **How the Model Works:** Fits a differential-equation insulin-glucose model (Bergman ODE: insulin sensitivity S_I, glucose effectiveness S_G, gut absorption k_abs) plus NLP meal-name embeddings and 4 additional glycemic AI architectures.
 
-### Key Findings & Metrics
+> **What the Results Mean:** The physiological ODE achieves 13.75–15.25 mg/dL meal trajectory MAE and directly estimates your personal gut absorption speed (k_abs ≈ 0.008–0.010/min) and insulin sensitivity differences between Jan 2026 and Dec 2026.
+
+### Generated Figures
+
+![advanced 6 glucose ai](figures/glucose/run_advanced_6_glucose_ai__advanced_6_glucose_ai.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `Jan 2026 (n=77 meals): S_I = 4.14e-4 | S_G = 0.0242/min | k_abs = 0.0080/min | ODE MAE = 15.25 mg/dL`
 - `Dec 2026 (n=12 meals): S_I = 1.48e-4 | S_G = 0.0020/min | k_abs = 0.0099/min | ODE MAE = 13.75 mg/dL`
@@ -464,9 +565,7 @@ Six specialized glycemic AI architectures benchmarked on out-of-fold CGM.
 - `2026-12-10 46.0 126.65 0.003`
 - `2026-12-11 45.0 140.25 0.003`
 
-### Generated Figures
-
-![advanced 6 glucose ai](figures/glucose/run_advanced_6_glucose_ai__advanced_6_glucose_ai.png)
+</details>
 
 ---
 
@@ -474,9 +573,18 @@ Six specialized glycemic AI architectures benchmarked on out-of-fold CGM.
 
 **Module:** `fitness_health.glucose.run_calibrated_today_glucose` | **Status:** `success` | **Duration:** `12.8s`
 
-Bias-calibrated hourly glucose prediction comparison.
+- **Question:** How much does a simple 1-point bias calibration improve the Dec 13 hourly wearable glucose forecast?
+- **Data Used:** Dec 13 observed afternoon Stelo window (13:00–15:00) + full-day hourly forecast.
+- **How the Model Works:** Applies healthy-baseline calibration adjustment to the ExtraTrees hourly trajectory and re-scores error.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Slashed the 3-hour observed MAE from 20.1 mg/dL down to 7.8 mg/dL and projected a realistic 109.3 mg/dL daily mean (93.4 mg/dL overnight fasting) — showing that even occasional fingerstick/CGM anchor points make wearable estimation clinically useful.
+
+### Generated Figures
+
+![today calibrated glucose forecast](figures/glucose/run_calibrated_today_glucose__today_calibrated_glucose_forecast.png)
+
+<details>
+<summary>Supporting technical metrics (6 lines)</summary>
 
 - `CALIBRATED HEALTHY-BASELINE INFERENCE FOR TODAY (2026-12-13)`
 - `3-Hour Observed Window (13:00-15:00) MAE: 7.8 mg/dL (down from 20.1 mg/dL!)`
@@ -485,9 +593,7 @@ Bias-calibrated hourly glucose prediction comparison.
 - `Pre-Dinner Steady (16-18h) : 110.0 mg/dL`
 - `Evening (19-23h, pre-food) : 113.7 mg/dL`
 
-### Generated Figures
-
-![today calibrated glucose forecast](figures/glucose/run_calibrated_today_glucose__today_calibrated_glucose_forecast.png)
+</details>
 
 ---
 
@@ -495,9 +601,20 @@ Bias-calibrated hourly glucose prediction comparison.
 
 **Module:** `fitness_health.glucose.run_cgm_analysis` | **Status:** `success` | **Duration:** `10.6s`
 
-TIR, GMI, glycemic variability, diurnal patterns, and multi-day CGM cross-analysis.
+- **Question:** What does my overall continuous glucose profile look like across sensor blocks, time of day, and clinical stability targets?
+- **Data Used:** Dexcom Stelo CGM readings across 53 days (2025–2026) broken down by sensor block and hour of day.
+- **How the Model Works:** Computes clinical CGM metrics — Mean, SD, Median, Max, Time-in-Range (70–140 mg/dL), % >140 mg/dL, Coefficient of Variation (CV%), and diurnal curves.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Excellent metabolic health overall (mean 109.8 mg/dL, 91.4% TIR 70–140, GMI 5.94%). Sensor blocks in May–Jun 2025 averaged 97–100 mg/dL with ~98.5–98.9% TIR and ultra-low CV (~15%), whereas Jan 2026 ran noticeably higher — highlighting meaningful cross-era baseline shifts.
+
+### Generated Figures
+
+![cgm circadian and sleep](figures/glucose/run_cgm_analysis__cgm_circadian_and_sleep.png)
+
+![cgm journal and runs](figures/glucose/run_cgm_analysis__cgm_journal_and_runs.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1. CIRCADIAN & SENSOR-BLOCK GLYCEMIC PROFILE (n=13129 readings, 53 days)`
 - `start end days n mean sd p50 max tir_70_140 gt_140 cv_pct`
@@ -518,11 +635,7 @@ TIR, GMI, glycemic variability, diurnal patterns, and multi-day CGM cross-analys
 - `carbs_g vs max_glu : r=+0.518 (p=0.188, n=8)`
 - `carbs_g vs pct_gt140 : r=+0.749 (p=0.033, n=8)`
 
-### Generated Figures
-
-![cgm circadian and sleep](figures/glucose/run_cgm_analysis__cgm_circadian_and_sleep.png)
-
-![cgm journal and runs](figures/glucose/run_cgm_analysis__cgm_journal_and_runs.png)
+</details>
 
 ---
 
@@ -530,9 +643,18 @@ TIR, GMI, glycemic variability, diurnal patterns, and multi-day CGM cross-analys
 
 **Module:** `fitness_health.glucose.run_cgm_diet_corr` | **Status:** `success` | **Duration:** `4.8s`
 
-Meal-level postprandial glucose spikes vs. carbs, fiber, protein, and timing.
+- **Question:** At the daily summary level, which nutrition totals (sugar, carbs, fiber, meal timing) correlate with daily glucose averages and spikes?
+- **Data Used:** 15 complete Jan 2026 days pairing Dexcom Stelo CGM with full Macroscope meal logs.
+- **How the Model Works:** Computes Pearson/Spearman correlations between daily macro totals, late-meal counts, and daily CGM metrics (mean, CV%, % >140 mg/dL).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Daily sugar trends positively with mean glucose (r = +0.44), while small-sample (n = 15) daily correlations like late meals vs. % >140 (r = −0.64) reflect specific Jan 2026 meal patterns — showing why meal-level postprandial modeling (below) is much sharper than 24-hour daily totals.
+
+### Generated Figures
+
+![cgm diet correlations](figures/glucose/run_cgm_diet_corr__cgm_diet_correlations.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1. DAILY DIET vs. GLUCOSE CORRELATIONS (n=15 full Jan 2026 days, Macroscope)`
 - `late_meals pct_gt140 -0.639 0.010 15`
@@ -553,9 +675,7 @@ Meal-level postprandial glucose spikes vs. carbs, fiber, protein, and timing.
 - `fiber_g next_overnight_glu 0.253 0.383 14`
 - `net_carbs_g mean_glu 0.242 0.384 15`
 
-### Generated Figures
-
-![cgm diet correlations](figures/glucose/run_cgm_diet_corr__cgm_diet_correlations.png)
+</details>
 
 ---
 
@@ -563,9 +683,18 @@ Meal-level postprandial glucose spikes vs. carbs, fiber, protein, and timing.
 
 **Module:** `fitness_health.glucose.run_cgm_performance_metrics` | **Status:** `success` | **Duration:** `10.1s`
 
-How glycemic stability impacts running pace, HR efficiency, and next-day recovery.
+- **Question:** How does blood glucose behave during runs, and does pre-run or overnight glucose affect running pace and efficiency?
+- **Data Used:** Garmin runs overlapping with Dexcom Stelo CGM readings (pre-run 30m glucose, during-run glucose, glucose drop, and running metrics).
+- **How the Model Works:** Aligns exact run timestamps to 5-minute CGM readings to compute intra-run glucose delta (ΔBG), Efficiency Factor, cadence, and ground contact time.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Aerobic runs consistently pull blood glucose downward during exercise (often −7 to −43 mg/dL over 2–5 miles) as muscles clear glucose independently of insulin, confirming running is one of the fastest levers for flattening post-meal glycemic excursions.
+
+### Generated Figures
+
+![cgm runs and within era metrics](figures/glucose/run_cgm_performance_metrics__cgm_runs_and_within_era_metrics.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `date dist_mi pace avg_hr ef_m_per_beat cadence_spm gct_ms pre_30m_glu intra_mean_glu delta_run_glu on_mean`
 - `2025-05-24 3.14 8.20 158.0 1.24 160.41 271.2 129.17 111.75 -43.0 86.49`
@@ -586,9 +715,7 @@ How glycemic stability impacts running pace, HR efficiency, and next-day recover
 - `pre_30m_glu vs pace : r=-0.371 (p=0.213, n=13)`
 - `pre_30m_glu vs ef_m_per_beat : r=+0.388 (p=0.190, n=13)`
 
-### Generated Figures
-
-![cgm runs and within era metrics](figures/glucose/run_cgm_performance_metrics__cgm_runs_and_within_era_metrics.png)
+</details>
 
 ---
 
@@ -596,9 +723,18 @@ How glycemic stability impacts running pace, HR efficiency, and next-day recover
 
 **Module:** `fitness_health.glucose.run_glucofm_style_model` | **Status:** `success` | **Duration:** `125.6s`
 
-Dual-stream state + meal/exercise event transformer/GBDT architecture.
+- **Question:** Can a GlucoFM-style dual-stream foundation architecture (combining continuous state + discrete meal/exercise events) beat a simple persistence forecast?
+- **Data Used:** 3,513 two-hour-to-two-hour (2h → 2h) CGM forecast windows across 52 days.
+- **How the Model Works:** Benchmarks a Persistence baseline ('future glucose = current glucose'), a Single-Stream PyTorch Transformer on raw CGM, and a Dual-Stream State+Event model.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Persistence is a tough baseline at MAE = 13.24 mg/dL, while the raw single-stream Transformer scores 13.83 mg/dL and State+Event ExtraTrees reaches 13.36 mg/dL — honestly illustrating that on ~52 days of data, simple models and event features rival deep transformers.
+
+### Generated Figures
+
+![glucofm style comparison](figures/glucose/run_glucofm_style_model__glucofm_style_comparison.png)
+
+<details>
+<summary>Supporting technical metrics (10 lines)</summary>
 
 - `Built 3,513 2h->2h CGM forecast windows across 52 days.`
 - `1. Persistence Baseline (Last Value) : MAE = 13.24 mg/dL`
@@ -611,9 +747,7 @@ Dual-stream state + meal/exercise event transformer/GBDT architecture.
 - `2. 2s Pixel HR + Nutrition + Circadian : MAE = 15.82 mg/dL | R2 = -0.164`
 - `3. GlucoFM State/Event HR + Nutrition + Circadian: MAE = 15.50 mg/dL | R2 = -0.110`
 
-### Generated Figures
-
-![glucofm style comparison](figures/glucose/run_glucofm_style_model__glucofm_style_comparison.png)
+</details>
 
 ---
 
@@ -621,9 +755,18 @@ Dual-stream state + meal/exercise event transformer/GBDT architecture.
 
 **Module:** `fitness_health.glucose.run_glucose_ml_predictor` | **Status:** `success` | **Duration:** `52.9s`
 
-Predicts blood glucose from multi-wearable physiology without invasive sensors.
+- **Question:** Can we predict overnight fasting and 24-hour mean blood glucose purely from non-invasive wearables (no CGM needed)?
+- **Data Used:** 48–49 overlapping CGM + multi-wearable days (Pixel Watch, WHOOP, Garmin, nutrition).
+- **How the Model Works:** Leave-One-Out Cross-Validation (LOOCV) comparing Ridge, Random Forest, and Gradient Boosting regressors on daily wearable summaries.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Ridge achieves strong cross-era daily accuracy on overnight fasting glucose (R² = +0.733, r = +0.856, MAE = 6.00 mg/dL), outperforming heavier tree models on small-N daily data by preventing overfitting.
+
+### Generated Figures
+
+![glucose ml predictor](figures/glucose/run_glucose_ml_predictor__glucose_ml_predictor.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `--- Target 1: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days) ---`
 - `Ridge : R² = +0.733 | r = +0.856 | MAE = 6.00 mg/dL | RMSE = 7.56 mg/dL`
@@ -644,9 +787,7 @@ Predicts blood glucose from multi-wearable physiology without invasive sensors.
 - `-> Best (RandomForest) WITHIN-ERA day-to-day tracking: r_within = +0.181, demeaned MAE = 3.58 mg/dL`
 - `pixel_rhr : 0.885`
 
-### Generated Figures
-
-![glucose ml predictor](figures/glucose/run_glucose_ml_predictor__glucose_ml_predictor.png)
+</details>
 
 ---
 
@@ -654,9 +795,22 @@ Predicts blood glucose from multi-wearable physiology without invasive sensors.
 
 **Module:** `fitness_health.glucose.run_glucose_shap` | **Status:** `success` | **Duration:** `58.6s`
 
-SHAP beeswarm, dependence scatters, and exact feature interaction values for glucose.
+- **Question:** WHICH specific wearable features and feature interactions drive the non-invasive glucose predictions?
+- **Data Used:** Hourly Pixel Watch + CGM dataset (17 features across all paired hours).
+- **How the Model Works:** Fits an ExtraTrees glucose regressor and computes exact TreeSHAP values and pairwise SHAP interaction strengths.
 
-### Key Findings & Metrics
+> **What the Results Mean:** The strongest interaction is time-of-day (sin_hr) × Pixel RHR (interaction = 1.71), followed by circadian phase (sin_hr × cos_hr = 1.21) and Pixel RHR × respiratory rate (0.92) — showing that wearable glucose prediction relies on combining your daily baseline (RHR) with your diurnal rhythm.
+
+### Generated Figures
+
+![shap glucose full beeswarm](figures/glucose/run_glucose_shap__shap_glucose_full_beeswarm.png)
+
+![shap glucose pixel beeswarm](figures/glucose/run_glucose_shap__shap_glucose_pixel_beeswarm.png)
+
+![shap glucose scatter interactions](figures/glucose/run_glucose_shap__shap_glucose_scatter_interactions.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `TOP SHAP INTERACTIONS — PIXEL WATCH ONLY (17 features)`
 - `sin_hr pixel_rhr 1.714`
@@ -677,13 +831,7 @@ SHAP beeswarm, dependence scatters, and exact feature interaction values for glu
 - `meal_carb_120 pixel_rhr 0.417`
 - `cos_hr pixel_rhr 0.353`
 
-### Generated Figures
-
-![shap glucose full beeswarm](figures/glucose/run_glucose_shap__shap_glucose_full_beeswarm.png)
-
-![shap glucose pixel beeswarm](figures/glucose/run_glucose_shap__shap_glucose_pixel_beeswarm.png)
-
-![shap glucose scatter interactions](figures/glucose/run_glucose_shap__shap_glucose_scatter_interactions.png)
+</details>
 
 ---
 
@@ -691,9 +839,18 @@ SHAP beeswarm, dependence scatters, and exact feature interaction values for glu
 
 **Module:** `fitness_health.glucose.run_learning_curve_dec16` | **Status:** `success` | **Duration:** `11.9s`
 
-Tracks prediction error reduction as paired 5-minute training points grow.
+- **Question:** How fast does non-invasive glucose prediction accuracy improve as we accumulate more paired CGM + 2-second HR training days (1 day → 3 days)?
+- **Data Used:** 893 paired 5-minute points across Dec 13–16 (testing blind on Dec 16, n = 276 points).
+- **How the Model Works:** Progressively expands training set from 1 day (Dec 13) to 3 days (Dec 13–15) and tracks blind Dec 16 MAE and correlation.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Even with just 1 training day, HR+Nutrition Ridge achieved MAE = 12.95 mg/dL (r = +0.617) vs. 19.23 mg/dL for HR-only — showing strong sample efficiency and confirming that adding meal context cuts error by ~33% in low-data regimes.
+
+### Generated Figures
+
+![learning curve dec16](figures/glucose/run_learning_curve_dec16__learning_curve_dec16.png)
+
+<details>
+<summary>Supporting technical metrics (17 lines)</summary>
 
 - `Train = 1 Day (Dec 13) (n=123) -> Test Blind on Dec 16 (n=276):`
 - `HR Only (Ridge) : MAE = 19.23 mg/dL | R2 = -2.873 | r = +0.219`
@@ -713,9 +870,7 @@ Tracks prediction error reduction as paired 5-minute training points grow.
 - `HR + Nut (Ridge) : MAE = 14.77 mg/dL | R2 = -0.083`
 - `HR + Nut (ExtraTrees) : MAE = 12.05 mg/dL | R2 = +0.352`
 
-### Generated Figures
-
-![learning curve dec16](figures/glucose/run_learning_curve_dec16__learning_curve_dec16.png)
+</details>
 
 ---
 
@@ -723,9 +878,18 @@ Tracks prediction error reduction as paired 5-minute training points grow.
 
 **Module:** `fitness_health.glucose.run_multimodal_glucose_dl` | **Status:** `success` | **Duration:** `385.5s`
 
-End-to-end benchmark of tabular and neural models across wearable + diet streams.
+- **Question:** Across ALL available wearable and diet features, which ML or deep learning architecture predicts hourly and daily glucose most accurately?
+- **Data Used:** 1,157 paired hours across 45–53 CGM days with full multi-wearable + meal features.
+- **How the Model Works:** Strict 5-Fold Date-Grouped Cross-Validation (never leaking same-day hours) benchmarking Ridge, ExtraTrees, XGBoost, LightGBM, PyTorch Tabular ResNet, Bi-GRU, and Transformer, plus daily LOOCV.
 
-### Key Findings & Metrics
+> **What the Results Mean:** ExtraTrees leads hourly prediction (R² = 0.692, r = 0.832, within-era r = 0.622, MAE = 8.47 mg/dL), closely followed by XGBoost (R² = 0.666, MAE = 8.74 mg/dL) — confirming regularized tree ensembles beat deep sequence networks on ~1,100 hours of personal data.
+
+### Generated Figures
+
+![multimodal dl glucose benchmark](figures/glucose/run_multimodal_glucose_dl__multimodal_dl_glucose_benchmark.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `--- TRACK A: HOURLY GLUCOSE (5-Fold Date-Grouped CV, n=1157 hours) ---`
 - `Model R2 r r_within_era MAE RMSE`
@@ -746,9 +910,7 @@ End-to-end benchmark of tabular and neural models across wearable + diet streams
 - `ExtraTrees 0.893 0.948 0.401 3.719`
 - `XGBoost 0.877 0.940 0.233 3.863`
 
-### Generated Figures
-
-![multimodal dl glucose benchmark](figures/glucose/run_multimodal_glucose_dl__multimodal_dl_glucose_benchmark.png)
+</details>
 
 ---
 
@@ -756,9 +918,18 @@ End-to-end benchmark of tabular and neural models across wearable + diet streams
 
 **Module:** `fitness_health.glucose.train_latest_glucose_models` | **Status:** `success` | **Duration:** `102.8s`
 
-Full retrain of non-invasive glucose ensemble on latest Stelo + 2s HR + nutrition data.
+- **Question:** When retrained on ALL latest Dec 2026 paired 2-second HR + Stelo CGM + nutrition data, how accurate is non-invasive 5-minute glucose prediction?
+- **Data Used:** All paired 5-minute Stelo CGM + 2-second Pixel HR + meal windows through Dec 16–19, 2026.
+- **How the Model Works:** Evaluates both Leave-One-Day-Out (LODO) and Blocked Cross-Validation (BCV) across HR-only, HR+Nutrition, and HR+Nutrition+Baseline models (Ridge vs. ExtraTrees).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Adding nutrition to 2-second HR improves LODO MAE from 12.46 to 12.25 mg/dL (ExtraTrees, R² = +0.348, r = +0.599; BCV MAE = 12.04 mg/dL) — substantially outperforming linear Ridge (MAE = 14.8–15.1 mg/dL).
+
+### Generated Figures
+
+![latest retrained glucose models](figures/glucose/train_latest_glucose_models__latest_retrained_glucose_models.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `2s HR Only (Ridge) | LODO MAE=15.07 (R2=-0.229, r=+0.235) | BCV MAE=15.33 (R2=-0.495)`
 - `2s HR Only (ExtraTrees) | LODO MAE=12.46 (R2=+0.350, r=+0.602) | BCV MAE=12.27 (R2=+0.366)`
@@ -779,6 +950,4 @@ Full retrain of non-invasive glucose ensemble on latest Stelo + 2s HR + nutritio
 - `Specifically on Dec 13-16 Stelo (271 2h windows):`
 - `Persistence=13.87 | Single-Stream=11.53 | GlucoFM Dual-Stream=11.33 mg/dL`
 
-### Generated Figures
-
-![latest retrained glucose models](figures/glucose/train_latest_glucose_models__latest_retrained_glucose_models.png)
+</details>

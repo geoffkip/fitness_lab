@@ -2,9 +2,10 @@
 
 > Geometric adstock carryover, Hill diminishing-returns saturation curves, Ridge vs. Bayesian HalfNormal MAP comparison, and SLSQP optimal weekly training-budget allocation.
 
-- **Updated:** `2026-12-23 13:18 UTC`
+- **Updated:** `2026-12-23 13:53 UTC`
 - **Modules Succeeded:** `3/3`
 - **Interactive HTML Version:** [`health_mmm.html`](health_mmm.html)
+- **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb)
 
 ## Module Execution Summary
@@ -21,9 +22,18 @@
 
 **Module:** `fitness_health.mmm.run_bayesian_mmm_comparison` | **Status:** `success` | **Duration:** `13.6s`
 
-HalfNormal non-negative MAP estimation with bootstrap credible intervals.
+- **Question:** When we enforce realistic physics (workouts cannot directly destroy aerobic capacity), what is the optimal weekly training mix?
+- **Data Used:** Same 266-week VO2 Max panel (2020–2026) comparing unconstrained Ridge MMM vs. Bayesian HalfNormal non-negative MAP MMM with bootstrap 90% CIs.
+- **How the Model Works:** Constrains channel betas ≥ 0 via HalfNormal priors (Google Meridian / PyMC-Marketing style) and solves for the optimal 6.0 hr/wk training budget.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Achieves R² = 0.335 (MAE = 1.81 pts) with clean, physiologically coherent attribution: Running (β = +10.7, 8.2-wk half-life) and Walking (β = +6.5, 3.6-wk half-life) drive VO2 Max gains. Optimal 6.0 hr/wk VO2 budget: 3.70h Running + 2.30h Walking (+0.60 VO2 pts marginal ROI per +0.5h), vs. your 2026 actual 1.70h Run / 1.35h Walk.
+
+### Generated Figures
+
+![bayesian mmm comparison](figures/mmm/run_bayesian_mmm_comparison__bayesian_mmm_comparison.png)
+
+<details>
+<summary>Supporting technical metrics (15 lines)</summary>
 
 - `WEEKLY VO2 MAX MMM COMPARISON: UNCONSTRAINED RIDGE vs. BAYESIAN NON-NEGATIVE (MERIDIAN/PYMC STYLE)`
 - `Ridge MMM (unconstrained) : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34`
@@ -41,9 +51,7 @@ HalfNormal non-negative MAP estimation with bootstrap credible intervals.
 - `walking | 1.35 h | 3.49 h | 2.30 h | +0.601 pts`
 - `Bayes optimal 6.0h/wk predicted VO2 lift above baseline: +7.90 pts`
 
-### Generated Figures
-
-![bayesian mmm comparison](figures/mmm/run_bayesian_mmm_comparison__bayesian_mmm_comparison.png)
+</details>
 
 ---
 
@@ -51,9 +59,18 @@ HalfNormal non-negative MAP estimation with bootstrap credible intervals.
 
 **Module:** `fitness_health.mmm.run_health_mmm` | **Status:** `success` | **Duration:** `19.1s`
 
-Geometric adstock carryover, Hill diminishing returns, and SLSQP training budget optimizer.
+- **Question:** How does each workout type (running, cycling, strength, walking) carry over across weeks to build VO2 Max, and what is the optimal 6 hr/wk split?
+- **Data Used:** 266 observed Garmin VO2 Max weeks (2020–2026) and 1,500+ WHOOP recovery days paired with deduplicated activity hours.
+- **How the Model Works:** Fits Geometric Adstock carryover (decay α) + Hill diminishing-returns saturation (half-saturation k) with Ridge regression and an SLSQP constrained budget optimizer.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Explains R² = 0.368 of weekly VO2 Max (MAE = 1.79 pts). Running has a long 6.6-week aerobic half-life (α = 0.90) and contributes +1.16 VO2 pts above baseline. Note: unconstrained Ridge can assign negative weights to correlated channels (cycling/strength), which is why the Bayesian Non-Negative MMM below is preferred for budget splits.
+
+### Generated Figures
+
+![health mmm suite](figures/mmm/run_health_mmm__health_mmm_suite.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1. WEEKLY FITNESS MMM — KPI: GARMIN VO2 MAX (2020–2026)`
 - `Observed weeks: 266 | R² = 0.368 | MAE = 1.793 pts | Baseline = 48.34 pts`
@@ -74,9 +91,7 @@ Geometric adstock carryover, Hill diminishing returns, and SLSQP training budget
 - `3. TRAINING BUDGET OPTIMIZER (6.0 hrs/week for VO2 Max vs. Actual 2026 Mix)`
 - `Actual 2026 avg weekly total: 5.09 hrs/wk`
 
-### Generated Figures
-
-![health mmm suite](figures/mmm/run_health_mmm__health_mmm_suite.png)
+</details>
 
 ---
 
@@ -84,9 +99,18 @@ Geometric adstock carryover, Hill diminishing returns, and SLSQP training budget
 
 **Module:** `fitness_health.mmm.run_pymc_marketing_mmm` | **Status:** `success` | **Duration:** `73.6s`
 
-Full Bayesian MCMC Marketing Mix Model via PyMC-Marketing.
+- **Question:** Do full Bayesian MCMC posterior simulations confirm the VO2 Max adstock, saturation, and channel attribution results?
+- **Data Used:** 294-week timeline (2020–2025, 258 raw observed Garmin VO2 Max weeks) across Running, Cycling, Strength, and Walking.
+- **How the Model Works:** Full PyMC-Marketing (v1.6.1) Bayesian MMM using NUTS Hamiltonian Monte Carlo (2 chains × 400 draws, target_accept = 0.90) with geometric adstock and logistic saturation.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Confirms full posterior uncertainty bounds over every channel's adstock decay, saturation curve, and weekly VO2 Max contribution — validating the faster MAP approximation with full MCMC convergence diagnostics.
+
+### Generated Figures
+
+![pymc marketing mmm](figures/mmm/run_pymc_marketing_mmm__pymc_marketing_mmm.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX`
 - `Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258`
@@ -107,6 +131,4 @@ Full Bayesian MCMC Marketing Mix Model via PyMC-Marketing.
 - `intercept_contribution 0.826 0.011 0.808 0.843 741.069 685.830 1.002 0.000 0.000`
 - `y_sigma 0.045 0.002 0.042 0.049 770.740 537.148 1.002 0.000 0.000`
 
-### Generated Figures
-
-![pymc marketing mmm](figures/mmm/run_pymc_marketing_mmm__pymc_marketing_mmm.png)
+</details>

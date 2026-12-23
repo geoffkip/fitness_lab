@@ -74,9 +74,27 @@ def test_generate_all_reports_end_to_end(tmp_path):
     written = generate_all_reports(settings)
     assert any(p.endswith("index.html") for p in written)
     assert any(p.endswith("SUMMARY.md") for p in written)
+    assert any(p.endswith("guide.html") for p in written)
+    assert any(p.endswith("GUIDE.md") for p in written)
     assert any(p.endswith("causal_inference.html") for p in written)
     assert any(p.endswith("causal_inference.md") for p in written)
     assert (tmp_path / "reports" / "figures" / "causal" / "demo_causal__demo.png").exists()
     summary_text = (tmp_path / "reports" / "SUMMARY.md").read_text()
     assert "2200.0 kcal" in summary_text
     assert "ATE = +2.5%" in summary_text
+
+
+def test_all_registered_modules_have_plain_english_explanations():
+    from fitness_health.reporting.explanations import (
+        DATA_SOURCES_GUIDE,
+        METHODS_GLOSSARY,
+        MODULE_EXPLANATIONS,
+    )
+    from fitness_health.reporting.runner import ANALYSIS_REGISTRY
+
+    reg_names = {s.name for s in ANALYSIS_REGISTRY}
+    assert reg_names == set(MODULE_EXPLANATIONS.keys())
+    for name, exp in MODULE_EXPLANATIONS.items():
+        assert exp.question and exp.data and exp.method and exp.interpretation, f"Incomplete explanation for {name}"
+    assert len(DATA_SOURCES_GUIDE) >= 5
+    assert len(METHODS_GLOSSARY) >= 15

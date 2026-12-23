@@ -13,6 +13,11 @@ from typing import Any
 from fitness_health.config import Settings, get_settings
 from fitness_health.db import connect_db, get_database_overview
 from fitness_health.output_store import OutputStore, RunRecord
+from fitness_health.reporting.explanations import (
+    DATA_SOURCES_GUIDE,
+    METHODS_GLOSSARY,
+    MODULE_EXPLANATIONS,
+)
 
 DOMAIN_META: dict[str, dict[str, str]] = {
     "causal": {
@@ -344,12 +349,46 @@ tr:last-child td { border-bottom: none; }
 details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
 pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.explain-item {
+  background: #0f1625;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.explain-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.takeaway-box {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.30);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  color: #d1fae5;
+}
+.takeaway-box strong { color: #6ee7b7; }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
 """
 
 
 def _nav_html(active_slug: str) -> str:
-    links = [('<a href="index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>')]
+    links = [
+        '<a href="index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>',
+        '<a href="guide.html" class="' + ("active" if active_slug == "guide" else "") + '">📖 Guide</a>',
+    ]
     for dom, meta in DOMAIN_META.items():
         cls = "active" if active_slug == meta["slug"] else ""
         links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {meta["title"].split(" ")[0]}</a>')
@@ -380,8 +419,27 @@ def _render_domain_html(
     cards_html = []
     for r in runs:
         rel_figs = fig_map.get(r.analysis_id, [])
+        exp = MODULE_EXPLANATIONS.get(r.name)
+        explain_block = ""
+        if exp:
+            explain_block = f"""
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>{html.escape(exp.question)}</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>{html.escape(exp.data)}</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>{html.escape(exp.method)}</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> {html.escape(exp.interpretation)}</div>
+            """
+        else:
+            explain_block = f'<p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">{html.escape(r.description)}</p>'
+
         hl_items = "".join(f"<li>{html.escape(h)}</li>" for h in r.highlights)
-        hl_block = f'<div class="highlights"><ul>{hl_items}</ul></div>' if hl_items else ""
+        hl_block = (
+            f'<details><summary>Supporting technical metrics ({len(r.highlights)} lines)</summary>'
+            f'<div class="highlights"><ul>{hl_items}</ul></div></details>'
+            if hl_items
+            else ""
+        )
 
         fig_boxes = []
         for frel in rel_figs:
@@ -400,7 +458,7 @@ def _render_domain_html(
             if sp.exists():
                 stdout_text = sp.read_text(errors="replace")[:12000]
         log_block = (
-            f'<details><summary>Full analysis stdout ({len(stdout_text.splitlines())} lines)</summary>'
+            f'<details><summary>Full raw console output ({len(stdout_text.splitlines())} lines)</summary>'
             f'<pre class="log">{html.escape(stdout_text)}</pre></details>'
             if stdout_text.strip()
             else ""
@@ -424,10 +482,10 @@ def _render_domain_html(
               <span class="pill">{len(rel_figs)} fig(s)</span>
             </div>
           </div>
-          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">{html.escape(r.description)}</p>
+          {explain_block}
           {err_block}
-          {hl_block}
           {fig_block}
+          {hl_block}
           {log_block}
         </article>
         """)
@@ -451,6 +509,7 @@ def _render_domain_html(
         <span class="pill">{figs} charts generated</span>
         <span class="pill">Updated {html.escape(generated_at)}</span>
         <a class="btn primary" href="{html.escape(meta['slug'])}.md">View Markdown Report</a>
+        <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="{html.escape(meta['notebook'])}">Open Jupyter Notebook</a>
       </div>
     </section>
@@ -480,6 +539,7 @@ def _render_domain_md(
         f"- **Updated:** `{generated_at}`",
         f"- **Modules Succeeded:** `{ok}/{len(runs)}`",
         f"- **Interactive HTML Version:** [`{meta['slug']}.html`]({meta['slug']}.html)",
+        "- **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)",
         f"- **Companion Notebook:** [`{Path(meta['notebook']).name}`]({meta['notebook']})",
         "",
         "## Module Execution Summary",
@@ -494,6 +554,7 @@ def _render_domain_md(
 
     for r in runs:
         rel_figs = fig_map.get(r.analysis_id, [])
+        exp = MODULE_EXPLANATIONS.get(r.name)
         lines.extend([
             "---",
             "",
@@ -501,17 +562,20 @@ def _render_domain_md(
             "",
             f"**Module:** `{r.module}` | **Status:** `{r.status}` | **Duration:** `{r.duration_sec:.1f}s`",
             "",
-            r.description,
-            "",
         ])
+        if exp:
+            lines.extend([
+                f"- **Question:** {exp.question}",
+                f"- **Data Used:** {exp.data}",
+                f"- **How the Model Works:** {exp.method}",
+                "",
+                f"> **What the Results Mean:** {exp.interpretation}",
+                "",
+            ])
+        else:
+            lines.extend([r.description, ""])
         if r.stderr_tail:
             lines.extend([f"> **Note:** `{r.stderr_tail[:300]}`", ""])
-        if r.highlights:
-            lines.append("### Key Findings & Metrics")
-            lines.append("")
-            for h in r.highlights[:18]:
-                lines.append(f"- `{h}`")
-            lines.append("")
         if rel_figs:
             lines.append("### Generated Figures")
             lines.append("")
@@ -519,6 +583,15 @@ def _render_domain_md(
                 cap = Path(frel).name.split("__", 1)[-1].replace("_", " ").replace(".png", "")
                 lines.append(f"![{cap}]({frel})")
                 lines.append("")
+        if r.highlights:
+            lines.extend([
+                "<details>",
+                f"<summary>Supporting technical metrics ({len(r.highlights[:18])} lines)</summary>",
+                "",
+            ])
+            for h in r.highlights[:18]:
+                lines.append(f"- `{h}`")
+            lines.extend(["", "</details>", ""])
     return "\n".join(lines)
 
 
@@ -622,10 +695,13 @@ def _render_index_html(
         dom_runs = [r for r in runs if r.domain == dom]
         dom_ok = sum(1 for r in dom_runs if r.status == "success")
         dom_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in dom_runs)
-        sample_hl = next((r.highlights[0] for r in dom_runs if r.status == "success" and r.highlights), "")
+        sample_exp = next(
+            (MODULE_EXPLANATIONS[r.name].interpretation for r in dom_runs if r.status == "success" and r.name in MODULE_EXPLANATIONS),
+            "",
+        )
         hl_snippet = (
-            f'<div class="highlights" style="margin:10px 0 14px;padding:8px 12px;">{html.escape(sample_hl)}</div>'
-            if sample_hl else ""
+            f'<div class="takeaway-box" style="margin:10px 0 14px;padding:10px 12px;font-size:0.84rem;">{html.escape(sample_exp[:230])}…</div>'
+            if sample_exp else ""
         )
         domain_cards.append(f"""
         <div class="card">
@@ -649,7 +725,8 @@ def _render_index_html(
     for r in runs:
         meta = DOMAIN_META.get(r.domain, {"slug": "index"})
         rel_figs = fig_map.get(r.analysis_id, [])
-        top_hl = r.highlights[0] if r.highlights else (r.stderr_tail[:120] if r.stderr_tail else "—")
+        exp = MODULE_EXPLANATIONS.get(r.name)
+        summary_cell = exp.interpretation if exp else (r.highlights[0] if r.highlights else "—")
         rows_html.append(
             f"<tr>"
             f"<td><span class='pill'>{html.escape(r.domain)}</span></td>"
@@ -657,7 +734,7 @@ def _render_index_html(
             f"<td>{_status_pill(r.status)}</td>"
             f"<td>{r.duration_sec:.1f}s</td>"
             f"<td>{len(rel_figs)}</td>"
-            f"<td style='font-size:0.8rem;color:var(--muted);'>{html.escape(top_hl[:130])}</td>"
+            f"<td style='font-size:0.83rem;color:var(--text);'>{html.escape(summary_cell[:190])}{'…' if len(summary_cell) > 190 else ''}</td>"
             f"</tr>"
         )
 
@@ -680,7 +757,8 @@ def _render_index_html(
         <span class="pill">{ok}/{len(runs)} Analyses Executed</span>
         <span class="pill">{total_figs} Visual Charts</span>
         <span class="pill">Generated {html.escape(generated_at)}</span>
-        <a class="btn primary" href="SUMMARY.md">Master Markdown Summary</a>
+        <a class="btn primary" href="guide.html">📖 Plain-English Data &amp; Methods Guide</a>
+        <a class="btn" href="SUMMARY.md">Master Markdown Summary</a>
         <a class="btn" href="daily_brief.html">Latest Daily Brief</a>
       </div>
     </section>
@@ -693,7 +771,7 @@ def _render_index_html(
     <h2 class="section-title">Analytics Domains &amp; Reports</h2>
     <section class="domain-grid">{"".join(domain_cards)}</section>
 
-    <h2 class="section-title">Complete Analysis Execution Registry</h2>
+    <h2 class="section-title">Complete Analysis Execution Registry (Plain-English Takeaways)</h2>
     <table>
       <thead>
         <tr>
@@ -702,7 +780,7 @@ def _render_index_html(
           <th>Status</th>
           <th>Runtime</th>
           <th>Charts</th>
-          <th>Top Highlight</th>
+          <th>Plain-English Takeaway</th>
         </tr>
       </thead>
       <tbody>{"".join(rows_html)}</tbody>
@@ -715,6 +793,108 @@ def _render_index_html(
 </body>
 </html>
 """
+
+
+def _render_guide_html(generated_at: str) -> str:
+    src_cards = "".join(
+        f"""
+        <div class="card">
+          <h3>{html.escape(s["source"])}</h3>
+          <div class="pill" style="margin-bottom:10px;">{html.escape(s["coverage"])}</div>
+          <p style="color:var(--text);margin-bottom:8px;"><strong>What it measures:</strong> {html.escape(s["what_it_measures"])}</p>
+          <p style="color:var(--muted);margin:0;"><strong>Why it matters:</strong> {html.escape(s["why_it_matters"])}</p>
+        </div>
+        """
+        for s in DATA_SOURCES_GUIDE
+    )
+
+    glossary_rows = "".join(
+        f"""
+        <tr>
+          <td><strong>{html.escape(g["term"])}</strong></td>
+          <td><span class="pill">{html.escape(g["category"])}</span></td>
+          <td style="color:var(--text);">{html.escape(g["plain_english"])}</td>
+        </tr>
+        """
+        for g in METHODS_GLOSSARY
+    )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plain-English Data, Methods &amp; Metrics Guide — Fitness &amp; Health Analytics</title>
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+  {_nav_html("guide")}
+  <main class="container">
+    <section class="hero">
+      <h1>📖 Plain-English Data, Methods &amp; Metrics Guide</h1>
+      <p>No econometrics or machine-learning background required. This guide explains every wearable data stream in <code>health.db</code> and translates all causal inference, Marketing Mix Modeling, CGM, reinforcement learning, and statistical terms used across the 61 analysis modules.</p>
+      <div class="meta-row">
+        <span class="pill ok">{len(DATA_SOURCES_GUIDE)} Wearable Data Sources</span>
+        <span class="pill">{len(METHODS_GLOSSARY)} Plain-English Concepts</span>
+        <span class="pill">Updated {html.escape(generated_at)}</span>
+        <a class="btn primary" href="GUIDE.md">View Markdown Guide</a>
+        <a class="btn" href="index.html">Back to Executive Dashboard</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">1. Wearable &amp; Health Data Sources</h2>
+    <section class="domain-grid">{src_cards}</section>
+
+    <h2 class="section-title">2. Plain-English Methods &amp; Metrics Glossary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Method / Metric</th>
+          <th style="width:18%;">Category</th>
+          <th>What It Means in Plain English</th>
+        </tr>
+      </thead>
+      <tbody>{glossary_rows}</tbody>
+    </table>
+
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> · Companion guide to all 61 modules in <code>reports/</code>.
+    </footer>
+  </main>
+</body>
+</html>
+"""
+
+
+def _render_guide_md(generated_at: str) -> str:
+    lines = [
+        "# 📖 Plain-English Data, Methods & Metrics Guide",
+        "",
+        f"> **Updated:** `{generated_at}` | **Interactive HTML Version:** [`guide.html`](guide.html) | **Executive Dashboard:** [`index.html`](index.html)",
+        "",
+        "No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our 61 analysis modules.",
+        "",
+        "## 1. Wearable & Health Data Sources",
+        "",
+    ]
+    for s in DATA_SOURCES_GUIDE:
+        lines.extend([
+            f"### {s['source']}",
+            f"- **Coverage:** {s['coverage']}",
+            f"- **What it measures:** {s['what_it_measures']}",
+            f"- **Why it matters:** {s['why_it_matters']}",
+            "",
+        ])
+    lines.extend([
+        "## 2. Plain-English Methods & Metrics Glossary",
+        "",
+        "| Method / Metric | Category | What It Means in Plain English |",
+        "| :--- | :--- | :--- |",
+    ])
+    for g in METHODS_GLOSSARY:
+        lines.append(f"| **{g['term']}** | `{g['category']}` | {g['plain_english']} |")
+    lines.append("")
+    return "\n".join(lines)
 
 
 def _render_master_summary_md(
@@ -747,9 +927,10 @@ def _render_master_summary_md(
         ])
 
     lines.extend([
-        "## Interactive Reports & Executed Notebooks",
+        "## Interactive Reports, Plain-English Guide & Executed Notebooks",
         "",
         "- **Executive HTML Dashboard:** [`reports/index.html`](index.html)",
+        "- **Plain-English Data, Methods & Metrics Guide:** [`reports/GUIDE.md`](GUIDE.md) · [`reports/guide.html`](guide.html)",
         "- **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)",
         "",
         "| Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |",
@@ -779,7 +960,7 @@ def _render_master_summary_md(
         f"| Nutrition Logs | **{m.get('nutrition_entries', 0):,} meals** | {m.get('nutrition_days', 0)} days · Avg {m.get('nutrition_avg_kcal', '—')} kcal, {m.get('nutrition_avg_protein_g', '—')}g protein, {m.get('nutrition_avg_fiber_g', '—')}g fiber |",
         f"| WHOOP Journal | **{m.get('journal_rows', 0):,} entries** | {m.get('journal_days', 0):,} days across {m.get('journal_questions', 0)} tracked habits |",
         "",
-        "## Headline Findings by Domain",
+        "## Plain-English Takeaways by Module",
         "",
     ])
 
@@ -790,17 +971,18 @@ def _render_master_summary_md(
         lines.append(f"### {meta['icon']} {meta['title']}")
         lines.append("")
         for r in dom_runs:
-            if r.highlights:
+            exp = MODULE_EXPLANATIONS.get(r.name)
+            if exp:
+                lines.append(f"- **{r.title}** (`{r.name}`): {exp.interpretation}")
+            elif r.highlights:
                 lines.append(f"- **{r.title}** (`{r.name}`): `{r.highlights[0]}`")
-                if len(r.highlights) > 1:
-                    lines.append(f"  - `{r.highlights[1]}`")
         lines.append("")
 
     return "\n".join(lines)
 
 
 def generate_all_reports(settings: Settings | None = None) -> list[str]:
-    """Generate executive dashboard, per-domain HTML/Markdown reports, and JSON summary."""
+    """Generate executive dashboard, plain-English guide, per-domain HTML/Markdown reports, and JSON summary."""
     settings = settings or get_settings()
     settings.ensure_dirs()
     store = OutputStore(settings)
@@ -829,6 +1011,7 @@ def generate_all_reports(settings: Settings | None = None) -> list[str]:
                             "status": r.status,
                             "duration_sec": r.duration_sec,
                             "figures": fig_map.get(r.analysis_id, []),
+                            "plain_english": MODULE_EXPLANATIONS[r.name].interpretation if r.name in MODULE_EXPLANATIONS else r.description,
                             "highlights": r.highlights[:10],
                         }
                         for r in runs
@@ -851,6 +1034,15 @@ def generate_all_reports(settings: Settings | None = None) -> list[str]:
     summary_md = settings.reports_dir / "SUMMARY.md"
     summary_md.write_text(_render_master_summary_md(kpis, runs, fig_map, generated_at))
     written.append(str(summary_md))
+
+    # Plain-English Data, Methods & Metrics Guide (HTML & Markdown)
+    guide_html = settings.reports_dir / "guide.html"
+    guide_html.write_text(_render_guide_html(generated_at))
+    written.append(str(guide_html))
+
+    guide_md = settings.reports_dir / "GUIDE.md"
+    guide_md.write_text(_render_guide_md(generated_at))
+    written.append(str(guide_md))
 
     # Per-domain HTML & Markdown reports
     for dom, meta in DOMAIN_META.items():

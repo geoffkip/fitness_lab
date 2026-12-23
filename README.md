@@ -13,7 +13,8 @@ All **61 registered analysis modules** (across 6 domains, **100% passing**, gene
 | Resource | Format | Description |
 | :--- | :---: | :--- |
 | [**Executive Dashboard**](reports/index.html) | HTML | Unified KPI overview, Executive Findings & Actionable Protocol, domain navigation, run registry, and inline charts |
-| [**Master Findings Summary**](reports/SUMMARY.md) | Markdown | GitHub-native synthesis of actionable takeaways, live KPIs, domain tables, and top findings |
+| [**Plain-English Data & Methods Guide**](reports/GUIDE.md) · ([HTML](reports/guide.html)) | MD / HTML | Jargon-free guide to every wearable data source and all 19 statistical, causal, MMM, CGM, and AI methods/metrics |
+| [**Master Findings Summary**](reports/SUMMARY.md) | Markdown | GitHub-native synthesis of actionable takeaways, live KPIs, domain tables, and plain-English findings for all 61 modules |
 | [**Latest Daily Health Brief**](reports/daily_brief.md) · ([HTML](reports/daily_brief.html)) | MD / HTML | Chart-backed readiness, recovery, sleep, and training-load brief |
 
 ### Domain Reports & Companion Notebooks

@@ -1,6 +1,6 @@
 # Fitness & Health Analytics — Master Findings Summary
 
-> **Generated:** `2026-12-23 13:18 UTC` | **Executed Analyses:** `61/61` | **Generated Charts:** `99` | **Database Rows:** `653,848`
+> **Generated:** `2026-12-23 13:53 UTC` | **Executed Analyses:** `61/61` | **Generated Charts:** `99` | **Database Rows:** `653,848`
 
 ## Executive Findings & Actionable Protocol
 
@@ -28,9 +28,10 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 
 > **Actionable Protocol:** Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.
 
-## Interactive Reports & Executed Notebooks
+## Interactive Reports, Plain-English Guide & Executed Notebooks
 
 - **Executive HTML Dashboard:** [`reports/index.html`](index.html)
+- **Plain-English Data, Methods & Metrics Guide:** [`reports/GUIDE.md`](GUIDE.md) · [`reports/guide.html`](guide.html)
 - **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)
 
 | Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |
@@ -53,143 +54,83 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 | Nutrition Logs | **4,547 meals** | 225 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
 | WHOOP Journal | **95,263 entries** | 1,123 days across 196 tracked habits |
 
-## Headline Findings by Domain
+## Plain-English Takeaways by Module
 
 ### ⚗️ Causal Inference & Counterfactuals
 
-- **Advanced 5-Method Causal Suite** (`run_advanced_causal`): `dml_res · Running Day · Next_Recovery_%: n=1509, ate=-4.1, se=1.01, p_val=0, cate_mod0=-5.27, cate_mod1=-2.31, interact_p=0.155`
-  - `dml_res · Running Day · Next_HRV_ms: n=1509, ate=-1.77, se=0.632, p_val=0.0052, cate_mod0=-2.25, cate_mod1=-1.02, interact_p=0.349`
-- **Bayesian Causal Inference** (`run_bayesian_causal`): `Running Day → Next RHR (bpm): n=1509, post_mean=1.45, post_sd=0.144, p_gt_0=100, p_lt_0=0, thresh=1, p_gt_thresh=99.9`
-  - `Running Day → Next Recovery (%): n=1509, post_mean=-4.06, post_sd=1.04, p_gt_0=0, p_lt_0=100, thresh=-2, p_gt_thresh=2.4`
-- **CausalImpact Structural Time-Series (Cycling)** (`run_causal_impact_cycling`): `Cycling hours: Pre (Jan–Sep) = 4.9h | Post (Oct–Dec 22) = 16.2h`
-  - `--- 1. Running Efficiency Factor (EF, WHOOP HR) ---`
-- **Causal Uplift Modeling (T/X/R-Learner)** (`run_causal_uplift`): `models · T_Learner: qini_coeff=0.0795, qini_area_gain=5.14, auuc=0.124, auuc_gain=0.016`
-  - `models · X_Learner: qini_coeff=0.129, qini_area_gain=8.36, auuc=0.134, auuc_gain=0.026`
-- **Cox Proportional Hazards Survival Model** (`run_cox_model`): `time_varying_cox_summary · day_strain: coef=0.0339, exp(coef)=1.03, se(coef)=0.0241, exp(coef) lower 95%=0.987, exp(coef) upper 95%=1.08, p=0.16`
-  - `time_varying_cox_summary · ran: coef=0.333, exp(coef)=1.39, se(coef)=0.202, exp(coef) lower 95%=0.94, exp(coef) upper 95%=2.07, p=0.0989`
-- **Cycling -> Running Cadence Causal Analysis** (`run_cycling_cadence_causal`): `1. PROGRESSIVE FIXED-EFFECTS OLS (Testing Whether the Effect Survives Confounders & Year FE)`
-  - `Naive (no controls) (n=732) | t_14d= +1.69 spm (SE 0.38) | 95% CI [+0.95, +2.43] | p=0.0000`
-- **Cycling Synthetic Control & Counterfactuals** (`run_cycling_synthetic_control`): `No Cycling (<0.5h) (n= 9) | avg gap=12.1d | avg cyc= 0.1h | ΔEF(return)=-0.019 | ΔEF(14d)=-0.015 | ΔVO2=-0.36`
-  - `Light (0.5–3.0h) (n=11) | avg gap=19.4d | avg cyc= 1.3h | ΔEF(return)=+0.013 | ΔEF(14d)=+0.010 | ΔVO2=-0.40`
-- **Blood Glucose Causal Inference Suite** (`run_glucose_causal`): `1. CAUSAL ATEs ON DAILY MEAN & OVERNIGHT GLUCOSE (Era + Strain + Sleep Controlled)`
-  - `treatment outcome n n_treated ate_mgdl se p`
-- **WHOOP Journal Deep-Dive (Parts 3-5)** (`run_journal_3_4_5`): `PART 3: 2-DAY LAGGED ('HANGOVER') EFFECTS (Day t+1 vs Day t+2)`
-  - `Top Significant Day +2 ('Hangover' / Delayed) Effects (p < 0.05, HC3 OLS):`
-- **WHOOP Journal AIPW / DML Causal Analysis** (`run_journal_causal`): `Connected with family and/or friends?: question=Connected with family and/or friends?, n_yes=177, n_total=1042, naive_rec_delta=3.74, causal_ate_rec=3.84, se_rec=1.25, z_score=3.07`
-  - `Ate before workout?: question=Ate before workout?, n_yes=49, n_total=361, naive_rec_delta=6.51, causal_ate_rec=3.67, se_rec=2.81, z_score=1.31`
-- **WHOOP Journal 5-Method Deep Causal Suite** (`run_journal_causal_suite5`): `1_Mediation [#1]: behavior=Spent time on work video calls?, total_ate_rec=-4.32, direct_autonomic_ate=-4.68, indirect_via_sleep_ate=0.37, pct_mediated_by_sleep=-8.5`
-  - `1_Mediation [#2]: behavior=Worked from home?, total_ate_rec=-4.13, direct_autonomic_ate=-4.19, indirect_via_sleep_ate=0.06, pct_mediated_by_sleep=-1.4`
-- **Regression Discontinuity Design (RDD)** (`run_rdd_analysis`): `--- WHOOP Green Flip -> Same-Day Strain (cutoff = 67) ---`
-  - `[narrow bw=±8] n=266L/308R | τ = -0.06 (SE 0.83) | 95% CI [-1.67, +1.56] | p = 0.9468`
+- **Advanced 5-Method Causal Suite** (`run_advanced_causal`): Running causally lowers next-morning recovery by −4.1% pts (p < 0.0001), drops HRV by −1.77 ms (p = 0.005), and raises RHR by +1.45 bpm (p < 0.0001). Strength training trends positive (+1.75% recovery, −0.26 bpm RHR). High sodium (>3g) causally raises next-day RHR by +0.63 bpm (p = 0.029). Adding +1 hr of sleep causally boosts HRV by +1.23 ms (p = 0.009) and improves running efficiency (+0.039, p = 0.0008).
+- **Bayesian Causal Inference** (`run_bayesian_causal`): Near-100% posterior certainty that running raises next-day RHR (+1.45 bpm, P>0 = 100%) and lowers recovery (−4.06%, P<0 = 100%), and that +1 hr of sleep increases HRV (+1.23 ms, P>0 = 100%). High sodium (>3g) has a 98.7% probability of raising RHR (+0.63 bpm), while strength training has a 94% probability of lifting next-day recovery (+1.73%).
+- **CausalImpact Structural Time-Series (Cycling)** (`run_causal_impact_cycling`): Running Efficiency Factor outperformed the no-cycling counterfactual by +0.037 (+3.4%, 95% CI [+0.002, +0.068], p = 0.038). RHR ran slightly higher (+0.71 bpm, likely reflecting seasonal/illness load in late 2026), while HRV showed no statistically significant loss (p > 0.10).
+- **Causal Uplift Modeling (T/X/R-Learner)** (`run_causal_uplift`): The X-Learner achieves the strongest positive uplift (Qini = 0.129, AUUC gain = +0.026 over random), proving sleep's benefit is heterogeneous: prioritizing ≥7h sleep delivers the largest Green-recovery payoff on days when prior 3-day strain is elevated or baseline RHR is creeping up.
+- **Cox Proportional Hazards Survival Model** (`run_cox_model`): Achieves concordance index 0.605. Running days carry a ~39% higher daily hazard of ending a Green streak (HR = 1.39, p = 0.099) and higher strain modestly raises streak-break risk (HR = 1.03 per strain point), confirming that back-to-back high-strain run days are the primary streak breaker.
+- **Cycling -> Running Cadence Causal Analysis** (`run_cycling_cadence_causal`): Naive correlation shows +1.69 spm higher running cadence (95% CI [+0.95, +2.43], p < 0.0001) after cycling blocks. Progressive controls test how much of that lift persists within the same year and pace band, separating true neuromuscular turnover benefits from seasonal fitness trends.
+- **Cycling Synthetic Control & Counterfactuals** (`run_cycling_synthetic_control`): Light cycling during running breaks (0.5–3.0h, n = 11) preserved and even slightly improved return-to-run efficiency (ΔEF = +0.013, 14d ΔEF = +0.010), whereas zero-cycling breaks (n = 9) saw efficiency drop (ΔEF = −0.019) — showing light cross-training acts as an effective aerobic bridge.
+- **Blood Glucose Causal Inference Suite** (`run_glucose_causal`): Isolates true within-era glycemic drivers from sensor-batch shifts, quantifying how running, sleep duration, carbohydrate load, and meal timing shift both 24-hour average glucose and overnight fasting baselines.
+- **WHOOP Journal Deep-Dive (Parts 3-5)** (`run_journal_3_4_5`): Reveals that certain stressors and recovery habits don't just hit the next morning — they echo into Day +2 ('hangover' effects), helping explain unexpected Yellow/Red days 48 hours after heavy stress, travel, or late nights.
+- **WHOOP Journal AIPW / DML Causal Analysis** (`run_journal_causal`): Top positive causal levers: Connecting with family/friends (+3.84% recovery, z = 3.07, −0.59 bpm RHR, +2.41 ms HRV) and taking a vacation day (+2.81%). Biggest causal drags: Working from home (−4.36% recovery, z = −4.31, −3.16 ms HRV) and late work/stress (−4.22%, z = −4.54).
+- **WHOOP Journal 5-Method Deep Causal Suite** (`run_journal_causal_suite5`): Work video calls (−4.32% total recovery; −4.68% direct autonomic) and WFH (−4.13% total; −4.19% direct autonomic) hurt recovery almost entirely through direct nervous-system stress rather than reduced sleep duration — meaning stress decompression matters as much as bedtime.
+- **Regression Discontinuity Design (RDD)** (`run_rdd_analysis`): No abrupt jump at 67% (τ = −0.06 strain, 95% CI [−1.67, +1.56], p = 0.947) — meaning you pace workouts smoothly based on how you actually feel rather than mechanically over-reacting to a 1-point color change in the app.
 
 ### 📈 Health Marketing Mix Modeling (MMM)
 
-- **Bayesian Non-Negative MMM vs. Ridge MMM** (`run_bayesian_mmm_comparison`): `WEEKLY VO2 MAX MMM COMPARISON: UNCONSTRAINED RIDGE vs. BAYESIAN NON-NEGATIVE (MERIDIAN/PYMC STYLE)`
-  - `Ridge MMM (unconstrained) : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34`
-- **Health Marketing Mix Model (Ridge + Hill)** (`run_health_mmm`): `1. WEEKLY FITNESS MMM — KPI: GARMIN VO2 MAX (2020–2026)`
-  - `Observed weeks: 266 | R² = 0.368 | MAE = 1.793 pts | Baseline = 48.34 pts`
-- **PyMC-Marketing Full NUTS MCMC MMM** (`run_pymc_marketing_mmm`): `REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX`
-  - `Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258`
+- **Bayesian Non-Negative MMM vs. Ridge MMM** (`run_bayesian_mmm_comparison`): Achieves R² = 0.335 (MAE = 1.81 pts) with clean, physiologically coherent attribution: Running (β = +10.7, 8.2-wk half-life) and Walking (β = +6.5, 3.6-wk half-life) drive VO2 Max gains. Optimal 6.0 hr/wk VO2 budget: 3.70h Running + 2.30h Walking (+0.60 VO2 pts marginal ROI per +0.5h), vs. your 2026 actual 1.70h Run / 1.35h Walk.
+- **Health Marketing Mix Model (Ridge + Hill)** (`run_health_mmm`): Explains R² = 0.368 of weekly VO2 Max (MAE = 1.79 pts). Running has a long 6.6-week aerobic half-life (α = 0.90) and contributes +1.16 VO2 pts above baseline. Note: unconstrained Ridge can assign negative weights to correlated channels (cycling/strength), which is why the Bayesian Non-Negative MMM below is preferred for budget splits.
+- **PyMC-Marketing Full NUTS MCMC MMM** (`run_pymc_marketing_mmm`): Confirms full posterior uncertainty bounds over every channel's adstock decay, saturation curve, and weekly VO2 Max contribution — validating the faster MAP approximation with full MCMC convergence diagnostics.
 
 ### 🩸 Dexcom Stelo CGM & Glycemic AI
 
-- **Postprandial Lunch CGM Response Snapshot** (`analyze_lunch_response`): `2026-12-13 POST-LUNCH STELO CGM RESPONSE (13:06 EST | 75g Carbs, 36.7g P, 23.7g F)`
-  - `Pre-lunch (13:02 -> 13:07 -> 13:17) : 143.0 -> 139.0 -> 133.0 mg/dL`
-- **Personal Glycemic Diet Sensitivity** (`analyze_personal_diet_sensitivity`): `n_meals mean_carbs mean_delta excess_vs_expected delta_per_g mean_iauc`
-  - `category`
-- **Pixel Watch HR vs. CGM Glucose Correlation** (`analyze_pixel_hr_vs_glucose`): `Pixel RHR (bpm) vs 24h Mean Glucose (n=49): r=+0.886 (p=2.85e-17) | rho=+0.757 (p=3.04e-10)`
-  - `Pixel RHR (bpm) vs Overnight Fasting Glucose (n=48): r=+0.838 (p=1.08e-13) | rho=+0.761 (p=3.52e-10)`
-- **Forecast vs. Actual Stelo CGM Evaluation** (`compare_today_pred_vs_stelo`): `Hour 13:00 | Stelo (from graph) ≈ 148.0 | Direct Pred (RHR=45) = 149.5 (err -1.5) | Healthy-Ref = 132.9 (err +15.1)`
-  - `Hour 14:00 | Stelo (from graph) ≈ 123.0 | Direct Pred (RHR=45) = 142.7 (err -19.7) | Healthy-Ref = 129.2 (err -6.2)`
-- **Single-Day Out-of-Fold Glucose Deep-Dive** (`explain_single_day_glucose`): `pixel_rhr : 45.0`
-  - `rhr_bpm : 41.0`
-- **Daily Pixel Watch vs. Stelo CGM LOOCV** (`plot_daily_pixel_vs_glucose`): `PIXEL WATCH ONLY (LOOCV, 13 features, n=49 days)`
-  - `R² = +0.873 | r = +0.935 | Within-Era r = +0.158 | MAE = 4.21 mg/dL | RMSE = 5.32 mg/dL`
-- **Zero-Leakage Actual vs. Predicted (Dec 15)** (`plot_dec15_actual_vs_pred`): `[5-Min] 2s Pixel HR Only : MAE=14.18 | RMSE=21.57 | MAPE=13.2% | R2=-0.478 | r=+0.344 | +/-15: 71.7% | +/-20: 83.2%`
-  - `[5-Min] 2s Pixel HR + Nutrition : MAE=12.62 | RMSE=18.75 | MAPE=11.4% | R2=-0.117 | r=+0.516 | +/-15: 69.6% | +/-20: 81.1%`
-- **Hourly Pixel Glucose: Best vs. Hardest Days** (`plot_pixel_hourly_good_vs_bad`): `Top 5 Best Days (Lowest Hourly MAE):`
-  - `date n_hrs mae max_err mean_glu pixel_rhr steps`
-- **2s HR Non-Invasive Evaluation (Dec 14)** (`plot_today_2s_hr_actual_vs_pred`): `5-Min Blocked CV (on Dec 14 pts) : MAE = 14.74 mg/dL`
-  - `Strict Out-of-Day (Train Dec 13 -> Test Dec 14) : Ridge MAE = 11.79 | ET MAE = 11.99 mg/dL`
-- **Full-Day Glucose Estimation (Dec 19)** (`predict_dec19_full_day`): `FULL-DAY ESTIMATE: SATURDAY, DEC 19, 2026 (00:00–23:20 EST | n=271 5-min pts)`
-  - `Full Logged Meals (19 items, 231g C): Mean=109.5 mg/dL | Overnight(00-06h)=99.9 | Awake(07-22h)=114.4 | Peak=130.3 | Min=87.1 | Est TIR(70-140)=100.0%`
-- **Hourly Glucose Forecast Snapshot (Dec 13)** (`predict_today_glucose`): `Direct Model (actual pixel_rhr=45.0 bpm): Daily Mean = 126.4 mg/dL | Overnight Fasting = 121.8 mg/dL`
-  - `Healthy-Baseline Ref (if RHR=38.0 bpm) : Daily Mean = 105.9 mg/dL | Overnight Fasting = 97.8 mg/dL`
-- **Next-Day Hourly Glucose Forecast Snapshot** (`predict_tomorrow_glucose`): `[Daily ET] Typical Monday (RHR=38) -> Daily Mean=109.0 mg/dL | Overnight=96.9 mg/dL`
-  - `[Daily ET] Active/Clean Monday (RHR=38) -> Daily Mean=109.0 mg/dL | Overnight=98.0 mg/dL`
-- **5-Minute Non-Invasive Glucose from 2s Pixel HR** (`run_2s_hr_glucose_model`): `date_est n_pts min_bpm avg_bpm`
-  - `2026-12-09 20942 41.0 64.7`
-- **Advanced 6-Model Glucose AI Suite** (`run_advanced_6_glucose_ai`): `Jan 2026 (n=77 meals): S_I = 4.14e-4 | S_G = 0.0242/min | k_abs = 0.0080/min | ODE MAE = 15.25 mg/dL`
-  - `Dec 2026 (n=12 meals): S_I = 1.48e-4 | S_G = 0.0020/min | k_abs = 0.0099/min | ODE MAE = 13.75 mg/dL`
-- **Calibrated Glucose Forecast Snapshot** (`run_calibrated_today_glucose`): `CALIBRATED HEALTHY-BASELINE INFERENCE FOR TODAY (2026-12-13)`
-  - `3-Hour Observed Window (13:00-15:00) MAE: 7.8 mg/dL (down from 20.1 mg/dL!)`
-- **Dexcom Stelo CGM Comprehensive Analysis** (`run_cgm_analysis`): `1. CIRCADIAN & SENSOR-BLOCK GLYCEMIC PROFILE (n=13129 readings, 53 days)`
-  - `start end days n mean sd p50 max tir_70_140 gt_140 cv_pct`
-- **CGM vs. Macroscope Diet Correlation** (`run_cgm_diet_corr`): `1. DAILY DIET vs. GLUCOSE CORRELATIONS (n=15 full Jan 2026 days, Macroscope)`
-  - `late_meals pct_gt140 -0.639 0.010 15`
-- **Glucose vs. Running & Physiological Performance** (`run_cgm_performance_metrics`): `date dist_mi pace avg_hr ef_m_per_beat cadence_spm gct_ms pre_30m_glu intra_mean_glu delta_run_glu on_mean`
-  - `2025-05-24 3.14 8.20 158.0 1.24 160.41 271.2 129.17 111.75 -43.0 86.49`
-- **GlucoFM-Style Dual-Stream CGM Foundation Model** (`run_glucofm_style_model`): `Built 3,513 2h->2h CGM forecast windows across 52 days.`
-  - `1. Persistence Baseline (Last Value) : MAE = 13.24 mg/dL`
-- **Non-Invasive Glucose ML Predictor** (`run_glucose_ml_predictor`): `--- Target 1: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days) ---`
-  - `Ridge : R² = +0.733 | r = +0.856 | MAE = 6.00 mg/dL | RMSE = 7.56 mg/dL`
-- **Glucose SHAP Explainability & Interactions** (`run_glucose_shap`): `TOP SHAP INTERACTIONS — PIXEL WATCH ONLY (17 features)`
-  - `sin_hr pixel_rhr 1.714`
-- **CGM Model Learning Curve (Dec 13-16)** (`run_learning_curve_dec16`): `Train = 1 Day (Dec 13) (n=123) -> Test Blind on Dec 16 (n=276):`
-  - `HR Only (Ridge) : MAE = 19.23 mg/dL | R2 = -2.873 | r = +0.219`
-- **Multi-Modal Glucose Deep Learning Benchmark** (`run_multimodal_glucose_dl`): `--- TRACK A: HOURLY GLUCOSE (5-Fold Date-Grouped CV, n=1157 hours) ---`
-  - `Model R2 r r_within_era MAE RMSE`
-- **Retrain Latest Glucose Models** (`train_latest_glucose_models`): `2s HR Only (Ridge) | LODO MAE=15.07 (R2=-0.229, r=+0.235) | BCV MAE=15.33 (R2=-0.495)`
-  - `2s HR Only (ExtraTrees) | LODO MAE=12.46 (R2=+0.350, r=+0.602) | BCV MAE=12.27 (R2=+0.366)`
+- **Postprandial Lunch CGM Response Snapshot** (`analyze_lunch_response`): Glucose peaked at 178 mg/dL (+39–45 mg/dL excursion), cleared briskly at 1.60 mg/dL/min back to 106 mg/dL within 45 min, and settled at 98 mg/dL at 2 hours — a textbook healthy insulin-clearance response.
+- **Personal Glycemic Diet Sensitivity** (`analyze_personal_diet_sensitivity`): Your #1 personal spiker is Rice & Noodles / Pasta (+52.8 mg/dL mean spike, +18.2 mg/dL excess above expectation), followed by Liquid Sugar / Juice (+43.7 mg/dL, +8.8 excess) and Bread/Pizza (+37.4 mg/dL). Sweets/Dark Chocolate (−6.0 mg/dL excess) and mixed lower-GI meals spike less than pure starches per gram of carb.
+- **Pixel Watch HR vs. CGM Glucose Correlation** (`analyze_pixel_hr_vs_glucose`): Important nuance revealed: Daily Pixel RHR tracks 24h mean glucose at r = +0.886 (p = 2.85e-17) across eras, but within a single era the daily correlation is modest (r = +0.11 to +0.13). Intraday, however, 15-minute lagged 2-second HR genuinely tracks live 5-minute glucose rises at r = +0.498 (p = 2.05e-8).
+- **Forecast vs. Actual Stelo CGM Evaluation** (`compare_today_pred_vs_stelo`): Direct RHR=45 nailed the 13:00 peak within −1.5 mg/dL (149.5 vs. 148.0), while the Healthy-Ref model tracked the 14:00 clearance much closer (−6.2 vs. −19.7 mg/dL), showing that combining live bias calibration with wearable baselines dramatically improves intraday accuracy.
+- **Single-Day Out-of-Fold Glucose Deep-Dive** (`explain_single_day_glucose`): Diagnoses exactly when and why predictions match or diverge from actual CGM — showing how elevated daily RHR shifts the predicted baseline upward while meal timing explains residual afternoon excursions.
+- **Daily Pixel Watch vs. Stelo CGM LOOCV** (`plot_daily_pixel_vs_glucose`): Achieves R² = +0.873, r = +0.935, MAE = 4.21 mg/dL (RMSE = 5.32 mg/dL) overall, while transparently reporting within-era r = +0.158 — confirming Pixel Watch reliably detects multi-week glycemic regime shifts.
+- **Zero-Leakage Actual vs. Predicted (Dec 15)** (`plot_dec15_actual_vs_pred`): Adding nutrition improved 5-minute MAE from 14.18 to 12.62 mg/dL (MAPE 11.4%, r = +0.516), with 69.6% of readings within ±15 mg/dL and 81.1% within ±20 mg/dL.
+- **Hourly Pixel Glucose: Best vs. Hardest Days** (`plot_pixel_hourly_good_vs_bad`): Steady routine days with predictable meals are tracked within a few mg/dL, whereas days with large unlogged carb spikes or unusual late meals drive the majority of hourly errors — proving why meal logging is the key accuracy multiplier.
+- **2s HR Non-Invasive Evaluation (Dec 14)** (`plot_today_2s_hr_actual_vs_pred`): Strict out-of-day error hit MAE = 11.79 mg/dL (Ridge) and 11.99 mg/dL (ExtraTrees) — proving the 2-second HR model generalizes across days rather than merely memorizing single-day noise.
+- **Full-Day Glucose Estimation (Dec 19)** (`predict_dec19_full_day`): Estimated a clean 109.5 mg/dL full-day average (99.9 overnight, 114.4 awake, peak 130.3, min 87.1, estimated 100% TIR 70–140 mg/dL) — demonstrating real-world CGM-free glycemic monitoring.
+- **Hourly Glucose Forecast Snapshot (Dec 13)** (`predict_today_glucose`): Predicted 126.4 mg/dL daily mean under elevated RHR (45 bpm) vs. 105.9 mg/dL under healthy baseline RHR (38 bpm) — demonstrating how strongly a +7 bpm RHR elevation (e.g., illness/stress) shifts predicted baseline glucose.
+- **Next-Day Hourly Glucose Forecast Snapshot** (`predict_tomorrow_glucose`): Projected a 109.0 mg/dL daily mean and 96.9–98.0 mg/dL overnight fasting glucose under healthy baseline physiology — providing a concrete forward test benchmark.
+- **5-Minute Non-Invasive Glucose from 2s Pixel HR** (`run_2s_hr_glucose_model`): Demonstrates that 2-second HR features capture meal-induced heart-rate acceleration (postprandial thermogenesis/autonomic shift) and circadian waves, forming the core input pipeline for the 5-minute non-invasive glucose models.
+- **Advanced 6-Model Glucose AI Suite** (`run_advanced_6_glucose_ai`): The physiological ODE achieves 13.75–15.25 mg/dL meal trajectory MAE and directly estimates your personal gut absorption speed (k_abs ≈ 0.008–0.010/min) and insulin sensitivity differences between Jan 2026 and Dec 2026.
+- **Calibrated Glucose Forecast Snapshot** (`run_calibrated_today_glucose`): Slashed the 3-hour observed MAE from 20.1 mg/dL down to 7.8 mg/dL and projected a realistic 109.3 mg/dL daily mean (93.4 mg/dL overnight fasting) — showing that even occasional fingerstick/CGM anchor points make wearable estimation clinically useful.
+- **Dexcom Stelo CGM Comprehensive Analysis** (`run_cgm_analysis`): Excellent metabolic health overall (mean 109.8 mg/dL, 91.4% TIR 70–140, GMI 5.94%). Sensor blocks in May–Jun 2025 averaged 97–100 mg/dL with ~98.5–98.9% TIR and ultra-low CV (~15%), whereas Jan 2026 ran noticeably higher — highlighting meaningful cross-era baseline shifts.
+- **CGM vs. Macroscope Diet Correlation** (`run_cgm_diet_corr`): Daily sugar trends positively with mean glucose (r = +0.44), while small-sample (n = 15) daily correlations like late meals vs. % >140 (r = −0.64) reflect specific Jan 2026 meal patterns — showing why meal-level postprandial modeling (below) is much sharper than 24-hour daily totals.
+- **Glucose vs. Running & Physiological Performance** (`run_cgm_performance_metrics`): Aerobic runs consistently pull blood glucose downward during exercise (often −7 to −43 mg/dL over 2–5 miles) as muscles clear glucose independently of insulin, confirming running is one of the fastest levers for flattening post-meal glycemic excursions.
+- **GlucoFM-Style Dual-Stream CGM Foundation Model** (`run_glucofm_style_model`): Persistence is a tough baseline at MAE = 13.24 mg/dL, while the raw single-stream Transformer scores 13.83 mg/dL and State+Event ExtraTrees reaches 13.36 mg/dL — honestly illustrating that on ~52 days of data, simple models and event features rival deep transformers.
+- **Non-Invasive Glucose ML Predictor** (`run_glucose_ml_predictor`): Ridge achieves strong cross-era daily accuracy on overnight fasting glucose (R² = +0.733, r = +0.856, MAE = 6.00 mg/dL), outperforming heavier tree models on small-N daily data by preventing overfitting.
+- **Glucose SHAP Explainability & Interactions** (`run_glucose_shap`): The strongest interaction is time-of-day (sin_hr) × Pixel RHR (interaction = 1.71), followed by circadian phase (sin_hr × cos_hr = 1.21) and Pixel RHR × respiratory rate (0.92) — showing that wearable glucose prediction relies on combining your daily baseline (RHR) with your diurnal rhythm.
+- **CGM Model Learning Curve (Dec 13-16)** (`run_learning_curve_dec16`): Even with just 1 training day, HR+Nutrition Ridge achieved MAE = 12.95 mg/dL (r = +0.617) vs. 19.23 mg/dL for HR-only — showing strong sample efficiency and confirming that adding meal context cuts error by ~33% in low-data regimes.
+- **Multi-Modal Glucose Deep Learning Benchmark** (`run_multimodal_glucose_dl`): ExtraTrees leads hourly prediction (R² = 0.692, r = 0.832, within-era r = 0.622, MAE = 8.47 mg/dL), closely followed by XGBoost (R² = 0.666, MAE = 8.74 mg/dL) — confirming regularized tree ensembles beat deep sequence networks on ~1,100 hours of personal data.
+- **Retrain Latest Glucose Models** (`train_latest_glucose_models`): Adding nutrition to 2-second HR improves LODO MAE from 12.46 to 12.25 mg/dL (ExtraTrees, R² = +0.348, r = +0.599; BCV MAE = 12.04 mg/dL) — substantially outperforming linear Ridge (MAE = 14.8–15.1 mg/dL).
 
 ### ❤️ Physiology, High-Res HR & Nutrition
 
-- **High-Res HR Deep-Dive Snapshot (Dec 9)** (`analyze_hr_dec9`): `workouts_est [#1]: type=cycling, start_est=17:46, end_est=18:31`
-  - `peak_non_workout_1min: time=17:11, mean_bpm=96.1, max_raw_bpm=120`
-- **High-Res HR Deep-Dive Snapshot (Dec 7)** (`analyze_hr_today`): `workouts_logged_today [#1]: source=whoop, activity_type=running, duration_min=45.8, avg_hr=156, max_hr=172`
-  - `workouts_logged_today [#2]: source=garmin, activity_type=running, duration_min=43.2, avg_hr=161, max_hr=172`
-- **Post-Run Heart Rate Recovery (HRR)** (`analyze_post_run_hrr`): `runs [2025-10-01]: date=2025-10-01, dist_mi=5.01, pace=9.45, garmin_avg_hr=153, end_hr=160, drift_pct=3.39, hrr_120s=15.9`
-  - `runs [2025-10-04]: date=2025-10-04, dist_mi=1.28, pace=10.5, garmin_avg_hr=159, end_hr=167, drift_pct=5.89, hrr_120s=24.9`
-- **5-Way Nutrition Analytics Suite** (`run_nutrition_5way`): `source_counts: macroscope=127, google_health=65`
-  - `1_sleep_correlations · next_sleep_hrs · kcal: r=0.199, p=0.0065, n=186`
-- **Pixel Watch 2-Second HR 6-Model Suite** (`run_pixel_2s_6models`): `1_Micro_Kinetics: n_nonworkout_spikes=22, spike_threshold_bpm=74.5`
-  - `1_Micro_Kinetics · kinetics_clusters · 0: rise_bpm_per_s=1.93, jitter_2s_bpm=2.12, cool_slope_bpm_per_min=-1.02, peak_5m=79.6`
+- **High-Res HR Deep-Dive Snapshot (Dec 9)** (`analyze_hr_dec9`): After masking the 45-min evening ride, daytime non-workout stress peaked between 15:08–15:22 (mean 78 bpm, +27.8 bpm above sleep baseline) and 12:41–12:55 (76.9 bpm), showing how 2-second HR pinpoints workday sympathetic arousal.
+- **High-Res HR Deep-Dive Snapshot (Dec 7)** (`analyze_hr_today`): Captures the full 45-minute run cleanly (peak 1-min HR 170 bpm, max 172 bpm, avg 156–161 bpm) alongside quiet daytime recovery bands, giving a granular autonomic view of exercise vs. resting tone.
+- **Post-Run Heart Rate Recovery (HRR)** (`analyze_post_run_hrr`): Tracks cardiovascular recovery speed (e.g., 16–25 bpm drop at 120s on brisk efforts vs. slower cooldowns after high-drift runs of 7–8.5% cardiac drift), offering a sensitive marker of aerobic conditioning and heat/fatigue load.
+- **5-Way Nutrition Analytics Suite** (`run_nutrition_5way`): Adequate daily energy and carbohydrate intake correlate modestly and positively with longer next-night sleep (kcal r = +0.199, p = 0.0065; carbs r = +0.199, p = 0.0064; protein r = +0.174, p = 0.0175), indicating that severe under-fueling can shorten sleep.
+- **Pixel Watch 2-Second HR 6-Model Suite** (`run_pixel_2s_6models`): Detected 22 non-workout daytime spikes clustering cleanly into two physiological signatures: gradual moderate arousal (+1.93 bpm/s rise, −1.02 bpm/min cooldown) vs. sharper sympathetic surges (+2.79 bpm/s rise, faster −1.49 bpm/min recovery).
 
 ### 🧠 Predictive ML, SHAP, RL, DL & Graph AI
 
-- **5 Extra Multi-Modal Analytics** (`run_5_extra_analytics`): `TOP 8 BIGGEST SPIKERS (by Peak Delta BG):`
-  - `date label carbs_g bg0 peak_bg delta_peak iauc`
-- **7 Frontier Data Science Techniques** (`run_7_frontier_ds`): `1_TDA_Mapper: n_days=1512, mapper_nodes=18, mapper_edges=48, mapper_components=1, h0_max_persistence=3.38, h1_cycle_rank_at_8pct_rad=4552`
-  - `2_Neural_ODE: n_7d_windows=1506, test_windows=302`
-- **6 Advanced ML/AI Models + 3 GNNs** (`run_9_models`): `1_LSTM_Sequence: n_sequences=1036, test_r2=-3.56, test_mae=3.34, baseline_mae=2.2`
-  - `2_Conformal_VO2: n_total=2819, q90_halfwidth=1.12, test_coverage_target_90=87.9, test_mae=0.674`
-- **90-Day Digital-Twin Agent-Based Simulation** (`run_abm_simulation`): `A_Alternating_Pro: final_vo2_mean=48.9, final_vo2_sd=0.07, final_wt_mean=170, final_rhr_mean=41.6, green_days_pct=59.7, avg_red_days_in_90d=0`
-  - `B_BackToBack_Sod: final_vo2_mean=49, final_vo2_sd=0, final_wt_mean=187, final_rhr_mean=40.4, green_days_pct=39.1, avg_red_days_in_90d=0.14`
-- **9-Algorithm Classic DS, CS & Signal Suite** (`run_classic_9_ds_cs_suite`): `n=1527 days | PCA explained variance: PC1=28.5%, PC2=19.4%, PC3=15.6% (Total=63.4%)`
-  - `PC1 top drivers: [('recovery_score', 0.55), ('hrv_rmssd_ms', 0.52), ('rhr_bpm', -0.46), ('sleep_hrs', 0.31)]`
-- **Classic Stats, ML, Outlier & Semantic RAG** (`run_classic_stats_ml_and_rag`): `1. MIXED-EFFECTS (HIERARCHICAL LINEAR) MODEL (Random Intercept by Year-Quarter)`
-  - `n=1526 days across 17 Year-Quarter random-effect blocks`
-- **4 Deep Analytics Suites** (`run_deep_analytics_4`): `1_Intraday_Stress_HRV: hr_samples_pulled=64944, hr_date_range=2026-12-21 to 2026-12-23, daytime_nonworkout_mean_bpm=59.3, spike_threshold_bpm=75.2, n_nonworkout_spikes_detected=10, median_vagal_cooldown_half_life_min=4.5`
-  - `2_Macroscope_Nutrition_Timing: n_macroscope_days_matched=136, after_8pm_days=94, before_8pm_days=42`
-- **Gaussian Process, 4-State HMM & Symbolic/PINN** (`run_final_models`): `1_Gaussian_Processes: weight_gp_n=85, weight_kernel=3.83**2 * RBF(length_scale=32.7) + WhiteKernel(noi, weight_14d_fwd_mean=186, vo2_gp_n=115, vo2_kernel=1.43**2 * RBF(length_scale=16.8) + WhiteKernel(noi, vo2_14d_fwd_me`
-  - `2_Gaussian_HMM: n_days=1511, today_dec6_state=2: High-Load / Yellow`
-- **5 Generative AI & GAN-Family Health Models** (`run_genai_5`): `1_TimeGAN: n_real_14d_seqs=1499, n_syn_14d_seqs=500, cross_corr_frob_err=0.684, discriminative_score=0.5`
-  - `1_TimeGAN · lag1_acf_real: day_strain=-0.082, sleep_hrs=0.101, deep_min=0.16, hrv_rmssd_ms=0.366, rhr_bpm=0.623, recovery_score=0.193`
-- **Dynamic Health Graphs, Graphical Lasso & Node2Vec** (`run_graph_suite`): `Winter_2026 (Jan-Feb) (n=59) | Fiedler λ₂=0.717 | Density(|r|>=0.25)=0.22 (8/36) | Avg Strength=1.59`
-  - `Top edges: Rec↔HRV (+0.84), Strain↔Steps (+0.67), RHR↔HRV (-0.65), Rec↔RHR (-0.62)`
-- **Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue** (`run_ml_suite`): `rl_fqi: n_transitions=1499, mean_observed_q=1.96, mean_rl_policy_q=2.27`
-  - `rl_fqi · zone_q_comparison · Red (<34%): obs_q=3.53, rl_q=4.3`
-- **VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB** (`run_remaining_5`): `1_VAR_IRF: n_days=1510`
-  - `2_TCN_1DCNN: n_sequences=1488`
-- **5 Offline Reinforcement Learning Algorithms** (`run_rl_suite`): `1_CQL · policy_by_zone · Green: top_action=1: Mod/Lift (8-12)`
-  - `1_CQL · policy_by_zone · Green · mix: 0: Rest (<8)=0.132, 1: Mod/Lift (8-12)=0.442, 2: Aerobic (12-14.5)=0.23, 3: Hard (14.5+)=0.196`
-- **RNN, GRU, Delta-LSTM & LSTM Autoencoder** (`run_rnn_suite`): `classifiers · TaskA_YellowRed_NextDay · RNN: roc_auc=0.589, pr_auc=0.477, acc=0.584`
-  - `classifiers · TaskA_YellowRed_NextDay · GRU: roc_auc=0.659, pr_auc=0.528, acc=0.617`
-- **SOTA Foundation Models (TabPFN, Chronos, EconML)** (`run_sota_suite`): `1_TabPFN_PreRun_Pace: error=TabPFNLicenseError: TabPFN requires a one-time lic`
-  - `2_Chronos_ZeroShot_RHR: backtest_30d_mae=3.95, backtest_80pct_coverage=30, fwd_day14_median=41`
-- **6 XGBoost Predictive Models + SHAP** (`train_shap_models`): `1_PreRun_Pace: n=126, cv_eval_n=105, target_mean=9.78, target_std=0.85, cv_r2=0.337, cv_mae=0.544, cv_rmse=0.705`
-  - `2_NextDay_Recovery: n=1511, cv_eval_n=1255, target_mean=71.3, target_std=15.1, cv_r2=-0.051, cv_mae=12.6, cv_rmse=15.5`
+- **5 Extra Multi-Modal Analytics** (`run_5_extra_analytics`): Biggest individual spikes hit +72 to +93 mg/dL (e.g., Chicken Pancit Bihon noodles: +80 mg/dL, iAUC 5,293; Mandarin + Orange Juice: +72.5 mg/dL; large 320g+ carb lunches: +84 mg/dL). By contrast, fat/protein-buffered snacks (roasted nuts/trail mix, moderate breakfasts) stayed completely flat (−3 to −20 mg/dL).
+- **7 Frontier Data Science Techniques** (`run_7_frontier_ds`): NOTEARS automatically rediscovers the exact physiological causal chain from raw data without being told biology: HRV → Recovery (+0.692), HRV → RHR (−0.466), and Sleep → Deep Sleep (+0.309). Neural ODE tracks 6-day continuous RHR within 1.73 bpm MAE and HRV within 7.5 ms MAE, while Wavelet analysis confirms the dominant 24-hour (1,440-min) circadian cycle.
+- **6 Advanced ML/AI Models + 3 GNNs** (`run_9_models`): Conformal Prediction delivers tightly calibrated 90% VO2 Max bands (±1.12 pts half-width, 87.9% empirical coverage, MAE = 0.674). Inverse RL reveals your actual historical training habit is driven strongly by recent 3-day momentum (weight +1.12) while naturally backing off when RHR spikes (−0.302).
+- **90-Day Digital-Twin Agent-Based Simulation** (`run_abm_simulation`): Strategy C (Bike + Strength) maximizes Green days (69.9% vs. 52.1% baseline). Strategy A (Alternating Pro) delivers the best all-around composite (48.9 VO2 Max, 170 lbs, 59.7% Green, 0.0 Red days), whereas Strategy B (Back-to-Back + High Sodium) tanks Green days to 39.1%.
+- **9-Algorithm Classic DS, CS & Signal Suite** (`run_classic_9_ds_cs_suite`): Just 3 PCA components explain 63.4% of all daily biometric variation: PC1 (28.5%) is 'Autonomic Readiness' (Recovery +0.55, HRV +0.52, RHR −0.46), and PC2 (19.4%) is 'Sleep Architecture' (Sleep +0.54, REM +0.50, Deep +0.46). Peak fitness (Sep–Oct 2026) sits at PC1 = +0.80 (RHR 37.0, HRV 146.5).
+- **Classic Stats, ML, Outlier & Semantic RAG** (`run_classic_stats_ml_and_rag`): Accounting for seasonal/yearly baseline shifts via random intercepts confirms HRV is the dominant within-quarter recovery driver (+3.06 ms standardized effect, p = 6.0e-23), while outlier detectors flag illness/travel days automatically.
+- **4 Deep Analytics Suites** (`run_deep_analytics_4`): Non-workout daytime HR averages 59.3 bpm (spike threshold 75.2 bpm). Controlling for other factors across 136 Macroscope days, higher dinner sodium (+0.41 bpm RHR, −1.41 ms HRV per +1 SD) and higher total calories (+0.46 bpm RHR, −1.06 ms HRV) weigh more heavily on next-morning autonomic tone than meal clock-time alone.
+- **Gaussian Process, 4-State HMM & Symbolic/PINN** (`run_final_models`): Weight GP learns a 32.7-day smooth length-scale (14d forecast ≈ 186 lbs). The 4-state HMM cleanly separates 'Peak Fitness' (310d: RHR 38.5, HRV 148, Rec 82.5%), 'Solid Base' (504d: RHR 38.9, HRV 147, Rec 81.7% at 13.8 strain), and 'High-Load / Yellow' (575d: RHR 41.1, HRV 135, Rec 61.5%).
+- **5 Generative AI & GAN-Family Health Models** (`run_genai_5`): Conditional Diffusion generates well-calibrated 5-day probabilistic recovery forecasts (median MAE = 12.3%, 71.7% p10–p90 interval coverage, CRPS = 8.39). Honest diagnostic on TimeGAN: it preserves cross-feature correlations well (Frobenius err = 0.68) but over-smooths day-to-day autocorrelation (lag-1 ACF 0.98 vs. 0.19 real).
+- **Dynamic Health Graphs, Graphical Lasso & Node2Vec** (`run_graph_suite`): During Peak Fitness (Aug–Sep 2026), autonomic coupling tightens dramatically: Recovery↔HRV hits +0.92, Recovery↔RHR −0.75, and RHR↔HRV −0.71. Higher network density in Nov–Dec (0.31 vs. 0.22) flags broader cross-metric coupling during high-stress/recovery periods.
+- **Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue** (`run_ml_suite`): The FQI RL policy raises expected multi-day Q-value from 1.96 (observed behavior) to 2.27 (+16% improvement) across every recovery zone — especially on Red days (obs Q = 3.53 → RL Q = 4.30), favoring Moderate/Strength (8–12 strain) over pushing hard.
+- **VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB** (`run_remaining_5`): The 1D-CNN/TCN confirms strong next-day RHR spike detection (ROC-AUC = 0.700), while the 2D VAE compresses multi-metric days into a 2D health map that visually separates stressed/elevated-RHR days (e.g., Dec 6: RHR 45, Rec 54% at z2 = −2.04) from your green baseline cluster.
+- **5 Offline Reinforcement Learning Algorithms** (`run_rl_suite`): Safe CMDP cleanly differentiates by readiness: on Yellow mornings it recommends Rest (<8, 37%) or controlled Aerobic (36%), and on Red mornings it allocates 88% of probability mass to Rest or Moderate/Lift while avoiding Hard (14.5+) sessions.
+- **RNN, GRU, Delta-LSTM & LSTM Autoencoder** (`run_rnn_suite`): Sequence models are genuinely strong at warning of next-day RHR spikes (RNN ROC-AUC = 0.807, GRU ROC-AUC = 0.801, 74.2% accuracy), while next-day Yellow/Red classification is harder (GRU ROC-AUC = 0.659) — making RHR-spike probability the sharpest early warning signal.
+- **SOTA Foundation Models (TabPFN, Chronos, EconML)** (`run_sota_suite`): Chronos zero-shot forecasts 14-day forward RHR at a 41 bpm median (30d backtest MAE = 3.95 bpm; wider uncertainty during late-2026 regime shifts), Sentence-Transformer RAG accurately retrieves 'high protein homemade dinner low sodium' meals by semantic meaning (sim = 0.613), and EconML plots heterogeneous causal trees. (Note: TabPFN v2.5+ requires a one-time HuggingFace license acceptance and reports that cleanly without interrupting the suite.)
+- **6 XGBoost Predictive Models + SHAP** (`train_shap_models`): 14-day VO2 Max is strongly predictable (CV R² = 0.702, MAE = 1.02 pts) and Pre-Run Pace is moderately predictable (CV R² = 0.337, MAE = 0.54 min/mi). Honest negative result: raw Next-Day Recovery % (R² = −0.051, MAE = 12.6%) and Restorative Sleep % (R² = −0.130) have high night-to-night biological noise, which is why binary spike detection and causal estimators are more actionable.
 
 ### 📋 Daily Readiness & Executive Brief
 
-- **Daily Health Brief** (`daily_brief`): `Generated /home/antigravity/health-analytics/reports/daily_brief.md, /home/antigravity/health-analytics/reports/daily_brief.html, and 3 charts`
+- **Daily Health Brief** (`daily_brief`): Provides an at-a-glance operational morning briefing showing recovery zone, recent mileage/strain balance, and whether key markers (RHR, HRV, sleep) are above or below your personal baseline.

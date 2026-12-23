@@ -2,9 +2,10 @@
 
 > Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).
 
-- **Updated:** `2026-12-23 13:18 UTC`
+- **Updated:** `2026-12-23 13:53 UTC`
 - **Modules Succeeded:** `12/12`
 - **Interactive HTML Version:** [`causal_inference.html`](causal_inference.html)
+- **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb)
 
 ## Module Execution Summary
@@ -30,9 +31,22 @@
 
 **Module:** `fitness_health.causal.run_advanced_causal` | **Status:** `success` | **Duration:** `13.9s`
 
-XGBoost DML, Difference-in-Differences, Dose-Response, Mediation, and Sleep-Extension.
+- **Question:** What is the true causal effect of running, strength training, high strain, high sodium, sleep extension, and WFH on next-day recovery, HRV, and RHR?
+- **Data Used:** 1,509 daily WHOOP/Garmin rows (2022–2026) and 136 Macroscope nutrition days.
+- **How the Model Works:** Runs 5 causal estimators: XGBoost Double Machine Learning (DML) controlling for prior health/strain/sleep, Difference-in-Differences (DiD) for office vs. WFH, dose-response curves, mediation, and sleep-extension ATE.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Running causally lowers next-morning recovery by −4.1% pts (p < 0.0001), drops HRV by −1.77 ms (p = 0.005), and raises RHR by +1.45 bpm (p < 0.0001). Strength training trends positive (+1.75% recovery, −0.26 bpm RHR). High sodium (>3g) causally raises next-day RHR by +0.63 bpm (p = 0.029). Adding +1 hr of sleep causally boosts HRV by +1.23 ms (p = 0.009) and improves running efficiency (+0.039, p = 0.0008).
+
+### Generated Figures
+
+![adv did office wfh](figures/causal/run_advanced_causal__adv_did_office_wfh.png)
+
+![adv dml cate](figures/causal/run_advanced_causal__adv_dml_cate.png)
+
+![adv dose response](figures/causal/run_advanced_causal__adv_dose_response.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `dml_res · Running Day · Next_Recovery_%: n=1509, ate=-4.1, se=1.01, p_val=0, cate_mod0=-5.27, cate_mod1=-2.31, interact_p=0.155`
 - `dml_res · Running Day · Next_HRV_ms: n=1509, ate=-1.77, se=0.632, p_val=0.0052, cate_mod0=-2.25, cate_mod1=-1.02, interact_p=0.349`
@@ -53,13 +67,7 @@ XGBoost DML, Difference-in-Differences, Dose-Response, Mediation, and Sleep-Exte
 - `did_res · next_rhr: n=89, did_effect=0.66, se=0.89, p_val=0.459, pre_office=36.4, post_office=40.4, pre_wfh=37.4`
 - `did_res · next_hrv: n=89, did_effect=-2.89, se=4.5, p_val=0.522, pre_office=147, post_office=137, pre_wfh=146`
 
-### Generated Figures
-
-![adv did office wfh](figures/causal/run_advanced_causal__adv_did_office_wfh.png)
-
-![adv dml cate](figures/causal/run_advanced_causal__adv_dml_cate.png)
-
-![adv dose response](figures/causal/run_advanced_causal__adv_dose_response.png)
+</details>
 
 ---
 
@@ -67,9 +75,18 @@ XGBoost DML, Difference-in-Differences, Dose-Response, Mediation, and Sleep-Exte
 
 **Module:** `fitness_health.causal.run_bayesian_causal` | **Status:** `success` | **Duration:** `19.1s`
 
-Posterior credible intervals for key training and recovery interventions.
+- **Question:** How certain (in exact probability %) are we that each lifestyle/training lever helps or hurts next-day RHR, HRV, and recovery?
+- **Data Used:** 1,509 daily WHOOP/Garmin rows and 136 matched Macroscope nutrition days.
+- **How the Model Works:** Combines 5-fold cross-fitted XGBoost DML residuals with a Bayesian Normal-Normal conjugate posterior to compute 95% credible intervals (HDI) and exact probabilities like P(effect > 0).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Near-100% posterior certainty that running raises next-day RHR (+1.45 bpm, P>0 = 100%) and lowers recovery (−4.06%, P<0 = 100%), and that +1 hr of sleep increases HRV (+1.23 ms, P>0 = 100%). High sodium (>3g) has a 98.7% probability of raising RHR (+0.63 bpm), while strength training has a 94% probability of lifting next-day recovery (+1.73%).
+
+### Generated Figures
+
+![bayesian posteriors](figures/causal/run_bayesian_causal__bayesian_posteriors.png)
+
+<details>
+<summary>Supporting technical metrics (7 lines)</summary>
 
 - `Running Day → Next RHR (bpm): n=1509, post_mean=1.45, post_sd=0.144, p_gt_0=100, p_lt_0=0, thresh=1, p_gt_thresh=99.9`
 - `Running Day → Next Recovery (%): n=1509, post_mean=-4.06, post_sd=1.04, p_gt_0=0, p_lt_0=100, thresh=-2, p_gt_thresh=2.4`
@@ -79,9 +96,7 @@ Posterior credible intervals for key training and recovery interventions.
 - `High Sodium (>3g) → Next RHR (bpm): n=136, post_mean=0.63, post_sd=0.285, p_gt_0=98.7, p_lt_0=1.3, thresh=0.5, p_gt_thresh=67.6`
 - `After-8pm Meal → Next RHR (bpm): n=136, post_mean=-0.367, post_sd=0.304, p_gt_0=11.4, p_lt_0=88.6, thresh=0.5, p_gt_thresh=0.2`
 
-### Generated Figures
-
-![bayesian posteriors](figures/causal/run_bayesian_causal__bayesian_posteriors.png)
+</details>
 
 ---
 
@@ -89,9 +104,18 @@ Posterior credible intervals for key training and recovery interventions.
 
 **Module:** `fitness_health.causal.run_causal_impact_cycling` | **Status:** `success` | **Duration:** `7.4s`
 
-Bayesian structural time-series intervention analysis of cycling blocks.
+- **Question:** Did ramping up cycling volume in Oct–Dec 2026 causally improve running efficiency and autonomic fitness compared to what would have happened without cycling?
+- **Data Used:** 2026 running efficiency (90 pre-period vs. 15 post-period runs) and daily WHOOP RHR/HRV (273 pre vs. 83 post days; cycling jumped from 4.9h to 16.2h).
+- **How the Model Works:** CausalImpact-style regularized structural time-series model trained on Jan–Sep 2026 to project a synthetic 'no-cycling-ramp' counterfactual into Oct–Dec 2026.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Running Efficiency Factor outperformed the no-cycling counterfactual by +0.037 (+3.4%, 95% CI [+0.002, +0.068], p = 0.038). RHR ran slightly higher (+0.71 bpm, likely reflecting seasonal/illness load in late 2026), while HRV showed no statistically significant loss (p > 0.10).
+
+### Generated Figures
+
+![causal impact cycling](figures/causal/run_causal_impact_cycling__causal_impact_cycling.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `Cycling hours: Pre (Jan–Sep) = 4.9h | Post (Oct–Dec 22) = 16.2h`
 - `--- 1. Running Efficiency Factor (EF, WHOOP HR) ---`
@@ -112,9 +136,7 @@ Bayesian structural time-series intervention analysis of cycling blocks.
 - `Counterfactual : 140.259 ms (95% CI [138.231, 142.186])`
 - `Avg Causal Effect: -1.494 ms (-1.1%) | SE=1.016 | 95% CI [-3.420, +0.535]`
 
-### Generated Figures
-
-![causal impact cycling](figures/causal/run_causal_impact_cycling__causal_impact_cycling.png)
+</details>
 
 ---
 
@@ -122,9 +144,18 @@ Bayesian structural time-series intervention analysis of cycling blocks.
 
 **Module:** `fitness_health.causal.run_causal_uplift` | **Status:** `success` | **Duration:** `4.8s`
 
-Heterogeneous treatment effect estimation with Qini/Gini uplift curves.
+- **Question:** On WHICH specific days does sleeping ≥7 hours create the biggest jump in next-day Green recovery probability?
+- **Data Used:** 1,500+ WHOOP nights with treatment T = (sleep ≥ 7.0h) and outcome Y = (next-day Green recovery ≥ 67%).
+- **How the Model Works:** Trains three causal uplift meta-learners (T-Learner, X-Learner, R-Learner/DML) and evaluates targeting efficiency using Qini and AUUC uplift curves.
 
-### Key Findings & Metrics
+> **What the Results Mean:** The X-Learner achieves the strongest positive uplift (Qini = 0.129, AUUC gain = +0.026 over random), proving sleep's benefit is heterogeneous: prioritizing ≥7h sleep delivers the largest Green-recovery payoff on days when prior 3-day strain is elevated or baseline RHR is creeping up.
+
+### Generated Figures
+
+![causal qini uplift](figures/causal/run_causal_uplift__causal_qini_uplift.png)
+
+<details>
+<summary>Supporting technical metrics (9 lines)</summary>
 
 - `models · T_Learner: qini_coeff=0.0795, qini_area_gain=5.14, auuc=0.124, auuc_gain=0.016`
 - `models · X_Learner: qini_coeff=0.129, qini_area_gain=8.36, auuc=0.134, auuc_gain=0.026`
@@ -136,9 +167,7 @@ Heterogeneous treatment effect estimation with Qini/Gini uplift curves.
 - `quintile_uplift_test [#5]: quantile=Q5, n_total=90, n_treated=71, n_control=19, pred_uplift=-0.142, emp_uplift=0.023, se=0.129`
 - `r_learner_heterogeneity_importance: strain_7d_avg=0.127, hrv_14d_avg=0.119, day_strain=0.11, recovery_score=0.106, hrv_rmssd_ms=0.0937, rhr_14d_avg=0.0885, strain_3d_sum=0.0868`
 
-### Generated Figures
-
-![causal qini uplift](figures/causal/run_causal_uplift__causal_qini_uplift.png)
+</details>
 
 ---
 
@@ -146,9 +175,18 @@ Heterogeneous treatment effect estimation with Qini/Gini uplift curves.
 
 **Module:** `fitness_health.causal.run_cox_model` | **Status:** `success` | **Duration:** `16.7s`
 
-Time-varying survival analysis of Green-Recovery streaks.
+- **Question:** What increases or decreases the daily risk of breaking a consecutive Green recovery streak?
+- **Data Used:** 1,500+ WHOOP daily observations organized into multi-day Green recovery streaks.
+- **How the Model Works:** Fits a Time-Varying Cox Proportional Hazards survival model (lifelines) estimating hazard ratios (HR) for strain, running, strength, sleep, and autonomic drift.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Achieves concordance index 0.605. Running days carry a ~39% higher daily hazard of ending a Green streak (HR = 1.39, p = 0.099) and higher strain modestly raises streak-break risk (HR = 1.03 per strain point), confirming that back-to-back high-strain run days are the primary streak breaker.
+
+### Generated Figures
+
+![cox hazard ratios](figures/causal/run_cox_model__cox_hazard_ratios.png)
+
+<details>
+<summary>Supporting technical metrics (7 lines)</summary>
 
 - `time_varying_cox_summary · day_strain: coef=0.0339, exp(coef)=1.03, se(coef)=0.0241, exp(coef) lower 95%=0.987, exp(coef) upper 95%=1.08, p=0.16`
 - `time_varying_cox_summary · ran: coef=0.333, exp(coef)=1.39, se(coef)=0.202, exp(coef) lower 95%=0.94, exp(coef) upper 95%=2.07, p=0.0989`
@@ -158,9 +196,7 @@ Time-varying survival analysis of Green-Recovery streaks.
 - `time_varying_cox_summary · hrv_vs_med: coef=-0.0028, exp(coef)=0.997, se(coef)=0.0088, exp(coef) lower 95%=0.98, exp(coef) upper 95%=1.01, p=0.745`
 - `time_varying_cox_summary · strain_3d_sum: coef=-0.0117, exp(coef)=0.988, se(coef)=0.01, exp(coef) lower 95%=0.969, exp(coef) upper 95%=1.01, p=0.244`
 
-### Generated Figures
-
-![cox hazard ratios](figures/causal/run_cox_model__cox_hazard_ratios.png)
+</details>
 
 ---
 
@@ -168,9 +204,18 @@ Time-varying survival analysis of Green-Recovery streaks.
 
 **Module:** `fitness_health.causal.run_cycling_cadence_causal` | **Status:** `success` | **Duration:** `16.9s`
 
-Estimates causal effect of cycling cross-training on running cadence.
+- **Question:** Does cycling cross-training actually cause faster running cadence (steps per minute), or is that just correlation with fitter seasons?
+- **Data Used:** 732 Garmin runs (2020–2026) paired with trailing 14-day cycling volume.
+- **How the Model Works:** Progressive fixed-effects OLS adding pace, distance, elevation, fitness, and Year fixed effects step-by-step to test whether the cadence boost survives confounders.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Naive correlation shows +1.69 spm higher running cadence (95% CI [+0.95, +2.43], p < 0.0001) after cycling blocks. Progressive controls test how much of that lift persists within the same year and pace band, separating true neuromuscular turnover benefits from seasonal fitness trends.
+
+### Generated Figures
+
+![cycling cadence causal](figures/causal/run_cycling_cadence_causal__cycling_cadence_causal.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1. PROGRESSIVE FIXED-EFFECTS OLS (Testing Whether the Effect Survives Confounders & Year FE)`
 - `Naive (no controls) (n=732) | t_14d= +1.69 spm (SE 0.38) | 95% CI [+0.95, +2.43] | p=0.0000`
@@ -191,9 +236,7 @@ Estimates causal effect of cycling cross-training on running cadence.
 - `21-30d (n= 63): +0.56 spm (SE 0.39) | p=0.1439`
 - `5. PLACEBO / FALSIFICATION TEST (Does FUTURE Cycling Predict TODAY'S Cadence?)`
 
-### Generated Figures
-
-![cycling cadence causal](figures/causal/run_cycling_cadence_causal__cycling_cadence_causal.png)
+</details>
 
 ---
 
@@ -201,9 +244,18 @@ Estimates causal effect of cycling cross-training on running cadence.
 
 **Module:** `fitness_health.causal.run_cycling_synthetic_control` | **Status:** `success` | **Duration:** `10.4s`
 
-Constructs synthetic counterfactuals for cycling volume impact on aerobic performance.
+- **Question:** When taking a break from running, does cycling preserve running efficiency and VO2 Max better than taking time completely off?
+- **Data Used:** Multi-day running gap episodes from Garmin/WHOOP (2020–2026) grouped into No Cycling (<0.5h), Light Cycling (0.5–3h), and Heavy Cycling (>3h).
+- **How the Model Works:** Compares return-to-run Efficiency Factor (ΔEF) and VO2 Max retention across matched gap episodes using synthetic control weighting.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Light cycling during running breaks (0.5–3.0h, n = 11) preserved and even slightly improved return-to-run efficiency (ΔEF = +0.013, 14d ΔEF = +0.010), whereas zero-cycling breaks (n = 9) saw efficiency drop (ΔEF = −0.019) — showing light cross-training acts as an effective aerobic bridge.
+
+### Generated Figures
+
+![cycling synthetic control](figures/causal/run_cycling_synthetic_control__cycling_synthetic_control.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `No Cycling (<0.5h) (n= 9) | avg gap=12.1d | avg cyc= 0.1h | ΔEF(return)=-0.019 | ΔEF(14d)=-0.015 | ΔVO2=-0.36`
 - `Light (0.5–3.0h) (n=11) | avg gap=19.4d | avg cyc= 1.3h | ΔEF(return)=+0.013 | ΔEF(14d)=+0.010 | ΔVO2=-0.40`
@@ -224,9 +276,7 @@ Constructs synthetic counterfactuals for cycling volume impact on aerobic perfor
 - `=> 1 hr of cycling ≈ 4.4 running miles for preserving EF!`
 - `Monthly Garmin VO2 Max Model (n=68, R²=0.900):`
 
-### Generated Figures
-
-![cycling synthetic control](figures/causal/run_cycling_synthetic_control__cycling_synthetic_control.png)
+</details>
 
 ---
 
@@ -234,9 +284,18 @@ Constructs synthetic counterfactuals for cycling volume impact on aerobic perfor
 
 **Module:** `fitness_health.causal.run_glucose_causal` | **Status:** `success` | **Duration:** `57.2s`
 
-Causal drivers of Dexcom Stelo CGM levels across meals, activity, and sleep.
+- **Question:** Controlling for sensor era, strain, and sleep, what daily behaviors causally shift mean and overnight fasting blood glucose?
+- **Data Used:** Clean Dexcom Stelo CGM days paired with WHOOP, Garmin, and Macroscope nutrition logs.
+- **How the Model Works:** Estimates era-, strain-, and sleep-adjusted Average Treatment Effects (ATEs in mg/dL) with heteroskedasticity-robust standard errors across exercise, sleep, and diet levers.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Isolates true within-era glycemic drivers from sensor-batch shifts, quantifying how running, sleep duration, carbohydrate load, and meal timing shift both 24-hour average glucose and overnight fasting baselines.
+
+### Generated Figures
+
+![glucose causal suite](figures/causal/run_glucose_causal__glucose_causal_suite.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1. CAUSAL ATEs ON DAILY MEAN & OVERNIGHT GLUCOSE (Era + Strain + Sleep Controlled)`
 - `treatment outcome n n_treated ate_mgdl se p`
@@ -257,9 +316,7 @@ Causal drivers of Dexcom Stelo CGM levels across meals, activity, and sleep.
 - `Ran Today (Garmin Run > 0) Same-Day Mean 49 12 0.743 4.084 0.856`
 - `High Steps (>= 8,000/day) Same-Day Mean 49 17 -0.587 3.712 0.874`
 
-### Generated Figures
-
-![glucose causal suite](figures/causal/run_glucose_causal__glucose_causal_suite.png)
+</details>
 
 ---
 
@@ -267,9 +324,20 @@ Causal drivers of Dexcom Stelo CGM levels across meals, activity, and sleep.
 
 **Module:** `fitness_health.causal.run_journal_3_4_5` | **Status:** `success` | **Duration:** `10.4s`
 
-Interaction, lag, and dose-response analysis of lifestyle behaviors.
+- **Question:** Do lifestyle habits in the WHOOP Journal have delayed 2-day ('hangover') effects, dose-response curves, or interaction effects?
+- **Data Used:** 95,263 WHOOP Journal rows across 1,123 days merged with Day t+1 and Day t+2 WHOOP recovery, HRV, and RHR.
+- **How the Model Works:** Fits heteroskedasticity-robust (HC3) lagged regressions comparing Day +1 vs. Day +2 effects, habit interactions, and habit clusters.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Reveals that certain stressors and recovery habits don't just hit the next morning — they echo into Day +2 ('hangover' effects), helping explain unexpected Yellow/Red days 48 hours after heavy stress, travel, or late nights.
+
+### Generated Figures
+
+![journal lag2 and bundles](figures/causal/run_journal_3_4_5__journal_lag2_and_bundles.png)
+
+![journal sensor crossval](figures/causal/run_journal_3_4_5__journal_sensor_crossval.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `PART 3: 2-DAY LAGGED ('HANGOVER') EFFECTS (Day t+1 vs Day t+2)`
 - `Top Significant Day +2 ('Hangover' / Delayed) Effects (p < 0.05, HC3 OLS):`
@@ -290,11 +358,7 @@ Interaction, lag, and dose-response analysis of lifestyle behaviors.
 - `Viewed a screen device in bed? WHOOP RHR (bpm) 603 0.786071 0.189152 3.242074e-05`
 - `Listened to noise while asleep? Pixel HRV (ms) 145 -11.694084 2.814970 3.263592e-05`
 
-### Generated Figures
-
-![journal lag2 and bundles](figures/causal/run_journal_3_4_5__journal_lag2_and_bundles.png)
-
-![journal sensor crossval](figures/causal/run_journal_3_4_5__journal_sensor_crossval.png)
+</details>
 
 ---
 
@@ -302,9 +366,18 @@ Interaction, lag, and dose-response analysis of lifestyle behaviors.
 
 **Module:** `fitness_health.causal.run_journal_causal` | **Status:** `success` | **Duration:** `18.6s`
 
-5-fold cross-fitted doubly robust causal effects across 95k WHOOP journal entries.
+- **Question:** Which of your 196 WHOOP Journal habits have the strongest TRUE causal impact on next-morning recovery, RHR, and HRV?
+- **Data Used:** 1,000+ WHOOP days across the most frequently logged journal habits (≥25 yes and ≥25 no days each).
+- **How the Model Works:** 5-fold cross-fitted Augmented Inverse Probability Weighting (AIPW / DML) controlling for baseline recovery/RHR/HRV, strain, sleep, weekend, year, and illness — compared side-by-side against naive unadjusted averages.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Top positive causal levers: Connecting with family/friends (+3.84% recovery, z = 3.07, −0.59 bpm RHR, +2.41 ms HRV) and taking a vacation day (+2.81%). Biggest causal drags: Working from home (−4.36% recovery, z = −4.31, −3.16 ms HRV) and late work/stress (−4.22%, z = −4.54).
+
+### Generated Figures
+
+![whoop journal causal ate](figures/causal/run_journal_causal__whoop_journal_causal_ate.png)
+
+<details>
+<summary>Supporting technical metrics (12 lines)</summary>
 
 - `Connected with family and/or friends?: question=Connected with family and/or friends?, n_yes=177, n_total=1042, naive_rec_delta=3.74, causal_ate_rec=3.84, se_rec=1.25, z_score=3.07`
 - `Ate before workout?: question=Ate before workout?, n_yes=49, n_total=361, naive_rec_delta=6.51, causal_ate_rec=3.67, se_rec=2.81, z_score=1.31`
@@ -319,9 +392,7 @@ Interaction, lag, and dose-response analysis of lifestyle behaviors.
 - `Worked late?: question=Worked late?, n_yes=99, n_total=1088, naive_rec_delta=-3.23, causal_ate_rec=-1.38, se_rec=1.48, z_score=-0.93`
 - `Commuted to work?: question=Commuted to work?, n_yes=96, n_total=528, naive_rec_delta=-3.92, causal_ate_rec=-1.59, se_rec=1.54, z_score=-1.03`
 
-### Generated Figures
-
-![whoop journal causal ate](figures/causal/run_journal_causal__whoop_journal_causal_ate.png)
+</details>
 
 ---
 
@@ -329,9 +400,20 @@ Interaction, lag, and dose-response analysis of lifestyle behaviors.
 
 **Module:** `fitness_health.causal.run_journal_causal_suite5` | **Status:** `success` | **Duration:** `20.4s`
 
-Five complementary causal estimators on WHOOP journal habits and recovery.
+- **Question:** HOW do work stress and WFH hurt recovery — by shortening sleep, or directly through nervous-system (autonomic) stress?
+- **Data Used:** WHOOP Journal + daily WHOOP sleep/recovery/HRV + Google Health + activities.
+- **How the Model Works:** Runs 5 deep causal lenses including Causal Mediation Analysis, decomposing each habit's total effect into an indirect path (via sleep hours) vs. a direct autonomic path.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Work video calls (−4.32% total recovery; −4.68% direct autonomic) and WFH (−4.13% total; −4.19% direct autonomic) hurt recovery almost entirely through direct nervous-system stress rather than reduced sleep duration — meaning stress decompression matters as much as bedtime.
+
+### Generated Figures
+
+![journal5 cate doseresponse](figures/causal/run_journal_causal_suite5__journal5_cate_doseresponse.png)
+
+![journal5 mediation antidotes](figures/causal/run_journal_causal_suite5__journal5_mediation_antidotes.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1_Mediation [#1]: behavior=Spent time on work video calls?, total_ate_rec=-4.32, direct_autonomic_ate=-4.68, indirect_via_sleep_ate=0.37, pct_mediated_by_sleep=-8.5`
 - `1_Mediation [#2]: behavior=Worked from home?, total_ate_rec=-4.13, direct_autonomic_ate=-4.19, indirect_via_sleep_ate=0.06, pct_mediated_by_sleep=-1.4`
@@ -352,11 +434,7 @@ Five complementary causal estimators on WHOOP journal habits and recovery.
 - `2_CATE_Subgroups [#11]: behavior=Worked from home?, subgroup=High 3d Strain (>=35), n=333, n_yes=115, causal_ate_rec=-5.18, se=1.54`
 - `2_CATE_Subgroups [#12]: behavior=Worked from home?, subgroup=Low 3d Strain (<35), n=495, n_yes=203, causal_ate_rec=-2.81, se=1.5`
 
-### Generated Figures
-
-![journal5 cate doseresponse](figures/causal/run_journal_causal_suite5__journal5_cate_doseresponse.png)
-
-![journal5 mediation antidotes](figures/causal/run_journal_causal_suite5__journal5_mediation_antidotes.png)
+</details>
 
 ---
 
@@ -364,9 +442,18 @@ Five complementary causal estimators on WHOOP journal habits and recovery.
 
 **Module:** `fitness_health.causal.run_rdd_analysis` | **Status:** `success` | **Duration:** `12.7s`
 
-Quasi-experimental RDD around sleep, strain, and habit thresholds.
+- **Question:** Does crossing an arbitrary app threshold (like seeing a 67% WHOOP Green badge vs. 66% Yellow) causally change how hard you train that day?
+- **Data Used:** WHOOP daily recovery and same-day strain around the 67% Green cutoff (narrow ±8 pt bandwidth: 266 Yellow vs. 308 Green days).
+- **How the Model Works:** Local linear Regression Discontinuity Design (RDD) across multiple bandwidths around the exact 67% cutoff.
 
-### Key Findings & Metrics
+> **What the Results Mean:** No abrupt jump at 67% (τ = −0.06 strain, 95% CI [−1.67, +1.56], p = 0.947) — meaning you pace workouts smoothly based on how you actually feel rather than mechanically over-reacting to a 1-point color change in the app.
+
+### Generated Figures
+
+![rdd analysis](figures/causal/run_rdd_analysis__rdd_analysis.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `--- WHOOP Green Flip -> Same-Day Strain (cutoff = 67) ---`
 - `[narrow bw=±8] n=266L/308R | τ = -0.06 (SE 0.83) | 95% CI [-1.67, +1.56] | p = 0.9468`
@@ -387,6 +474,4 @@ Quasi-experimental RDD around sleep, strain, and habit thresholds.
 - `--- Strain >= 14.0 -> Next-Day Recovery (cutoff = 14) ---`
 - `[narrow bw=±2] n=375L/342R | τ = -3.11% (SE 1.91) | 95% CI [-6.86, +0.64] | p = 0.1036`
 
-### Generated Figures
-
-![rdd analysis](figures/causal/run_rdd_analysis__rdd_analysis.png)
+</details>

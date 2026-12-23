@@ -147,11 +147,42 @@ tr:last-child td { border-bottom: none; }
 details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
 pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.explain-item {
+  background: #0f1625;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.explain-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.takeaway-box {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.30);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  color: #d1fae5;
+}
+.takeaway-box strong { color: #6ee7b7; }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="active">📋 Daily</a></nav></header>
+  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="active">📋 Daily</a></nav></header>
   <main class="container">
     <section class="hero">
       <h1>📋 Daily Readiness &amp; Executive Brief</h1>
@@ -159,8 +190,9 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       <div class="meta-row">
         <span class="pill ok">1/1 modules succeeded</span>
         <span class="pill">3 charts generated</span>
-        <span class="pill">Updated 2026-12-23 13:18 UTC</span>
+        <span class="pill">Updated 2026-12-23 13:53 UTC</span>
         <a class="btn primary" href="daily_brief_report.md">View Markdown Report</a>
+        <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="../notebooks/01_data_overview_and_physiology.ipynb">Open Jupyter Notebook</a>
       </div>
     </section>
@@ -177,11 +209,18 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
               <span class="pill">3 fig(s)</span>
             </div>
           </div>
-          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Chart-backed Markdown &amp; HTML daily readiness, training load, and recovery brief.</p>
           
-          <div class="highlights"><ul><li>Generated /home/antigravity/health-analytics/reports/daily_brief.md, /home/antigravity/health-analytics/reports/daily_brief.html, and 3 charts</li></ul></div>
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>What is my current readiness, recent training load, sleep trend, and nutrition status today?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>Latest 7–30 days from WHOOP, Garmin activities, Google Health, and Macroscope nutrition in health.db.</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Deduplicates overlapping Garmin/WHOOP workouts, computes rolling 7d/30d baselines, and generates 3 visual trend charts plus Markdown &amp; HTML briefs.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Provides an at-a-glance operational morning briefing showing recovery zone, recent mileage/strain balance, and whether key markers (RHR, HRV, sleep) are above or below your personal baseline.</div>
+            
+          
           <div class="fig-grid"><div class="fig-box"><a href="figures/reporting/daily_brief__readiness_30d.png" target="_blank"><img src="figures/reporting/daily_brief__readiness_30d.png" loading="lazy" alt="readiness 30d"></a><div class="fig-caption">readiness 30d</div></div><div class="fig-box"><a href="figures/reporting/daily_brief__sleep_14d.png" target="_blank"><img src="figures/reporting/daily_brief__sleep_14d.png" loading="lazy" alt="sleep 14d"></a><div class="fig-caption">sleep 14d</div></div><div class="fig-box"><a href="figures/reporting/daily_brief__training_load_12w.png" target="_blank"><img src="figures/reporting/daily_brief__training_load_12w.png" loading="lazy" alt="training load 12w"></a><div class="fig-caption">training load 12w</div></div></div>
-          <details><summary>Full analysis stdout (1 lines)</summary><pre class="log">Generated /home/antigravity/health-analytics/reports/daily_brief.md, /home/antigravity/health-analytics/reports/daily_brief.html, and 3 charts
+          <details><summary>Supporting technical metrics (1 lines)</summary><div class="highlights"><ul><li>Generated /home/antigravity/health-analytics/reports/daily_brief.md, /home/antigravity/health-analytics/reports/daily_brief.html, and 3 charts</li></ul></div></details>
+          <details><summary>Full raw console output (1 lines)</summary><pre class="log">Generated /home/antigravity/health-analytics/reports/daily_brief.md, /home/antigravity/health-analytics/reports/daily_brief.html, and 3 charts
 </pre></details>
         </article>
         

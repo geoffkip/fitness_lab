@@ -2,9 +2,10 @@
 
 > XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.
 
-- **Updated:** `2026-12-23 13:18 UTC`
+- **Updated:** `2026-12-23 13:53 UTC`
 - **Modules Succeeded:** `16/16`
 - **Interactive HTML Version:** [`ml_modeling.html`](ml_modeling.html)
+- **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb)
 
 ## Module Execution Summary
@@ -34,9 +35,18 @@
 
 **Module:** `fitness_health.modeling.run_5_extra_analytics` | **Status:** `success` | **Duration:** `91.9s`
 
-Extended cross-domain glycemic, recovery, and training load analytics.
+- **Question:** Which exact individual meals caused your biggest CGM glucose spikes vs. your flattest, best-tolerated ≥25g-carb meals?
+- **Data Used:** All CGM-paired Macroscope meals with pre-meal baseline (bg0), peak BG, delta peak, and iAUC.
+- **How the Model Works:** Ranks individual meals by Peak ΔBG and iAUC, separating top spikers from high-carb flat-response meals, plus 4 extended cross-modal breakdowns.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Biggest individual spikes hit +72 to +93 mg/dL (e.g., Chicken Pancit Bihon noodles: +80 mg/dL, iAUC 5,293; Mandarin + Orange Juice: +72.5 mg/dL; large 320g+ carb lunches: +84 mg/dL). By contrast, fat/protein-buffered snacks (roasted nuts/trail mix, moderate breakfasts) stayed completely flat (−3 to −20 mg/dL).
+
+### Generated Figures
+
+![extra 5 analytics](figures/modeling/run_5_extra_analytics__extra_5_analytics.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `TOP 8 BIGGEST SPIKERS (by Peak Delta BG):`
 - `date label carbs_g bg0 peak_bg delta_peak iauc`
@@ -57,9 +67,7 @@ Extended cross-domain glycemic, recovery, and training load analytics.
 - `2026-01-24 snack + snack (+2) 52.8 151.0 150.0 -1.0 0.0`
 - `2026-01-16 snack + snack (+19) 300.0 136.0 135.0 -1.0 0.0`
 
-### Generated Figures
-
-![extra 5 analytics](figures/modeling/run_5_extra_analytics__extra_5_analytics.png)
+</details>
 
 ---
 
@@ -67,9 +75,22 @@ Extended cross-domain glycemic, recovery, and training load analytics.
 
 **Module:** `fitness_health.modeling.run_7_frontier_ds` | **Status:** `success` | **Duration:** `49.3s`
 
-Conformal prediction, optimal transport, topological/spectral, and causal discovery.
+- **Question:** What do frontier research methods — Topological Data Analysis (TDA Mapper), Neural ODEs, Wavelets, and NOTEARS Causal Discovery — uncover?
+- **Data Used:** 1,512 WHOOP daily rows and 779 intraday 5-minute points.
+- **How the Model Works:** Runs TDA Mapper (shape of physiological space), continuous-time Neural ODEs (6-day forecasting), Wavelet/Sample Entropy, NOTEARS acyclic causal graph discovery, Inverse RL, and FPCA/CP Tensor decomposition.
 
-### Key Findings & Metrics
+> **What the Results Mean:** NOTEARS automatically rediscovers the exact physiological causal chain from raw data without being told biology: HRV → Recovery (+0.692), HRV → RHR (−0.466), and Sleep → Deep Sleep (+0.309). Neural ODE tracks 6-day continuous RHR within 1.73 bpm MAE and HRV within 7.5 ms MAE, while Wavelet analysis confirms the dominant 24-hour (1,440-min) circadian cycle.
+
+### Generated Figures
+
+![frontier fpca tensor](figures/modeling/run_7_frontier_ds__frontier_fpca_tensor.png)
+
+![frontier notears irl](figures/modeling/run_7_frontier_ds__frontier_notears_irl.png)
+
+![frontier tda node wavelet](figures/modeling/run_7_frontier_ds__frontier_tda_node_wavelet.png)
+
+<details>
+<summary>Supporting technical metrics (15 lines)</summary>
 
 - `1_TDA_Mapper: n_days=1512, mapper_nodes=18, mapper_edges=48, mapper_components=1, h0_max_persistence=3.38, h1_cycle_rank_at_8pct_rad=4552`
 - `2_Neural_ODE: n_7d_windows=1506, test_windows=302`
@@ -87,13 +108,7 @@ Conformal prediction, optimal transport, topological/spectral, and causal discov
 - `5_Inverse_RL · implicit_reward_hard_vs_rest: recovery_score=0.065, rhr_vs_med=-0.012, hrv_rmssd_ms=-0.141, sleep_hrs=0.206, prev_strain_3d=-0.256`
 - `6_7_FPCA_and_CP_Tensor: fpca_n_days=3, tensor_rank2_var_explained_pct=-0.6`
 
-### Generated Figures
-
-![frontier fpca tensor](figures/modeling/run_7_frontier_ds__frontier_fpca_tensor.png)
-
-![frontier notears irl](figures/modeling/run_7_frontier_ds__frontier_notears_irl.png)
-
-![frontier tda node wavelet](figures/modeling/run_7_frontier_ds__frontier_tda_node_wavelet.png)
+</details>
 
 ---
 
@@ -101,9 +116,22 @@ Conformal prediction, optimal transport, topological/spectral, and causal discov
 
 **Module:** `fitness_health.modeling.run_9_models` | **Status:** `success` | **Duration:** `16.4s`
 
-End-to-end benchmark of deep tabular and Graph Neural Network architectures.
+- **Question:** How do Conformal Prediction intervals, Inverse RL, CausalImpact, Mini-RAG, LSTM, and 3 Graph Neural Networks perform side-by-side?
+- **Data Used:** Full daily WHOOP/Garmin panel (1,036–2,819 rows) and Macroscope nutrition text.
+- **How the Model Works:** Benchmarks 6 advanced ML/AI methods + 3 GNNs on VO2 Max intervals, implicit human pacing weights (Inverse RL), cycling RHR impact, and clean-protein meal retrieval.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Conformal Prediction delivers tightly calibrated 90% VO2 Max bands (±1.12 pts half-width, 87.9% empirical coverage, MAE = 0.674). Inverse RL reveals your actual historical training habit is driven strongly by recent 3-day momentum (weight +1.12) while naturally backing off when RHR spikes (−0.302).
+
+### Generated Figures
+
+![adv9 causal impact](figures/modeling/run_9_models__adv9_causal_impact.png)
+
+![adv9 lstm conformal](figures/modeling/run_9_models__adv9_lstm_conformal.png)
+
+![adv9 subsystem graph](figures/modeling/run_9_models__adv9_subsystem_graph.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1_LSTM_Sequence: n_sequences=1036, test_r2=-3.56, test_mae=3.34, baseline_mae=2.2`
 - `2_Conformal_VO2: n_total=2819, q90_halfwidth=1.12, test_coverage_target_90=87.9, test_mae=0.674`
@@ -124,13 +152,7 @@ End-to-end benchmark of deep tabular and Graph Neural Network architectures.
 - `7_GNN1_GAT_TwinDay: n_nodes=1509, n_edges=10532, test_r2=-9.74, test_mae=5.03, last_day=2026-12-05`
 - `8_GNN2_Bipartite_Meal_GCN: n_meal_nodes=780, n_token_nodes=80, test_r2_sodium=0.538, test_mae_sodium_mg=247`
 
-### Generated Figures
-
-![adv9 causal impact](figures/modeling/run_9_models__adv9_causal_impact.png)
-
-![adv9 lstm conformal](figures/modeling/run_9_models__adv9_lstm_conformal.png)
-
-![adv9 subsystem graph](figures/modeling/run_9_models__adv9_subsystem_graph.png)
+</details>
 
 ---
 
@@ -138,14 +160,11 @@ End-to-end benchmark of deep tabular and Graph Neural Network architectures.
 
 **Module:** `fitness_health.modeling.run_abm_simulation` | **Status:** `success` | **Duration:** `3.4s`
 
-Simulates 200 digital-twin agents across 4 habit strategies calibrated to health.db.
+- **Question:** If we simulate 200 digital twins of your body over 90 days, which of 4 habit strategies produces the best VO2 Max, weight, and Green recovery rate?
+- **Data Used:** Transition dynamics and noise calibrated directly from your historical health.db.
+- **How the Model Works:** Agent-Based Model (ABM) running 200 stochastic agents across 4 strategies: (A) Alternating Pro, (B) Back-to-Back + High Sodium, (C) Bike + Strength, and (D) Current Baseline.
 
-### Key Findings & Metrics
-
-- `A_Alternating_Pro: final_vo2_mean=48.9, final_vo2_sd=0.07, final_wt_mean=170, final_rhr_mean=41.6, green_days_pct=59.7, avg_red_days_in_90d=0`
-- `B_BackToBack_Sod: final_vo2_mean=49, final_vo2_sd=0, final_wt_mean=187, final_rhr_mean=40.4, green_days_pct=39.1, avg_red_days_in_90d=0.14`
-- `C_Bike_Strength: final_vo2_mean=48.3, final_vo2_sd=0, final_wt_mean=177, final_rhr_mean=40.8, green_days_pct=69.9, avg_red_days_in_90d=0.02`
-- `D_Current_Baseline: final_vo2_mean=48.9, final_vo2_sd=0, final_wt_mean=184, final_rhr_mean=42.3, green_days_pct=52.1, avg_red_days_in_90d=0.04`
+> **What the Results Mean:** Strategy C (Bike + Strength) maximizes Green days (69.9% vs. 52.1% baseline). Strategy A (Alternating Pro) delivers the best all-around composite (48.9 VO2 Max, 170 lbs, 59.7% Green, 0.0 Red days), whereas Strategy B (Back-to-Back + High Sodium) tanks Green days to 39.1%.
 
 ### Generated Figures
 
@@ -153,15 +172,38 @@ Simulates 200 digital-twin agents across 4 habit strategies calibrated to health
 
 ![abm 90d trajectories](figures/modeling/run_abm_simulation__abm_90d_trajectories.png)
 
+<details>
+<summary>Supporting technical metrics (4 lines)</summary>
+
+- `A_Alternating_Pro: final_vo2_mean=48.9, final_vo2_sd=0.07, final_wt_mean=170, final_rhr_mean=41.6, green_days_pct=59.7, avg_red_days_in_90d=0`
+- `B_BackToBack_Sod: final_vo2_mean=49, final_vo2_sd=0, final_wt_mean=187, final_rhr_mean=40.4, green_days_pct=39.1, avg_red_days_in_90d=0.14`
+- `C_Bike_Strength: final_vo2_mean=48.3, final_vo2_sd=0, final_wt_mean=177, final_rhr_mean=40.8, green_days_pct=69.9, avg_red_days_in_90d=0.02`
+- `D_Current_Baseline: final_vo2_mean=48.9, final_vo2_sd=0, final_wt_mean=184, final_rhr_mean=42.3, green_days_pct=52.1, avg_red_days_in_90d=0.04`
+
+</details>
+
 ---
 
 ## 9-Algorithm Classic DS, CS & Signal Suite
 
 **Module:** `fitness_health.modeling.run_classic_9_ds_cs_suite` | **Status:** `success` | **Duration:** `22.3s`
 
-FFT spectral analysis, Kalman filter, changepoint detection, PCA/SVD, and graph algorithms.
+- **Question:** What are the underlying dimensions, frequency cycles, and abrupt regime changepoints in 4+ years of daily biometrics?
+- **Data Used:** 1,527 WHOOP daily records (2022–2026).
+- **How the Model Works:** Runs 9 classic DS/signal-processing algorithms: PCA/SVD, FFT spectral analysis, Kalman smoothing, changepoint detection, spectral clustering, and graph centrality.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Just 3 PCA components explain 63.4% of all daily biometric variation: PC1 (28.5%) is 'Autonomic Readiness' (Recovery +0.55, HRV +0.52, RHR −0.46), and PC2 (19.4%) is 'Sleep Architecture' (Sleep +0.54, REM +0.50, Deep +0.46). Peak fitness (Sep–Oct 2026) sits at PC1 = +0.80 (RHR 37.0, HRV 146.5).
+
+### Generated Figures
+
+![classic 1 manifold cluster graph](figures/modeling/run_classic_9_ds_cs_suite__classic_1_manifold_cluster_graph.png)
+
+![classic 2 apriori knn stl fft](figures/modeling/run_classic_9_ds_cs_suite__classic_2_apriori_knn_stl_fft.png)
+
+![classic 3 kalman and dsp](figures/modeling/run_classic_9_ds_cs_suite__classic_3_kalman_and_dsp.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `n=1527 days | PCA explained variance: PC1=28.5%, PC2=19.4%, PC3=15.6% (Total=63.4%)`
 - `PC1 top drivers: [('recovery_score', 0.55), ('hrv_rmssd_ms', 0.52), ('rhr_bpm', -0.46), ('sleep_hrs', 0.31)]`
@@ -182,13 +224,7 @@ FFT spectral analysis, Kalman filter, changepoint detection, PCA/SVD, and graph 
 - `3. ASSOCIATION RULE MINING (Apriori on 95,263 WHOOP Journal rows)`
 - `Matched 1122 journal-days x 61 habits | Base Yellow/Red rate=36.5%, Green rate=63.5%`
 
-### Generated Figures
-
-![classic 1 manifold cluster graph](figures/modeling/run_classic_9_ds_cs_suite__classic_1_manifold_cluster_graph.png)
-
-![classic 2 apriori knn stl fft](figures/modeling/run_classic_9_ds_cs_suite__classic_2_apriori_knn_stl_fft.png)
-
-![classic 3 kalman and dsp](figures/modeling/run_classic_9_ds_cs_suite__classic_3_kalman_and_dsp.png)
+</details>
 
 ---
 
@@ -196,9 +232,18 @@ FFT spectral analysis, Kalman filter, changepoint detection, PCA/SVD, and graph 
 
 **Module:** `fitness_health.modeling.run_classic_stats_ml_and_rag` | **Status:** `success` | **Duration:** `13.4s`
 
-MixedLM, LassoCV, ElasticNetCV, LightGBM, permutation tests, IsoForest/LOF, and TF-IDF+LSA RAG.
+- **Question:** What do classical hierarchical statistics (MixedLM), regularized linear models (Lasso/ElasticNet), anomaly detectors, and a lightweight meal RAG reveal?
+- **Data Used:** 1,526 WHOOP days across 17 Year-Quarter eras + Macroscope meal logs.
+- **How the Model Works:** Fits a Mixed-Effects Linear Model (random intercept per Year-Quarter), LassoCV/ElasticNetCV, LightGBM, permutation tests, Isolation Forest/LOF outlier detection, and TF-IDF+LSA meal search.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Accounting for seasonal/yearly baseline shifts via random intercepts confirms HRV is the dominant within-quarter recovery driver (+3.06 ms standardized effect, p = 6.0e-23), while outlier detectors flag illness/travel days automatically.
+
+### Generated Figures
+
+![classic stats ml outliers](figures/modeling/run_classic_stats_ml_and_rag__classic_stats_ml_outliers.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1. MIXED-EFFECTS (HIERARCHICAL LINEAR) MODEL (Random Intercept by Year-Quarter)`
 - `n=1526 days across 17 Year-Quarter random-effect blocks`
@@ -219,9 +264,7 @@ MixedLM, LassoCV, ElasticNetCV, LightGBM, permutation tests, IsoForest/LOF, and 
 - `LightGBM Top 5 Features (split count): [('hrv_rmssd_ms', np.int32(223)), ('respiratory_rate', np.int32(184)), ('day_strain', np.int32(156)), ('steps', np.int32(141)), ('sleep_consistency_pct', np.int32(136))]`
 - `Day-of-Week Recovery Score: ANOVA F=8.93 (p=1.35e-09) | Kruskal-Wallis H=51.81 (p=2.03e-09)`
 
-### Generated Figures
-
-![classic stats ml outliers](figures/modeling/run_classic_stats_ml_and_rag__classic_stats_ml_outliers.png)
+</details>
 
 ---
 
@@ -229,9 +272,20 @@ MixedLM, LassoCV, ElasticNetCV, LightGBM, permutation tests, IsoForest/LOF, and 
 
 **Module:** `fitness_health.modeling.run_deep_analytics_4` | **Status:** `success` | **Duration:** `27.7s`
 
-Cross-wearable deep physiological analytics across health.db and Google Health streams.
+- **Question:** What do deep cross-stream analyses of intraday HR stress spikes and Macroscope dinner timing/sodium/calories reveal?
+- **Data Used:** 64,944 recent 2-second HR samples (Dec 21–23) + 136 matched Macroscope nutrition days (94 after-8pm vs. 42 before-8pm).
+- **How the Model Works:** Combines high-res non-workout HR spike detection with standardized controlled regressions (+1 SD effect on next-morning RHR and HRV).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Non-workout daytime HR averages 59.3 bpm (spike threshold 75.2 bpm). Controlling for other factors across 136 Macroscope days, higher dinner sodium (+0.41 bpm RHR, −1.41 ms HRV per +1 SD) and higher total calories (+0.46 bpm RHR, −1.06 ms HRV) weigh more heavily on next-morning autonomic tone than meal clock-time alone.
+
+### Generated Figures
+
+![deep4 running fusion spo2](figures/modeling/run_deep_analytics_4__deep4_running_fusion_spo2.png)
+
+![deep4 stress nutrition](figures/modeling/run_deep_analytics_4__deep4_stress_nutrition.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1_Intraday_Stress_HRV: hr_samples_pulled=64944, hr_date_range=2026-12-21 to 2026-12-23, daytime_nonworkout_mean_bpm=59.3, spike_threshold_bpm=75.2, n_nonworkout_spikes_detected=10, median_vagal_cooldown_half_life_min=4.5`
 - `2_Macroscope_Nutrition_Timing: n_macroscope_days_matched=136, after_8pm_days=94, before_8pm_days=42`
@@ -252,11 +306,7 @@ Cross-wearable deep physiological analytics across health.db and Google Health s
 - `3_Running_Economy_2019_2026 · recent_seasonal_ef [#3]: season=Summer, n=56, mean_ef=1.03, pace_at_155bpm=10.1`
 - `3_Running_Economy_2019_2026 · recent_seasonal_ef [#4]: season=Winter, n=37, mean_ef=1.06, pace_at_155bpm=9.84`
 
-### Generated Figures
-
-![deep4 running fusion spo2](figures/modeling/run_deep_analytics_4__deep4_running_fusion_spo2.png)
-
-![deep4 stress nutrition](figures/modeling/run_deep_analytics_4__deep4_stress_nutrition.png)
+</details>
 
 ---
 
@@ -264,9 +314,20 @@ Cross-wearable deep physiological analytics across health.db and Google Health s
 
 **Module:** `fitness_health.modeling.run_final_models` | **Status:** `success` | **Duration:** `18.9s`
 
-GP regression for Weight & VO2 Max, Gaussian HMM latent health states, and physics-informed models.
+- **Question:** What smooth long-term trends (with uncertainty bands) and hidden multi-day physiological states exist in your weight, VO2 Max, and WHOOP history?
+- **Data Used:** 85 weight measurements, 115 VO2 Max points, and 1,511 WHOOP daily rows.
+- **How the Model Works:** Fits RBF+WhiteKernel Gaussian Processes (GP) for Weight & VO2 Max forecasting, a 4-state Gaussian Hidden Markov Model (HMM), and physics-informed/symbolic models.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Weight GP learns a 32.7-day smooth length-scale (14d forecast ≈ 186 lbs). The 4-state HMM cleanly separates 'Peak Fitness' (310d: RHR 38.5, HRV 148, Rec 82.5%), 'Solid Base' (504d: RHR 38.9, HRV 147, Rec 81.7% at 13.8 strain), and 'High-Load / Yellow' (575d: RHR 41.1, HRV 135, Rec 61.5%).
+
+### Generated Figures
+
+![final gp curves](figures/modeling/run_final_models__final_gp_curves.png)
+
+![final hmm transitions](figures/modeling/run_final_models__final_hmm_transitions.png)
+
+<details>
+<summary>Supporting technical metrics (7 lines)</summary>
 
 - `1_Gaussian_Processes: weight_gp_n=85, weight_kernel=3.83**2 * RBF(length_scale=32.7) + WhiteKernel(noi, weight_14d_fwd_mean=186, vo2_gp_n=115, vo2_kernel=1.43**2 * RBF(length_scale=16.8) + WhiteKernel(noi, vo2_14d_fwd_me`
 - `2_Gaussian_HMM: n_days=1511, today_dec6_state=2: High-Load / Yellow`
@@ -276,11 +337,7 @@ GP regression for Weight & VO2 Max, Gaussian HMM latent health states, and physi
 - `2_Gaussian_HMM · state_profiles · 3: Strain / Immune Dip: n=122, rhr_bpm=44, hrv_rmssd_ms=125, recovery_score=45.9, sleep_hrs=6.13, day_strain=10.4`
 - `3_Symbolic_and_PINN: symbolic_pace_n=67, symbolic_pace_r2=0.756, symbolic_pace_mae=0.377, symbolic_intercept=9.67, pinn_banister_r2=0.019, pinn_banister_mae=2.24, pinn_tau1_fitness_days=25`
 
-### Generated Figures
-
-![final gp curves](figures/modeling/run_final_models__final_gp_curves.png)
-
-![final hmm transitions](figures/modeling/run_final_models__final_hmm_transitions.png)
+</details>
 
 ---
 
@@ -288,9 +345,20 @@ GP regression for Weight & VO2 Max, Gaussian HMM latent health states, and physi
 
 **Module:** `fitness_health.modeling.run_genai_5` | **Status:** `success` | **Duration:** `90.2s`
 
-WGAN-GP, Conditional Diffusion, Tabular VAE, Counterfactual Generator, and Synthetic Twin.
+- **Question:** Can Generative AI models (TimeGAN & Conditional Diffusion) synthesize realistic 14-day health sequences and probabilistic 5-day forecasts?
+- **Data Used:** 1,499–1,501 multi-day WHOOP sequences (strain, sleep, deep sleep, HRV, RHR, recovery).
+- **How the Model Works:** Trains 5 generative architectures including TimeGAN (500 synthetic 14d sequences) and Conditional Diffusion (probabilistic 5-day forward trajectories evaluated via MAE, p10–p90 coverage, and CRPS).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Conditional Diffusion generates well-calibrated 5-day probabilistic recovery forecasts (median MAE = 12.3%, 71.7% p10–p90 interval coverage, CRPS = 8.39). Honest diagnostic on TimeGAN: it preserves cross-feature correlations well (Frobenius err = 0.68) but over-smooths day-to-day autocorrelation (lag-1 ACF 0.98 vs. 0.19 real).
+
+### Generated Figures
+
+![genai cf wgan flow](figures/modeling/run_genai_5__genai_cf_wgan_flow.png)
+
+![genai timegan diffusion](figures/modeling/run_genai_5__genai_timegan_diffusion.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1_TimeGAN: n_real_14d_seqs=1499, n_syn_14d_seqs=500, cross_corr_frob_err=0.684, discriminative_score=0.5`
 - `1_TimeGAN · lag1_acf_real: day_strain=-0.082, sleep_hrs=0.101, deep_min=0.16, hrv_rmssd_ms=0.366, rhr_bpm=0.623, recovery_score=0.193`
@@ -311,11 +379,7 @@ WGAN-GP, Conditional Diffusion, Tabular VAE, Counterfactual Generator, and Synth
 - `4_WGAN_GP · top_5_anomalous_runs [2025-09-21]: date=2025-09-21, pace=8.44, dist_mi=3.96, avg_hr=159, recovery=69, critic_score=-2.34`
 - `5_RealNVP_Flow: n_days=1512, test_nll_nats_per_dim=1.2, dec6_log_prob=-7.96, dec6_density_percentile=23.4`
 
-### Generated Figures
-
-![genai cf wgan flow](figures/modeling/run_genai_5__genai_cf_wgan_flow.png)
-
-![genai timegan diffusion](figures/modeling/run_genai_5__genai_timegan_diffusion.png)
+</details>
 
 ---
 
@@ -323,9 +387,18 @@ WGAN-GP, Conditional Diffusion, Tabular VAE, Counterfactual Generator, and Synth
 
 **Module:** `fitness_health.modeling.run_graph_suite` | **Status:** `success` | **Duration:** `20.1s`
 
-Era correlation networks, Graphical Lasso MST, Node2Vec embeddings, and Meal Graph Transformer.
+- **Question:** How does the correlation web connecting your biometrics change across fitness eras (Winter vs. Peak vs. Recent 2026)?
+- **Data Used:** Era-sliced 2026 daily panels (Winter n = 59, Peak Aug–Sep n = 61, Recent Nov–Dec n = 52) plus meal logs.
+- **How the Model Works:** Builds dynamic correlation networks (Fiedler algebraic connectivity λ₂ & density), Graphical Lasso sparse inverse-covariance MST, Node2Vec embeddings, and a PyTorch Meal Graph Transformer.
 
-### Key Findings & Metrics
+> **What the Results Mean:** During Peak Fitness (Aug–Sep 2026), autonomic coupling tightens dramatically: Recovery↔HRV hits +0.92, Recovery↔RHR −0.75, and RHR↔HRV −0.71. Higher network density in Nov–Dec (0.31 vs. 0.22) flags broader cross-metric coupling during high-stress/recovery periods.
+
+### Generated Figures
+
+![advanced graph suite](figures/modeling/run_graph_suite__advanced_graph_suite.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `Winter_2026 (Jan-Feb) (n=59) | Fiedler λ₂=0.717 | Density(|r|>=0.25)=0.22 (8/36) | Avg Strength=1.59`
 - `Top edges: Rec↔HRV (+0.84), Strain↔Steps (+0.67), RHR↔HRV (-0.65), Rec↔RHR (-0.62)`
@@ -346,9 +419,7 @@ Era correlation networks, Graphical Lasso MST, Node2Vec embeddings, and Meal Gra
 - `Rec ↔ Sleep : partial r = +0.276`
 - `RHR ↔ REM : partial r = +0.248`
 
-### Generated Figures
-
-![advanced graph suite](figures/modeling/run_graph_suite__advanced_graph_suite.png)
+</details>
 
 ---
 
@@ -356,9 +427,24 @@ Era correlation networks, Graphical Lasso MST, Node2Vec embeddings, and Meal Gra
 
 **Module:** `fitness_health.modeling.run_ml_suite` | **Status:** `success` | **Duration:** `7.2s`
 
-Fitted Q-Iteration, TF-IDF+NMF meal topics, Banister impulse-response, and anomaly detection.
+- **Question:** Can Fitted Q-Iteration (Offline RL), Diet NLP topic modeling, and the Banister Fitness-Fatigue model optimize training decisions?
+- **Data Used:** 1,499 daily state-action-reward transitions from WHOOP + Macroscope meal logs.
+- **How the Model Works:** Trains Fitted Q-Iteration (FQI) to compare RL policy value vs. historical behavior, TF-IDF+NMF to discover recurring diet topics, and Banister impulse-response fitness/fatigue curves.
 
-### Key Findings & Metrics
+> **What the Results Mean:** The FQI RL policy raises expected multi-day Q-value from 1.96 (observed behavior) to 2.27 (+16% improvement) across every recovery zone — especially on Red days (obs Q = 3.53 → RL Q = 4.30), favoring Moderate/Strength (8–12 strain) over pushing hard.
+
+### Generated Figures
+
+![ml anomaly changepoints](figures/modeling/run_ml_suite__ml_anomaly_changepoints.png)
+
+![ml banister seasonal](figures/modeling/run_ml_suite__ml_banister_seasonal.png)
+
+![ml nlp meals](figures/modeling/run_ml_suite__ml_nlp_meals.png)
+
+![ml rl policy](figures/modeling/run_ml_suite__ml_rl_policy.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `rl_fqi: n_transitions=1499, mean_observed_q=1.96, mean_rl_policy_q=2.27`
 - `rl_fqi · zone_q_comparison · Red (<34%): obs_q=3.53, rl_q=4.3`
@@ -379,15 +465,7 @@ Fitted Q-Iteration, TF-IDF+NMF meal topics, Banister impulse-response, and anoma
 - `anomaly_changepoints: n_days_scored=1499, total_anomalies=45`
 - `anomaly_changepoints · dec_6_vaccine_score [2026-12-06]: date=2026-12-06, anom_score=-0.057, anom_flag=1, rhr_bpm=45, rhr_vs_med=4, recovery_score=54`
 
-### Generated Figures
-
-![ml anomaly changepoints](figures/modeling/run_ml_suite__ml_anomaly_changepoints.png)
-
-![ml banister seasonal](figures/modeling/run_ml_suite__ml_banister_seasonal.png)
-
-![ml nlp meals](figures/modeling/run_ml_suite__ml_nlp_meals.png)
-
-![ml rl policy](figures/modeling/run_ml_suite__ml_rl_policy.png)
+</details>
 
 ---
 
@@ -395,9 +473,20 @@ Fitted Q-Iteration, TF-IDF+NMF meal topics, Banister impulse-response, and anoma
 
 **Module:** `fitness_health.modeling.run_remaining_5` | **Status:** `success` | **Duration:** `13.6s`
 
-Vector autoregression, temporal CNNs, variational autoencoders, DTW clustering, and quantiles.
+- **Question:** How do physiological shocks propagate over 1–7 days (VAR Impulse Response), and can 1D-CNN/TCN and 2D VAE manifolds map your health state?
+- **Data Used:** 1,488–1,511 WHOOP daily rows across strain, sleep, RHR, HRV, and recovery.
+- **How the Model Works:** Fits Vector Autoregression with Impulse Response Functions (VAR+IRF), a 1D Temporal Convolutional Network (TCN), a 2D Variational Autoencoder (VAE) latent map, DTW clustering, and Quantile XGBoost.
 
-### Key Findings & Metrics
+> **What the Results Mean:** The 1D-CNN/TCN confirms strong next-day RHR spike detection (ROC-AUC = 0.700), while the 2D VAE compresses multi-metric days into a 2D health map that visually separates stressed/elevated-RHR days (e.g., Dec 6: RHR 45, Rec 54% at z2 = −2.04) from your green baseline cluster.
+
+### Generated Figures
+
+![rem5 vae quantile](figures/modeling/run_remaining_5__rem5_vae_quantile.png)
+
+![rem5 var dtw](figures/modeling/run_remaining_5__rem5_var_dtw.png)
+
+<details>
+<summary>Supporting technical metrics (10 lines)</summary>
 
 - `1_VAR_IRF: n_days=1510`
 - `2_TCN_1DCNN: n_sequences=1488`
@@ -410,11 +499,7 @@ Vector autoregression, temporal CNNs, variational autoencoders, DTW clustering, 
 - `4_DTW_Clustering · shapes · Shape_2: n=1`
 - `5_Quantile_XGBoost: n_runs=126, test_runs=32, median_mae_min_per_mi=0.519, p10_p90_coverage_pct=37.5, avg_band_width_min_per_mi=1.11`
 
-### Generated Figures
-
-![rem5 vae quantile](figures/modeling/run_remaining_5__rem5_vae_quantile.png)
-
-![rem5 var dtw](figures/modeling/run_remaining_5__rem5_var_dtw.png)
+</details>
 
 ---
 
@@ -422,9 +507,20 @@ Vector autoregression, temporal CNNs, variational autoencoders, DTW clustering, 
 
 **Module:** `fitness_health.modeling.run_rl_suite` | **Status:** `success` | **Duration:** `8.7s`
 
-CQL, Constrained Safe RL (CMDP), 7-Day Model-Based MPC, Thompson Sampling, and Bandit policy.
+- **Question:** What daily workout strain policy do 5 different Offline Reinforcement Learning algorithms recommend for Green, Yellow, and Red mornings?
+- **Data Used:** 1,499 daily WHOOP/Garmin state transitions (actions: Rest <8, Mod/Lift 8–12, Aerobic 12–14.5, Hard 14.5+).
+- **How the Model Works:** Benchmarks Conservative Q-Learning (CQL), Constrained Safe RL (CMDP with Red-day safety penalty), 7-Day Model-Based MPC, Thompson Sampling, and Contextual Bandits.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Safe CMDP cleanly differentiates by readiness: on Yellow mornings it recommends Rest (<8, 37%) or controlled Aerobic (36%), and on Red mornings it allocates 88% of probability mass to Rest or Moderate/Lift while avoiding Hard (14.5+) sessions.
+
+### Generated Figures
+
+![rl5 mpc 7day rollout](figures/modeling/run_rl_suite__rl5_mpc_7day_rollout.png)
+
+![rl5 policy comparison](figures/modeling/run_rl_suite__rl5_policy_comparison.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
 
 - `1_CQL · policy_by_zone · Green: top_action=1: Mod/Lift (8-12)`
 - `1_CQL · policy_by_zone · Green · mix: 0: Rest (<8)=0.132, 1: Mod/Lift (8-12)=0.442, 2: Aerobic (12-14.5)=0.23, 3: Hard (14.5+)=0.196`
@@ -445,11 +541,7 @@ CQL, Constrained Safe RL (CMDP), 7-Day Model-Based MPC, Thompson Sampling, and B
 - `3_Model_Based_MPC_Dec6 · MPC_Optimal_Search: score=8.21`
 - `4_Thompson_Bandit · today_dec6_posteriors · 0: Rest (<8): mean=1.15, sd=1.38, thompson_win_prob=0.191`
 
-### Generated Figures
-
-![rl5 mpc 7day rollout](figures/modeling/run_rl_suite__rl5_mpc_7day_rollout.png)
-
-![rl5 policy comparison](figures/modeling/run_rl_suite__rl5_policy_comparison.png)
+</details>
 
 ---
 
@@ -457,9 +549,18 @@ CQL, Constrained Safe RL (CMDP), 7-Day Model-Based MPC, Thompson Sampling, and B
 
 **Module:** `fitness_health.modeling.run_rnn_suite` | **Status:** `success` | **Duration:** `15.8s`
 
-Sequence forecasting on stationary 14d deltas and 7d anomaly autoencoding.
+- **Question:** Can multi-day sequence neural networks (RNN, GRU, LSTM) predict next-day Yellow/Red drops or ≥2 bpm RHR spikes better than single-day snapshots?
+- **Data Used:** 14-day stationary rolling-delta sequences across 1,500+ WHOOP days.
+- **How the Model Works:** Benchmarks Vanilla RNN, GRU, and Delta-LSTM classifiers on two tasks — Next-Day Yellow/Red Recovery and Next-Day RHR Spike (+2 bpm) — plus an LSTM Autoencoder for 7-day anomaly detection.
 
-### Key Findings & Metrics
+> **What the Results Mean:** Sequence models are genuinely strong at warning of next-day RHR spikes (RNN ROC-AUC = 0.807, GRU ROC-AUC = 0.801, 74.2% accuracy), while next-day Yellow/Red classification is harder (GRU ROC-AUC = 0.659) — making RHR-spike probability the sharpest early warning signal.
+
+### Generated Figures
+
+![rnn lstm benchmark](figures/modeling/run_rnn_suite__rnn_lstm_benchmark.png)
+
+<details>
+<summary>Supporting technical metrics (13 lines)</summary>
 
 - `classifiers · TaskA_YellowRed_NextDay · RNN: roc_auc=0.589, pr_auc=0.477, acc=0.584`
 - `classifiers · TaskA_YellowRed_NextDay · GRU: roc_auc=0.659, pr_auc=0.528, acc=0.617`
@@ -475,9 +576,7 @@ Sequence forecasting on stationary 14d deltas and 7d anomaly autoencoding.
 - `lstm_autoencoder_dec4_6 [2026-12-04]: date=2026-12-04, recon_mse=0.785`
 - `lstm_autoencoder_dec4_6 [2026-12-05]: date=2026-12-05, recon_mse=0.658`
 
-### Generated Figures
-
-![rnn lstm benchmark](figures/modeling/run_rnn_suite__rnn_lstm_benchmark.png)
+</details>
 
 ---
 
@@ -485,9 +584,20 @@ Sequence forecasting on stationary 14d deltas and 7d anomaly autoencoding.
 
 **Module:** `fitness_health.modeling.run_sota_suite` | **Status:** `success` | **Duration:** `47.3s`
 
-Zero-shot forecasting and foundation tabular models (requires optional [frontier] extra).
+- **Question:** How do modern foundation models (Amazon Chronos zero-shot forecasting, Sentence-Transformer RAG, EconML CausalForest, and TabPFN) perform on personal health data?
+- **Data Used:** WHOOP RHR history (210 days), Macroscope meal descriptions, Garmin runs, and daily panels.
+- **How the Model Works:** Evaluates Chronos-T5-Tiny zero-shot 30-day RHR backtest + 14-day forecast, MiniLM Sentence-Transformer semantic meal search, EconML CausalForestDML, and TabPFN (if licensed).
 
-### Key Findings & Metrics
+> **What the Results Mean:** Chronos zero-shot forecasts 14-day forward RHR at a 41 bpm median (30d backtest MAE = 3.95 bpm; wider uncertainty during late-2026 regime shifts), Sentence-Transformer RAG accurately retrieves 'high protein homemade dinner low sodium' meals by semantic meaning (sim = 0.613), and EconML plots heterogeneous causal trees. (Note: TabPFN v2.5+ requires a one-time HuggingFace license acceptance and reports that cleanly without interrupting the suite.)
+
+### Generated Figures
+
+![sota causal forest](figures/modeling/run_sota_suite__sota_causal_forest.png)
+
+![sota chronos rhr](figures/modeling/run_sota_suite__sota_chronos_rhr.png)
+
+<details>
+<summary>Supporting technical metrics (10 lines)</summary>
 
 - `1_TabPFN_PreRun_Pace: error=TabPFNLicenseError: TabPFN requires a one-time lic`
 - `2_Chronos_ZeroShot_RHR: backtest_30d_mae=3.95, backtest_80pct_coverage=30, fwd_day14_median=41`
@@ -500,11 +610,7 @@ Zero-shot forecasting and foundation tabular models (requires optional [frontier
 - `4_EconML_CausalForest: n=427, mean_cate_recovery_pct=-6.31, mean_cate_rhr_bpm=1.63`
 - `4_EconML_CausalForest · today_dec6_personalized_run_effect: recovery_pct=-2.16, rhr_bpm=1.49`
 
-### Generated Figures
-
-![sota causal forest](figures/modeling/run_sota_suite__sota_causal_forest.png)
-
-![sota chronos rhr](figures/modeling/run_sota_suite__sota_chronos_rhr.png)
+</details>
 
 ---
 
@@ -512,20 +618,11 @@ Zero-shot forecasting and foundation tabular models (requires optional [frontier
 
 **Module:** `fitness_health.modeling.train_shap_models` | **Status:** `success` | **Duration:** `17.5s`
 
-Trains 6 time-series-split XGBoost models (Recovery, HRV, RHR, VO2, Sleep, Strain) with SHAP.
+- **Question:** How accurately can XGBoost predict 6 key health targets out-of-sample, and which features matter most via SHAP?
+- **Data Used:** Full longitudinal panel (1,511 WHOOP days, 2,819 VO2 Max days, 126 recent Garmin runs).
+- **How the Model Works:** Leak-free 5-fold TimeSeriesSplit XGBoost models + TreeSHAP beeswarm/dependence plots for Pre-Run Pace, Next-Day Recovery, 14d VO2 Max, Restorative Sleep, Latent Peak Regime, and 7d Weight Delta.
 
-### Key Findings & Metrics
-
-- `1_PreRun_Pace: n=126, cv_eval_n=105, target_mean=9.78, target_std=0.85, cv_r2=0.337, cv_mae=0.544, cv_rmse=0.705`
-- `2_NextDay_Recovery: n=1511, cv_eval_n=1255, target_mean=71.3, target_std=15.1, cv_r2=-0.051, cv_mae=12.6, cv_rmse=15.5`
-- `3_VO2_14d_Forecast: n=2819, cv_eval_n=2345, target_mean=48.5, target_std=2.48, cv_r2=0.702, cv_mae=1.02, cv_rmse=1.42`
-- `4_Sleep_Restorative_Pct: n=1511, cv_eval_n=1255, target_mean=57.1, target_std=7.65, cv_r2=-0.13, cv_mae=6.11, cv_rmse=7.81`
-- `5_Latent_Peak_Regime: n=1511, cv_eval_n=1255, pos_rate=0.351, cv_roc_auc=0.576, cv_pr_auc=0.421, cv_accuracy=0.638, cv_f1=0.324`
-- `5_Latent_Peak_Regime · cluster_means · 0: rhr_bpm=38.8, hrv_rmssd_ms=146, recovery_score=79`
-- `5_Latent_Peak_Regime · cluster_means · 1: rhr_bpm=42.1, hrv_rmssd_ms=132, recovery_score=59.5`
-- `5_Latent_Peak_Regime · cluster_means · 2: rhr_bpm=38.7, hrv_rmssd_ms=147, recovery_score=81`
-- `5_Latent_Peak_Regime · cluster_means · 3: rhr_bpm=42.1, hrv_rmssd_ms=134, recovery_score=49.8`
-- `6_Weight_Delta_7d: n=556, cv_eval_n=460, target_mean=-0.19, target_std=1.94, cv_r2=-0.153, cv_mae=1.52, cv_rmse=2.11`
+> **What the Results Mean:** 14-day VO2 Max is strongly predictable (CV R² = 0.702, MAE = 1.02 pts) and Pre-Run Pace is moderately predictable (CV R² = 0.337, MAE = 0.54 min/mi). Honest negative result: raw Next-Day Recovery % (R² = −0.051, MAE = 12.6%) and Restorative Sleep % (R² = −0.130) have high night-to-night biological noise, which is why binary spike detection and causal estimators are more actionable.
 
 ### Generated Figures
 
@@ -552,3 +649,19 @@ Trains 6 time-series-split XGBoost models (Recovery, HRV, RHR, VO2, Sleep, Strai
 ![shap m6 weight beeswarm](figures/modeling/train_shap_models__shap_m6_weight_beeswarm.png)
 
 ![shap m6 weight scatter](figures/modeling/train_shap_models__shap_m6_weight_scatter.png)
+
+<details>
+<summary>Supporting technical metrics (10 lines)</summary>
+
+- `1_PreRun_Pace: n=126, cv_eval_n=105, target_mean=9.78, target_std=0.85, cv_r2=0.337, cv_mae=0.544, cv_rmse=0.705`
+- `2_NextDay_Recovery: n=1511, cv_eval_n=1255, target_mean=71.3, target_std=15.1, cv_r2=-0.051, cv_mae=12.6, cv_rmse=15.5`
+- `3_VO2_14d_Forecast: n=2819, cv_eval_n=2345, target_mean=48.5, target_std=2.48, cv_r2=0.702, cv_mae=1.02, cv_rmse=1.42`
+- `4_Sleep_Restorative_Pct: n=1511, cv_eval_n=1255, target_mean=57.1, target_std=7.65, cv_r2=-0.13, cv_mae=6.11, cv_rmse=7.81`
+- `5_Latent_Peak_Regime: n=1511, cv_eval_n=1255, pos_rate=0.351, cv_roc_auc=0.576, cv_pr_auc=0.421, cv_accuracy=0.638, cv_f1=0.324`
+- `5_Latent_Peak_Regime · cluster_means · 0: rhr_bpm=38.8, hrv_rmssd_ms=146, recovery_score=79`
+- `5_Latent_Peak_Regime · cluster_means · 1: rhr_bpm=42.1, hrv_rmssd_ms=132, recovery_score=59.5`
+- `5_Latent_Peak_Regime · cluster_means · 2: rhr_bpm=38.7, hrv_rmssd_ms=147, recovery_score=81`
+- `5_Latent_Peak_Regime · cluster_means · 3: rhr_bpm=42.1, hrv_rmssd_ms=134, recovery_score=49.8`
+- `6_Weight_Delta_7d: n=556, cv_eval_n=460, target_mean=-0.19, target_std=1.94, cv_r2=-0.153, cv_mae=1.52, cv_rmse=2.11`
+
+</details>

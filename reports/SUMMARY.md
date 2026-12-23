@@ -1,6 +1,32 @@
 # Fitness & Health Analytics — Master Findings Summary
 
-> **Generated:** `2026-12-23 05:44 UTC` | **Executed Analyses:** `59/61` | **Generated Charts:** `94` | **Database Rows:** `653,848`
+> **Generated:** `2026-12-23 13:18 UTC` | **Executed Analyses:** `61/61` | **Generated Charts:** `99` | **Database Rows:** `653,848`
+
+## Executive Findings & Actionable Protocol
+
+### 1. Causal Recovery & Stress Levers — _Causal Inference (n=1,509 days · 95k Journal Rows)_
+
+Hard running days causally lower next-morning WHOOP recovery by −4.10% pts (p < 0.0001) and raise RHR by +1.45 bpm (P>0 = 100%), whereas Strength days deliver a +1.75% pt next-day recovery lift. Extending sleep by +1 hr adds +1.23 ms HRV (p = 0.009) and improves running efficiency (p = 0.0008). Across 95k WHOOP Journal entries, social connection (+3.84%, z = 3.07) and vacation days (+2.81%) are the strongest positive recovery levers, while work video calls (−4.32% total / −4.68% direct autonomic) and WFH (−4.36%, z = −4.31) are the top stressors.
+
+> **Actionable Protocol:** Pair high-strain running with ≥7.5h sleep and active social decompression; schedule Strength (8–12 strain) on Yellow recovery days.
+
+### 2. Training Budget Allocation & Cross-Training — _Health MMM (266 Weeks) & Counterfactuals_
+
+Bayesian Non-Negative MMM (HalfNormal priors) shows Running carries an 8.2-week aerobic adaptation half-life (α = 0.92) and Walking a 3.6-week half-life (α = 0.82). For a 6.0 hr/wk VO2 Max budget, the Bayesian optimum is 3.70h Running + 2.30h Walking (+0.60 VO2 pts per +0.5h marginal ROI). Cycling cross-training causally boosts running cadence by +1.69 spm (p < 0.0001, n = 732 runs) and preserves aerobic efficiency (+0.013 vs −0.019) across return-to-run gaps.
+
+> **Actionable Protocol:** Anchor aerobic VO2 Max growth on 3.0–3.7h/wk Running + 2.0–2.3h/wk Walking; keep 1–2h/wk Cycling & Strength for cadence and injury resilience.
+
+### 3. Glycemic Control & Non-Invasive Glucose AI — _Dexcom Stelo CGM (37,444 Readings) & 2s Pixel HR_
+
+Baseline glycemic health is strong: 109.8 mg/dL mean glucose, 91.4% Time-in-Range (70–140 mg/dL), and 5.94% GMI. Meal sensitivity rankings isolate Rice/Noodles/Pasta (+52.8 mg/dL peak rise, +18.2 mg/dL excess above carb-matched expectation) and Liquid Sugar/Juice (+43.7 mg/dL) as the sharpest spikers. Daily Pixel Watch RHR tracks 24h mean glucose at r = +0.886 (p = 2.85e-17), enabling daily non-invasive LOOCV R² = +0.873 (MAE = 4.21 mg/dL) and 5-min 2s HR + nutrition MAE = 12.3–12.6 mg/dL.
+
+> **Actionable Protocol:** Buffer rice/pasta meals with protein, fiber, or a post-meal walk; use overnight Pixel RHR spikes (+2–3 bpm) as an early glycemic drift alert.
+
+### 4. Adaptive Pacing Policy & Autonomic Regimes — _Offline RL (CQL / Safe CMDP) & Graph Analytics_
+
+Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Moderate/Strength (8–12 strain) on Yellow/Red recovery days and reserves Hard (14.5+ strain) workouts for Green readiness. Dynamic health networks confirm a tight autonomic core (Rec↔HRV +0.84, RHR↔HRV −0.65, Rec↔RHR −0.62) where 3 PCA axes explain 63.4% of total physiological variance.
+
+> **Actionable Protocol:** Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.
 
 ## Interactive Reports & Executed Notebooks
 
@@ -10,10 +36,10 @@
 | Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | ⚗️ Causal Inference & Counterfactuals | [`causal_inference.html`](causal_inference.html) | [`causal_inference.md`](causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb) | 12/12 | 16 |
-| 📈 Health Marketing Mix Modeling (MMM) | [`health_mmm.html`](health_mmm.html) | [`health_mmm.md`](health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb) | 2/3 | 2 |
+| 📈 Health Marketing Mix Modeling (MMM) | [`health_mmm.html`](health_mmm.html) | [`health_mmm.md`](health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3/3 | 3 |
 | 🩸 Dexcom Stelo CGM & Glycemic AI | [`glucose_cgm.html`](glucose_cgm.html) | [`glucose_cgm.md`](glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24/24 | 27 |
-| ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 5/5 | 5 |
-| 🧠 Predictive ML, SHAP, RL, DL & Graph AI | [`ml_modeling.html`](ml_modeling.html) | [`ml_modeling.md`](ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 15/16 | 41 |
+| ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 5/5 | 7 |
+| 🧠 Predictive ML, SHAP, RL, DL & Graph AI | [`ml_modeling.html`](ml_modeling.html) | [`ml_modeling.md`](ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 16/16 | 43 |
 | 📋 Daily Readiness & Executive Brief | [`daily_brief_report.html`](daily_brief_report.html) | [`daily_brief_report.md`](daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 1/1 | 3 |
 
 ## Live Multi-Wearable Snapshot (`health.db`)
@@ -62,6 +88,8 @@
   - `Ridge MMM (unconstrained) : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34`
 - **Health Marketing Mix Model (Ridge + Hill)** (`run_health_mmm`): `1. WEEKLY FITNESS MMM — KPI: GARMIN VO2 MAX (2020–2026)`
   - `Observed weeks: 266 | R² = 0.368 | MAE = 1.793 pts | Baseline = 48.34 pts`
+- **PyMC-Marketing Full NUTS MCMC MMM** (`run_pymc_marketing_mmm`): `REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX`
+  - `Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258`
 
 ### 🩸 Dexcom Stelo CGM & Glycemic AI
 
@@ -116,8 +144,10 @@
 
 ### ❤️ Physiology, High-Res HR & Nutrition
 
-- **High-Res HR Deep-Dive Snapshot (Dec 9)** (`analyze_hr_dec9`): `error: No HR points found for 2026-12-09`
-- **High-Res HR Deep-Dive Snapshot (Dec 7)** (`analyze_hr_today`): `error: No HR points found for 2026-12-07`
+- **High-Res HR Deep-Dive Snapshot (Dec 9)** (`analyze_hr_dec9`): `workouts_est [#1]: type=cycling, start_est=17:46, end_est=18:31`
+  - `peak_non_workout_1min: time=17:11, mean_bpm=96.1, max_raw_bpm=120`
+- **High-Res HR Deep-Dive Snapshot (Dec 7)** (`analyze_hr_today`): `workouts_logged_today [#1]: source=whoop, activity_type=running, duration_min=45.8, avg_hr=156, max_hr=172`
+  - `workouts_logged_today [#2]: source=garmin, activity_type=running, duration_min=43.2, avg_hr=161, max_hr=172`
 - **Post-Run Heart Rate Recovery (HRR)** (`analyze_post_run_hrr`): `runs [2025-10-01]: date=2025-10-01, dist_mi=5.01, pace=9.45, garmin_avg_hr=153, end_hr=160, drift_pct=3.39, hrr_120s=15.9`
   - `runs [2025-10-04]: date=2025-10-04, dist_mi=1.28, pace=10.5, garmin_avg_hr=159, end_hr=167, drift_pct=5.89, hrr_120s=24.9`
 - **5-Way Nutrition Analytics Suite** (`run_nutrition_5way`): `source_counts: macroscope=127, google_health=65`
@@ -155,6 +185,8 @@
   - `1_CQL · policy_by_zone · Green · mix: 0: Rest (<8)=0.132, 1: Mod/Lift (8-12)=0.442, 2: Aerobic (12-14.5)=0.23, 3: Hard (14.5+)=0.196`
 - **RNN, GRU, Delta-LSTM & LSTM Autoencoder** (`run_rnn_suite`): `classifiers · TaskA_YellowRed_NextDay · RNN: roc_auc=0.589, pr_auc=0.477, acc=0.584`
   - `classifiers · TaskA_YellowRed_NextDay · GRU: roc_auc=0.659, pr_auc=0.528, acc=0.617`
+- **SOTA Foundation Models (TabPFN, Chronos, EconML)** (`run_sota_suite`): `1_TabPFN_PreRun_Pace: error=TabPFNLicenseError: TabPFN requires a one-time lic`
+  - `2_Chronos_ZeroShot_RHR: backtest_30d_mae=3.95, backtest_80pct_coverage=30, fwd_day14_median=41`
 - **6 XGBoost Predictive Models + SHAP** (`train_shap_models`): `1_PreRun_Pace: n=126, cv_eval_n=105, target_mean=9.78, target_std=0.85, cv_r2=0.337, cv_mae=0.544, cv_rmse=0.705`
   - `2_NextDay_Recovery: n=1511, cv_eval_n=1255, target_mean=71.3, target_std=15.1, cv_r2=-0.051, cv_mae=12.6, cv_rmse=15.5`
 

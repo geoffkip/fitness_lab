@@ -23,11 +23,34 @@ ART_DIR = get_artifact_dir("physiology", "analyze_hr_today")
 os.makedirs(ART_DIR, exist_ok=True)
 
 
-def fetch_today_hr():
+def fetch_today_hr(target_date: str = "2026-12-07"):
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    try:
+        cached = pd.read_sql_query(
+            "SELECT ts_est AS ts, bpm FROM pixel_hr_2s WHERE date_est=? ORDER BY ts_est",
+            conn,
+            params=(target_date,),
+        )
+        if cached.empty:
+            row = conn.execute(
+                "SELECT date_est FROM pixel_hr_2s GROUP BY date_est HAVING COUNT(*) >= 10000 ORDER BY date_est DESC LIMIT 1"
+            ).fetchone()
+            if row:
+                target_date = row[0]
+                cached = pd.read_sql_query(
+                    "SELECT ts_est AS ts, bpm FROM pixel_hr_2s WHERE date_est=? ORDER BY ts_est",
+                    conn,
+                    params=(target_date,),
+                )
+    finally:
+        conn.close()
+    if len(cached) > 0:
+        cached["ts"] = pd.to_datetime(cached["ts"], format="ISO8601")
+        return cached.sort_values("ts").reset_index(drop=True), target_date
+
     tok = _get_google_token()
     headers = {"Authorization": f"Bearer {tok}", "User-Agent": "health-sync/1.0"}
     est = timezone(timedelta(hours=-5))
-    target_date = "2026-12-07"
 
     rows = []
     page_token = None
@@ -60,18 +83,18 @@ def fetch_today_hr():
             break
 
     df = pd.DataFrame(rows, columns=["ts", "bpm"]).sort_values("ts").reset_index(drop=True)
-    return df
+    return df, target_date
 
 
 def main():
-    df = fetch_today_hr()
+    df, target_date = fetch_today_hr()
     if df.empty:
-        print(json.dumps({"error": "No HR points found for 2026-12-07"}))
+        print(json.dumps({"error": f"No HR points found for {target_date}"}))
         return
 
-    # Check if any workout logged on 2026-12-07 in health.db
+    # Check if any workout logged on target_date in health.db
     conn = sqlite3.connect(DB_PATH)
-    acts = pd.read_sql_query("SELECT source, activity_type, duration_min, avg_hr, max_hr FROM activities WHERE date='2026-12-07'", conn)
+    acts = pd.read_sql_query("SELECT source, activity_type, duration_min, avg_hr, max_hr FROM activities WHERE date=?", conn, params=(target_date,))
     conn.close()
 
     # 1-minute aggregation

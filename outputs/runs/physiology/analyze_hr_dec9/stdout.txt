@@ -1,1 +1,189 @@
-{"error": "No HR points found for 2026-12-09"}
+{
+  "date_est": "2026-12-09",
+  "n_raw_samples": 20942,
+  "n_minutes_covered": 780,
+  "time_range_est": "10:21 - 23:59",
+  "sleep_baseline_median_bpm": 50.1,
+  "workouts_est": [
+    {
+      "type": "cycling",
+      "start_est": "17:46",
+      "end_est": "18:31"
+    }
+  ],
+  "peak_non_workout_1min": {
+    "time": "17:11",
+    "mean_bpm": 96.1,
+    "max_raw_bpm": 120
+  },
+  "top_5_non_workout_15min_stress_windows": [
+    {
+      "start": "15:08",
+      "end": "15:22",
+      "mean_15m_bpm": 78.0,
+      "peak_1m_bpm": 87.1,
+      "peak_raw_bpm": 92,
+      "above_sleep_base_bpm": 27.8
+    },
+    {
+      "start": "12:41",
+      "end": "12:55",
+      "mean_15m_bpm": 76.9,
+      "peak_1m_bpm": 86.4,
+      "peak_raw_bpm": 95,
+      "above_sleep_base_bpm": 26.8
+    },
+    {
+      "start": "19:32",
+      "end": "19:46",
+      "mean_15m_bpm": 75.6,
+      "peak_1m_bpm": 84.1,
+      "peak_raw_bpm": 92,
+      "above_sleep_base_bpm": 25.5
+    },
+    {
+      "start": "17:25",
+      "end": "17:39",
+      "mean_15m_bpm": 75.2,
+      "peak_1m_bpm": 87.0,
+      "peak_raw_bpm": 87,
+      "above_sleep_base_bpm": 25.1
+    },
+    {
+      "start": "12:02",
+      "end": "12:16",
+      "mean_15m_bpm": 73.9,
+      "peak_1m_bpm": 81.7,
+      "peak_raw_bpm": 88,
+      "above_sleep_base_bpm": 23.8
+    }
+  ],
+  "hourly_breakdown": [
+    {
+      "hour_est": "10:00",
+      "n_mins": 39,
+      "mean_bpm": 59.3,
+      "min_bpm": 47,
+      "max_bpm": 90,
+      "p90_bpm": 71.3,
+      "has_workout": false
+    },
+    {
+      "hour_est": "11:00",
+      "n_mins": 60,
+      "mean_bpm": 59.9,
+      "min_bpm": 46,
+      "max_bpm": 92,
+      "p90_bpm": 74.5,
+      "has_workout": false
+    },
+    {
+      "hour_est": "12:00",
+      "n_mins": 60,
+      "mean_bpm": 72.4,
+      "min_bpm": 51,
+      "max_bpm": 95,
+      "p90_bpm": 83.4,
+      "has_workout": false
+    },
+    {
+      "hour_est": "13:00",
+      "n_mins": 60,
+      "mean_bpm": 63.9,
+      "min_bpm": 52,
+      "max_bpm": 85,
+      "p90_bpm": 72.3,
+      "has_workout": false
+    },
+    {
+      "hour_est": "14:00",
+      "n_mins": 60,
+      "mean_bpm": 63.2,
+      "min_bpm": 49,
+      "max_bpm": 95,
+      "p90_bpm": 75.6,
+      "has_workout": false
+    },
+    {
+      "hour_est": "15:00",
+      "n_mins": 60,
+      "mean_bpm": 73.0,
+      "min_bpm": 48,
+      "max_bpm": 96,
+      "p90_bpm": 80.8,
+      "has_workout": false
+    },
+    {
+      "hour_est": "16:00",
+      "n_mins": 60,
+      "mean_bpm": 59.2,
+      "min_bpm": 45,
+      "max_bpm": 83,
+      "p90_bpm": 67.3,
+      "has_workout": false
+    },
+    {
+      "hour_est": "17:00",
+      "n_mins": 55,
+      "mean_bpm": 84.8,
+      "min_bpm": 45,
+      "max_bpm": 146,
+      "p90_bpm": 140.0,
+      "has_workout": true
+    },
+    {
+      "hour_est": "18:00",
+      "n_mins": 37,
+      "mean_bpm": 135.1,
+      "min_bpm": 90,
+      "max_bpm": 148,
+      "p90_bpm": 142.6,
+      "has_workout": true
+    },
+    {
+      "hour_est": "19:00",
+      "n_mins": 49,
+      "mean_bpm": 66.3,
+      "min_bpm": 48,
+      "max_bpm": 102,
+      "p90_bpm": 78.9,
+      "has_workout": false
+    },
+    {
+      "hour_est": "20:00",
+      "n_mins": 60,
+      "mean_bpm": 59.6,
+      "min_bpm": 48,
+      "max_bpm": 87,
+      "p90_bpm": 70.5,
+      "has_workout": false
+    },
+    {
+      "hour_est": "21:00",
+      "n_mins": 60,
+      "mean_bpm": 57.4,
+      "min_bpm": 47,
+      "max_bpm": 89,
+      "p90_bpm": 73.1,
+      "has_workout": false
+    },
+    {
+      "hour_est": "22:00",
+      "n_mins": 60,
+      "mean_bpm": 51.8,
+      "min_bpm": 44,
+      "max_bpm": 75,
+      "p90_bpm": 55.5,
+      "has_workout": false
+    },
+    {
+      "hour_est": "23:00",
+      "n_mins": 60,
+      "mean_bpm": 49.3,
+      "min_bpm": 41,
+      "max_bpm": 81,
+      "p90_bpm": 59.6,
+      "has_workout": false
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > Automated daily readiness, training load, nutrition, and multi-wearable trend brief.
 
-- **Updated:** `2026-12-23 05:44 UTC`
+- **Updated:** `2026-12-23 13:18 UTC`
 - **Modules Succeeded:** `1/1`
 - **Interactive HTML Version:** [`daily_brief_report.html`](daily_brief_report.html)
 - **Companion Notebook:** [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb)

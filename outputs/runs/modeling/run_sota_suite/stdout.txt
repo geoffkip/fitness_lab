@@ -1,0 +1,81 @@
+{
+  "1_TabPFN_PreRun_Pace": {
+    "error": "TabPFNLicenseError: TabPFN requires a one-time license acceptance to download model weights\nfor local inference. Your datasets stay local and are never sent to Prior\nLabs, and TabPFN works offline once the weights are downloaded.\n\nThere is "
+  },
+  "2_Chronos_ZeroShot_RHR": {
+    "backtest_30d_mae": 3.953,
+    "backtest_80pct_coverage": 30.0,
+    "fwd_14d_median_range": [
+      41.05,
+      43.02
+    ],
+    "fwd_day14_median": 41.05
+  },
+  "3_Transformer_RAG": {
+    "high protein homemade dinner low sodium": [
+      {
+        "date": "2026-02-17",
+        "sim": 0.613,
+        "kcal": 675.0,
+        "pro": 40.0,
+        "sod": 670.0,
+        "meal": "[dinner] A high-protein homemade meal featuring braised roast beef with onions, potatoes topped"
+      },
+      {
+        "date": "2026-01-09",
+        "sim": 0.541,
+        "kcal": 170.0,
+        "pro": 6.0,
+        "sod": 0.0,
+        "meal": "[breakfast] Lightly salted mixed nuts, lightly salted (1x serving)"
+      },
+      {
+        "date": "2026-01-24",
+        "sim": 0.524,
+        "kcal": 80.0,
+        "pro": 1.0,
+        "sod": 0.0,
+        "meal": "[snack] Organic sea salt 70% dark chocolate (0.5x serving)"
+      }
+    ],
+    "late night sweet dessert snack": [
+      {
+        "date": "2026-01-11",
+        "sim": 0.657,
+        "kcal": 65.0,
+        "pro": 0.0,
+        "sod": 0.0,
+        "meal": "[snack] Smart sweets sour blast buddies (0.5x serving)"
+      },
+      {
+        "date": "2026-04-05",
+        "sim": 0.652,
+        "kcal": 413.0,
+        "pro": 7.5,
+        "sod": 90.0,
+        "meal": "[snack] A small dessert bowl containing chocolate ice cream topped with walnut pieces, a dollop"
+      },
+      {
+        "date": "2026-04-24",
+        "sim": 0.646,
+        "kcal": 80.0,
+        "pro": 1.0,
+        "sod": 80.0,
+        "meal": "[snack] Orange (Gelatin Dessert) (1x serving)"
+      }
+    ]
+  },
+  "4_EconML_CausalForest": {
+    "n": 427,
+    "mean_cate_recovery_pct": -6.31,
+    "cate_rec_p10_p90": [
+      -10.6,
+      -2.5
+    ],
+    "mean_cate_rhr_bpm": 1.63,
+    "today_dec6_personalized_run_effect": {
+      "recovery_pct": -2.16,
+      "rhr_bpm": 1.49
+    }
+  }
+}

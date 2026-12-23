@@ -157,9 +157,9 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       <h1>🧠 Predictive ML, SHAP, RL, DL &amp; Graph AI</h1>
       <p>XGBoost + SHAP explainability, classic stats &amp; RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.</p>
       <div class="meta-row">
-        <span class="pill ok">15/16 modules succeeded</span>
-        <span class="pill">41 charts generated</span>
-        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <span class="pill ok">16/16 modules succeeded</span>
+        <span class="pill">43 charts generated</span>
+        <span class="pill">Updated 2026-12-23 13:18 UTC</span>
         <a class="btn primary" href="ml_modeling.md">View Markdown Report</a>
         <a class="btn" href="../notebooks/05_ml_shap_and_predictive_modeling.ipynb">Open Jupyter Notebook</a>
       </div>
@@ -2404,16 +2404,97 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_graph_s
               <div class="code-tag">fitness_health.modeling.run_sota_suite</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="pill skip">SKIPPED</span>
-              <span class="pill">0.0s</span>
-              <span class="pill">0 fig(s)</span>
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">47.3s</span>
+              <span class="pill">2 fig(s)</span>
             </div>
           </div>
           <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Zero-shot forecasting and foundation tabular models (requires optional [frontier] extra).</p>
-          <p style="color:var(--amber);font-size:0.84rem;">Note: Missing optional packages: tabpfn, chronos, econml, sentence_transformers</p>
           
-          
-          
+          <div class="highlights"><ul><li>1_TabPFN_PreRun_Pace: error=TabPFNLicenseError: TabPFN requires a one-time lic</li><li>2_Chronos_ZeroShot_RHR: backtest_30d_mae=3.95, backtest_80pct_coverage=30, fwd_day14_median=41</li><li>3_Transformer_RAG · high protein homemade dinner low sodium [2026-02-17]: date=2026-02-17, sim=0.613, kcal=675, pro=40, sod=670, meal=[dinner] A high-protein homemade meal featuring br</li><li>3_Transformer_RAG · high protein homemade dinner low sodium [2026-01-09]: date=2026-01-09, sim=0.541, kcal=170, pro=6, sod=0, meal=[breakfast] Lightly salted mixed nuts, lightly sal</li><li>3_Transformer_RAG · high protein homemade dinner low sodium [2026-01-24]: date=2026-01-24, sim=0.524, kcal=80, pro=1, sod=0, meal=[snack] Organic sea salt 70% dark chocolate (0.5x </li><li>3_Transformer_RAG · late night sweet dessert snack [2026-01-11]: date=2026-01-11, sim=0.657, kcal=65, pro=0, sod=0, meal=[snack] Smart sweets sour blast buddies (0.5x serv</li><li>3_Transformer_RAG · late night sweet dessert snack [2026-04-05]: date=2026-04-05, sim=0.652, kcal=413, pro=7.5, sod=90, meal=[snack] A small dessert bowl containing chocolate </li><li>3_Transformer_RAG · late night sweet dessert snack [2026-04-24]: date=2026-04-24, sim=0.646, kcal=80, pro=1, sod=80, meal=[snack] Orange (Gelatin Dessert) (1x serving)</li><li>4_EconML_CausalForest: n=427, mean_cate_recovery_pct=-6.31, mean_cate_rhr_bpm=1.63</li><li>4_EconML_CausalForest · today_dec6_personalized_run_effect: recovery_pct=-2.16, rhr_bpm=1.49</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_sota_suite__sota_causal_forest.png" target="_blank"><img src="figures/modeling/run_sota_suite__sota_causal_forest.png" loading="lazy" alt="sota causal forest"></a><div class="fig-caption">sota causal forest</div></div><div class="fig-box"><a href="figures/modeling/run_sota_suite__sota_chronos_rhr.png" target="_blank"><img src="figures/modeling/run_sota_suite__sota_chronos_rhr.png" loading="lazy" alt="sota chronos rhr"></a><div class="fig-caption">sota chronos rhr</div></div></div>
+          <details><summary>Full analysis stdout (81 lines)</summary><pre class="log">{
+  &quot;1_TabPFN_PreRun_Pace&quot;: {
+    &quot;error&quot;: &quot;TabPFNLicenseError: TabPFN requires a one-time license acceptance to download model weights\nfor local inference. Your datasets stay local and are never sent to Prior\nLabs, and TabPFN works offline once the weights are downloaded.\n\nThere is &quot;
+  },
+  &quot;2_Chronos_ZeroShot_RHR&quot;: {
+    &quot;backtest_30d_mae&quot;: 3.953,
+    &quot;backtest_80pct_coverage&quot;: 30.0,
+    &quot;fwd_14d_median_range&quot;: [
+      41.05,
+      43.02
+    ],
+    &quot;fwd_day14_median&quot;: 41.05
+  },
+  &quot;3_Transformer_RAG&quot;: {
+    &quot;high protein homemade dinner low sodium&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-02-17&quot;,
+        &quot;sim&quot;: 0.613,
+        &quot;kcal&quot;: 675.0,
+        &quot;pro&quot;: 40.0,
+        &quot;sod&quot;: 670.0,
+        &quot;meal&quot;: &quot;[dinner] A high-protein homemade meal featuring braised roast beef with onions, potatoes topped&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-01-09&quot;,
+        &quot;sim&quot;: 0.541,
+        &quot;kcal&quot;: 170.0,
+        &quot;pro&quot;: 6.0,
+        &quot;sod&quot;: 0.0,
+        &quot;meal&quot;: &quot;[breakfast] Lightly salted mixed nuts, lightly salted (1x serving)&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-01-24&quot;,
+        &quot;sim&quot;: 0.524,
+        &quot;kcal&quot;: 80.0,
+        &quot;pro&quot;: 1.0,
+        &quot;sod&quot;: 0.0,
+        &quot;meal&quot;: &quot;[snack] Organic sea salt 70% dark chocolate (0.5x serving)&quot;
+      }
+    ],
+    &quot;late night sweet dessert snack&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-01-11&quot;,
+        &quot;sim&quot;: 0.657,
+        &quot;kcal&quot;: 65.0,
+        &quot;pro&quot;: 0.0,
+        &quot;sod&quot;: 0.0,
+        &quot;meal&quot;: &quot;[snack] Smart sweets sour blast buddies (0.5x serving)&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-05&quot;,
+        &quot;sim&quot;: 0.652,
+        &quot;kcal&quot;: 413.0,
+        &quot;pro&quot;: 7.5,
+        &quot;sod&quot;: 90.0,
+        &quot;meal&quot;: &quot;[snack] A small dessert bowl containing chocolate ice cream topped with walnut pieces, a dollop&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-24&quot;,
+        &quot;sim&quot;: 0.646,
+        &quot;kcal&quot;: 80.0,
+        &quot;pro&quot;: 1.0,
+        &quot;sod&quot;: 80.0,
+        &quot;meal&quot;: &quot;[snack] Orange (Gelatin Dessert) (1x serving)&quot;
+      }
+    ]
+  },
+  &quot;4_EconML_CausalForest&quot;: {
+    &quot;n&quot;: 427,
+    &quot;mean_cate_recovery_pct&quot;: -6.31,
+    &quot;cate_rec_p10_p90&quot;: [
+      -10.6,
+      -2.5
+    ],
+    &quot;mean_cate_rhr_bpm&quot;: 1.63,
+    &quot;today_dec6_personalized_run_effect&quot;: {
+      &quot;recovery_pct&quot;: -2.16,
+      &quot;rhr_bpm&quot;: 1.49
+    }
+  }
+}
+</pre></details>
         </article>
         
         <article class="analysis-card" id="train_shap_models">

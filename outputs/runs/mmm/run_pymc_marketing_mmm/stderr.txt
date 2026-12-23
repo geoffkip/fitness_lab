@@ -1,1 +1,7 @@
-Missing optional packages: pymc_marketing, arviz
+Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (2 chains in 2 jobs)
+NUTS: [adstock_alpha, saturation_lam, saturation_beta, gamma_fourier, intercept_contribution, y_sigma]
+Sampling 2 chains for 400 tune and 400 draw iterations (800 + 800 draws total) took 15 seconds.
+We recommend running at least 4 chains for robust computation of convergence diagnostics
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling. See https://arxiv.org/abs/1903.08008 for details
+Sampling: [y]

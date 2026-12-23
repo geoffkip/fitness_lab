@@ -522,6 +522,53 @@ def _render_domain_md(
     return "\n".join(lines)
 
 
+EXECUTIVE_SYNTHESIS: list[dict[str, Any]] = [
+    {
+        "title": "1. Causal Recovery & Stress Levers",
+        "tag": "Causal Inference (n=1,509 days · 95k Journal Rows)",
+        "takeaway": (
+            "Hard running days causally lower next-morning WHOOP recovery by −4.10% pts (p < 0.0001) and raise RHR by +1.45 bpm (P>0 = 100%), "
+            "whereas Strength days deliver a +1.75% pt next-day recovery lift. Extending sleep by +1 hr adds +1.23 ms HRV (p = 0.009) and improves "
+            "running efficiency (p = 0.0008). Across 95k WHOOP Journal entries, social connection (+3.84%, z = 3.07) and vacation days (+2.81%) are "
+            "the strongest positive recovery levers, while work video calls (−4.32% total / −4.68% direct autonomic) and WFH (−4.36%, z = −4.31) are the top stressors."
+        ),
+        "action": "Pair high-strain running with ≥7.5h sleep and active social decompression; schedule Strength (8–12 strain) on Yellow recovery days.",
+    },
+    {
+        "title": "2. Training Budget Allocation & Cross-Training",
+        "tag": "Health MMM (266 Weeks) & Counterfactuals",
+        "takeaway": (
+            "Bayesian Non-Negative MMM (HalfNormal priors) shows Running carries an 8.2-week aerobic adaptation half-life (α = 0.92) and Walking "
+            "a 3.6-week half-life (α = 0.82). For a 6.0 hr/wk VO2 Max budget, the Bayesian optimum is 3.70h Running + 2.30h Walking (+0.60 VO2 pts "
+            "per +0.5h marginal ROI). Cycling cross-training causally boosts running cadence by +1.69 spm (p < 0.0001, n = 732 runs) and preserves "
+            "aerobic efficiency (+0.013 vs −0.019) across return-to-run gaps."
+        ),
+        "action": "Anchor aerobic VO2 Max growth on 3.0–3.7h/wk Running + 2.0–2.3h/wk Walking; keep 1–2h/wk Cycling & Strength for cadence and injury resilience.",
+    },
+    {
+        "title": "3. Glycemic Control & Non-Invasive Glucose AI",
+        "tag": "Dexcom Stelo CGM (37,444 Readings) & 2s Pixel HR",
+        "takeaway": (
+            "Baseline glycemic health is strong: 109.8 mg/dL mean glucose, 91.4% Time-in-Range (70–140 mg/dL), and 5.94% GMI. Meal sensitivity "
+            "rankings isolate Rice/Noodles/Pasta (+52.8 mg/dL peak rise, +18.2 mg/dL excess above carb-matched expectation) and Liquid Sugar/Juice "
+            "(+43.7 mg/dL) as the sharpest spikers. Daily Pixel Watch RHR tracks 24h mean glucose at r = +0.886 (p = 2.85e-17), enabling daily "
+            "non-invasive LOOCV R² = +0.873 (MAE = 4.21 mg/dL) and 5-min 2s HR + nutrition MAE = 12.3–12.6 mg/dL."
+        ),
+        "action": "Buffer rice/pasta meals with protein, fiber, or a post-meal walk; use overnight Pixel RHR spikes (+2–3 bpm) as an early glycemic drift alert.",
+    },
+    {
+        "title": "4. Adaptive Pacing Policy & Autonomic Regimes",
+        "tag": "Offline RL (CQL / Safe CMDP) & Graph Analytics",
+        "takeaway": (
+            "Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Moderate/Strength (8–12 strain) on Yellow/Red recovery days "
+            "and reserves Hard (14.5+ strain) workouts for Green readiness. Dynamic health networks confirm a tight autonomic core (Rec↔HRV +0.84, "
+            "RHR↔HRV −0.65, Rec↔RHR −0.62) where 3 PCA axes explain 63.4% of total physiological variance."
+        ),
+        "action": "Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.",
+    },
+]
+
+
 def _render_index_html(
     kpis: dict[str, Any],
     runs: list[RunRecord],
@@ -546,12 +593,28 @@ def _render_index_html(
         ("WHOOP HRV / RHR", f"{fmt(m.get('whoop_avg_hrv'))} ms", f"RHR {fmt(m.get('whoop_avg_rhr'))} bpm · Sleep {fmt(m.get('whoop_avg_sleep_hrs'))}h"),
         ("Garmin VO2 Max", fmt(m.get("garmin_vo2_latest")), f"Peak {fmt(m.get('garmin_vo2_peak'))} · {m.get('activities_total', 0):,} activities"),
         ("Stelo CGM Mean", fmt(m.get("cgm_mean_mgdl"), " mg/dL"), f"TIR 70–140: {fmt(m.get('cgm_tir_70_140_pct'), '%')} · GMI {fmt(m.get('cgm_gmi'), '%')}"),
-        ("Nutrition & Journal", f"{m.get('nutrition_entries', 0):,} meals", f"{m.get('journal_rows', 0):,} WHOOP journal rows"),
+        ("Nutrition & Journal", f"{m.get('nutrition_entries', 0):,} meals", f"Avg {fmt(m.get('nutrition_avg_kcal'), ' kcal')} · {m.get('journal_rows', 0):,} journal rows"),
         ("Analytics Pipeline", f"{ok}/{len(runs)} Passed", f"{total_figs} charts · {skipped} skipped · {failed} failed"),
     ]
     kpi_html = "".join(
         f'<div class="kpi"><div class="label">{label}</div><div class="val">{val}</div><div class="sub">{sub}</div></div>'
         for label, val, sub in kpi_cards
+    )
+
+    synth_cards = "".join(
+        f"""
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <h3 style="margin:0;">{html.escape(item["title"])}</h3>
+            <span class="pill">{html.escape(item["tag"])}</span>
+          </div>
+          <p style="color:var(--text);font-size:0.92rem;margin-bottom:10px;">{html.escape(item["takeaway"])}</p>
+          <div style="background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.28);border-radius:8px;padding:10px 12px;font-size:0.86rem;color:#a7f3d0;">
+            <strong>Actionable Protocol:</strong> {html.escape(item["action"])}
+          </div>
+        </div>
+        """
+        for item in EXECUTIVE_SYNTHESIS
     )
 
     domain_cards = []
@@ -624,6 +687,9 @@ def _render_index_html(
 
     <section class="kpi-grid">{kpi_html}</section>
 
+    <h2 class="section-title">Executive Findings &amp; Actionable Protocol</h2>
+    <section class="domain-grid">{synth_cards}</section>
+
     <h2 class="section-title">Analytics Domains &amp; Reports</h2>
     <section class="domain-grid">{"".join(domain_cards)}</section>
 
@@ -667,6 +733,20 @@ def _render_master_summary_md(
         "",
         f"> **Generated:** `{generated_at}` | **Executed Analyses:** `{ok}/{len(runs)}` | **Generated Charts:** `{total_figs}` | **Database Rows:** `{ov.get('total_rows', 0):,}`",
         "",
+        "## Executive Findings & Actionable Protocol",
+        "",
+    ]
+    for item in EXECUTIVE_SYNTHESIS:
+        lines.extend([
+            f"### {item['title']} — _{item['tag']}_",
+            "",
+            item["takeaway"],
+            "",
+            f"> **Actionable Protocol:** {item['action']}",
+            "",
+        ])
+
+    lines.extend([
         "## Interactive Reports & Executed Notebooks",
         "",
         "- **Executive HTML Dashboard:** [`reports/index.html`](index.html)",
@@ -674,7 +754,7 @@ def _render_master_summary_md(
         "",
         "| Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |",
         "| :--- | :--- | :--- | :--- | :---: | :---: |",
-    ]
+    ])
     for dom, meta in DOMAIN_META.items():
         dom_runs = [r for r in runs if r.domain == dom]
         dom_ok = sum(1 for r in dom_runs if r.status == "success")

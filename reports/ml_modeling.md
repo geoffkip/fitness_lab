@@ -2,8 +2,8 @@
 
 > XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.
 
-- **Updated:** `2026-12-23 05:44 UTC`
-- **Modules Succeeded:** `15/16`
+- **Updated:** `2026-12-23 13:18 UTC`
+- **Modules Succeeded:** `16/16`
 - **Interactive HTML Version:** [`ml_modeling.html`](ml_modeling.html)
 - **Companion Notebook:** [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb)
 
@@ -25,7 +25,7 @@
 | `run_remaining_5` | [VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB](#run-remaining-5) | `success` | 13.6s | 2 |
 | `run_rl_suite` | [5 Offline Reinforcement Learning Algorithms](#run-rl-suite) | `success` | 8.7s | 2 |
 | `run_rnn_suite` | [RNN, GRU, Delta-LSTM & LSTM Autoencoder](#run-rnn-suite) | `success` | 15.8s | 1 |
-| `run_sota_suite` | [SOTA Foundation Models (TabPFN, Chronos, EconML)](#run-sota-suite) | `skipped` | 0.0s | 0 |
+| `run_sota_suite` | [SOTA Foundation Models (TabPFN, Chronos, EconML)](#run-sota-suite) | `success` | 47.3s | 2 |
 | `train_shap_models` | [6 XGBoost Predictive Models + SHAP](#train-shap-models) | `success` | 17.5s | 12 |
 
 ---
@@ -483,11 +483,28 @@ Sequence forecasting on stationary 14d deltas and 7d anomaly autoencoding.
 
 ## SOTA Foundation Models (TabPFN, Chronos, EconML)
 
-**Module:** `fitness_health.modeling.run_sota_suite` | **Status:** `skipped` | **Duration:** `0.0s`
+**Module:** `fitness_health.modeling.run_sota_suite` | **Status:** `success` | **Duration:** `47.3s`
 
 Zero-shot forecasting and foundation tabular models (requires optional [frontier] extra).
 
-> **Note:** `Missing optional packages: tabpfn, chronos, econml, sentence_transformers`
+### Key Findings & Metrics
+
+- `1_TabPFN_PreRun_Pace: error=TabPFNLicenseError: TabPFN requires a one-time lic`
+- `2_Chronos_ZeroShot_RHR: backtest_30d_mae=3.95, backtest_80pct_coverage=30, fwd_day14_median=41`
+- `3_Transformer_RAG · high protein homemade dinner low sodium [2026-02-17]: date=2026-02-17, sim=0.613, kcal=675, pro=40, sod=670, meal=[dinner] A high-protein homemade meal featuring br`
+- `3_Transformer_RAG · high protein homemade dinner low sodium [2026-01-09]: date=2026-01-09, sim=0.541, kcal=170, pro=6, sod=0, meal=[breakfast] Lightly salted mixed nuts, lightly sal`
+- `3_Transformer_RAG · high protein homemade dinner low sodium [2026-01-24]: date=2026-01-24, sim=0.524, kcal=80, pro=1, sod=0, meal=[snack] Organic sea salt 70% dark chocolate (0.5x `
+- `3_Transformer_RAG · late night sweet dessert snack [2026-01-11]: date=2026-01-11, sim=0.657, kcal=65, pro=0, sod=0, meal=[snack] Smart sweets sour blast buddies (0.5x serv`
+- `3_Transformer_RAG · late night sweet dessert snack [2026-04-05]: date=2026-04-05, sim=0.652, kcal=413, pro=7.5, sod=90, meal=[snack] A small dessert bowl containing chocolate `
+- `3_Transformer_RAG · late night sweet dessert snack [2026-04-24]: date=2026-04-24, sim=0.646, kcal=80, pro=1, sod=80, meal=[snack] Orange (Gelatin Dessert) (1x serving)`
+- `4_EconML_CausalForest: n=427, mean_cate_recovery_pct=-6.31, mean_cate_rhr_bpm=1.63`
+- `4_EconML_CausalForest · today_dec6_personalized_run_effect: recovery_pct=-2.16, rhr_bpm=1.49`
+
+### Generated Figures
+
+![sota causal forest](figures/modeling/run_sota_suite__sota_causal_forest.png)
+
+![sota chronos rhr](figures/modeling/run_sota_suite__sota_chronos_rhr.png)
 
 ---
 

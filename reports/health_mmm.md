@@ -2,8 +2,8 @@
 
 > Geometric adstock carryover, Hill diminishing-returns saturation curves, Ridge vs. Bayesian HalfNormal MAP comparison, and SLSQP optimal weekly training-budget allocation.
 
-- **Updated:** `2026-12-23 05:44 UTC`
-- **Modules Succeeded:** `2/3`
+- **Updated:** `2026-12-23 13:18 UTC`
+- **Modules Succeeded:** `3/3`
 - **Interactive HTML Version:** [`health_mmm.html`](health_mmm.html)
 - **Companion Notebook:** [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb)
 
@@ -13,7 +13,7 @@
 | :--- | :--- | :---: | :---: | :---: |
 | `run_bayesian_mmm_comparison` | [Bayesian Non-Negative MMM vs. Ridge MMM](#run-bayesian-mmm-comparison) | `success` | 13.6s | 1 |
 | `run_health_mmm` | [Health Marketing Mix Model (Ridge + Hill)](#run-health-mmm) | `success` | 19.1s | 1 |
-| `run_pymc_marketing_mmm` | [PyMC-Marketing Full NUTS MCMC MMM](#run-pymc-marketing-mmm) | `skipped` | 0.0s | 0 |
+| `run_pymc_marketing_mmm` | [PyMC-Marketing Full NUTS MCMC MMM](#run-pymc-marketing-mmm) | `success` | 73.6s | 1 |
 
 ---
 
@@ -82,8 +82,31 @@ Geometric adstock carryover, Hill diminishing returns, and SLSQP training budget
 
 ## PyMC-Marketing Full NUTS MCMC MMM
 
-**Module:** `fitness_health.mmm.run_pymc_marketing_mmm` | **Status:** `skipped` | **Duration:** `0.0s`
+**Module:** `fitness_health.mmm.run_pymc_marketing_mmm` | **Status:** `success` | **Duration:** `73.6s`
 
 Full Bayesian MCMC Marketing Mix Model via PyMC-Marketing.
 
-> **Note:** `Missing optional packages: pymc_marketing, arviz`
+### Key Findings & Metrics
+
+- `REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX`
+- `Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258`
+- `Fitting PyMC NUTS sampler (2 chains x 400 draws, tune=400, target_accept=0.90)...`
+- `--- Posterior Parameter Summary (PyMC-Marketing MCMC) ---`
+- `adstock_alpha[running] 0.859 0.075 0.725 0.956 736.460 505.099 1.006 0.003 0.003`
+- `adstock_alpha[cycling] 0.253 0.181 0.015 0.577 633.660 459.632 0.999 0.007 0.005`
+- `adstock_alpha[strength] 0.252 0.193 0.017 0.620 890.934 427.291 0.999 0.006 0.007`
+- `adstock_alpha[walking] 0.725 0.096 0.563 0.862 644.604 556.698 1.004 0.004 0.004`
+- `saturation_beta[running] 0.689 0.459 0.260 1.566 373.249 394.841 1.019 0.026 0.031`
+- `saturation_beta[cycling] 0.025 0.041 0.001 0.081 401.803 351.954 1.001 0.002 0.007`
+- `saturation_beta[strength] 0.027 0.081 0.001 0.071 355.636 310.642 1.007 0.004 0.021`
+- `saturation_beta[walking] 0.377 0.301 0.119 0.986 334.261 380.197 1.003 0.017 0.025`
+- `saturation_lam[running] 0.714 0.384 0.222 1.435 381.344 401.947 1.016 0.018 0.012`
+- `saturation_lam[cycling] 2.170 1.567 0.408 5.119 593.237 518.160 1.000 0.056 0.059`
+- `saturation_lam[strength] 2.091 1.431 0.425 4.819 698.070 391.320 1.000 0.050 0.057`
+- `saturation_lam[walking] 1.555 0.911 0.387 3.185 326.927 443.924 1.003 0.048 0.034`
+- `intercept_contribution 0.826 0.011 0.808 0.843 741.069 685.830 1.002 0.000 0.000`
+- `y_sigma 0.045 0.002 0.042 0.049 770.740 537.148 1.002 0.000 0.000`
+
+### Generated Figures
+
+![pymc marketing mmm](figures/mmm/run_pymc_marketing_mmm__pymc_marketing_mmm.png)

@@ -6,13 +6,27 @@
   "title": "SOTA Foundation Models (TabPFN, Chronos, EconML)",
   "description": "Zero-shot forecasting and foundation tabular models (requires optional [frontier] extra).",
   "tier": "optional_dep",
-  "status": "skipped",
-  "ran_at": "2026-12-23T05:25:55.445451+00:00",
-  "duration_sec": 0.0,
+  "status": "success",
+  "ran_at": "2026-12-23T13:16:39.411670+00:00",
+  "duration_sec": 47.27,
   "exit_code": 0,
-  "figures": [],
-  "highlights": [],
+  "figures": [
+    "outputs/runs/modeling/run_sota_suite/figures/sota_causal_forest.png",
+    "outputs/runs/modeling/run_sota_suite/figures/sota_chronos_rhr.png"
+  ],
+  "highlights": [
+    "1_TabPFN_PreRun_Pace: error=TabPFNLicenseError: TabPFN requires a one-time lic",
+    "2_Chronos_ZeroShot_RHR: backtest_30d_mae=3.95, backtest_80pct_coverage=30, fwd_day14_median=41",
+    "3_Transformer_RAG \u00b7 high protein homemade dinner low sodium [2026-02-17]: date=2026-02-17, sim=0.613, kcal=675, pro=40, sod=670, meal=[dinner] A high-protein homemade meal featuring br",
+    "3_Transformer_RAG \u00b7 high protein homemade dinner low sodium [2026-01-09]: date=2026-01-09, sim=0.541, kcal=170, pro=6, sod=0, meal=[breakfast] Lightly salted mixed nuts, lightly sal",
+    "3_Transformer_RAG \u00b7 high protein homemade dinner low sodium [2026-01-24]: date=2026-01-24, sim=0.524, kcal=80, pro=1, sod=0, meal=[snack] Organic sea salt 70% dark chocolate (0.5x ",
+    "3_Transformer_RAG \u00b7 late night sweet dessert snack [2026-01-11]: date=2026-01-11, sim=0.657, kcal=65, pro=0, sod=0, meal=[snack] Smart sweets sour blast buddies (0.5x serv",
+    "3_Transformer_RAG \u00b7 late night sweet dessert snack [2026-04-05]: date=2026-04-05, sim=0.652, kcal=413, pro=7.5, sod=90, meal=[snack] A small dessert bowl containing chocolate ",
+    "3_Transformer_RAG \u00b7 late night sweet dessert snack [2026-04-24]: date=2026-04-24, sim=0.646, kcal=80, pro=1, sod=80, meal=[snack] Orange (Gelatin Dessert) (1x serving)",
+    "4_EconML_CausalForest: n=427, mean_cate_recovery_pct=-6.31, mean_cate_rhr_bpm=1.63",
+    "4_EconML_CausalForest \u00b7 today_dec6_personalized_run_effect: recovery_pct=-2.16, rhr_bpm=1.49"
+  ],
   "stdout_path": "outputs/runs/modeling/run_sota_suite/stdout.txt",
-  "stderr_tail": "Missing optional packages: tabpfn, chronos, econml, sentence_transformers",
+  "stderr_tail": "",
   "extra_artifacts": []
 }

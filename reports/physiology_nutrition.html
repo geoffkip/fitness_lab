@@ -158,8 +158,8 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       <p>463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope &amp; Google Health nutrition modeling.</p>
       <div class="meta-row">
         <span class="pill ok">5/5 modules succeeded</span>
-        <span class="pill">5 charts generated</span>
-        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <span class="pill">7 charts generated</span>
+        <span class="pill">Updated 2026-12-23 13:18 UTC</span>
         <a class="btn primary" href="physiology_nutrition.md">View Markdown Report</a>
         <a class="btn" href="../notebooks/01_data_overview_and_physiology.ipynb">Open Jupyter Notebook</a>
       </div>
@@ -173,15 +173,203 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
               <span class="pill ok">SUCCESS</span>
-              <span class="pill">15.4s</span>
-              <span class="pill">0 fig(s)</span>
+              <span class="pill">4.4s</span>
+              <span class="pill">1 fig(s)</span>
             </div>
           </div>
           <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Intraday heart-rate zones and circadian dynamics snapshot.</p>
           
-          <div class="highlights"><ul><li>error: No HR points found for 2026-12-09</li></ul></div>
-          
-          <details><summary>Full analysis stdout (1 lines)</summary><pre class="log">{&quot;error&quot;: &quot;No HR points found for 2026-12-09&quot;}
+          <div class="highlights"><ul><li>workouts_est [#1]: type=cycling, start_est=17:46, end_est=18:31</li><li>peak_non_workout_1min: time=17:11, mean_bpm=96.1, max_raw_bpm=120</li><li>top_5_non_workout_15min_stress_windows [#1]: start=15:08, end=15:22, mean_15m_bpm=78, peak_1m_bpm=87.1, peak_raw_bpm=92, above_sleep_base_bpm=27.8</li><li>top_5_non_workout_15min_stress_windows [#2]: start=12:41, end=12:55, mean_15m_bpm=76.9, peak_1m_bpm=86.4, peak_raw_bpm=95, above_sleep_base_bpm=26.8</li><li>top_5_non_workout_15min_stress_windows [#3]: start=19:32, end=19:46, mean_15m_bpm=75.6, peak_1m_bpm=84.1, peak_raw_bpm=92, above_sleep_base_bpm=25.5</li><li>top_5_non_workout_15min_stress_windows [#4]: start=17:25, end=17:39, mean_15m_bpm=75.2, peak_1m_bpm=87, peak_raw_bpm=87, above_sleep_base_bpm=25.1</li><li>top_5_non_workout_15min_stress_windows [#5]: start=12:02, end=12:16, mean_15m_bpm=73.9, peak_1m_bpm=81.7, peak_raw_bpm=88, above_sleep_base_bpm=23.8</li><li>hourly_breakdown [#1]: hour_est=10:00, n_mins=39, mean_bpm=59.3, min_bpm=47, max_bpm=90, p90_bpm=71.3, has_workout=False</li><li>hourly_breakdown [#2]: hour_est=11:00, n_mins=60, mean_bpm=59.9, min_bpm=46, max_bpm=92, p90_bpm=74.5, has_workout=False</li><li>hourly_breakdown [#3]: hour_est=12:00, n_mins=60, mean_bpm=72.4, min_bpm=51, max_bpm=95, p90_bpm=83.4, has_workout=False</li><li>hourly_breakdown [#4]: hour_est=13:00, n_mins=60, mean_bpm=63.9, min_bpm=52, max_bpm=85, p90_bpm=72.3, has_workout=False</li><li>hourly_breakdown [#5]: hour_est=14:00, n_mins=60, mean_bpm=63.2, min_bpm=49, max_bpm=95, p90_bpm=75.6, has_workout=False</li><li>hourly_breakdown [#6]: hour_est=15:00, n_mins=60, mean_bpm=73, min_bpm=48, max_bpm=96, p90_bpm=80.8, has_workout=False</li><li>hourly_breakdown [#7]: hour_est=16:00, n_mins=60, mean_bpm=59.2, min_bpm=45, max_bpm=83, p90_bpm=67.3, has_workout=False</li><li>hourly_breakdown [#8]: hour_est=17:00, n_mins=55, mean_bpm=84.8, min_bpm=45, max_bpm=146, p90_bpm=140, has_workout=True</li><li>hourly_breakdown [#9]: hour_est=18:00, n_mins=37, mean_bpm=135, min_bpm=90, max_bpm=148, p90_bpm=143, has_workout=True</li><li>hourly_breakdown [#10]: hour_est=19:00, n_mins=49, mean_bpm=66.3, min_bpm=48, max_bpm=102, p90_bpm=78.9, has_workout=False</li><li>hourly_breakdown [#11]: hour_est=20:00, n_mins=60, mean_bpm=59.6, min_bpm=48, max_bpm=87, p90_bpm=70.5, has_workout=False</li><li>hourly_breakdown [#12]: hour_est=21:00, n_mins=60, mean_bpm=57.4, min_bpm=47, max_bpm=89, p90_bpm=73.1, has_workout=False</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/analyze_hr_dec9__hr_stress_dec9.png" target="_blank"><img src="figures/physiology/analyze_hr_dec9__hr_stress_dec9.png" loading="lazy" alt="hr stress dec9"></a><div class="fig-caption">hr stress dec9</div></div></div>
+          <details><summary>Full analysis stdout (189 lines)</summary><pre class="log">{
+  &quot;date_est&quot;: &quot;2026-12-09&quot;,
+  &quot;n_raw_samples&quot;: 20942,
+  &quot;n_minutes_covered&quot;: 780,
+  &quot;time_range_est&quot;: &quot;10:21 - 23:59&quot;,
+  &quot;sleep_baseline_median_bpm&quot;: 50.1,
+  &quot;workouts_est&quot;: [
+    {
+      &quot;type&quot;: &quot;cycling&quot;,
+      &quot;start_est&quot;: &quot;17:46&quot;,
+      &quot;end_est&quot;: &quot;18:31&quot;
+    }
+  ],
+  &quot;peak_non_workout_1min&quot;: {
+    &quot;time&quot;: &quot;17:11&quot;,
+    &quot;mean_bpm&quot;: 96.1,
+    &quot;max_raw_bpm&quot;: 120
+  },
+  &quot;top_5_non_workout_15min_stress_windows&quot;: [
+    {
+      &quot;start&quot;: &quot;15:08&quot;,
+      &quot;end&quot;: &quot;15:22&quot;,
+      &quot;mean_15m_bpm&quot;: 78.0,
+      &quot;peak_1m_bpm&quot;: 87.1,
+      &quot;peak_raw_bpm&quot;: 92,
+      &quot;above_sleep_base_bpm&quot;: 27.8
+    },
+    {
+      &quot;start&quot;: &quot;12:41&quot;,
+      &quot;end&quot;: &quot;12:55&quot;,
+      &quot;mean_15m_bpm&quot;: 76.9,
+      &quot;peak_1m_bpm&quot;: 86.4,
+      &quot;peak_raw_bpm&quot;: 95,
+      &quot;above_sleep_base_bpm&quot;: 26.8
+    },
+    {
+      &quot;start&quot;: &quot;19:32&quot;,
+      &quot;end&quot;: &quot;19:46&quot;,
+      &quot;mean_15m_bpm&quot;: 75.6,
+      &quot;peak_1m_bpm&quot;: 84.1,
+      &quot;peak_raw_bpm&quot;: 92,
+      &quot;above_sleep_base_bpm&quot;: 25.5
+    },
+    {
+      &quot;start&quot;: &quot;17:25&quot;,
+      &quot;end&quot;: &quot;17:39&quot;,
+      &quot;mean_15m_bpm&quot;: 75.2,
+      &quot;peak_1m_bpm&quot;: 87.0,
+      &quot;peak_raw_bpm&quot;: 87,
+      &quot;above_sleep_base_bpm&quot;: 25.1
+    },
+    {
+      &quot;start&quot;: &quot;12:02&quot;,
+      &quot;end&quot;: &quot;12:16&quot;,
+      &quot;mean_15m_bpm&quot;: 73.9,
+      &quot;peak_1m_bpm&quot;: 81.7,
+      &quot;peak_raw_bpm&quot;: 88,
+      &quot;above_sleep_base_bpm&quot;: 23.8
+    }
+  ],
+  &quot;hourly_breakdown&quot;: [
+    {
+      &quot;hour_est&quot;: &quot;10:00&quot;,
+      &quot;n_mins&quot;: 39,
+      &quot;mean_bpm&quot;: 59.3,
+      &quot;min_bpm&quot;: 47,
+      &quot;max_bpm&quot;: 90,
+      &quot;p90_bpm&quot;: 71.3,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;11:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 59.9,
+      &quot;min_bpm&quot;: 46,
+      &quot;max_bpm&quot;: 92,
+      &quot;p90_bpm&quot;: 74.5,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;12:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 72.4,
+      &quot;min_bpm&quot;: 51,
+      &quot;max_bpm&quot;: 95,
+      &quot;p90_bpm&quot;: 83.4,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;13:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 63.9,
+      &quot;min_bpm&quot;: 52,
+      &quot;max_bpm&quot;: 85,
+      &quot;p90_bpm&quot;: 72.3,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;14:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 63.2,
+      &quot;min_bpm&quot;: 49,
+      &quot;max_bpm&quot;: 95,
+      &quot;p90_bpm&quot;: 75.6,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;15:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 73.0,
+      &quot;min_bpm&quot;: 48,
+      &quot;max_bpm&quot;: 96,
+      &quot;p90_bpm&quot;: 80.8,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;16:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 59.2,
+      &quot;min_bpm&quot;: 45,
+      &quot;max_bpm&quot;: 83,
+      &quot;p90_bpm&quot;: 67.3,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;17:00&quot;,
+      &quot;n_mins&quot;: 55,
+      &quot;mean_bpm&quot;: 84.8,
+      &quot;min_bpm&quot;: 45,
+      &quot;max_bpm&quot;: 146,
+      &quot;p90_bpm&quot;: 140.0,
+      &quot;has_workout&quot;: true
+    },
+    {
+      &quot;hour_est&quot;: &quot;18:00&quot;,
+      &quot;n_mins&quot;: 37,
+      &quot;mean_bpm&quot;: 135.1,
+      &quot;min_bpm&quot;: 90,
+      &quot;max_bpm&quot;: 148,
+      &quot;p90_bpm&quot;: 142.6,
+      &quot;has_workout&quot;: true
+    },
+    {
+      &quot;hour_est&quot;: &quot;19:00&quot;,
+      &quot;n_mins&quot;: 49,
+      &quot;mean_bpm&quot;: 66.3,
+      &quot;min_bpm&quot;: 48,
+      &quot;max_bpm&quot;: 102,
+      &quot;p90_bpm&quot;: 78.9,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;20:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 59.6,
+      &quot;min_bpm&quot;: 48,
+      &quot;max_bpm&quot;: 87,
+      &quot;p90_bpm&quot;: 70.5,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;21:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 57.4,
+      &quot;min_bpm&quot;: 47,
+      &quot;max_bpm&quot;: 89,
+      &quot;p90_bpm&quot;: 73.1,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;22:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 51.8,
+      &quot;min_bpm&quot;: 44,
+      &quot;max_bpm&quot;: 75,
+      &quot;p90_bpm&quot;: 55.5,
+      &quot;has_workout&quot;: false
+    },
+    {
+      &quot;hour_est&quot;: &quot;23:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 49.3,
+      &quot;min_bpm&quot;: 41,
+      &quot;max_bpm&quot;: 81,
+      &quot;p90_bpm&quot;: 59.6,
+      &quot;has_workout&quot;: false
+    }
+  ]
+}
 </pre></details>
         </article>
         
@@ -193,15 +381,282 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
               <span class="pill ok">SUCCESS</span>
-              <span class="pill">13.3s</span>
-              <span class="pill">0 fig(s)</span>
+              <span class="pill">4.5s</span>
+              <span class="pill">1 fig(s)</span>
             </div>
           </div>
           <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Intraday heart-rate dynamics and stress profile from Google Health API.</p>
           
-          <div class="highlights"><ul><li>error: No HR points found for 2026-12-07</li></ul></div>
-          
-          <details><summary>Full analysis stdout (1 lines)</summary><pre class="log">{&quot;error&quot;: &quot;No HR points found for 2026-12-07&quot;}
+          <div class="highlights"><ul><li>workouts_logged_today [#1]: source=whoop, activity_type=running, duration_min=45.8, avg_hr=156, max_hr=172</li><li>workouts_logged_today [#2]: source=garmin, activity_type=running, duration_min=43.2, avg_hr=161, max_hr=172</li><li>peak_1min: time=17:00, mean_bpm=170, max_raw_bpm=172</li><li>peak_5min: end_time=17:02, mean_bpm=168</li><li>top_5_15min_stress_windows [#1]: start=16:58, end=17:12, mean_15m_bpm=166, peak_1m_bpm=170, peak_raw_bpm=172, above_sleep_base_bpm=126</li><li>top_5_15min_stress_windows [#2]: start=16:28, end=16:42, mean_15m_bpm=159, peak_1m_bpm=164, peak_raw_bpm=167, above_sleep_base_bpm=120</li><li>top_5_15min_stress_windows [#3]: start=18:15, end=18:29, mean_15m_bpm=78.6, peak_1m_bpm=84.3, peak_raw_bpm=91, above_sleep_base_bpm=39.1</li><li>top_5_15min_stress_windows [#4]: start=18:46, end=19:00, mean_15m_bpm=77.1, peak_1m_bpm=85.5, peak_raw_bpm=90, above_sleep_base_bpm=37.6</li><li>top_5_15min_stress_windows [#5]: start=12:37, end=12:51, mean_15m_bpm=74.7, peak_1m_bpm=88.3, peak_raw_bpm=94, above_sleep_base_bpm=35.2</li><li>hourly_breakdown [#1]: hour_est=00:00, n_mins=60, mean_bpm=41.8, min_bpm=38, max_bpm=79, p90_bpm=47.1</li><li>hourly_breakdown [#2]: hour_est=01:00, n_mins=60, mean_bpm=41.4, min_bpm=38, max_bpm=75, p90_bpm=44.2</li><li>hourly_breakdown [#3]: hour_est=02:00, n_mins=60, mean_bpm=40.8, min_bpm=37, max_bpm=74, p90_bpm=45.6</li><li>hourly_breakdown [#4]: hour_est=03:00, n_mins=60, mean_bpm=39.2, min_bpm=37, max_bpm=47, p90_bpm=40.3</li><li>hourly_breakdown [#5]: hour_est=04:00, n_mins=60, mean_bpm=41.2, min_bpm=37, max_bpm=71, p90_bpm=43.8</li><li>hourly_breakdown [#6]: hour_est=05:00, n_mins=60, mean_bpm=39.6, min_bpm=37, max_bpm=68, p90_bpm=41.6</li><li>hourly_breakdown [#7]: hour_est=06:00, n_mins=60, mean_bpm=40.4, min_bpm=37, max_bpm=79, p90_bpm=43.3</li><li>hourly_breakdown [#8]: hour_est=07:00, n_mins=60, mean_bpm=41.8, min_bpm=37, max_bpm=80, p90_bpm=48.5</li><li>hourly_breakdown [#9]: hour_est=08:00, n_mins=29, mean_bpm=53.4, min_bpm=39, max_bpm=95, p90_bpm=61.9</li><li>hourly_breakdown [#10]: hour_est=09:00, n_mins=60, mean_bpm=59.1, min_bpm=43, max_bpm=89, p90_bpm=74.5</li><li>hourly_breakdown [#11]: hour_est=10:00, n_mins=60, mean_bpm=56.8, min_bpm=43, max_bpm=88, p90_bpm=62.8</li><li>hourly_breakdown [#12]: hour_est=11:00, n_mins=60, mean_bpm=56.9, min_bpm=44, max_bpm=92, p90_bpm=64.4</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/analyze_hr_today__hr_stress_dec7.png" target="_blank"><img src="figures/physiology/analyze_hr_today__hr_stress_dec7.png" loading="lazy" alt="hr stress dec7"></a><div class="fig-caption">hr stress dec7</div></div></div>
+          <details><summary>Full analysis stdout (268 lines)</summary><pre class="log">{
+  &quot;date_est&quot;: &quot;2026-12-07&quot;,
+  &quot;n_raw_samples&quot;: 33365,
+  &quot;n_minutes_covered&quot;: 1302,
+  &quot;time_range_est&quot;: &quot;00:00 - 23:34&quot;,
+  &quot;sleep_baseline_median_bpm&quot;: 39.5,
+  &quot;workouts_logged_today&quot;: [
+    {
+      &quot;source&quot;: &quot;whoop&quot;,
+      &quot;activity_type&quot;: &quot;running&quot;,
+      &quot;duration_min&quot;: 45.83,
+      &quot;avg_hr&quot;: 156.0,
+      &quot;max_hr&quot;: 172.0
+    },
+    {
+      &quot;source&quot;: &quot;garmin&quot;,
+      &quot;activity_type&quot;: &quot;running&quot;,
+      &quot;duration_min&quot;: 43.2,
+      &quot;avg_hr&quot;: 161.0,
+      &quot;max_hr&quot;: 172.0
+    }
+  ],
+  &quot;peak_1min&quot;: {
+    &quot;time&quot;: &quot;17:00&quot;,
+    &quot;mean_bpm&quot;: 170.0,
+    &quot;max_raw_bpm&quot;: 172
+  },
+  &quot;peak_5min&quot;: {
+    &quot;end_time&quot;: &quot;17:02&quot;,
+    &quot;mean_bpm&quot;: 168.5
+  },
+  &quot;top_5_15min_stress_windows&quot;: [
+    {
+      &quot;start&quot;: &quot;16:58&quot;,
+      &quot;end&quot;: &quot;17:12&quot;,
+      &quot;mean_15m_bpm&quot;: 165.6,
+      &quot;peak_1m_bpm&quot;: 170.0,
+      &quot;peak_raw_bpm&quot;: 172,
+      &quot;above_sleep_base_bpm&quot;: 126.0
+    },
+    {
+      &quot;start&quot;: &quot;16:28&quot;,
+      &quot;end&quot;: &quot;16:42&quot;,
+      &quot;mean_15m_bpm&quot;: 159.1,
+      &quot;peak_1m_bpm&quot;: 164.4,
+      &quot;peak_raw_bpm&quot;: 167,
+      &quot;above_sleep_base_bpm&quot;: 119.6
+    },
+    {
+      &quot;start&quot;: &quot;18:15&quot;,
+      &quot;end&quot;: &quot;18:29&quot;,
+      &quot;mean_15m_bpm&quot;: 78.6,
+      &quot;peak_1m_bpm&quot;: 84.3,
+      &quot;peak_raw_bpm&quot;: 91,
+      &quot;above_sleep_base_bpm&quot;: 39.1
+    },
+    {
+      &quot;start&quot;: &quot;18:46&quot;,
+      &quot;end&quot;: &quot;19:00&quot;,
+      &quot;mean_15m_bpm&quot;: 77.1,
+      &quot;peak_1m_bpm&quot;: 85.5,
+      &quot;peak_raw_bpm&quot;: 90,
+      &quot;above_sleep_base_bpm&quot;: 37.6
+    },
+    {
+      &quot;start&quot;: &quot;12:37&quot;,
+      &quot;end&quot;: &quot;12:51&quot;,
+      &quot;mean_15m_bpm&quot;: 74.7,
+      &quot;peak_1m_bpm&quot;: 88.3,
+      &quot;peak_raw_bpm&quot;: 94,
+      &quot;above_sleep_base_bpm&quot;: 35.2
+    }
+  ],
+  &quot;hourly_breakdown&quot;: [
+    {
+      &quot;hour_est&quot;: &quot;00:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 41.8,
+      &quot;min_bpm&quot;: 38,
+      &quot;max_bpm&quot;: 79,
+      &quot;p90_bpm&quot;: 47.1
+    },
+    {
+      &quot;hour_est&quot;: &quot;01:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 41.4,
+      &quot;min_bpm&quot;: 38,
+      &quot;max_bpm&quot;: 75,
+      &quot;p90_bpm&quot;: 44.2
+    },
+    {
+      &quot;hour_est&quot;: &quot;02:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 40.8,
+      &quot;min_bpm&quot;: 37,
+      &quot;max_bpm&quot;: 74,
+      &quot;p90_bpm&quot;: 45.6
+    },
+    {
+      &quot;hour_est&quot;: &quot;03:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 39.2,
+      &quot;min_bpm&quot;: 37,
+      &quot;max_bpm&quot;: 47,
+      &quot;p90_bpm&quot;: 40.3
+    },
+    {
+      &quot;hour_est&quot;: &quot;04:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 41.2,
+      &quot;min_bpm&quot;: 37,
+      &quot;max_bpm&quot;: 71,
+      &quot;p90_bpm&quot;: 43.8
+    },
+    {
+      &quot;hour_est&quot;: &quot;05:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 39.6,
+      &quot;min_bpm&quot;: 37,
+      &quot;max_bpm&quot;: 68,
+      &quot;p90_bpm&quot;: 41.6
+    },
+    {
+      &quot;hour_est&quot;: &quot;06:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 40.4,
+      &quot;min_bpm&quot;: 37,
+      &quot;max_bpm&quot;: 79,
+      &quot;p90_bpm&quot;: 43.3
+    },
+    {
+      &quot;hour_est&quot;: &quot;07:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 41.8,
+      &quot;min_bpm&quot;: 37,
+      &quot;max_bpm&quot;: 80,
+      &quot;p90_bpm&quot;: 48.5
+    },
+    {
+      &quot;hour_est&quot;: &quot;08:00&quot;,
+      &quot;n_mins&quot;: 29,
+      &quot;mean_bpm&quot;: 53.4,
+      &quot;min_bpm&quot;: 39,
+      &quot;max_bpm&quot;: 95,
+      &quot;p90_bpm&quot;: 61.9
+    },
+    {
+      &quot;hour_est&quot;: &quot;09:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 59.1,
+      &quot;min_bpm&quot;: 43,
+      &quot;max_bpm&quot;: 89,
+      &quot;p90_bpm&quot;: 74.5
+    },
+    {
+      &quot;hour_est&quot;: &quot;10:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 56.8,
+      &quot;min_bpm&quot;: 43,
+      &quot;max_bpm&quot;: 88,
+      &quot;p90_bpm&quot;: 62.8
+    },
+    {
+      &quot;hour_est&quot;: &quot;11:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 56.9,
+      &quot;min_bpm&quot;: 44,
+      &quot;max_bpm&quot;: 92,
+      &quot;p90_bpm&quot;: 64.4
+    },
+    {
+      &quot;hour_est&quot;: &quot;12:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 62.2,
+      &quot;min_bpm&quot;: 41,
+      &quot;max_bpm&quot;: 94,
+      &quot;p90_bpm&quot;: 77.8
+    },
+    {
+      &quot;hour_est&quot;: &quot;13:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 52.2,
+      &quot;min_bpm&quot;: 40,
+      &quot;max_bpm&quot;: 88,
+      &quot;p90_bpm&quot;: 65.7
+    },
+    {
+      &quot;hour_est&quot;: &quot;14:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 55.8,
+      &quot;min_bpm&quot;: 41,
+      &quot;max_bpm&quot;: 92,
+      &quot;p90_bpm&quot;: 60.9
+    },
+    {
+      &quot;hour_est&quot;: &quot;15:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 51.3,
+      &quot;min_bpm&quot;: 44,
+      &quot;max_bpm&quot;: 64,
+      &quot;p90_bpm&quot;: 54.3
+    },
+    {
+      &quot;hour_est&quot;: &quot;16:00&quot;,
+      &quot;n_mins&quot;: 48,
+      &quot;mean_bpm&quot;: 138.1,
+      &quot;min_bpm&quot;: 46,
+      &quot;max_bpm&quot;: 172,
+      &quot;p90_bpm&quot;: 164.4
+    },
+    {
+      &quot;hour_est&quot;: &quot;17:00&quot;,
+      &quot;n_mins&quot;: 8,
+      &quot;mean_bpm&quot;: 164.9,
+      &quot;min_bpm&quot;: 158,
+      &quot;max_bpm&quot;: 172,
+      &quot;p90_bpm&quot;: 169.5
+    },
+    {
+      &quot;hour_est&quot;: &quot;18:00&quot;,
+      &quot;n_mins&quot;: 42,
+      &quot;mean_bpm&quot;: 77.4,
+      &quot;min_bpm&quot;: 53,
+      &quot;max_bpm&quot;: 96,
+      &quot;p90_bpm&quot;: 84.2
+    },
+    {
+      &quot;hour_est&quot;: &quot;19:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 65.0,
+      &quot;min_bpm&quot;: 50,
+      &quot;max_bpm&quot;: 103,
+      &quot;p90_bpm&quot;: 77.0
+    },
+    {
+      &quot;hour_est&quot;: &quot;20:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 52.8,
+      &quot;min_bpm&quot;: 45,
+      &quot;max_bpm&quot;: 73,
+      &quot;p90_bpm&quot;: 57.7
+    },
+    {
+      &quot;hour_est&quot;: &quot;21:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 52.2,
+      &quot;min_bpm&quot;: 45,
+      &quot;max_bpm&quot;: 100,
+      &quot;p90_bpm&quot;: 57.0
+    },
+    {
+      &quot;hour_est&quot;: &quot;22:00&quot;,
+      &quot;n_mins&quot;: 60,
+      &quot;mean_bpm&quot;: 48.9,
+      &quot;min_bpm&quot;: 42,
+      &quot;max_bpm&quot;: 83,
+      &quot;p90_bpm&quot;: 55.3
+    },
+    {
+      &quot;hour_est&quot;: &quot;23:00&quot;,
+      &quot;n_mins&quot;: 35,
+      &quot;mean_bpm&quot;: 50.3,
+      &quot;min_bpm&quot;: 40,
+      &quot;max_bpm&quot;: 80,
+      &quot;p90_bpm&quot;: 66.5
+    }
+  ]
+}
 </pre></details>
         </article>
         

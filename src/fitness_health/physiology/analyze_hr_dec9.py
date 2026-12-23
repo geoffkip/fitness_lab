@@ -24,6 +24,19 @@ os.makedirs(ART_DIR, exist_ok=True)
 
 
 def fetch_hr_for_date(target_date: str):
+    conn = sqlite3.connect(DB_PATH, timeout=30)
+    try:
+        cached = pd.read_sql_query(
+            "SELECT ts_est AS ts, bpm FROM pixel_hr_2s WHERE date_est=? ORDER BY ts_est",
+            conn,
+            params=(target_date,),
+        )
+    finally:
+        conn.close()
+    if len(cached) > 0:
+        cached["ts"] = pd.to_datetime(cached["ts"], format="ISO8601")
+        return cached.sort_values("ts").reset_index(drop=True)
+
     tok = _get_google_token()
     headers = {"Authorization": f"Bearer {tok}", "User-Agent": "health-sync/1.0"}
     est = timezone(timedelta(hours=-5))

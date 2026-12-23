@@ -157,9 +157,9 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       <h1>📈 Health Marketing Mix Modeling (MMM)</h1>
       <p>Geometric adstock carryover, Hill diminishing-returns saturation curves, Ridge vs. Bayesian HalfNormal MAP comparison, and SLSQP optimal weekly training-budget allocation.</p>
       <div class="meta-row">
-        <span class="pill ok">2/3 modules succeeded</span>
-        <span class="pill">2 charts generated</span>
-        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <span class="pill ok">3/3 modules succeeded</span>
+        <span class="pill">3 charts generated</span>
+        <span class="pill">Updated 2026-12-23 13:18 UTC</span>
         <a class="btn primary" href="health_mmm.md">View Markdown Report</a>
         <a class="btn" href="../notebooks/04_health_mmm_and_habit_optimization.ipynb">Open Jupyter Notebook</a>
       </div>
@@ -270,16 +270,56 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/mmm/run_health_mmm/f
               <div class="code-tag">fitness_health.mmm.run_pymc_marketing_mmm</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <span class="pill skip">SKIPPED</span>
-              <span class="pill">0.0s</span>
-              <span class="pill">0 fig(s)</span>
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">73.6s</span>
+              <span class="pill">1 fig(s)</span>
             </div>
           </div>
           <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Full Bayesian MCMC Marketing Mix Model via PyMC-Marketing.</p>
-          <p style="color:var(--amber);font-size:0.84rem;">Note: Missing optional packages: pymc_marketing, arviz</p>
           
-          
-          
+          <div class="highlights"><ul><li>REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX</li><li>Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258</li><li>Fitting PyMC NUTS sampler (2 chains x 400 draws, tune=400, target_accept=0.90)...</li><li>--- Posterior Parameter Summary (PyMC-Marketing MCMC) ---</li><li>adstock_alpha[running] 0.859 0.075 0.725 0.956 736.460 505.099 1.006 0.003 0.003</li><li>adstock_alpha[cycling] 0.253 0.181 0.015 0.577 633.660 459.632 0.999 0.007 0.005</li><li>adstock_alpha[strength] 0.252 0.193 0.017 0.620 890.934 427.291 0.999 0.006 0.007</li><li>adstock_alpha[walking] 0.725 0.096 0.563 0.862 644.604 556.698 1.004 0.004 0.004</li><li>saturation_beta[running] 0.689 0.459 0.260 1.566 373.249 394.841 1.019 0.026 0.031</li><li>saturation_beta[cycling] 0.025 0.041 0.001 0.081 401.803 351.954 1.001 0.002 0.007</li><li>saturation_beta[strength] 0.027 0.081 0.001 0.071 355.636 310.642 1.007 0.004 0.021</li><li>saturation_beta[walking] 0.377 0.301 0.119 0.986 334.261 380.197 1.003 0.017 0.025</li><li>saturation_lam[running] 0.714 0.384 0.222 1.435 381.344 401.947 1.016 0.018 0.012</li><li>saturation_lam[cycling] 2.170 1.567 0.408 5.119 593.237 518.160 1.000 0.056 0.059</li><li>saturation_lam[strength] 2.091 1.431 0.425 4.819 698.070 391.320 1.000 0.050 0.057</li><li>saturation_lam[walking] 1.555 0.911 0.387 3.185 326.927 443.924 1.003 0.048 0.034</li><li>intercept_contribution 0.826 0.011 0.808 0.843 741.069 685.830 1.002 0.000 0.000</li><li>y_sigma 0.045 0.002 0.042 0.049 770.740 537.148 1.002 0.000 0.000</li><li>Fit Quality (All 294 wks): R² = 0.255 | MAE = 1.926 pts</li><li>Fit Quality (Raw 258 wks): R² = 0.336 | MAE = 1.837 pts</li><li>--- Avg Weekly VO2 Max Channel Contribution (90% HDI, Original Scale) ---</li><li>running : +3.376 pts (90% HDI [+2.692, +4.042])</li><li>cycling : +0.065 pts (90% HDI [+0.004, +0.169])</li><li>strength : +0.110 pts (90% HDI [+0.006, +0.281])</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/mmm/run_pymc_marketing_mmm__pymc_marketing_mmm.png" target="_blank"><img src="figures/mmm/run_pymc_marketing_mmm__pymc_marketing_mmm.png" loading="lazy" alt="pymc marketing mmm"></a><div class="fig-caption">pymc marketing mmm</div></div></div>
+          <details><summary>Full analysis stdout (40 lines)</summary><pre class="log">============================================================================================
+REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX
+============================================================================================
+Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258
+Fitting PyMC NUTS sampler (2 chains x 400 draws, tune=400, target_accept=0.90)...
+Computing ... ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 0:00:00
+
+--- Posterior Parameter Summary (PyMC-Marketing MCMC) ---
+                            mean     sd  eti89_lb  eti89_ub  ess_bulk  ess_tail  r_hat  mcse_mean  mcse_sd
+adstock_alpha[running]     0.859  0.075     0.725     0.956   736.460   505.099  1.006      0.003    0.003
+adstock_alpha[cycling]     0.253  0.181     0.015     0.577   633.660   459.632  0.999      0.007    0.005
+adstock_alpha[strength]    0.252  0.193     0.017     0.620   890.934   427.291  0.999      0.006    0.007
+adstock_alpha[walking]     0.725  0.096     0.563     0.862   644.604   556.698  1.004      0.004    0.004
+saturation_beta[running]   0.689  0.459     0.260     1.566   373.249   394.841  1.019      0.026    0.031
+saturation_beta[cycling]   0.025  0.041     0.001     0.081   401.803   351.954  1.001      0.002    0.007
+saturation_beta[strength]  0.027  0.081     0.001     0.071   355.636   310.642  1.007      0.004    0.021
+saturation_beta[walking]   0.377  0.301     0.119     0.986   334.261   380.197  1.003      0.017    0.025
+saturation_lam[running]    0.714  0.384     0.222     1.435   381.344   401.947  1.016      0.018    0.012
+saturation_lam[cycling]    2.170  1.567     0.408     5.119   593.237   518.160  1.000      0.056    0.059
+saturation_lam[strength]   2.091  1.431     0.425     4.819   698.070   391.320  1.000      0.050    0.057
+saturation_lam[walking]    1.555  0.911     0.387     3.185   326.927   443.924  1.003      0.048    0.034
+intercept_contribution     0.826  0.011     0.808     0.843   741.069   685.830  1.002      0.000    0.000
+y_sigma                    0.045  0.002     0.042     0.049   770.740   537.148  1.002      0.000    0.000
+
+Fit Quality (All 294 wks): R² = 0.255 | MAE = 1.926 pts
+Fit Quality (Raw 258 wks): R² = 0.336 | MAE = 1.837 pts
+
+--- Avg Weekly VO2 Max Channel Contribution (90% HDI, Original Scale) ---
+  running   : +3.376 pts  (90% HDI [+2.692, +4.042])
+  cycling   : +0.065 pts  (90% HDI [+0.004, +0.169])
+  strength  : +0.110 pts  (90% HDI [+0.006, +0.281])
+  walking   : +1.123 pts  (90% HDI [+0.804, +1.453])
+
+--- Learned Adstock Decay α &amp; Half-Life (Weeks) ---
+  running   : α = 0.859 (90% HDI [0.722, 0.957]) -&gt; half-life = 4.6 wks
+  cycling   : α = 0.253 (90% HDI [0.015, 0.587]) -&gt; half-life = 0.5 wks
+  strength  : α = 0.252 (90% HDI [0.015, 0.627]) -&gt; half-life = 0.5 wks
+  walking   : α = 0.725 (90% HDI [0.556, 0.867]) -&gt; half-life = 2.2 wks
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/mmm/run_pymc_marketing_mmm/figures/pymc_marketing_mmm.png
+</pre></details>
         </article>
         
     <footer class="footer">

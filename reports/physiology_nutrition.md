@@ -2,7 +2,7 @@
 
 > 463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope & Google Health nutrition modeling.
 
-- **Updated:** `2026-12-23 05:44 UTC`
+- **Updated:** `2026-12-23 13:18 UTC`
 - **Modules Succeeded:** `5/5`
 - **Interactive HTML Version:** [`physiology_nutrition.html`](physiology_nutrition.html)
 - **Companion Notebook:** [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb)
@@ -11,8 +11,8 @@
 
 | Module | Title | Status | Duration | Charts |
 | :--- | :--- | :---: | :---: | :---: |
-| `analyze_hr_dec9` | [High-Res HR Deep-Dive Snapshot (Dec 9)](#analyze-hr-dec9) | `success` | 15.4s | 0 |
-| `analyze_hr_today` | [High-Res HR Deep-Dive Snapshot (Dec 7)](#analyze-hr-today) | `success` | 13.3s | 0 |
+| `analyze_hr_dec9` | [High-Res HR Deep-Dive Snapshot (Dec 9)](#analyze-hr-dec9) | `success` | 4.4s | 1 |
+| `analyze_hr_today` | [High-Res HR Deep-Dive Snapshot (Dec 7)](#analyze-hr-today) | `success` | 4.5s | 1 |
 | `analyze_post_run_hrr` | [Post-Run Heart Rate Recovery (HRR)](#analyze-post-run-hrr) | `success` | 9.2s | 1 |
 | `run_nutrition_5way` | [5-Way Nutrition Analytics Suite](#run-nutrition-5way) | `success` | 5.3s | 2 |
 | `run_pixel_2s_6models` | [Pixel Watch 2-Second HR 6-Model Suite](#run-pixel-2s-6models) | `success` | 36.2s | 2 |
@@ -21,25 +21,67 @@
 
 ## High-Res HR Deep-Dive Snapshot (Dec 9)
 
-**Module:** `fitness_health.physiology.analyze_hr_dec9` | **Status:** `success` | **Duration:** `15.4s`
+**Module:** `fitness_health.physiology.analyze_hr_dec9` | **Status:** `success` | **Duration:** `4.4s`
 
 Intraday heart-rate zones and circadian dynamics snapshot.
 
 ### Key Findings & Metrics
 
-- `error: No HR points found for 2026-12-09`
+- `workouts_est [#1]: type=cycling, start_est=17:46, end_est=18:31`
+- `peak_non_workout_1min: time=17:11, mean_bpm=96.1, max_raw_bpm=120`
+- `top_5_non_workout_15min_stress_windows [#1]: start=15:08, end=15:22, mean_15m_bpm=78, peak_1m_bpm=87.1, peak_raw_bpm=92, above_sleep_base_bpm=27.8`
+- `top_5_non_workout_15min_stress_windows [#2]: start=12:41, end=12:55, mean_15m_bpm=76.9, peak_1m_bpm=86.4, peak_raw_bpm=95, above_sleep_base_bpm=26.8`
+- `top_5_non_workout_15min_stress_windows [#3]: start=19:32, end=19:46, mean_15m_bpm=75.6, peak_1m_bpm=84.1, peak_raw_bpm=92, above_sleep_base_bpm=25.5`
+- `top_5_non_workout_15min_stress_windows [#4]: start=17:25, end=17:39, mean_15m_bpm=75.2, peak_1m_bpm=87, peak_raw_bpm=87, above_sleep_base_bpm=25.1`
+- `top_5_non_workout_15min_stress_windows [#5]: start=12:02, end=12:16, mean_15m_bpm=73.9, peak_1m_bpm=81.7, peak_raw_bpm=88, above_sleep_base_bpm=23.8`
+- `hourly_breakdown [#1]: hour_est=10:00, n_mins=39, mean_bpm=59.3, min_bpm=47, max_bpm=90, p90_bpm=71.3, has_workout=False`
+- `hourly_breakdown [#2]: hour_est=11:00, n_mins=60, mean_bpm=59.9, min_bpm=46, max_bpm=92, p90_bpm=74.5, has_workout=False`
+- `hourly_breakdown [#3]: hour_est=12:00, n_mins=60, mean_bpm=72.4, min_bpm=51, max_bpm=95, p90_bpm=83.4, has_workout=False`
+- `hourly_breakdown [#4]: hour_est=13:00, n_mins=60, mean_bpm=63.9, min_bpm=52, max_bpm=85, p90_bpm=72.3, has_workout=False`
+- `hourly_breakdown [#5]: hour_est=14:00, n_mins=60, mean_bpm=63.2, min_bpm=49, max_bpm=95, p90_bpm=75.6, has_workout=False`
+- `hourly_breakdown [#6]: hour_est=15:00, n_mins=60, mean_bpm=73, min_bpm=48, max_bpm=96, p90_bpm=80.8, has_workout=False`
+- `hourly_breakdown [#7]: hour_est=16:00, n_mins=60, mean_bpm=59.2, min_bpm=45, max_bpm=83, p90_bpm=67.3, has_workout=False`
+- `hourly_breakdown [#8]: hour_est=17:00, n_mins=55, mean_bpm=84.8, min_bpm=45, max_bpm=146, p90_bpm=140, has_workout=True`
+- `hourly_breakdown [#9]: hour_est=18:00, n_mins=37, mean_bpm=135, min_bpm=90, max_bpm=148, p90_bpm=143, has_workout=True`
+- `hourly_breakdown [#10]: hour_est=19:00, n_mins=49, mean_bpm=66.3, min_bpm=48, max_bpm=102, p90_bpm=78.9, has_workout=False`
+- `hourly_breakdown [#11]: hour_est=20:00, n_mins=60, mean_bpm=59.6, min_bpm=48, max_bpm=87, p90_bpm=70.5, has_workout=False`
+
+### Generated Figures
+
+![hr stress dec9](figures/physiology/analyze_hr_dec9__hr_stress_dec9.png)
 
 ---
 
 ## High-Res HR Deep-Dive Snapshot (Dec 7)
 
-**Module:** `fitness_health.physiology.analyze_hr_today` | **Status:** `success` | **Duration:** `13.3s`
+**Module:** `fitness_health.physiology.analyze_hr_today` | **Status:** `success` | **Duration:** `4.5s`
 
 Intraday heart-rate dynamics and stress profile from Google Health API.
 
 ### Key Findings & Metrics
 
-- `error: No HR points found for 2026-12-07`
+- `workouts_logged_today [#1]: source=whoop, activity_type=running, duration_min=45.8, avg_hr=156, max_hr=172`
+- `workouts_logged_today [#2]: source=garmin, activity_type=running, duration_min=43.2, avg_hr=161, max_hr=172`
+- `peak_1min: time=17:00, mean_bpm=170, max_raw_bpm=172`
+- `peak_5min: end_time=17:02, mean_bpm=168`
+- `top_5_15min_stress_windows [#1]: start=16:58, end=17:12, mean_15m_bpm=166, peak_1m_bpm=170, peak_raw_bpm=172, above_sleep_base_bpm=126`
+- `top_5_15min_stress_windows [#2]: start=16:28, end=16:42, mean_15m_bpm=159, peak_1m_bpm=164, peak_raw_bpm=167, above_sleep_base_bpm=120`
+- `top_5_15min_stress_windows [#3]: start=18:15, end=18:29, mean_15m_bpm=78.6, peak_1m_bpm=84.3, peak_raw_bpm=91, above_sleep_base_bpm=39.1`
+- `top_5_15min_stress_windows [#4]: start=18:46, end=19:00, mean_15m_bpm=77.1, peak_1m_bpm=85.5, peak_raw_bpm=90, above_sleep_base_bpm=37.6`
+- `top_5_15min_stress_windows [#5]: start=12:37, end=12:51, mean_15m_bpm=74.7, peak_1m_bpm=88.3, peak_raw_bpm=94, above_sleep_base_bpm=35.2`
+- `hourly_breakdown [#1]: hour_est=00:00, n_mins=60, mean_bpm=41.8, min_bpm=38, max_bpm=79, p90_bpm=47.1`
+- `hourly_breakdown [#2]: hour_est=01:00, n_mins=60, mean_bpm=41.4, min_bpm=38, max_bpm=75, p90_bpm=44.2`
+- `hourly_breakdown [#3]: hour_est=02:00, n_mins=60, mean_bpm=40.8, min_bpm=37, max_bpm=74, p90_bpm=45.6`
+- `hourly_breakdown [#4]: hour_est=03:00, n_mins=60, mean_bpm=39.2, min_bpm=37, max_bpm=47, p90_bpm=40.3`
+- `hourly_breakdown [#5]: hour_est=04:00, n_mins=60, mean_bpm=41.2, min_bpm=37, max_bpm=71, p90_bpm=43.8`
+- `hourly_breakdown [#6]: hour_est=05:00, n_mins=60, mean_bpm=39.6, min_bpm=37, max_bpm=68, p90_bpm=41.6`
+- `hourly_breakdown [#7]: hour_est=06:00, n_mins=60, mean_bpm=40.4, min_bpm=37, max_bpm=79, p90_bpm=43.3`
+- `hourly_breakdown [#8]: hour_est=07:00, n_mins=60, mean_bpm=41.8, min_bpm=37, max_bpm=80, p90_bpm=48.5`
+- `hourly_breakdown [#9]: hour_est=08:00, n_mins=29, mean_bpm=53.4, min_bpm=39, max_bpm=95, p90_bpm=61.9`
+
+### Generated Figures
+
+![hr stress dec7](figures/physiology/analyze_hr_today__hr_stress_dec7.png)
 
 ---
 

@@ -8,12 +8,12 @@ A production-structured, multi-wearable personal health analytics platform uniti
 
 ## Executive Reports & Executed Notebooks
 
-All **59 runnable analysis modules** (across 6 domains, generating **94 visual charts**) have been executed and compiled into browsable reports and reproducible notebooks:
+All **61 registered analysis modules** (across 6 domains, **100% passing**, generating **99 visual charts**) have been executed and compiled into browsable HTML & Markdown reports and reproducible notebooks:
 
 | Resource | Format | Description |
 | :--- | :---: | :--- |
-| [**Executive Dashboard**](reports/index.html) | HTML | Unified KPI overview, domain navigation, run registry, and inline charts |
-| [**Master Findings Summary**](reports/SUMMARY.md) | Markdown | GitHub-native summary of live KPIs, domain tables, and top findings |
+| [**Executive Dashboard**](reports/index.html) | HTML | Unified KPI overview, Executive Findings & Actionable Protocol, domain navigation, run registry, and inline charts |
+| [**Master Findings Summary**](reports/SUMMARY.md) | Markdown | GitHub-native synthesis of actionable takeaways, live KPIs, domain tables, and top findings |
 | [**Latest Daily Health Brief**](reports/daily_brief.md) · ([HTML](reports/daily_brief.html)) | MD / HTML | Chart-backed readiness, recovery, sleep, and training-load brief |
 
 ### Domain Reports & Companion Notebooks
@@ -21,13 +21,11 @@ All **59 runnable analysis modules** (across 6 domains, generating **94 visual c
 | Domain | HTML Report | Markdown Report | Executed Jupyter Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
 | **Causal Inference & Counterfactuals** | [`causal_inference.html`](reports/causal_inference.html) | [`causal_inference.md`](reports/causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](notebooks/02_causal_inference_and_recovery.ipynb) | 12 / 12 | 16 |
-| **Health Marketing Mix Modeling (MMM)** | [`health_mmm.html`](reports/health_mmm.html) | [`health_mmm.md`](reports/health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](notebooks/04_health_mmm_and_habit_optimization.ipynb) | 2 / 3\* | 2 |
+| **Health Marketing Mix Modeling (MMM)** | [`health_mmm.html`](reports/health_mmm.html) | [`health_mmm.md`](reports/health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3 / 3 | 3 |
 | **Dexcom Stelo CGM & Glycemic AI** | [`glucose_cgm.html`](reports/glucose_cgm.html) | [`glucose_cgm.md`](reports/glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24 / 24 | 27 |
-| **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](reports/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 5 / 5 | 5 |
-| **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](reports/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 15 / 16\* | 41 |
+| **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](reports/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 5 / 5 | 7 |
+| **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](reports/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 16 / 16 | 43 |
 | **Daily Readiness Brief** | [`daily_brief_report.html`](reports/daily_brief_report.html) | [`daily_brief_report.md`](reports/daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 1 / 1 | 3 |
-
-<sub>\* Two optional-extra modules (`run_pymc_marketing_mmm` requiring `[bayesian]` and `run_sota_suite` requiring `[frontier]`) are cleanly skipped when those optional extras are not installed.</sub>
 
 ---
 

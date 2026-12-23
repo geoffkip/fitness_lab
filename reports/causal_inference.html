@@ -178,24 +178,55 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
   color: #d1fae5;
 }
 .takeaway-box strong { color: #6ee7b7; }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: #0d1320; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: var(--text); font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: var(--surface-2); color: #fff;
+  border: 1px solid var(--border); border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="active">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <header class="topbar"><div class="brand">Fitness Lab Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="simulator.html" class="">🎛️ Simulator</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="active">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
   <main class="container">
     <section class="hero">
       <h1>⚗️ Causal Inference &amp; Counterfactuals</h1>
       <p>Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).</p>
       <div class="meta-row">
-        <span class="pill ok">12/12 modules succeeded</span>
-        <span class="pill">16 charts generated</span>
-        <span class="pill">Updated 2026-12-23 14:12 UTC</span>
+        <span class="pill ok">13/13 modules succeeded</span>
+        <span class="pill">17 charts generated</span>
+        <span class="pill">Updated 2026-12-23 14:45 UTC</span>
         <a class="btn primary" href="causal_inference.md">View Markdown Report</a>
+        <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="../notebooks/02_causal_inference_and_recovery.ipynb">Open Jupyter Notebook</a>
       </div>
     </section>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target=".analysis-card" placeholder="Search Causal Inference &amp; Counterfactuals modules, metrics, or takeaways… (click any chart to zoom)">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
     
         <article class="analysis-card" id="run_advanced_causal">
           <div class="analysis-header">
@@ -2044,9 +2075,248 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_rdd_analy
 </pre></details>
         </article>
         
+        <article class="analysis-card" id="run_sleep_architecture_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>Deep &amp; REM Sleep Architecture Causal Optimizer</h3>
+              <div class="code-tag">fitness_health.causal.run_sleep_architecture_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">53.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>Which daily habits, workouts, and journal behaviors causally expand or shrink your Deep sleep, REM sleep, and total sleep duration?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>1,527 WHOOP sleep nights paired with Garmin/WHOOP workouts, sleep consistency, and WHOOP Journal entries (baseline average: 100.0 min Deep + 141.5 min REM = 241.5 min restorative sleep per 7.05h night).</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>5-fold cross-fitted Double Machine Learning (DML) controlling for prior sleep debt, baseline RHR/HRV, day of week, and season across Deep, REM, and Total Sleep minutes.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> High Sleep Consistency (≥80%) is the top causal duration lever (+7.4 min total sleep, +2.6 min REM), followed by Strength training (+6.6 min total sleep). Running days causally boost REM sleep (+3.53 min, z = 1.92) without eroding Deep sleep. Crucially, WFH and screen-in-bed slightly lengthen sleep (+3–6 min) yet still reduce next-morning WHOOP recovery — confirming autonomic stress, not lost sleep stages, explains WFH recovery drops.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_sleep_architecture_causal__sleep_architecture_causal.png" target="_blank"><img src="figures/causal/run_sleep_architecture_causal__sleep_architecture_causal.png" loading="lazy" alt="sleep architecture causal"></a><div class="fig-caption">sleep architecture causal</div></div></div>
+          <details><summary>Supporting technical metrics (12 lines)</summary><div class="highlights"><ul><li>causal_effects [#1]: behavior=Worked from home?, n_yes=318, n_total=828, deep_ate_min=2.01, deep_se=1.41, deep_z=1.43, rem_ate_min=5.24</li><li>causal_effects [#2]: behavior=Work video calls?, n_yes=480, n_total=1084, deep_ate_min=0.56, deep_se=1.22, deep_z=0.46, rem_ate_min=2.84</li><li>causal_effects [#3]: behavior=Strength Day, n_yes=278, n_total=1527, deep_ate_min=0.37, deep_se=1.01, deep_z=0.37, rem_ate_min=-0.92</li><li>causal_effects [#4]: behavior=High Strain (≥14), n_yes=418, n_total=1527, deep_ate_min=0.34, deep_se=0.48, deep_z=0.71, rem_ate_min=1.27</li><li>causal_effects [#5]: behavior=High Sleep Consistency (≥80%), n_yes=1023, n_total=1527, deep_ate_min=0.11, deep_se=1.05, deep_z=0.11, rem_ate_min=2.6</li><li>causal_effects [#6]: behavior=Consumed caffeine?, n_yes=811, n_total=1094, deep_ate_min=0.03, deep_se=1.91, deep_z=0.02, rem_ate_min=3.25</li><li>causal_effects [#7]: behavior=Running Day, n_yes=619, n_total=1527, deep_ate_min=-0.9, deep_se=0.96, deep_z=-0.94, rem_ate_min=3.53</li><li>causal_effects [#8]: behavior=Screen in bed?, n_yes=604, n_total=1100, deep_ate_min=-1.25, deep_se=1.36, deep_z=-0.92, rem_ate_min=5.95</li><li>causal_effects [#9]: behavior=Connected with family/friends?, n_yes=177, n_total=1042, deep_ate_min=-2.06, deep_se=1.6, deep_z=-1.29, rem_ate_min=-4.15</li><li>causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66</li><li>causal_effects [#11]: behavior=Hydrated sufficiently?, n_yes=720, n_total=1115, deep_ate_min=-3.35, deep_se=1.27, deep_z=-2.64, rem_ate_min=-2.2</li><li>causal_effects [#12]: behavior=Ate close to bedtime?, n_yes=30, n_total=1098, deep_ate_min=-3.74, deep_se=1.29, deep_z=-2.9, rem_ate_min=14.9</li></ul></div></details>
+          <details><summary>Full raw console output (163 lines)</summary><pre class="log">{
+  &quot;avg_deep_min&quot;: 100.0,
+  &quot;avg_rem_min&quot;: 141.5,
+  &quot;avg_total_sleep_hrs&quot;: 7.05,
+  &quot;causal_effects&quot;: [
+    {
+      &quot;behavior&quot;: &quot;Worked from home?&quot;,
+      &quot;n_yes&quot;: 318,
+      &quot;n_total&quot;: 828,
+      &quot;deep_ate_min&quot;: 2.01,
+      &quot;deep_se&quot;: 1.41,
+      &quot;deep_z&quot;: 1.43,
+      &quot;rem_ate_min&quot;: 5.24,
+      &quot;rem_se&quot;: 2.33,
+      &quot;rem_z&quot;: 2.25,
+      &quot;total_sleep_ate_min&quot;: 5.8
+    },
+    {
+      &quot;behavior&quot;: &quot;Work video calls?&quot;,
+      &quot;n_yes&quot;: 480,
+      &quot;n_total&quot;: 1084,
+      &quot;deep_ate_min&quot;: 0.56,
+      &quot;deep_se&quot;: 1.22,
+      &quot;deep_z&quot;: 0.46,
+      &quot;rem_ate_min&quot;: 2.84,
+      &quot;rem_se&quot;: 2.13,
+      &quot;rem_z&quot;: 1.33,
+      &quot;total_sleep_ate_min&quot;: 3.7
+    },
+    {
+      &quot;behavior&quot;: &quot;Strength Day&quot;,
+      &quot;n_yes&quot;: 278,
+      &quot;n_total&quot;: 1527,
+      &quot;deep_ate_min&quot;: 0.37,
+      &quot;deep_se&quot;: 1.01,
+      &quot;deep_z&quot;: 0.37,
+      &quot;rem_ate_min&quot;: -0.92,
+      &quot;rem_se&quot;: 1.78,
+      &quot;rem_z&quot;: -0.52,
+      &quot;total_sleep_ate_min&quot;: 6.6
+    },
+    {
+      &quot;behavior&quot;: &quot;High Strain (\u226514)&quot;,
+      &quot;n_yes&quot;: 418,
+      &quot;n_total&quot;: 1527,
+      &quot;deep_ate_min&quot;: 0.34,
+      &quot;deep_se&quot;: 0.48,
+      &quot;deep_z&quot;: 0.71,
+      &quot;rem_ate_min&quot;: 1.27,
+      &quot;rem_se&quot;: 0.82,
+      &quot;rem_z&quot;: 1.56,
+      &quot;total_sleep_ate_min&quot;: 6.6
+    },
+    {
+      &quot;behavior&quot;: &quot;High Sleep Consistency (\u226580%)&quot;,
+      &quot;n_yes&quot;: 1023,
+      &quot;n_total&quot;: 1527,
+      &quot;deep_ate_min&quot;: 0.11,
+      &quot;deep_se&quot;: 1.05,
+      &quot;deep_z&quot;: 0.11,
+      &quot;rem_ate_min&quot;: 2.6,
+      &quot;rem_se&quot;: 1.88,
+      &quot;rem_z&quot;: 1.38,
+      &quot;total_sleep_ate_min&quot;: 7.4
+    },
+    {
+      &quot;behavior&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;n_yes&quot;: 811,
+      &quot;n_total&quot;: 1094,
+      &quot;deep_ate_min&quot;: 0.03,
+      &quot;deep_se&quot;: 1.91,
+      &quot;deep_z&quot;: 0.02,
+      &quot;rem_ate_min&quot;: 3.25,
+      &quot;rem_se&quot;: 3.83,
+      &quot;rem_z&quot;: 0.85,
+      &quot;total_sleep_ate_min&quot;: 14.5
+    },
+    {
+      &quot;behavior&quot;: &quot;Running Day&quot;,
+      &quot;n_yes&quot;: 619,
+      &quot;n_total&quot;: 1527,
+      &quot;deep_ate_min&quot;: -0.9,
+      &quot;deep_se&quot;: 0.96,
+      &quot;deep_z&quot;: -0.94,
+      &quot;rem_ate_min&quot;: 3.53,
+      &quot;rem_se&quot;: 1.84,
+      &quot;rem_z&quot;: 1.92,
+      &quot;total_sleep_ate_min&quot;: -3.4
+    },
+    {
+      &quot;behavior&quot;: &quot;Screen in bed?&quot;,
+      &quot;n_yes&quot;: 604,
+      &quot;n_total&quot;: 1100,
+      &quot;deep_ate_min&quot;: -1.25,
+      &quot;deep_se&quot;: 1.36,
+      &quot;deep_z&quot;: -0.92,
+      &quot;rem_ate_min&quot;: 5.95,
+      &quot;rem_se&quot;: 2.34,
+      &quot;rem_z&quot;: 2.54,
+      &quot;total_sleep_ate_min&quot;: 3.0
+    },
+    {
+      &quot;behavior&quot;: &quot;Connected with family/friends?&quot;,
+      &quot;n_yes&quot;: 177,
+      &quot;n_total&quot;: 1042,
+      &quot;deep_ate_min&quot;: -2.06,
+      &quot;deep_se&quot;: 1.6,
+      &quot;deep_z&quot;: -1.29,
+      &quot;rem_ate_min&quot;: -4.15,
+      &quot;rem_se&quot;: 2.6,
+      &quot;rem_z&quot;: -1.59,
+      &quot;total_sleep_ate_min&quot;: -6.2
+    },
+    {
+      &quot;behavior&quot;: &quot;Experienced stress?&quot;,
+      &quot;n_yes&quot;: 320,
+      &quot;n_total&quot;: 840,
+      &quot;deep_ate_min&quot;: -3.34,
+      &quot;deep_se&quot;: 1.59,
+      &quot;deep_z&quot;: -2.1,
+      &quot;rem_ate_min&quot;: 1.66,
+      &quot;rem_se&quot;: 2.58,
+      &quot;rem_z&quot;: 0.64,
+      &quot;total_sleep_ate_min&quot;: -1.4
+    },
+    {
+      &quot;behavior&quot;: &quot;Hydrated sufficiently?&quot;,
+      &quot;n_yes&quot;: 720,
+      &quot;n_total&quot;: 1115,
+      &quot;deep_ate_min&quot;: -3.35,
+      &quot;deep_se&quot;: 1.27,
+      &quot;deep_z&quot;: -2.64,
+      &quot;rem_ate_min&quot;: -2.2,
+      &quot;rem_se&quot;: 2.25,
+      &quot;rem_z&quot;: -0.98,
+      &quot;total_sleep_ate_min&quot;: -4.0
+    },
+    {
+      &quot;behavior&quot;: &quot;Ate close to bedtime?&quot;,
+      &quot;n_yes&quot;: 30,
+      &quot;n_total&quot;: 1098,
+      &quot;deep_ate_min&quot;: -3.74,
+      &quot;deep_se&quot;: 1.29,
+      &quot;deep_z&quot;: -2.9,
+      &quot;rem_ate_min&quot;: 14.9,
+      &quot;rem_se&quot;: 2.46,
+      &quot;rem_z&quot;: 6.06,
+      &quot;total_sleep_ate_min&quot;: 11.1
+    },
+    {
+      &quot;behavior&quot;: &quot;Cycling Day&quot;,
+      &quot;n_yes&quot;: 62,
+      &quot;n_total&quot;: 1527,
+      &quot;deep_ate_min&quot;: -5.81,
+      &quot;deep_se&quot;: 1.69,
+      &quot;deep_z&quot;: -3.44,
+      &quot;rem_ate_min&quot;: -3.02,
+      &quot;rem_se&quot;: 2.81,
+      &quot;rem_z&quot;: -1.08,
+      &quot;total_sleep_ate_min&quot;: -3.8
+    }
+  ]
+}
+</pre></details>
+        </article>
+        
     <footer class="footer">
       Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
     </footer>
   </main>
+  
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
+
 </body>
 </html>

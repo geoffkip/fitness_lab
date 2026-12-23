@@ -18,6 +18,7 @@ from fitness_health.reporting.explanations import (
     METHODS_GLOSSARY,
     MODULE_EXPLANATIONS,
 )
+from fitness_health.reporting.simulator_builder import build_simulator_html
 
 DOMAIN_META: dict[str, dict[str, str]] = {
     "causal": {
@@ -401,13 +402,91 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
   color: #d1fae5;
 }
 .takeaway-box strong { color: #6ee7b7; }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: #0d1320; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: var(--text); font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: var(--surface-2); color: #fff;
+  border: 1px solid var(--border); border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+"""
+
+INTERACTIVE_UI_HTML = """
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
 """
 
 
 def _nav_html(active_slug: str) -> str:
     links = [
         '<a href="index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>',
+        '<a href="simulator.html" class="' + ("active" if active_slug == "simulator" else "") + '">🎛️ Simulator</a>',
         '<a href="guide.html" class="' + ("active" if active_slug == "guide" else "") + '">📖 Guide</a>',
     ]
     for dom, meta in DOMAIN_META.items():
@@ -415,7 +494,7 @@ def _nav_html(active_slug: str) -> str:
         links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {meta["title"].split(" ")[0]}</a>')
     return (
         '<header class="topbar">'
-        '<div class="brand">Fitness &amp; Health Analytics</div>'
+        '<div class="brand">Fitness Lab Analytics</div>'
         f'<nav class="nav">{"".join(links)}</nav>'
         '</header>'
     )
@@ -530,15 +609,21 @@ def _render_domain_html(
         <span class="pill">{figs} charts generated</span>
         <span class="pill">Updated {html.escape(generated_at)}</span>
         <a class="btn primary" href="{html.escape(meta['slug'])}.md">View Markdown Report</a>
+        <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="{html.escape(meta['notebook'])}">Open Jupyter Notebook</a>
       </div>
     </section>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target=".analysis-card" placeholder="Search {html.escape(meta['title'])} modules, metrics, or takeaways… (click any chart to zoom)">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
     {"".join(cards_html)}
     <footer class="footer">
       Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
     </footer>
   </main>
+  {INTERACTIVE_UI_HTML}
 </body>
 </html>
 """
@@ -660,6 +745,26 @@ EXECUTIVE_SYNTHESIS: list[dict[str, Any]] = [
         ),
         "action": "Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.",
     },
+    {
+        "title": "5. Sensor Calibration, Race Potential & Sleep Architecture",
+        "tag": "3-Wearable Audit · 1,009 Runs · 1,527 Nights",
+        "takeaway": (
+            "On exact same-day overlaps (n = 17), Garmin & Pixel VO2 Max agree tightly (r = +0.808, MAE = 0.19) — the recent 52.6 vs 48.2 gap is purely timing (Oct 6 vs Dec 5). "
+            "Estimated Lactate Threshold pace is 8:44/mi, with Blended VO2 50.4 projecting 19:48 5K / 1:30:53 Half potential (18:58 5K / 3:01:31 Marathon at Peak 53.0). "
+            "Sleep averages 241.5 min restorative/night (100.0 Deep + 141.5 REM); ≥80% bedtime consistency causally adds +7.4 min total sleep and Running adds +3.53 min REM."
+        ),
+        "action": "Lock bedtime consistency ≥80% for free restorative sleep gains, and use Blended VO2 (accounting for device update timestamps) when tracking fitness.",
+    },
+    {
+        "title": "6. Optimal Meal Playbook & Live Illness Early-Warning",
+        "tag": "617 Scored Meals · 18 Illness Episodes",
+        "takeaway": (
+            "Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked chicken bowl (82.8; 44g P, 11g fiber), seared salmon (80.0–80.4), "
+            "and chocolate protein shake (82.6; only +4.7 mg/dL CGM spike) as top repeatable meals. Same-day illness detection reaches ROC-AUC 0.725 "
+            "(Day 0: +0.47 bpm RHR, −2.36 ms HRV → Day +1: +1.36 bpm RHR, −5.53 ms HRV). Live Dec 23 status is green: 70% recovery, 40 bpm RHR, 26.5% illness risk (LOW)."
+        ),
+        "action": "Default to the top-80 meal rotation on heavy training days; cut intensity immediately when same-day illness risk crosses 50% or RHR jumps ≥+2 bpm.",
+    },
 ]
 
 
@@ -778,7 +883,8 @@ def _render_index_html(
         <span class="pill">{ok}/{len(runs)} Analyses Executed</span>
         <span class="pill">{total_figs} Visual Charts</span>
         <span class="pill">Generated {html.escape(generated_at)}</span>
-        <a class="btn primary" href="guide.html">📖 Plain-English Data &amp; Methods Guide</a>
+        <a class="btn primary" href="simulator.html">🎛️ Launch What-If Simulator</a>
+        <a class="btn" href="guide.html">📖 Plain-English Guide</a>
         <a class="btn" href="SUMMARY.md">Master Markdown Summary</a>
         <a class="btn" href="daily_brief.html">Latest Daily Brief</a>
       </div>
@@ -793,7 +899,11 @@ def _render_index_html(
     <section class="domain-grid">{"".join(domain_cards)}</section>
 
     <h2 class="section-title">Complete Analysis Execution Registry (Plain-English Takeaways)</h2>
-    <table>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target="#registryTable tbody tr" placeholder="Filter all {len(runs)} analyses by domain, model, metric, or plain-English takeaway…">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
+    <table id="registryTable">
       <thead>
         <tr>
           <th>Domain</th>
@@ -811,12 +921,14 @@ def _render_index_html(
       Built with <code>fitness-health</code> · Structured outputs stored in <code>outputs/manifest.json</code> · Executed notebooks in <code>notebooks/</code>
     </footer>
   </main>
+  {INTERACTIVE_UI_HTML}
 </body>
 </html>
 """
 
 
 def _render_guide_html(generated_at: str) -> str:
+    n_modules = len(MODULE_EXPLANATIONS)
     src_cards = "".join(
         f"""
         <div class="card">
@@ -845,7 +957,7 @@ def _render_guide_html(generated_at: str) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Plain-English Data, Methods &amp; Metrics Guide — Fitness &amp; Health Analytics</title>
+  <title>Plain-English Data, Methods &amp; Metrics Guide — Fitness Lab</title>
   <style>{SHARED_CSS}</style>
 </head>
 <body>
@@ -853,12 +965,13 @@ def _render_guide_html(generated_at: str) -> str:
   <main class="container">
     <section class="hero">
       <h1>📖 Plain-English Data, Methods &amp; Metrics Guide</h1>
-      <p>No econometrics or machine-learning background required. This guide explains every wearable data stream in <code>health.db</code> and translates all causal inference, Marketing Mix Modeling, CGM, reinforcement learning, and statistical terms used across the 61 analysis modules.</p>
+      <p>No econometrics or machine-learning background required. This guide explains every wearable data stream in <code>health.db</code> and translates all causal inference, Marketing Mix Modeling, CGM, reinforcement learning, and statistical terms used across the {n_modules} analysis modules.</p>
       <div class="meta-row">
         <span class="pill ok">{len(DATA_SOURCES_GUIDE)} Wearable Data Sources</span>
         <span class="pill">{len(METHODS_GLOSSARY)} Plain-English Concepts</span>
         <span class="pill">Updated {html.escape(generated_at)}</span>
-        <a class="btn primary" href="GUIDE.md">View Markdown Guide</a>
+        <a class="btn primary" href="simulator.html">🎛️ Launch What-If Simulator</a>
+        <a class="btn" href="GUIDE.md">View Markdown Guide</a>
         <a class="btn" href="index.html">Back to Executive Dashboard</a>
       </div>
     </section>
@@ -867,7 +980,11 @@ def _render_guide_html(generated_at: str) -> str:
     <section class="domain-grid">{src_cards}</section>
 
     <h2 class="section-title">2. Plain-English Methods &amp; Metrics Glossary</h2>
-    <table>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target="#glossaryTable tbody tr" placeholder="Search glossary terms (e.g., DML, MMM, HRV, CGM, Bland-Altman, RL)…">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
+    <table id="glossaryTable">
       <thead>
         <tr>
           <th style="width:26%;">Method / Metric</th>
@@ -879,21 +996,23 @@ def _render_guide_html(generated_at: str) -> str:
     </table>
 
     <footer class="footer">
-      Generated automatically by <code>fitness-health report</code> · Companion guide to all 61 modules in <code>reports/</code>.
+      Generated automatically by <code>fitness-health report</code> · Companion guide to all {n_modules} modules in <code>reports/</code>.
     </footer>
   </main>
+  {INTERACTIVE_UI_HTML}
 </body>
 </html>
 """
 
 
 def _render_guide_md(generated_at: str) -> str:
+    n_modules = len(MODULE_EXPLANATIONS)
     lines = [
         "# 📖 Plain-English Data, Methods & Metrics Guide",
         "",
-        f"> **Updated:** `{generated_at}` | **Interactive HTML Version:** [`guide.html`](guide.html) | **Executive Dashboard:** [`index.html`](index.html)",
+        f"> **Updated:** `{generated_at}` | **Interactive HTML Version:** [`guide.html`](guide.html) | **What-If Simulator:** [`simulator.html`](simulator.html) | **Executive Dashboard:** [`index.html`](index.html)",
         "",
-        "No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our 61 analysis modules.",
+        f"No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our {n_modules} analysis modules.",
         "",
         "## 1. Wearable & Health Data Sources",
         "",
@@ -930,7 +1049,7 @@ def _render_master_summary_md(
     total_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in runs)
 
     lines = [
-        "# Fitness & Health Analytics — Master Findings Summary",
+        "# Fitness Lab — Master Findings Summary",
         "",
         f"> **Generated:** `{generated_at}` | **Executed Analyses:** `{ok}/{len(runs)}` | **Generated Charts:** `{total_figs}` | **Database Rows:** `{ov.get('total_rows', 0):,}`",
         "",
@@ -948,9 +1067,10 @@ def _render_master_summary_md(
         ])
 
     lines.extend([
-        "## Interactive Reports, Plain-English Guide & Executed Notebooks",
+        "## Interactive Reports, What-If Simulator, Guide & Executed Notebooks",
         "",
         "- **Executive HTML Dashboard:** [`reports/index.html`](index.html)",
+        "- **🎛️ Interactive What-If Health Coach & Simulator:** [`reports/simulator.html`](simulator.html)",
         "- **Plain-English Data, Methods & Metrics Guide:** [`reports/GUIDE.md`](GUIDE.md) · [`reports/guide.html`](guide.html)",
         "- **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)",
         "",
@@ -1003,7 +1123,7 @@ def _render_master_summary_md(
 
 
 def generate_all_reports(settings: Settings | None = None) -> list[str]:
-    """Generate executive dashboard, plain-English guide, per-domain HTML/Markdown reports, and JSON summary."""
+    """Generate executive dashboard, interactive simulator, plain-English guide, per-domain HTML/Markdown reports, and JSON summary."""
     settings = settings or get_settings()
     settings.ensure_dirs()
     store = OutputStore(settings)
@@ -1055,6 +1175,18 @@ def generate_all_reports(settings: Settings | None = None) -> list[str]:
     summary_md = settings.reports_dir / "SUMMARY.md"
     summary_md.write_text(_render_master_summary_md(kpis, runs, fig_map, generated_at))
     written.append(str(summary_md))
+
+    # Interactive What-If Health Coach & Simulator
+    simulator_html = settings.reports_dir / "simulator.html"
+    simulator_html.write_text(
+        build_simulator_html(
+            nav_html=_nav_html("simulator"),
+            shared_css=SHARED_CSS,
+            generated_at=generated_at,
+            settings=settings,
+        )
+    )
+    written.append(str(simulator_html))
 
     # Plain-English Data, Methods & Metrics Guide (HTML & Markdown)
     guide_html = settings.reports_dir / "guide.html"

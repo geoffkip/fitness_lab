@@ -2,8 +2,8 @@
 
 > 463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope & Google Health nutrition modeling.
 
-- **Updated:** `2026-12-23 14:12 UTC`
-- **Modules Succeeded:** `5/5`
+- **Updated:** `2026-12-23 14:45 UTC`
+- **Modules Succeeded:** `8/8`
 - **Interactive HTML Version:** [`physiology_nutrition.html`](physiology_nutrition.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb)
@@ -16,7 +16,10 @@
 | `analyze_hr_today` | [High-Res HR Deep-Dive Snapshot (Dec 7)](#analyze-hr-today) | `success` | 4.5s | 1 |
 | `analyze_post_run_hrr` | [Post-Run Heart Rate Recovery (HRR)](#analyze-post-run-hrr) | `success` | 9.2s | 1 |
 | `run_nutrition_5way` | [5-Way Nutrition Analytics Suite](#run-nutrition-5way) | `success` | 5.3s | 2 |
+| `run_optimal_meal_playbook` | [Personal Optimal Meal Playbook & Recommender](#run-optimal-meal-playbook) | `success` | 11.2s | 1 |
 | `run_pixel_2s_6models` | [Pixel Watch 2-Second HR 6-Model Suite](#run-pixel-2s-6models) | `success` | 36.2s | 2 |
+| `run_race_time_predictor` | [Running Race-Time & Aerobic Threshold Predictor](#run-race-time-predictor) | `success` | 2.3s | 1 |
+| `run_sensor_calibration_audit` | [3-Wearable Sensor Calibration & Agreement Audit](#run-sensor-calibration-audit) | `success` | 4.0s | 1 |
 
 ---
 
@@ -176,6 +179,44 @@
 
 ---
 
+## Personal Optimal Meal Playbook & Recommender
+
+**Module:** `fitness_health.physiology.run_optimal_meal_playbook` | **Status:** `success` | **Duration:** `11.2s`
+
+- **Question:** Which exact meals from my own history score highest across protein density, fiber, low sodium, glycemic stability, and next-morning recovery?
+- **Data Used:** 617 Macroscope logged meals (70 directly paired with Dexcom Stelo CGM windows + next-day WHOOP recovery/RHR).
+- **How the Model Works:** Computes a 0–100 composite Meal Health Score combining protein-per-kcal, fiber density, sodium moderation, CGM peak spike penalty, and next-day recovery delta, then ranks the top repeatable winners per meal slot.
+
+> **What the Results Mean:** Mean meal score is 52.6 (top decile ≥68.8). Your highest-scoring repeatable blueprint: Breakfast — Chobani protein yogurt + berries (78.5; 335 kcal, 28g protein, 7g fiber, 350 mg Na); Lunch — seasoned home-cooked chicken bowl (82.8; 495 kcal, 44g P, 11g fiber) or pan-seared salmon (80.4); Dinner — seared salmon + complex carbs (80.0; 34g P, 490 mg Na); Snack — chocolate protein shake (82.6; 25g P, 250 mg Na, only +4.7 mg/dL CGM spike).
+
+### Generated Figures
+
+![optimal meal playbook](figures/physiology/run_optimal_meal_playbook__optimal_meal_playbook.png)
+
+<details>
+<summary>Supporting technical metrics (16 lines)</summary>
+
+- `top_by_slot · breakfast [2026-04-16]: date=2026-04-16, meal=High-protein breakfast consisting of a Chobani pro, score=78.5, kcal=335, protein_g=28, fiber_g=7, sodium_mg=350`
+- `top_by_slot · breakfast [2026-04-15]: date=2026-04-15, meal=A high-protein snack consisting of one 150g contai, score=76.2, kcal=202, protein_g=22, fiber_g=8, sodium_mg=116`
+- `top_by_slot · breakfast [2026-04-17]: date=2026-04-17, meal=A high-protein breakfast featuring a Chobani Compl, score=74.3, kcal=355, protein_g=30.3, fiber_g=8.5, sodium_mg=332`
+- `top_by_slot · lunch [2026-02-06]: date=2026-02-06, meal=Analysis of a balanced home-cooked meal consisting, score=82.8, kcal=495, protein_g=44, fiber_g=11, sodium_mg=850`
+- `top_by_slot · lunch [2026-05-05]: date=2026-05-05, meal=Analysis of a home-cooked balanced meal featuring , score=80.4, kcal=545, protein_g=38, fiber_g=6, sodium_mg=320`
+- `top_by_slot · lunch [2026-04-29]: date=2026-04-29, meal=A meal consisting of cheese and spinach ravioli to, score=78.3, kcal=590, protein_g=57, fiber_g=4, sodium_mg=700`
+- `top_by_slot · dinner [2026-04-27]: date=2026-04-27, meal=A well-balanced meal featuring a lean protein (sea, score=80, kcal=495, protein_g=34, fiber_g=7, sodium_mg=490`
+- `top_by_slot · dinner [2026-05-04]: date=2026-05-04, meal=A nutritionally balanced meal consisting of a sear, score=77.6, kcal=610, protein_g=35, fiber_g=9.5, sodium_mg=295`
+- `top_by_slot · dinner [2026-04-19]: date=2026-04-19, meal=Homemade meal consisting of white rice topped with, score=77, kcal=965, protein_g=65, fiber_g=11, sodium_mg=681`
+- `top_by_slot · snack [2026-01-15]: date=2026-01-15, meal=Analysis of a chocolate protein shake or smoothie , score=82.6, kcal=150, protein_g=25, fiber_g=1, sodium_mg=250`
+- `top_by_slot · snack [2026-01-21]: date=2026-01-21, meal=Analysis of a chocolate-colored smoothie or protei, score=78.9, kcal=200, protein_g=25, fiber_g=1, sodium_mg=180`
+- `top_by_slot · snack [2026-01-26]: date=2026-01-26, meal=Scanned from Nutrition Label, score=77.5, kcal=140, protein_g=20, fiber_g=4, sodium_mg=350`
+- `lowest_scoring_examples [2026-01-22]: date=2026-01-22, meal=A healthy homemade meal consisting of a bowl of tr, score=16.6, sodium_mg=1.3e+03, protein_g=14.5`
+- `lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=A lunch plate consisting of half a grilled turkey , score=19, sodium_mg=1.16e+03, protein_g=21`
+- `lowest_scoring_examples [2026-01-31]: date=2026-01-31, meal=Analysis of a hot chocolate with whipped cream and, score=20.3, sodium_mg=535, protein_g=19`
+- `lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=Visual analysis of a dense slice of chocolate cake, score=23, sodium_mg=150, protein_g=2.5`
+
+</details>
+
+---
+
 ## Pixel Watch 2-Second HR 6-Model Suite
 
 **Module:** `fitness_health.physiology.run_pixel_2s_6models` | **Status:** `success` | **Duration:** `36.2s`
@@ -213,5 +254,74 @@
 - `4_and_6_Nocturnal_Arousals_Nadir [2026-12-21]: date=2026-12-21, n_samples_2s=8649, micro_arousals=19, nadir_5m_bpm=38.7, overnight_median_bpm=42, overnight_2s_jitter=1.12, recovery_score=81`
 - `4_and_6_Nocturnal_Arousals_Nadir [2026-12-22]: date=2026-12-22, n_samples_2s=8396, micro_arousals=18, nadir_5m_bpm=37.1, overnight_median_bpm=39, overnight_2s_jitter=0.89, recovery_score=71`
 - `5_1DCNN_Patch_AE: n_15m_patches=441, recon_mse_norm=0.146`
+
+</details>
+
+---
+
+## Running Race-Time & Aerobic Threshold Predictor
+
+**Module:** `fitness_health.physiology.run_race_time_predictor` | **Status:** `success` | **Duration:** `2.3s`
+
+- **Question:** Based on 1,009 Garmin runs and my Blended VO2 Max (50.4 / Peak 53.0), what is my lactate threshold pace and true 5K–Marathon race potential?
+- **Data Used:** 1,009 qualifying Garmin runs totaling 5,106.5 miles (2020–2026) paired with Garmin & Pixel VO2 Max history and heart-rate zones.
+- **How the Model Works:** Estimates aerobic Lactate Threshold (LT) pace from pace-vs-HR efficiency curves, computes Daniels VDOT race equivalents at current (50.4) and peak (53.0) VO2 Max, and compares them against observed training PRs.
+
+> **What the Results Mean:** Estimated Lactate Threshold pace is 8:44/mi. At your current Blended VO2 Max (50.4), Daniels VDOT aerobic potential is 19:48 5K (6:22/mi), 41:03 10K, 1:30:53 Half, and 3:09:23 Marathon (climbing to 18:58 5K / 1:27:01 Half / 3:01:31 Marathon at your Peak VO2 of 53.0). Comparing against observed training PRs (24:01 5K, 48:07 10K, 1:46:52 Half) confirms substantial aerobic ceiling headroom if you ever target a dedicated race-pace speed block.
+
+### Generated Figures
+
+![race time and threshold](figures/physiology/run_race_time_predictor__race_time_and_threshold.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
+
+- `predicted_races_blended_vo2 · 5K: time=19:48, pace=6:22/mi`
+- `predicted_races_blended_vo2 · 10K: time=41:03, pace=6:36/mi`
+- `predicted_races_blended_vo2 · Half Marathon: time=1:30:53, pace=6:56/mi`
+- `predicted_races_blended_vo2 · Marathon: time=3:09:23, pace=7:13/mi`
+- `predicted_races_peak_vo2 · 5K: time=18:58, pace=6:06/mi`
+- `predicted_races_peak_vo2 · 10K: time=39:19, pace=6:20/mi`
+- `predicted_races_peak_vo2 · Half Marathon: time=1:27:01, pace=6:38/mi`
+- `predicted_races_peak_vo2 · Marathon: time=3:01:31, pace=6:55/mi`
+- `observed_training_prs · 5K (3.0–3.5mi): date=2021-05-25, dist_mi=3.13, pace=7:41/mi, duration=24:01, avg_hr=165`
+- `observed_training_prs · 10K (6.0–6.6mi): date=2021-02-03, dist_mi=6.1, pace=7:53/mi, duration=48:07, avg_hr=155`
+- `observed_training_prs · Half (12.8–13.6mi): date=2022-11-19, dist_mi=13.1, pace=8:10/mi, duration=1:46:52, avg_hr=169`
+- `observed_training_prs · Marathon (25.5+mi): date=2021-03-27, dist_mi=26.2, pace=10:44/mi, duration=4:41:50, avg_hr=156`
+- `annual_progression · 2020: n_runs=134, total_mi=628, avg_pace=9.56, avg_hr=151, avg_ef=1.13, avg_cadence=162`
+- `annual_progression · 2021: n_runs=185, total_mi=1.09e+03, avg_pace=9.37, avg_hr=155, avg_ef=1.12, avg_cadence=164`
+- `annual_progression · 2022: n_runs=245, total_mi=1.36e+03, avg_pace=9.66, avg_hr=150, avg_ef=1.11, avg_cadence=165`
+- `annual_progression · 2023: n_runs=190, total_mi=926, avg_pace=9.81, avg_hr=152, avg_ef=1.09, avg_cadence=162`
+- `annual_progression · 2024: n_runs=126, total_mi=560, avg_pace=9.86, avg_hr=154, avg_ef=1.06, avg_cadence=161`
+- `annual_progression · 2025: n_runs=114, total_mi=464, avg_pace=9.91, avg_hr=154, avg_ef=1.06, avg_cadence=155`
+
+</details>
+
+---
+
+## 3-Wearable Sensor Calibration & Agreement Audit
+
+**Module:** `fitness_health.physiology.run_sensor_calibration_audit` | **Status:** `success` | **Duration:** `4.0s`
+
+- **Question:** How closely do WHOOP, Garmin, and Pixel Watch agree on the exact same days — and why did Pixel VO2 (52.6) recently look higher than Garmin (48.2)?
+- **Data Used:** Same-day overlapping observations across all three wearables: VO2 Max (n = 17 exact shared days), RHR (n = 1,125 days), HRV (n = 458 days), and Steps (n = 35 days).
+- **How the Model Works:** Bland-Altman agreement analysis computing Pearson correlation (r), mean bias, Mean Absolute Error (MAE), and 95% limits of agreement between each wearable pair.
+
+> **What the Results Mean:** Major discovery: On exact same-day overlaps (n = 17), Garmin and Pixel VO2 Max agree remarkably closely (r = +0.808, p = 8.6e-5, bias +0.05, MAE = 0.19)! The apparent gap between latest Pixel (52.6) and Garmin (48.2) is purely a timestamp artifact: Pixel last recorded VO2 on Oct 6 at peak late-summer fitness, while Garmin updated Dec 5 after lower late-autumn mileage. Across autonomic metrics, WHOOP reads −1.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear.
+
+### Generated Figures
+
+![sensor calibration audit](figures/physiology/run_sensor_calibration_audit__sensor_calibration_audit.png)
+
+<details>
+<summary>Supporting technical metrics (7 lines)</summary>
+
+- `vo2_consensus: garmin_latest=48.2, garmin_peak=53, garmin_avg=48.7, pixel_latest=52.6, pixel_peak=52.6, pixel_avg=49.4, blended_latest_avg=50.4`
+- `device_agreement · RHR_WHOOP_vs_Pixel: n=1125, mean_a=39.7, mean_b=41.6, bias_a_minus_b=-1.88, sd_diff=2.56, mae=1.88, pearson_r=0.634`
+- `device_agreement · RHR_WHOOP_vs_Garmin: n=130, mean_a=40.7, mean_b=54.6, bias_a_minus_b=-13.9, sd_diff=29.7, mae=16.5, pearson_r=-0.102`
+- `device_agreement · RHR_Pixel_vs_Garmin: n=39, mean_a=43.6, mean_b=90.4, bias_a_minus_b=-46.8, sd_diff=31.7, mae=47.3, pearson_r=0.319`
+- `device_agreement · HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154`
+- `device_agreement · VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808`
+- `device_agreement · Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924`
 
 </details>

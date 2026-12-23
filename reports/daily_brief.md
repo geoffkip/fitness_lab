@@ -1,11 +1,11 @@
 # Daily Health Brief — December 23, 2026
-*Generated 2026-12-23 05:07 | Sources: Garmin Personal API, WHOOP v2, Google Health (Pixel Watch 4), Macroscope*
+*Generated 2026-12-23 14:39 | Sources: Garmin Personal API, WHOOP v2, Google Health (Pixel Watch 4), Macroscope*
 
 ## 1. Morning Coach & Readiness
-- **WHOOP Recovery (2026-12-22):** **71% (GREEN)** — GREEN — Cleared for high strain / quality run or heavy lift (14+ OK)
-- **RHR / HRV:** `39.0` bpm (30d med `41.0`) | `134.2` ms (30d med `133.8`)
+- **WHOOP Recovery (2026-12-23):** **70% (GREEN)** — GREEN — Cleared for high strain / quality run or heavy lift (14+ OK)
+- **RHR / HRV:** `40.0` bpm (30d med `40.5`) | `134.1` ms (30d med `133.7`)
 - **Immune Radar (2-Marker Rule):** All Clear (0/4 markers elevated)
-- **Sleep DNA:** `7.46` hrs (`60.3%` restorative vs `61.1%` 30d avg; efficiency `95%`)
+- **Sleep DNA:** `7.11` hrs (`65.5%` restorative vs `61.4%` 30d avg; efficiency `94%`)
 
 ![30-Day Readiness](charts/readiness_30d.png)
 
@@ -28,7 +28,7 @@
 ![12-Week Training Load](charts/training_load_12w.png)
 
 ## 4. Pixel Watch 4 & Sleep Architecture
-- **Latest Pixel Watch (2026-12-22):** `8,414` steps (30d avg `5,040`) | RHR `45.0` bpm | HRV `123.1` ms | Resp `15.4`
+- **Latest Pixel Watch (2026-12-23):** `301` steps (30d avg `4,887`) | RHR `45.0` bpm | HRV `129.449` ms | Resp `15.4`
 - **Pixel VO2 Max:** `52.59` (as of `2026-10-06`)
 
 ![14-Day Sleep](charts/sleep_14d.png)

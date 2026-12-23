@@ -1,0 +1,33 @@
+{
+  "analysis_id": "causal.run_sleep_architecture_causal",
+  "domain": "causal",
+  "name": "run_sleep_architecture_causal",
+  "module": "fitness_health.causal.run_sleep_architecture_causal",
+  "title": "Deep & REM Sleep Architecture Causal Optimizer",
+  "description": "5-fold cross-fitted AIPW causal effects of habits, exercise, and consistency on Deep vs. REM sleep.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T14:39:40.307838+00:00",
+  "duration_sec": 53.56,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/causal/run_sleep_architecture_causal/figures/sleep_architecture_causal.png"
+  ],
+  "highlights": [
+    "causal_effects [#1]: behavior=Worked from home?, n_yes=318, n_total=828, deep_ate_min=2.01, deep_se=1.41, deep_z=1.43, rem_ate_min=5.24",
+    "causal_effects [#2]: behavior=Work video calls?, n_yes=480, n_total=1084, deep_ate_min=0.56, deep_se=1.22, deep_z=0.46, rem_ate_min=2.84",
+    "causal_effects [#3]: behavior=Strength Day, n_yes=278, n_total=1527, deep_ate_min=0.37, deep_se=1.01, deep_z=0.37, rem_ate_min=-0.92",
+    "causal_effects [#4]: behavior=High Strain (\u226514), n_yes=418, n_total=1527, deep_ate_min=0.34, deep_se=0.48, deep_z=0.71, rem_ate_min=1.27",
+    "causal_effects [#5]: behavior=High Sleep Consistency (\u226580%), n_yes=1023, n_total=1527, deep_ate_min=0.11, deep_se=1.05, deep_z=0.11, rem_ate_min=2.6",
+    "causal_effects [#6]: behavior=Consumed caffeine?, n_yes=811, n_total=1094, deep_ate_min=0.03, deep_se=1.91, deep_z=0.02, rem_ate_min=3.25",
+    "causal_effects [#7]: behavior=Running Day, n_yes=619, n_total=1527, deep_ate_min=-0.9, deep_se=0.96, deep_z=-0.94, rem_ate_min=3.53",
+    "causal_effects [#8]: behavior=Screen in bed?, n_yes=604, n_total=1100, deep_ate_min=-1.25, deep_se=1.36, deep_z=-0.92, rem_ate_min=5.95",
+    "causal_effects [#9]: behavior=Connected with family/friends?, n_yes=177, n_total=1042, deep_ate_min=-2.06, deep_se=1.6, deep_z=-1.29, rem_ate_min=-4.15",
+    "causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66",
+    "causal_effects [#11]: behavior=Hydrated sufficiently?, n_yes=720, n_total=1115, deep_ate_min=-3.35, deep_se=1.27, deep_z=-2.64, rem_ate_min=-2.2",
+    "causal_effects [#12]: behavior=Ate close to bedtime?, n_yes=30, n_total=1098, deep_ate_min=-3.74, deep_se=1.29, deep_z=-2.9, rem_ate_min=14.9"
+  ],
+  "stdout_path": "outputs/runs/causal/run_sleep_architecture_causal/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

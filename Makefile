@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 CLI ?= .venv/bin/fitness-health
 
-.PHONY: install info sync run-core run-all report notebooks test lint clean
+.PHONY: install info sync pipeline demo-db run-core run-all report notebooks test lint clean
 
 install:
 	uv venv .venv
@@ -12,6 +12,12 @@ info:
 
 sync:
 	$(CLI) sync --days 7
+
+pipeline:
+	$(CLI) pipeline --days 7
+
+demo-db:
+	$(CLI) demo-db --out demo_health.db --days 180
 
 run-core:
 	$(CLI) run --core --workers 4

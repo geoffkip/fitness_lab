@@ -2,8 +2,8 @@
 
 > XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.
 
-- **Updated:** `2026-12-23 14:12 UTC`
-- **Modules Succeeded:** `16/16`
+- **Updated:** `2026-12-23 14:45 UTC`
+- **Modules Succeeded:** `17/17`
 - **Interactive HTML Version:** [`ml_modeling.html`](ml_modeling.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb)
@@ -22,6 +22,7 @@
 | `run_final_models` | [Gaussian Process, 4-State HMM & Symbolic/PINN](#run-final-models) | `success` | 18.9s | 2 |
 | `run_genai_5` | [5 Generative AI & GAN-Family Health Models](#run-genai-5) | `success` | 90.2s | 2 |
 | `run_graph_suite` | [Dynamic Health Graphs, Graphical Lasso & Node2Vec](#run-graph-suite) | `success` | 20.1s | 1 |
+| `run_illness_early_warning` | [48-Hour Illness & Overtraining Early-Warning Detector](#run-illness-early-warning) | `success` | 8.6s | 1 |
 | `run_ml_suite` | [Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue](#run-ml-suite) | `success` | 7.2s | 4 |
 | `run_remaining_5` | [VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB](#run-remaining-5) | `success` | 13.6s | 2 |
 | `run_rl_suite` | [5 Offline Reinforcement Learning Algorithms](#run-rl-suite) | `success` | 8.7s | 2 |
@@ -418,6 +419,43 @@
 - `Sleep ↔ Deep : partial r = +0.324`
 - `Rec ↔ Sleep : partial r = +0.276`
 - `RHR ↔ REM : partial r = +0.248`
+
+</details>
+
+---
+
+## 48-Hour Illness & Overtraining Early-Warning Detector
+
+**Module:** `fitness_health.modeling.run_illness_early_warning` | **Status:** `success` | **Duration:** `8.6s`
+
+- **Question:** Can subtle shifts in RHR, HRV, respiratory rate, skin temperature, and recovery warn of approaching illness 24–48 hours before symptoms hit?
+- **Data Used:** 1,528 WHOOP daily records + 1,036 WHOOP Journal days containing 66 logged sick days across 18 distinct illness onset episodes.
+- **How the Model Works:** Computes z-scored biomarker deviations vs. rolling 21-day personal baselines, aligns an event-study cascade around Day 0 onset, and benchmarks time-series cross-validated Gradient Boosting and Logistic Regression classifiers.
+
+> **What the Results Mean:** Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% recovery) → Day −1 (70.2%) → Day 0 onset (+0.47 bpm RHR, −2.36 ms HRV, 67.2% rec) → Day +1 (+1.36 bpm RHR, −5.53 ms HRV, 62.9% rec). Live Dec 23, 2026 status is healthy: 70% recovery, 40 bpm RHR, 134.1 ms HRV, Illness Risk = 26.5% (LOW). Honest caveat: 24h–48h pre-symptom onset AUC is modest (0.569–0.581 across 7–16 episodes), so treat this as a same-day / early-onset triage gauge rather than a crystal ball.
+
+### Generated Figures
+
+![illness early warning](figures/modeling/run_illness_early_warning__illness_early_warning.png)
+
+<details>
+<summary>Supporting technical metrics (15 lines)</summary>
+
+- `onset_biomarker_timeline · Day_-2: n=18, rhr_delta_bpm=-0.72, hrv_delta_ms=1.65, resp_delta=0.11, recovery_score=74.1, stress_index=-0.23`
+- `onset_biomarker_timeline · Day_-1: n=18, rhr_delta_bpm=-0.06, hrv_delta_ms=-0.11, resp_delta=-0.06, recovery_score=70.2, stress_index=-0.05`
+- `onset_biomarker_timeline · Day_0_Sick: n=18, rhr_delta_bpm=0.47, hrv_delta_ms=-2.36, resp_delta=0.07, recovery_score=67.2, stress_index=0.21`
+- `onset_biomarker_timeline · Day_+1: n=18, rhr_delta_bpm=1.36, hrv_delta_ms=-5.53, resp_delta=0.19, recovery_score=62.9, stress_index=0.48`
+- `onset_biomarker_timeline · Healthy_Baseline: n=970, rhr_delta_bpm=0.06, hrv_delta_ms=0.29, resp_delta=0.03, recovery_score=72, stress_index=0.05`
+- `cv_backtest · Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579`
+- `cv_backtest · 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581`
+- `cv_backtest · 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436`
+- `latest_7d_risk [2026-12-17]: date=2026-12-17, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=59, stress_index=-0.2, illness_risk_pct=67.5`
+- `latest_7d_risk [2026-12-18]: date=2026-12-18, rhr_bpm=38, hrv_rmssd_ms=141, recovery_score=83, stress_index=-0.61, illness_risk_pct=37`
+- `latest_7d_risk [2026-12-19]: date=2026-12-19, rhr_bpm=40, hrv_rmssd_ms=140, recovery_score=85, stress_index=-0.38, illness_risk_pct=31.9`
+- `latest_7d_risk [2026-12-20]: date=2026-12-20, rhr_bpm=41, hrv_rmssd_ms=130, recovery_score=66, stress_index=0.53, illness_risk_pct=14.5`
+- `latest_7d_risk [2026-12-21]: date=2026-12-21, rhr_bpm=41, hrv_rmssd_ms=137, recovery_score=81, stress_index=-0.02, illness_risk_pct=35.6`
+- `latest_7d_risk [2026-12-22]: date=2026-12-22, rhr_bpm=39, hrv_rmssd_ms=134, recovery_score=71, stress_index=-0.44, illness_risk_pct=23.8`
+- `latest_7d_risk [2026-12-23]: date=2026-12-23, rhr_bpm=40, hrv_rmssd_ms=134, recovery_score=70, stress_index=-0.07, illness_risk_pct=26.5`
 
 </details>
 

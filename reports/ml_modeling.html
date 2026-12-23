@@ -178,24 +178,55 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
   color: #d1fae5;
 }
 .takeaway-box strong { color: #6ee7b7; }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: #0d1320; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: var(--text); font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: var(--surface-2); color: #fff;
+  border: 1px solid var(--border); border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="active">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <header class="topbar"><div class="brand">Fitness Lab Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="simulator.html" class="">🎛️ Simulator</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="active">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
   <main class="container">
     <section class="hero">
       <h1>🧠 Predictive ML, SHAP, RL, DL &amp; Graph AI</h1>
       <p>XGBoost + SHAP explainability, classic stats &amp; RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.</p>
       <div class="meta-row">
-        <span class="pill ok">16/16 modules succeeded</span>
-        <span class="pill">43 charts generated</span>
-        <span class="pill">Updated 2026-12-23 14:12 UTC</span>
+        <span class="pill ok">17/17 modules succeeded</span>
+        <span class="pill">44 charts generated</span>
+        <span class="pill">Updated 2026-12-23 14:45 UTC</span>
         <a class="btn primary" href="ml_modeling.md">View Markdown Report</a>
+        <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="../notebooks/05_ml_shap_and_predictive_modeling.ipynb">Open Jupyter Notebook</a>
       </div>
     </section>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target=".analysis-card" placeholder="Search Predictive ML, SHAP, RL, DL &amp; Graph AI modules, metrics, or takeaways… (click any chart to zoom)">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
     
         <article class="analysis-card" id="run_5_extra_analytics">
           <div class="analysis-header">
@@ -1629,6 +1660,167 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_graph_s
 </pre></details>
         </article>
         
+        <article class="analysis-card" id="run_illness_early_warning">
+          <div class="analysis-header">
+            <div>
+              <h3>48-Hour Illness &amp; Overtraining Early-Warning Detector</h3>
+              <div class="code-tag">fitness_health.modeling.run_illness_early_warning</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">8.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>Can subtle shifts in RHR, HRV, respiratory rate, skin temperature, and recovery warn of approaching illness 24–48 hours before symptoms hit?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>1,528 WHOOP daily records + 1,036 WHOOP Journal days containing 66 logged sick days across 18 distinct illness onset episodes.</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Computes z-scored biomarker deviations vs. rolling 21-day personal baselines, aligns an event-study cascade around Day 0 onset, and benchmarks time-series cross-validated Gradient Boosting and Logistic Regression classifiers.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% recovery) → Day −1 (70.2%) → Day 0 onset (+0.47 bpm RHR, −2.36 ms HRV, 67.2% rec) → Day +1 (+1.36 bpm RHR, −5.53 ms HRV, 62.9% rec). Live Dec 23, 2026 status is healthy: 70% recovery, 40 bpm RHR, 134.1 ms HRV, Illness Risk = 26.5% (LOW). Honest caveat: 24h–48h pre-symptom onset AUC is modest (0.569–0.581 across 7–16 episodes), so treat this as a same-day / early-onset triage gauge rather than a crystal ball.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_illness_early_warning__illness_early_warning.png" target="_blank"><img src="figures/modeling/run_illness_early_warning__illness_early_warning.png" loading="lazy" alt="illness early warning"></a><div class="fig-caption">illness early warning</div></div></div>
+          <details><summary>Supporting technical metrics (15 lines)</summary><div class="highlights"><ul><li>onset_biomarker_timeline · Day_-2: n=18, rhr_delta_bpm=-0.72, hrv_delta_ms=1.65, resp_delta=0.11, recovery_score=74.1, stress_index=-0.23</li><li>onset_biomarker_timeline · Day_-1: n=18, rhr_delta_bpm=-0.06, hrv_delta_ms=-0.11, resp_delta=-0.06, recovery_score=70.2, stress_index=-0.05</li><li>onset_biomarker_timeline · Day_0_Sick: n=18, rhr_delta_bpm=0.47, hrv_delta_ms=-2.36, resp_delta=0.07, recovery_score=67.2, stress_index=0.21</li><li>onset_biomarker_timeline · Day_+1: n=18, rhr_delta_bpm=1.36, hrv_delta_ms=-5.53, resp_delta=0.19, recovery_score=62.9, stress_index=0.48</li><li>onset_biomarker_timeline · Healthy_Baseline: n=970, rhr_delta_bpm=0.06, hrv_delta_ms=0.29, resp_delta=0.03, recovery_score=72, stress_index=0.05</li><li>cv_backtest · Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579</li><li>cv_backtest · 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581</li><li>cv_backtest · 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436</li><li>latest_7d_risk [2026-12-17]: date=2026-12-17, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=59, stress_index=-0.2, illness_risk_pct=67.5</li><li>latest_7d_risk [2026-12-18]: date=2026-12-18, rhr_bpm=38, hrv_rmssd_ms=141, recovery_score=83, stress_index=-0.61, illness_risk_pct=37</li><li>latest_7d_risk [2026-12-19]: date=2026-12-19, rhr_bpm=40, hrv_rmssd_ms=140, recovery_score=85, stress_index=-0.38, illness_risk_pct=31.9</li><li>latest_7d_risk [2026-12-20]: date=2026-12-20, rhr_bpm=41, hrv_rmssd_ms=130, recovery_score=66, stress_index=0.53, illness_risk_pct=14.5</li><li>latest_7d_risk [2026-12-21]: date=2026-12-21, rhr_bpm=41, hrv_rmssd_ms=137, recovery_score=81, stress_index=-0.02, illness_risk_pct=35.6</li><li>latest_7d_risk [2026-12-22]: date=2026-12-22, rhr_bpm=39, hrv_rmssd_ms=134, recovery_score=71, stress_index=-0.44, illness_risk_pct=23.8</li><li>latest_7d_risk [2026-12-23]: date=2026-12-23, rhr_bpm=40, hrv_rmssd_ms=134, recovery_score=70, stress_index=-0.07, illness_risk_pct=26.5</li></ul></div></details>
+          <details><summary>Full raw console output (135 lines)</summary><pre class="log">{
+  &quot;n_total_days&quot;: 1528,
+  &quot;n_journal_days&quot;: 1036,
+  &quot;n_sick_days&quot;: 66,
+  &quot;n_sick_episodes&quot;: 18,
+  &quot;onset_biomarker_timeline&quot;: {
+    &quot;Day_-2&quot;: {
+      &quot;n&quot;: 18,
+      &quot;rhr_delta_bpm&quot;: -0.72,
+      &quot;hrv_delta_ms&quot;: 1.65,
+      &quot;resp_delta&quot;: 0.11,
+      &quot;recovery_score&quot;: 74.1,
+      &quot;stress_index&quot;: -0.23
+    },
+    &quot;Day_-1&quot;: {
+      &quot;n&quot;: 18,
+      &quot;rhr_delta_bpm&quot;: -0.06,
+      &quot;hrv_delta_ms&quot;: -0.11,
+      &quot;resp_delta&quot;: -0.06,
+      &quot;recovery_score&quot;: 70.2,
+      &quot;stress_index&quot;: -0.05
+    },
+    &quot;Day_0_Sick&quot;: {
+      &quot;n&quot;: 18,
+      &quot;rhr_delta_bpm&quot;: 0.47,
+      &quot;hrv_delta_ms&quot;: -2.36,
+      &quot;resp_delta&quot;: 0.07,
+      &quot;recovery_score&quot;: 67.2,
+      &quot;stress_index&quot;: 0.21
+    },
+    &quot;Day_+1&quot;: {
+      &quot;n&quot;: 18,
+      &quot;rhr_delta_bpm&quot;: 1.36,
+      &quot;hrv_delta_ms&quot;: -5.53,
+      &quot;resp_delta&quot;: 0.19,
+      &quot;recovery_score&quot;: 62.9,
+      &quot;stress_index&quot;: 0.48
+    },
+    &quot;Healthy_Baseline&quot;: {
+      &quot;n&quot;: 970,
+      &quot;rhr_delta_bpm&quot;: 0.06,
+      &quot;hrv_delta_ms&quot;: 0.29,
+      &quot;resp_delta&quot;: 0.03,
+      &quot;recovery_score&quot;: 72.0,
+      &quot;stress_index&quot;: 0.05
+    }
+  },
+  &quot;cv_backtest&quot;: {
+    &quot;Same_Day_Illness&quot;: {
+      &quot;n_eval&quot;: 688,
+      &quot;positives&quot;: 44,
+      &quot;logreg_roc_auc&quot;: 0.716,
+      &quot;logreg_pr_auc&quot;: 0.132,
+      &quot;gboost_roc_auc&quot;: 0.725,
+      &quot;stress_index_auc&quot;: 0.579
+    },
+    &quot;24h_Early_Warning&quot;: {
+      &quot;n_eval&quot;: 516,
+      &quot;positives&quot;: 7,
+      &quot;logreg_roc_auc&quot;: 0.367,
+      &quot;logreg_pr_auc&quot;: 0.027,
+      &quot;gboost_roc_auc&quot;: 0.431,
+      &quot;stress_index_auc&quot;: 0.581
+    },
+    &quot;48h_Early_Warning&quot;: {
+      &quot;n_eval&quot;: 688,
+      &quot;positives&quot;: 16,
+      &quot;logreg_roc_auc&quot;: 0.42,
+      &quot;logreg_pr_auc&quot;: 0.022,
+      &quot;gboost_roc_auc&quot;: 0.569,
+      &quot;stress_index_auc&quot;: 0.436
+    }
+  },
+  &quot;latest_7d_risk&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-12-17&quot;,
+      &quot;rhr_bpm&quot;: 40.0,
+      &quot;hrv_rmssd_ms&quot;: 127.6,
+      &quot;recovery_score&quot;: 59.0,
+      &quot;stress_index&quot;: -0.2,
+      &quot;illness_risk_pct&quot;: 67.5
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-18&quot;,
+      &quot;rhr_bpm&quot;: 38.0,
+      &quot;hrv_rmssd_ms&quot;: 140.95,
+      &quot;recovery_score&quot;: 83.0,
+      &quot;stress_index&quot;: -0.61,
+      &quot;illness_risk_pct&quot;: 37.0
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-19&quot;,
+      &quot;rhr_bpm&quot;: 40.0,
+      &quot;hrv_rmssd_ms&quot;: 140.04,
+      &quot;recovery_score&quot;: 85.0,
+      &quot;stress_index&quot;: -0.38,
+      &quot;illness_risk_pct&quot;: 31.9
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-20&quot;,
+      &quot;rhr_bpm&quot;: 41.0,
+      &quot;hrv_rmssd_ms&quot;: 130.29,
+      &quot;recovery_score&quot;: 66.0,
+      &quot;stress_index&quot;: 0.53,
+      &quot;illness_risk_pct&quot;: 14.5
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-21&quot;,
+      &quot;rhr_bpm&quot;: 41.0,
+      &quot;hrv_rmssd_ms&quot;: 137.12,
+      &quot;recovery_score&quot;: 81.0,
+      &quot;stress_index&quot;: -0.02,
+      &quot;illness_risk_pct&quot;: 35.6
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-22&quot;,
+      &quot;rhr_bpm&quot;: 39.0,
+      &quot;hrv_rmssd_ms&quot;: 134.21,
+      &quot;recovery_score&quot;: 71.0,
+      &quot;stress_index&quot;: -0.44,
+      &quot;illness_risk_pct&quot;: 23.8
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-23&quot;,
+      &quot;rhr_bpm&quot;: 40.0,
+      &quot;hrv_rmssd_ms&quot;: 134.07,
+      &quot;recovery_score&quot;: 70.0,
+      &quot;stress_index&quot;: -0.07,
+      &quot;illness_risk_pct&quot;: 26.5
+    }
+  ],
+  &quot;current_alert_level&quot;: &quot;LOW&quot;,
+  &quot;current_date&quot;: &quot;2026-12-23&quot;,
+  &quot;current_risk_pct&quot;: 26.5
+}
+</pre></details>
+        </article>
+        
         <article class="analysis-card" id="run_ml_suite">
           <div class="analysis-header">
             <div>
@@ -2904,5 +3096,55 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_graph_s
       Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
     </footer>
   </main>
+  
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
+
 </body>
 </html>

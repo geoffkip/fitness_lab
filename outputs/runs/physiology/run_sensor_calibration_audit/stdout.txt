@@ -1,0 +1,86 @@
+{
+  "vo2_consensus": {
+    "garmin_latest": 48.2,
+    "garmin_peak": 53.0,
+    "garmin_avg": 48.67,
+    "pixel_latest": 52.59,
+    "pixel_peak": 52.59,
+    "pixel_avg": 49.36,
+    "blended_latest_avg": 50.4,
+    "blended_alltime_avg": 49.02
+  },
+  "device_agreement": {
+    "RHR_WHOOP_vs_Pixel": {
+      "n": 1125,
+      "mean_a": 39.71,
+      "mean_b": 41.59,
+      "bias_a_minus_b": -1.88,
+      "sd_diff": 2.56,
+      "mae": 1.88,
+      "pearson_r": 0.634,
+      "p_value": 1.83e-127,
+      "cal_slope": 0.601,
+      "cal_intercept": 14.7
+    },
+    "RHR_WHOOP_vs_Garmin": {
+      "n": 130,
+      "mean_a": 40.67,
+      "mean_b": 54.61,
+      "bias_a_minus_b": -13.94,
+      "sd_diff": 29.73,
+      "mae": 16.49,
+      "pearson_r": -0.102,
+      "p_value": 0.248,
+      "cal_slope": -0.008,
+      "cal_intercept": 41.1
+    },
+    "RHR_Pixel_vs_Garmin": {
+      "n": 39,
+      "mean_a": 43.56,
+      "mean_b": 90.36,
+      "bias_a_minus_b": -46.79,
+      "sd_diff": 31.69,
+      "mae": 47.31,
+      "pearson_r": 0.319,
+      "p_value": 0.0479,
+      "cal_slope": 0.029,
+      "cal_intercept": 40.98
+    },
+    "HRV_WHOOP_vs_Pixel": {
+      "n": 458,
+      "mean_a": 140.92,
+      "mean_b": 130.58,
+      "bias_a_minus_b": 10.34,
+      "sd_diff": 19.96,
+      "mae": 11.03,
+      "pearson_r": 0.154,
+      "p_value": 0.000909,
+      "cal_slope": 0.079,
+      "cal_intercept": 130.57
+    },
+    "VO2_Garmin_vs_Pixel_ExactDay": {
+      "n": 17,
+      "mean_a": 48.23,
+      "mean_b": 48.18,
+      "bias_a_minus_b": 0.05,
+      "sd_diff": 0.23,
+      "mae": 0.19,
+      "pearson_r": 0.808,
+      "p_value": 8.57e-05,
+      "cal_slope": 0.612,
+      "cal_intercept": 18.75
+    },
+    "Steps_Garmin_vs_Pixel": {
+      "n": 35,
+      "mean_a": 3206.29,
+      "mean_b": 6277.83,
+      "bias_a_minus_b": -3071.54,
+      "sd_diff": 1591.87,
+      "mae": 3071.54,
+      "pearson_r": 0.924,
+      "p_value": 2.29e-15,
+      "cal_slope": 0.837,
+      "cal_intercept": -2045.47
+    }
+  }
+}

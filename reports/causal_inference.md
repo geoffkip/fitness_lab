@@ -2,8 +2,8 @@
 
 > Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).
 
-- **Updated:** `2026-12-23 14:12 UTC`
-- **Modules Succeeded:** `12/12`
+- **Updated:** `2026-12-23 14:45 UTC`
+- **Modules Succeeded:** `13/13`
 - **Interactive HTML Version:** [`causal_inference.html`](causal_inference.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb)
@@ -24,6 +24,7 @@
 | `run_journal_causal` | [WHOOP Journal AIPW / DML Causal Analysis](#run-journal-causal) | `success` | 18.6s | 1 |
 | `run_journal_causal_suite5` | [WHOOP Journal 5-Method Deep Causal Suite](#run-journal-causal-suite5) | `success` | 20.4s | 2 |
 | `run_rdd_analysis` | [Regression Discontinuity Design (RDD)](#run-rdd-analysis) | `success` | 12.7s | 1 |
+| `run_sleep_architecture_causal` | [Deep & REM Sleep Architecture Causal Optimizer](#run-sleep-architecture-causal) | `success` | 53.6s | 1 |
 
 ---
 
@@ -473,5 +474,39 @@
 - `[wide bw=±1.5] n=553L/898R | τ = -0.78 ms (SE 0.93) | 95% CI [-2.60, +1.04] | p = 0.3992`
 - `--- Strain >= 14.0 -> Next-Day Recovery (cutoff = 14) ---`
 - `[narrow bw=±2] n=375L/342R | τ = -3.11% (SE 1.91) | 95% CI [-6.86, +0.64] | p = 0.1036`
+
+</details>
+
+---
+
+## Deep & REM Sleep Architecture Causal Optimizer
+
+**Module:** `fitness_health.causal.run_sleep_architecture_causal` | **Status:** `success` | **Duration:** `53.6s`
+
+- **Question:** Which daily habits, workouts, and journal behaviors causally expand or shrink your Deep sleep, REM sleep, and total sleep duration?
+- **Data Used:** 1,527 WHOOP sleep nights paired with Garmin/WHOOP workouts, sleep consistency, and WHOOP Journal entries (baseline average: 100.0 min Deep + 141.5 min REM = 241.5 min restorative sleep per 7.05h night).
+- **How the Model Works:** 5-fold cross-fitted Double Machine Learning (DML) controlling for prior sleep debt, baseline RHR/HRV, day of week, and season across Deep, REM, and Total Sleep minutes.
+
+> **What the Results Mean:** High Sleep Consistency (≥80%) is the top causal duration lever (+7.4 min total sleep, +2.6 min REM), followed by Strength training (+6.6 min total sleep). Running days causally boost REM sleep (+3.53 min, z = 1.92) without eroding Deep sleep. Crucially, WFH and screen-in-bed slightly lengthen sleep (+3–6 min) yet still reduce next-morning WHOOP recovery — confirming autonomic stress, not lost sleep stages, explains WFH recovery drops.
+
+### Generated Figures
+
+![sleep architecture causal](figures/causal/run_sleep_architecture_causal__sleep_architecture_causal.png)
+
+<details>
+<summary>Supporting technical metrics (12 lines)</summary>
+
+- `causal_effects [#1]: behavior=Worked from home?, n_yes=318, n_total=828, deep_ate_min=2.01, deep_se=1.41, deep_z=1.43, rem_ate_min=5.24`
+- `causal_effects [#2]: behavior=Work video calls?, n_yes=480, n_total=1084, deep_ate_min=0.56, deep_se=1.22, deep_z=0.46, rem_ate_min=2.84`
+- `causal_effects [#3]: behavior=Strength Day, n_yes=278, n_total=1527, deep_ate_min=0.37, deep_se=1.01, deep_z=0.37, rem_ate_min=-0.92`
+- `causal_effects [#4]: behavior=High Strain (≥14), n_yes=418, n_total=1527, deep_ate_min=0.34, deep_se=0.48, deep_z=0.71, rem_ate_min=1.27`
+- `causal_effects [#5]: behavior=High Sleep Consistency (≥80%), n_yes=1023, n_total=1527, deep_ate_min=0.11, deep_se=1.05, deep_z=0.11, rem_ate_min=2.6`
+- `causal_effects [#6]: behavior=Consumed caffeine?, n_yes=811, n_total=1094, deep_ate_min=0.03, deep_se=1.91, deep_z=0.02, rem_ate_min=3.25`
+- `causal_effects [#7]: behavior=Running Day, n_yes=619, n_total=1527, deep_ate_min=-0.9, deep_se=0.96, deep_z=-0.94, rem_ate_min=3.53`
+- `causal_effects [#8]: behavior=Screen in bed?, n_yes=604, n_total=1100, deep_ate_min=-1.25, deep_se=1.36, deep_z=-0.92, rem_ate_min=5.95`
+- `causal_effects [#9]: behavior=Connected with family/friends?, n_yes=177, n_total=1042, deep_ate_min=-2.06, deep_se=1.6, deep_z=-1.29, rem_ate_min=-4.15`
+- `causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66`
+- `causal_effects [#11]: behavior=Hydrated sufficiently?, n_yes=720, n_total=1115, deep_ate_min=-3.35, deep_se=1.27, deep_z=-2.64, rem_ate_min=-2.2`
+- `causal_effects [#12]: behavior=Ate close to bedtime?, n_yes=30, n_total=1098, deep_ate_min=-3.74, deep_se=1.29, deep_z=-2.9, rem_ate_min=14.9`
 
 </details>

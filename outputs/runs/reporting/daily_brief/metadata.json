@@ -7,8 +7,8 @@
   "description": "Chart-backed Markdown & HTML daily readiness, training load, and recovery brief.",
   "tier": "core",
   "status": "success",
-  "ran_at": "2026-12-23T05:07:35.235098+00:00",
-  "duration_sec": 5.37,
+  "ran_at": "2026-12-23T14:39:40.306815+00:00",
+  "duration_sec": 4.13,
   "exit_code": 0,
   "figures": [
     "reports/figures/daily_brief/readiness_30d.png",

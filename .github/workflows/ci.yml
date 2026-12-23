@@ -1,0 +1,50 @@
+name: CI — Tests, Lint & Demo Pipeline Smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package & dev dependencies
+        run: |
+          uv venv .venv
+          uv pip install --python .venv/bin/python -e ".[dev]"
+
+      - name: Lint core package & tests with ruff
+        run: |
+          .venv/bin/ruff check \
+            src/fitness_health/config.py \
+            src/fitness_health/db.py \
+            src/fitness_health/output_store.py \
+            src/fitness_health/cli.py \
+            src/fitness_health/ingestion/demo_db.py \
+            src/fitness_health/ingestion/daily_pipeline.py \
+            src/fitness_health/reporting/explanations.py \
+            src/fitness_health/reporting/runner.py \
+            src/fitness_health/reporting/report_generator.py \
+            src/fitness_health/reporting/simulator_builder.py \
+            tests/
+
+      - name: Run pytest suite
+        run: .venv/bin/pytest -v
+
+      - name: Smoke-test synthetic demo DB & report generator
+        run: |
+          .venv/bin/fitness-health demo-db --out /tmp/demo_health.db --days 90
+          HEALTH_DB_PATH=/tmp/demo_health.db .venv/bin/fitness-health info

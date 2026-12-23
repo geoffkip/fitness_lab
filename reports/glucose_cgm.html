@@ -178,11 +178,37 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
   color: #d1fae5;
 }
 .takeaway-box strong { color: #6ee7b7; }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: #0d1320; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: var(--text); font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: var(--surface-2); color: #fff;
+  border: 1px solid var(--border); border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="active">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <header class="topbar"><div class="brand">Fitness Lab Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="simulator.html" class="">🎛️ Simulator</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="active">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
   <main class="container">
     <section class="hero">
       <h1>🩸 Dexcom Stelo CGM &amp; Glycemic AI</h1>
@@ -190,12 +216,17 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       <div class="meta-row">
         <span class="pill ok">24/24 modules succeeded</span>
         <span class="pill">27 charts generated</span>
-        <span class="pill">Updated 2026-12-23 14:12 UTC</span>
+        <span class="pill">Updated 2026-12-23 14:45 UTC</span>
         <a class="btn primary" href="glucose_cgm.md">View Markdown Report</a>
+        <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb">Open Jupyter Notebook</a>
       </div>
     </section>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target=".analysis-card" placeholder="Search Dexcom Stelo CGM &amp; Glycemic AI modules, metrics, or takeaways… (click any chart to zoom)">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
     
         <article class="analysis-card" id="analyze_lunch_response">
           <div class="analysis-header">
@@ -1872,5 +1903,55 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/train_latest
       Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
     </footer>
   </main>
+  
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
+
 </body>
 </html>

@@ -2,88 +2,101 @@
 
 # 🧬 Fitness Lab
 
-**Personal multi-wearable health science lab turning 653,848 longitudinal biometric records into causal insights, optimal training budgets, non-invasive glycemic AI, and plain-English executive reports.**
+**Personal multi-wearable health science lab turning 668,513 longitudinal biometric records into causal insights, optimal training budgets, non-invasive glycemic AI, an interactive What-If Coach Simulator, and live web reports.**
 
-[![Analyses Passing](https://img.shields.io/badge/Analyses-61%2F61%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](reports/index.html)
-[![Visual Charts](https://img.shields.io/badge/Charts-99%20Generated-38bdf8?style=for-the-badge&logo=plotly&logoColor=white)](reports/SUMMARY.md)
+[![Live Dashboard](https://img.shields.io/badge/Live_Site-GitHub_Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
+[![What-If Simulator](https://img.shields.io/badge/Interactive-What--If_Simulator-ec4899?style=for-the-badge&logo=html5&logoColor=white)](https://geoffkip.github.io/fitness_lab/simulator.html)
+[![Analyses Passing](https://img.shields.io/badge/Analyses-66%2F66%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
+[![Visual Charts](https://img.shields.io/badge/Charts-104%20Generated-38bdf8?style=for-the-badge&logo=plotly&logoColor=white)](reports/SUMMARY.md)
 [![Blended VO2 Max](https://img.shields.io/badge/VO2%20Max%20Blended-50.4%20%7C%20Peak%2053.0-8b5cf6?style=for-the-badge&logo=strava&logoColor=white)](#-vo2-max-spotlight-garmin--pixel-watch-blended)
-[![Database Rows](https://img.shields.io/badge/Multi--Wearable%20DB-653%2C848%20Rows-f59e0b?style=for-the-badge&logo=sqlite&logoColor=white)](#-personal-bests--multi-wearable-snapshot)
-[![Python 3.12](https://img.shields.io/badge/Python-3.12%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/Tests-12%2F12%20Pytest-22c55e?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
-[![Ruff](https://img.shields.io/badge/Code%20Style-Ruff%20Clean-d7ff64?style=for-the-badge&logo=ruff&logoColor=black)](pyproject.toml)
+[![Database Rows](https://img.shields.io/badge/Multi--Wearable%20DB-668%2C513%20Rows-f59e0b?style=for-the-badge&logo=sqlite&logoColor=white)](#-personal-bests--multi-wearable-snapshot)
+[![CI](https://img.shields.io/github/actions/workflow/status/geoffkip/fitness_lab/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/geoffkip/fitness_lab/actions/workflows/ci.yml)
 
-![WHOOP](https://img.shields.io/badge/WHOOP-1%2C527d%20%2B%2095k%20Journal-111827?style=flat-square)
+![WHOOP](https://img.shields.io/badge/WHOOP-1%2C528d%20%2B%2095k%20Journal-111827?style=flat-square)
 ![Garmin](https://img.shields.io/badge/Garmin-6%2C295%20Workouts%20%7C%205%2C133%20mi-007cc3?style=flat-square)
-![Pixel Watch](https://img.shields.io/badge/Pixel%20Watch-463k%202s%20HR%20Samples-4285f4?style=flat-square)
+![Pixel Watch](https://img.shields.io/badge/Pixel%20Watch-538k%2B%202s%20HR%20Samples-4285f4?style=flat-square)
 ![Dexcom Stelo](https://img.shields.io/badge/Dexcom%20Stelo-37%2C444%20CGM%20Readings-059669?style=flat-square)
-![Macroscope](https://img.shields.io/badge/Macroscope-4%2C547%20Meal%20Logs-ea580c?style=flat-square)
+![Macroscope](https://img.shields.io/badge/Macroscope-4%2C550%20Meal%20Logs-ea580c?style=flat-square)
 
-**[📊 Executive Dashboard](reports/index.html)** · **[📖 Plain-English Guide](reports/GUIDE.md)** · **[📝 Master Summary](reports/SUMMARY.md)** · **[🏆 VO2 Max & Bests](#-vo2-max-spotlight-garmin--pixel-watch-blended)** · **[💡 Personal Insights](#-what-653848-records--61-models-revealed-about-me)** · **[🖼️ Visual Showcase](#-visual-showcase)** · **[⚡ Quickstart](#-quickstart)**
+**[🌐 Live Web Dashboard](https://geoffkip.github.io/fitness_lab/)** · **[🎛️ What-If Simulator](https://geoffkip.github.io/fitness_lab/simulator.html)** · **[📖 Plain-English Guide](https://geoffkip.github.io/fitness_lab/guide.html)** · **[📝 Master Summary](reports/SUMMARY.md)** · **[💡 Personal Insights](#-what-668513-records--66-models-revealed-about-me)** · **[🖼️ Visual Showcase](#-visual-showcase)** · **[⚡ Quickstart](#-quickstart)**
 
 </div>
 
 ---
 
-> **Privacy & Security Guarantee:** Personal SQLite databases (`health.db`), OAuth tokens (`.health_tokens/`), raw CSV exports (`*.csv`), and secrets (`.env`, `email_config.json`) are strictly excluded via [`.gitignore`](.gitignore) and never tracked in version control.
+> **Privacy & Security Guarantee:** Personal SQLite databases (`health.db`), OAuth tokens (`.health_tokens/`), raw CSV exports (`*.csv`), and secrets (`.env`, `email_config.json`) are strictly excluded via [`.gitignore`](.gitignore) and never tracked in version control. Anyone cloning the repo can spin up a realistic, privacy-free synthetic database in 1 second via `fitness-health demo-db`.
 
 ---
 
 ## 🏆 VO2 Max Spotlight (Garmin + Pixel Watch Blended)
 
-Combining **Garmin Connect** (`716` readings, 2020–2026) and **Google Health / Pixel Watch** (`164` readings, 2018–2026) across **`863` combined days** provides a cross-device consensus view of aerobic fitness — placing both devices firmly in the **Superior** cardiovascular tier:
+Combining **Garmin Connect** (`716` readings, 2020–2026) and **Google Health / Pixel Watch** (`164` readings, 2018–2026) across **`863` combined days** gives a cross-device consensus view of aerobic fitness — placing both devices firmly in the **Superior** cardiovascular tier. Our **3-Wearable Sensor Calibration Audit** proved that on exact same-day overlaps (`n = 17`), Garmin and Pixel VO2 Max agree almost identically (**`r = +0.808, p = 8.6e-5, MAE = 0.19`**); the recent `52.6` vs. `48.2` spread is purely a measurement-timestamp difference (Pixel last logged Oct 6 at peak late-summer fitness; Garmin updated Dec 5 after lower autumn mileage):
 
 | Device / Metric | Latest | All-Time Avg | 🏆 Highest Peak | Peak Date & Span |
 | :--- | :---: | :---: | :---: | :--- |
-| **Garmin Connect** (`daily_garmin`) | `48.2` | `48.7` | **🏆 `53.0`** | **Apr 9, 2023** (`n = 716`, 2020–2026) |
+| **Garmin Connect** (`daily_garmin`) | `48.2` | `48.7` | **🏆 `53.0`** | **Apr 9, 2023** (`n = 716`, 2020–2026 · last updated Dec 5, 2026) |
 | **Pixel Watch / Google Health** (`daily_google`) | **`52.6`** | `49.4` | **🏆 `52.6`** | **Oct 6, 2026** (`n = 164`, 2018–2026 · climbed 50.4 → 52.6 Aug–Oct 2026) |
-| **✨ Blended Consensus (Garmin + Pixel Avg)** | **🔥 `50.4`** | **`49.0`** | **🏆 `53.0` (Overall)** / **`52.6` (2026 Peak)** | **`863` combined days** (`48.8` union daily mean · `48.2` on exact same-day overlaps) |
+| **✨ Blended Consensus (Garmin + Pixel Avg)** | **🔥 `50.4`** | **`49.0`** | **🏆 `53.0` (Overall)** / **`52.6` (2026 Peak)** | **`863` combined days** · Same-day agreement **`r = +0.808, MAE = 0.19`** |
 
 ---
 
-## 🏅 Personal Bests & Multi-Wearable Snapshot
+## 🏅 Personal Bests & Live Multi-Wearable Snapshot (`2026-12-23` Sync)
 
-| Domain | Headline Average / Current | 🏆 All-Time Personal Best / Peak | Scope & Volume (`653,848` Rows) |
+| Domain | Headline Average / Live Today | 🏆 All-Time Personal Best / Peak | Scope & Volume (`668,513` Rows) |
 | :--- | :---: | :---: | :--- |
-| **VO2 Max (Blended)** | **`50.4`** latest · **`49.0`** avg | **🏆 `53.0`** Garmin / **`52.6`** Pixel | `863` combined VO2 days (2018–2026) |
-| **WHOOP Recovery** | **`71.3%`** avg (`69.6%` 30d) | **🏆 `98%`** (Apr 27, 2025) · `61.7%` Green | `1,527` days (2022–2026) |
+| **Live Today (Dec 23, 2026)** | **🟢 `70%` Rec · `40 bpm` RHR · `134.1 ms` HRV** | Illness Early-Warning Risk: **`26.5%` (LOW)** | Freshly synced across WHOOP, Garmin & Google Health |
+| **VO2 Max (Blended)** | **`50.4`** latest · **`49.0`** avg | **🏆 `53.0`** Garmin / **`52.6`** Pixel | `863` combined VO2 days · Est. LT Pace **`8:44/mi`** |
+| **WHOOP Recovery** | **`71.3%`** avg (`69.3%` 30d) | **🏆 `98%`** (Apr 27, 2025) · `61.7%` Green | `1,528` days (2022–2026) |
 | **Autonomic HRV / RHR** | **`140.8 ms`** / **`40.1 bpm`** | **🏆 `175.2 ms` HRV** · **🏆 `32 bpm` RHR** (Sep 3, 2025) | Elite parasympathetic tone |
-| **Endurance Volume** | `7.05 h` avg sleep · `2,714` runs | **🏆 `5,132.8` total run miles** · **🏆 `26.24 mi` Marathon** | `6,295` workouts (`320` rides, `930` strength) · Peak Strain **`20.1/21`** |
-| **Dexcom Stelo CGM** | **`109.8 mg/dL`** · **`91.4%` TIR** | **🏆 `98.9%` TIR (70–140)** (Jun 2025 block) · GMI **`5.94%`** | `37,444` 5-min readings across `53` days |
-| **Macroscope Nutrition** | **`2,373 kcal`** · `105g` P · `27g` Fiber | `133` clean Macroscope days · `4,547` total meal entries | Linked directly to CGM & overnight RHR |
-| **2s Pixel HR & Journal** | `59.3 bpm` non-workout daytime HR | **`463,294`** 2-second HR samples · **`95,263`** journal logs | `196` tracked WHOOP habits across `1,123` days |
+| **Sleep Architecture** | **`7.05 h`** (`100.0m` Deep + `141.5m` REM) | **`241.5 min` avg restorative sleep/night** | `1,527` nights causally modeled |
+| **Endurance Volume** | `2,714` runs · `320` rides · `930` lifts | **🏆 `5,132.8` run miles** · **🏆 `26.24 mi` Marathon** | `6,295` workouts · Peak Strain **`20.1/21`** |
+| **Dexcom Stelo CGM** | **`109.8 mg/dL`** · **`91.4%` TIR** | **🏆 `98.9%` TIR (70–140)** (Jun 2025) · GMI **`5.94%`** | `37,444` 5-min readings across `53` days |
+| **Macroscope Nutrition** | **`2,373 kcal`** · `105g` P · `27g` Fiber | Top Meal Score **`82.8/100`** (`617` meals scored) | `4,550` entries (`226` days) linked to CGM & RHR |
+| **2s Pixel HR & Journal** | `59.3 bpm` non-workout daytime HR | **`538k+`** 2-second HR samples · **`95,263`** journal logs | `196` tracked WHOOP habits across `1,123` days |
 
 ---
 
-## 💡 What 653,848 Records & 61 Models Revealed About Me
+## 💡 What 668,513 Records & 66 Models Revealed About Me
 
-Every single finding below was tested across multiple causal, Bayesian, ML, and deep-learning methods — including honest caveats where simple correlations were misleading:
+Every single finding below was tested across multiple causal, Bayesian, ML, and deep-learning methods — including honest caveats where naive correlations or small-sample detectors were weak:
 
-### 1. 🧠 Nervous System, Recovery & Stress Levers
-- **Work stress hurts recovery *directly* — not by stealing sleep:** Across `95,263` WHOOP Journal rows, causal mediation shows **work video calls (`−4.32%` total; `−4.68%` direct autonomic)** and **WFH (`−4.36%`, `z = −4.31`, `−3.16 ms` HRV)** drag recovery almost entirely through direct sympathetic nervous-system load rather than fewer sleep hours.
+### 1. 🧠 Nervous System, Recovery, Sleep Architecture & Illness Early-Warning
+- **Work stress hurts recovery *directly* — not by stealing sleep:** Across `95,263` WHOOP Journal rows, causal mediation shows **work video calls (`−4.32%` total; `−4.68%` direct autonomic)** and **WFH (`−4.36%`, `z = −4.31`, `−3.16 ms` HRV)** drag recovery almost entirely through direct sympathetic nervous-system load. Our new **Deep & REM Sleep Causal Optimizer** (`n = 1,527` nights) independently confirms this: WFH and screen-in-bed actually *lengthen* sleep slightly (`+3–6 min`) yet still drop next-morning recovery.
+- **Sleep Architecture levers (`241.5 min` restorative/night = `100.0m` Deep + `141.5m` REM):** **High Sleep Consistency (≥80%)** is the #1 causal sleep lever (**`+7.4 min` total sleep, `+2.6 min` REM**), followed by **Strength days (`+6.6 min` total)**. **Running days causally boost REM sleep (`+3.53 min`, `z = 1.92`)** without eroding Deep sleep. Adding **+1 hr sleep** causally lifts HRV by **`+1.23 ms`** (`p = 0.009`) and running efficiency by **`+0.039`** (`p = 0.0008`), with Causal Uplift (`X-Learner Qini = 0.129`) showing the biggest Green payoff right after heavy 3-day strain.
 - **Strongest natural recovery boosters:** **Connecting with family & friends (`+3.84%` recovery, `z = 3.07`, `−0.59 bpm` RHR, `+2.41 ms` HRV)** and **vacation days (`+2.81%`)** beat almost every supplement or gadget tracked.
 - **Running taxes tomorrow; Strength lifts tomorrow:** Double Machine Learning (`n = 1,509` days) proves running days causally lower next-morning recovery by **`−4.10%`** (`p < 0.0001`), drop HRV **`−1.77 ms`**, and raise RHR **`+1.45 bpm`** (`P>0 = 100%`). By contrast, **Strength days trend positive (`+1.75%` recovery, `P>0 = 94%`)** — making lifting ideal on Yellow mornings.
-- **Sleep pays off most when you're loaded:** Adding **+1 hr sleep** causally boosts HRV by **`+1.23 ms`** (`p = 0.009`) and running efficiency by **`+0.039`** (`p = 0.0008`). Causal Uplift (`X-Learner Qini = 0.129`) shows hitting ≥7h sleep yields its biggest Green-recovery payoff right after elevated 3-day strain.
-- **Zero "app-badge bias":** Regression Discontinuity around WHOOP's 67% Green cutoff shows no jump in same-day strain (`τ = −0.06, p = 0.947`) — you naturally regulate effort by feel rather than chasing app colors.
-- **2-second HR pinpoints workday stress:** Masking workouts reveals distinct non-exercise sympathetic spikes (e.g., 12:41–12:55 & 15:08–15:22 at **`+27 bpm`** above sleep baseline) clustering into gradual arousal vs. sharp surges.
+- **Illness Early-Warning System (`18` illness episodes across `1,528` days):** Same-day illness detection hits **Gradient Boosting ROC-AUC = `0.725`** (`LogReg = 0.716`), mapping a clear biomarker cascade: Healthy (`72.0%` rec) → Day −1 (`70.2%`) → Day 0 onset (`+0.47 bpm` RHR, `−2.36 ms` HRV, `67.2%` rec) → Day +1 (`+1.36 bpm` RHR, `−5.53 ms` HRV, `62.9%` rec). *Honest caveat:* 24h–48h pre-symptom onset AUC is modest (`0.569–0.581` on 7–16 episodes), so treat it as a same-day triage gauge rather than a crystal ball.
+- **Zero "app-badge bias" & 2-second stress spikes:** Regression Discontinuity around WHOOP's 67% Green cutoff shows no abrupt effort jump (`τ = −0.06, p = 0.947`). Masking workouts in 2-second Pixel HR pinpoints distinct non-exercise stress spikes (`+27 bpm` above sleep baseline) clustering into gradual arousal vs. sharp sympathetic surges.
 
-### 2. 🏃 Aerobic Fitness, Training Budget & Cross-Training
-- **Long aerobic memory (`8.2`-week half-life):** Bayesian Non-Negative MMM (`n = 266` weeks) finds **Running** has an `8.2`-week carryover half-life (`α = 0.92`) and **Walking** a `3.6`-week half-life (`α = 0.82`).
-- **Optimal 6.0 hr/wk VO2 Max budget:** Bayesian MMM allocates **`3.70h` Running + `2.30h` Walking** (`+0.60 VO2 pts` per `+0.5h` marginal ROI), vs. actual 2026 avg (`1.70h` Run + `1.35h` Walk + `1.62h` Strength + `0.41h` Cycling) — while retaining cycling & strength for durability and cadence.
-- **Cycling is an effective cross-training multiplier:** Ramping cycling (4.9h → 16.2h) beat the CausalImpact no-cycling counterfactual by **`+3.4%` Running Efficiency** (`p = 0.038`), boosted running cadence by **`+1.69 spm`** (`p < 0.0001`, `n = 732` runs), and preserved return-to-run efficiency (**`+0.013`** vs. **`−0.019`** with zero cycling) across running breaks.
+### 2. 🏃 Aerobic Fitness, Race-Time Potential, Training Budget & Cross-Training
+- **Running Race-Time & Threshold Predictor (`1,009` qualifying Garmin runs, `5,106.5` mi):**
+  - **Estimated Lactate Threshold Pace:** **`8:44/mi`**.
+  - **Daniels VDOT Potential (Blended VO2 `50.4`):** **5K `19:48`** (`6:22/mi`) · **10K `41:03`** · **Half `1:30:53`** · **Marathon `3:09:23`**.
+  - **At Peak VO2 (`53.0`):** **5K `18:58`** · **Half `1:27:01`** · **Marathon `3:01:31`**.
+  - Comparing against observed training PRs (`24:01` 5K, `48:07` 10K, `1:46:52` Half, `4:41:50` Marathon) reveals substantial aerobic ceiling headroom if you ever run a dedicated race-pace speed block.
+- **Long aerobic memory (`8.2`-week half-life) & 6.0 hr/wk MMM optimum:** Bayesian Non-Negative MMM (`n = 266` weeks) finds **Running** has an `8.2`-week carryover half-life (`α = 0.92`) and **Walking** a `3.6`-week half-life (`α = 0.82`), allocating **`3.70h` Running + `2.30h` Walking** (`+0.60 VO2 pts` per `+0.5h` marginal ROI) for pure VO2 Max growth.
+- **Cycling is a proven cross-training multiplier:** Ramping cycling (4.9h → 16.2h) beat the CausalImpact no-cycling counterfactual by **`+3.4%` Running Efficiency** (`p = 0.038`), boosted running cadence by **`+1.69 spm`** (`p < 0.0001`, `n = 732` runs), and preserved return-to-run efficiency (**`+0.013`** vs. **`−0.019`** with zero cycling) across running breaks.
 
-### 3. 🩸 Glycemic Control, Personal Food Sensitivity & Non-Invasive Glucose AI
-- **Top personal glucose spikers (controlling for carbs, starting BG & time):** **Rice & Noodles / Pasta** (`+52.8 mg/dL` mean peak rise, **`+18.2 mg/dL` excess** above carb-matched expectation — e.g., Chicken Pancit Bihon `+80 mg/dL`, iAUC 5,293) and **Liquid Sugar / Juice** (`+43.7 mg/dL`, `+8.8` excess; Mandarin + OJ `+72.5 mg/dL`). Meanwhile, fat/protein-buffered snacks (nuts, trail mix, dark chocolate) stay completely flat (`−6 to −20 mg/dL`).
-- **Aerobic runs rapidly clear glucose:** Runs pull Stelo CGM down **`−7 to −43 mg/dL`** intra-session, and healthy post-meal clearance hits **`1.60 mg/dL/min`**.
-- **Dinner sodium & meal size matter more than the 8 PM clock:** High sodium (`>3g`) causally raises next-morning RHR by **`+0.63 bpm`** (`P>0 = 98.7%`). Across 136 Macroscope days, **dinner sodium (`+0.41 bpm` RHR, `−1.41 ms` HRV per SD)** and **total calories (`+0.46 bpm` RHR)** drive overnight autonomic load more than meal clock-time alone — while severe under-fueling slightly shortens sleep (`kcal r = +0.20, p = 0.0065`).
-- **Non-invasive wearable glucose estimation (with honest nuance):** Daily Pixel RHR tracks 24h mean glucose at **`r = +0.886` (`p = 2.85e-17`)** across eras (daily LOOCV **`R² = 0.873, MAE = 4.21 mg/dL`**), while within-era daily variation is modest (`r = +0.11–0.13`). Intraday, **15-min lagged 2-second HR** tracks real-time 5-min rises (`r = +0.498, p = 2e-8`), reaching **`MAE = 12.25 mg/dL`** with meal logs and **`7.8 mg/dL`** after a 1-point calibration.
+### 3. 🩸 Optimal Meal Playbook, Glycemic Sensitivity & Non-Invasive Glucose AI
+- **Personal Optimal Meal Playbook (`617` Macroscope meals scored; mean `52.6`, top decile `≥68.8`):**
+  - 🍳 **#1 Breakfast (`78.5`):** Chobani protein yogurt + berries (`335 kcal`, `28g` P, `7g` fiber, `350 mg` Na)
+  - 🥗 **#1 Lunch (`82.8`):** Seasoned home-cooked chicken bowl (`495 kcal`, `44g` P, `11g` fiber) · #2 Pan-seared salmon (`80.4`, `38g` P, `320 mg` Na)
+  - 🐟 **#1 Dinner (`80.0`):** Seared salmon + complex carbs (`495 kcal`, `34g` P, `7g` fiber, `490 mg` Na)
+  - 🥤 **#1 Snack (`82.6`):** Chocolate protein shake (`150 kcal`, `25g` P, `250 mg` Na — **only `+4.7 mg/dL` CGM spike**)
+- **Top personal glucose spikers (controlling for carbs, starting BG & time):** **Rice & Noodles / Pasta** (`+52.8 mg/dL` mean peak rise, **`+18.2 mg/dL` excess** above carb-matched expectation — e.g., Chicken Pancit Bihon `+80 mg/dL`) and **Liquid Sugar / Juice** (`+43.7 mg/dL`, `+8.8` excess). Runs rapidly clear glucose (`−7 to −43 mg/dL`, clearance rate `1.60 mg/dL/min`).
+- **Dinner sodium & meal size beat the 8 PM clock:** High sodium (`>3g`) causally raises next-morning RHR by **`+0.63 bpm`** (`P>0 = 98.7%`). Across 136 Macroscope days, **dinner sodium (`+0.41 bpm` RHR, `−1.41 ms` HRV/SD)** and **total calories (`+0.46 bpm` RHR)** outweigh meal clock-time alone — while severe under-fueling slightly shortens sleep (`kcal r = +0.20, p = 0.0065`).
+- **Non-invasive wearable glucose AI (with honest nuance):** Daily Pixel RHR tracks 24h mean glucose at **`r = +0.886` (`p = 2.85e-17`)** across eras (daily LOOCV **`R² = 0.873, MAE = 4.21 mg/dL`**; within-era daily `r = +0.11–0.13`). Intraday, **15-min lagged 2-second HR** tracks 5-min rises (`r = +0.498, p = 2e-8`), achieving **`MAE = 12.25 mg/dL`** with meal logs and **`7.8 mg/dL`** after a 1-point calibration.
 
-### 4. 🤖 Hidden Physiological Regimes, AI Coach & Digital Twin Simulations
-- **4 Hidden Physiological States (Gaussian HMM):** Unsupervised modeling separates **Peak Fitness** (310d: RHR 38.5, HRV 148, Rec 82.5%), **Solid Base** (504d: RHR 38.9, HRV 147, Rec 81.7% even at 13.8 strain), and **High-Load / Yellow** (575d: RHR 41.1, HRV 135, Rec 61.5%).
-- **Peak fitness = tighter biological coupling:** Just 3 PCA axes capture **63.4%** of all daily variance; during Peak Fitness (Aug–Sep 2026), `Recovery↔HRV` reaches **`+0.92`** and `Recovery↔RHR` **`−0.75`**. NOTEARS causal discovery independently rediscovers `HRV → Recovery (+0.692)` and `HRV → RHR (−0.466)` straight from raw time series.
-- **AI Pacing Policy & 90-Day Digital Twin (200 Agents):**
-  - **Offline RL (FQI)** lifts expected multi-day health value **+16%** (`1.96 → 2.27`), and **Safe CMDP** recommends **Rest (`<8`)** or **Moderate/Lift (`8–12`)** on Yellow/Red mornings while saving **Hard (`14.5+`)** for Green readiness.
-  - **90-Day ABM Simulation:** *Bike + Strength* maximizes Green days (**`69.9%`** vs. `52.1%` baseline); *Alternating Pro* wins the overall composite (**`48.9` VO2, `170 lbs`, `59.7%` Green, `0` Red days**); *Back-to-Back + High Sodium* drops Green days to **`39.1%`**.
-- **What is predictable vs. noisy:** **14-day VO2 Max (`R² = 0.702`, Conformal ±1.12 pts)** and **next-day RHR spikes ≥2 bpm (`RNN/GRU ROC-AUC = 0.807`)** are reliably predictable — whereas raw next-day recovery % is intrinsically noisy (`MAE ≈ 12.6%`), making RHR-spike alerts and causal levers far more actionable.
+### 4. ⌚ 3-Wearable Sensor Calibration Audit (WHOOP vs. Garmin vs. Pixel Watch)
+- **VO2 Max (Garmin vs. Pixel, `n = 17` exact same days):** **`r = +0.808` (`p = 8.6e-5`), bias `+0.05`, `MAE = 0.19`** — both watches agree remarkably well when measured on the same day.
+- **Resting Heart Rate (WHOOP vs. Pixel, `n = 1,125` days):** **`r = 0.634`**, WHOOP reads **`−1.88 bpm`** lower (`39.7` vs. `41.6 bpm`).
+- **HRV (WHOOP vs. Pixel, `n = 458` days):** WHOOP reads **`+10.34 ms`** higher (`140.9` vs. `130.6 ms`).
+- **Daily Steps (Garmin vs. Pixel, `n = 35` days):** **`r = 0.924`**, Pixel captures **`+3,072`** more steps/day due to 24/7 wrist wear.
+
+### 5. 🤖 Hidden Regimes, AI Coach & 90-Day Digital Twin Simulations
+- **4 Hidden Physiological States (Gaussian HMM):** Cleanly separates **Peak Fitness** (310d: RHR 38.5, HRV 148, Rec 82.5%), **Solid Base** (504d: RHR 38.9, HRV 147, Rec 81.7% at 13.8 strain), and **High-Load / Yellow** (575d: RHR 41.1, HRV 135, Rec 61.5%). During Peak Fitness (Aug–Sep 2026), `Recovery↔HRV` tightens to **`+0.92`**, and NOTEARS causal discovery independently rediscovers `HRV → Recovery (+0.692)` and `HRV → RHR (−0.466)` from raw data.
+- **Offline RL & 90-Day Digital Twin (200 Agents):** **FQI RL** lifts multi-day health value **+16%** (`1.96 → 2.27`), and **Safe CMDP** reserves Hard (`14.5+`) days for Green readiness while recommending Rest or Moderate/Lift (`8–12`) on Yellow/Red mornings. In the 90-day ABM twin, *Bike + Strength* maximizes Green days (**`69.9%`** vs. `52.1%` baseline) and *Alternating Pro* wins the overall composite (**`48.9` VO2, `170 lbs`, `59.7%` Green, `0` Red days**).
+- **Predictable vs. noisy targets:** **14-day VO2 Max (`R² = 0.702`, Conformal ±1.12 pts)** and **next-day RHR spikes ≥2 bpm (`RNN/GRU ROC-AUC = 0.807`)** are strongly predictable; raw next-day recovery % has high biological noise (`MAE ≈ 12.6%`), making RHR-spike alerts and causal levers far more actionable.
 
 ---
 
@@ -92,49 +105,60 @@ Every single finding below was tested across multiple causal, Bayesian, ML, and 
 <table>
   <tr>
     <td width="50%" align="center">
-      <a href="reports/causal_inference.html#run_journal_causal"><img src="reports/figures/causal/run_journal_causal__whoop_journal_causal_ate.png" alt="WHOOP Journal Causal AIPW ATE"></a>
+      <a href="https://geoffkip.github.io/fitness_lab/causal_inference.html#run_journal_causal"><img src="reports/figures/causal/run_journal_causal__whoop_journal_causal_ate.png" alt="WHOOP Journal Causal AIPW ATE"></a>
       <br><sub><b>Causal Inference:</b> Naive vs. AIPW Causal Habit Effects (95k Journal Rows)</sub>
     </td>
     <td width="50%" align="center">
-      <a href="reports/health_mmm.html#run_bayesian_mmm_comparison"><img src="reports/figures/mmm/run_bayesian_mmm_comparison__bayesian_mmm_comparison.png" alt="Bayesian MMM vs Ridge MMM"></a>
+      <a href="https://geoffkip.github.io/fitness_lab/health_mmm.html#run_bayesian_mmm_comparison"><img src="reports/figures/mmm/run_bayesian_mmm_comparison__bayesian_mmm_comparison.png" alt="Bayesian MMM vs Ridge MMM"></a>
       <br><sub><b>Health MMM:</b> Bayesian Non-Negative Saturation & 6 hr/wk Training Optimizer</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <a href="reports/glucose_cgm.html#plot_daily_pixel_vs_glucose"><img src="reports/figures/glucose/plot_daily_pixel_vs_glucose__pixel_only_daily_glucose.png" alt="Pixel Watch vs Stelo CGM LOOCV"></a>
+      <a href="https://geoffkip.github.io/fitness_lab/physiology_nutrition.html#run_sensor_calibration_audit"><img src="reports/figures/physiology/run_sensor_calibration_audit__sensor_calibration_audit.png" alt="3-Wearable Sensor Calibration Audit"></a>
+      <br><sub><b>Sensor Calibration:</b> WHOOP vs. Garmin vs. Pixel Bland-Altman (Same-Day VO2 r = +0.808)</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://geoffkip.github.io/fitness_lab/physiology_nutrition.html#run_optimal_meal_playbook"><img src="reports/figures/physiology/run_optimal_meal_playbook__optimal_meal_playbook.png" alt="Personal Optimal Meal Playbook"></a>
+      <br><sub><b>Meal Playbook:</b> 617 Macroscope Meals Scored on Protein, Fiber, Sodium, CGM & Recovery</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://geoffkip.github.io/fitness_lab/glucose_cgm.html#plot_daily_pixel_vs_glucose"><img src="reports/figures/glucose/plot_daily_pixel_vs_glucose__pixel_only_daily_glucose.png" alt="Pixel Watch vs Stelo CGM LOOCV"></a>
       <br><sub><b>Glycemic AI:</b> Non-Invasive Pixel Watch Daily Glucose LOOCV (R² = 0.873, MAE 4.21)</sub>
     </td>
     <td width="50%" align="center">
-      <a href="reports/ml_modeling.html#run_final_models"><img src="reports/figures/modeling/run_final_models__final_hmm_transitions.png" alt="4-State Gaussian HMM Physiological Regimes"></a>
-      <br><sub><b>Latent Regimes:</b> 4-State Gaussian HMM Discovering Peak, Base & Fatigued States</sub>
+      <a href="https://geoffkip.github.io/fitness_lab/ml_modeling.html#run_illness_early_warning"><img src="reports/figures/modeling/run_illness_early_warning__illness_early_warning.png" alt="Illness Early-Warning System"></a>
+      <br><sub><b>Illness Early-Warning:</b> Biomarker Onset Cascade & Live Risk Gauge (Same-Day AUC 0.725)</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 📊 Executive Reports, Plain-English Guide & Executed Notebooks
+## 📊 Interactive Web Site, What-If Simulator, Guide & Executed Notebooks
 
-All **61 registered analysis modules** (**100% passing**, **99 visual charts**) include structured 4-part plain-English guides (**Question · Data Used · How the Model Works · What the Results Mean**):
+All **66 registered analysis modules** (**100% passing**, **104 visual charts**) are published live via GitHub Pages with **instant search/filtering**, **click-to-zoom chart lightboxes**, and structured 4-part plain-English guides (**Question · Data Used · How the Model Works · What the Results Mean**):
 
-| Resource | Format | Description |
-| :--- | :---: | :--- |
-| [**📊 Executive Dashboard**](reports/index.html) | HTML | Unified KPI cards (incl. Blended VO2 Max), Executive Protocol, domain hub, and full 61-module registry |
-| [**📖 Plain-English Data & Methods Guide**](reports/GUIDE.md) · ([HTML](reports/guide.html)) | MD / HTML | Jargon-free guide to every wearable source and all 19 causal, MMM, CGM, RL, and ML methods/metrics |
-| [**📝 Master Findings Summary**](reports/SUMMARY.md) | Markdown | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 61 modules |
-| [**📋 Latest Daily Health Brief**](reports/daily_brief.md) · ([HTML](reports/daily_brief.html)) | MD / HTML | Chart-backed readiness, recovery, sleep, and training-load brief |
+| Resource | Live Web | Repo Source | Description |
+| :--- | :---: | :---: | :--- |
+| **📊 Executive Dashboard** | [Open Live](https://geoffkip.github.io/fitness_lab/) | [`reports/index.html`](reports/index.html) | Live KPIs, 6-card Executive Protocol, domain hub, and searchable 66-module registry |
+| **🎛️ Interactive What-If Simulator** | [Launch Simulator](https://geoffkip.github.io/fitness_lab/simulator.html) | [`reports/simulator.html`](reports/simulator.html) | Live browser sliders for Training Budget→VO2/Race Times, Tomorrow's Recovery/Safe RL/Illness Risk & Meal CGM Spike Curve |
+| **📖 Plain-English Guide** | [Open Live](https://geoffkip.github.io/fitness_lab/guide.html) | [`reports/GUIDE.md`](reports/GUIDE.md) | Jargon-free guide to every wearable source and all 19 causal, MMM, CGM, RL, and ML methods/metrics |
+| **📝 Master Findings Summary** | — | [`reports/SUMMARY.md`](reports/SUMMARY.md) | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 66 modules |
+| **📋 Latest Daily Health Brief** | [Open Live](https://geoffkip.github.io/fitness_lab/daily_brief.html) | [`reports/daily_brief.md`](reports/daily_brief.md) | Chart-backed readiness, recovery, sleep, and training-load brief (`2026-12-23`) |
 
 ### Domain Reports & Executed Jupyter Notebooks
 
-| Domain | HTML Report | Markdown Report | Executed Jupyter Notebook | Passed | Charts |
+| Domain | Live HTML Report | Markdown Report | Executed Jupyter Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| ⚗️ **Causal Inference & Counterfactuals** | [`causal_inference.html`](reports/causal_inference.html) | [`causal_inference.md`](reports/causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](notebooks/02_causal_inference_and_recovery.ipynb) | 12 / 12 | 16 |
-| 📈 **Health Marketing Mix Modeling (MMM)** | [`health_mmm.html`](reports/health_mmm.html) | [`health_mmm.md`](reports/health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3 / 3 | 3 |
-| 🩸 **Dexcom Stelo CGM & Glycemic AI** | [`glucose_cgm.html`](reports/glucose_cgm.html) | [`glucose_cgm.md`](reports/glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24 / 24 | 27 |
-| ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](reports/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 5 / 5 | 7 |
-| 🧠 **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](reports/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 16 / 16 | 43 |
-| 📋 **Daily Readiness Brief** | [`daily_brief_report.html`](reports/daily_brief_report.html) | [`daily_brief_report.md`](reports/daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 1 / 1 | 3 |
+| ⚗️ **Causal Inference & Counterfactuals** | [`causal_inference.html`](https://geoffkip.github.io/fitness_lab/causal_inference.html) | [`causal_inference.md`](reports/causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](notebooks/02_causal_inference_and_recovery.ipynb) | 13 / 13 | 17 |
+| 📈 **Health Marketing Mix Modeling (MMM)** | [`health_mmm.html`](https://geoffkip.github.io/fitness_lab/health_mmm.html) | [`health_mmm.md`](reports/health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3 / 3 | 3 |
+| 🩸 **Dexcom Stelo CGM & Glycemic AI** | [`glucose_cgm.html`](https://geoffkip.github.io/fitness_lab/glucose_cgm.html) | [`glucose_cgm.md`](reports/glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24 / 24 | 27 |
+| ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](https://geoffkip.github.io/fitness_lab/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 8 / 8 | 10 |
+| 🧠 **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](https://geoffkip.github.io/fitness_lab/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17 / 17 | 44 |
+| 📋 **Daily Readiness Brief** | [`daily_brief_report.html`](https://geoffkip.github.io/fitness_lab/daily_brief_report.html) | [`daily_brief_report.md`](reports/daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 1 / 1 | 3 |
 
 ---
 
@@ -151,21 +175,21 @@ flowchart LR
     end
 
     subgraph Storage["Local Warehouse (Gitignored)"]
-        DB[("SQLite health.db\n653,848 rows · 10 tables")]
+        DB[("SQLite health.db\n668,513 rows · 10 tables\n(or synthetic demo-db)")]
     end
 
-    subgraph Core["src/fitness_health/ (61 Modules)"]
-        C1["ingestion/ (8)"]
-        C2["causal/ (12)"]
-        C3["mmm/ (3)"]
-        C4["glucose/ (24)"]
-        C5["physiology/ (5)"]
-        C6["modeling/ (16)"]
+    subgraph Core["src/fitness_health/ (66 Modules)"]
+        C1["ingestion/ (10)\nSync · Pipeline · DemoDB"]
+        C2["causal/ (13)\nDML · AIPW · Sleep · RDD"]
+        C3["mmm/ (3)\nBayesian & Ridge MMM"]
+        C4["glucose/ (24)\nCGM · 2s HR · GlucoFM"]
+        C5["physiology/ (8)\nMeals · Race · Calibration"]
+        C6["modeling/ (17)\nIllness · RL · HMM · GenAI"]
     end
 
-    subgraph Outputs["Structured Outputs & Reports"]
-        OS["outputs/manifest.json\nJSON-Aware Highlights & Logs"]
-        REP["reports/*.html & *.md\n99 Charts + Plain-English Guide"]
+    subgraph Outputs["Reports, Simulator & CI/CD"]
+        OS["outputs/manifest.json\nJSON-Aware Highlights"]
+        REP["reports/*.html & simulator.html\n104 Charts · Live GitHub Pages"]
         NB["notebooks/01..05*.ipynb\nExecuted with Inline Charts"]
     end
 
@@ -180,33 +204,37 @@ flowchart LR
 
 ```text
 fitness_lab/
+├── .github/workflows/
+│   ├── ci.yml                       # GitHub Actions CI: ruff lint, pytest, and synthetic demo-db smoke test
+│   └── pages.yml                    # Auto-deploys reports/ (Dashboard, Simulator, Guide, 104 charts) to GitHub Pages
 ├── pyproject.toml                   # PEP 621 package metadata, optional extras, CLI entrypoint, ruff & pytest config
-├── Makefile                         # Repeatable targets: install, sync, run-core, run-all, report, notebooks, test, lint
+├── Makefile                         # Repeatable targets: install, sync, pipeline, demo-db, run-core, run-all, report, notebooks, test, lint
 ├── README.md                        # Project showcase & documentation (this file)
 ├── src/
 │   └── fitness_health/
 │       ├── config.py                # Centralized Settings & env-overridable path resolution (zero hardcoded paths)
 │       ├── db.py                    # Shared SQLite context manager & schema/date-span metadata inspector
 │       ├── output_store.py          # Thread-safe OutputStore managing outputs/manifest.json, JSON-aware highlights & logs
-│       ├── cli.py                   # Unified `fitness-health` CLI (info, list, sync, run, report, notebooks, brief)
-│       ├── ingestion/               # DB init, WHOOP/Garmin/Google Health API sync, daemon, backfill & CSV importers (8)
-│       ├── causal/                  # RDD, DiD, Synthetic Control, CausalImpact, DML/AIPW, Uplift, Cox survival (12)
+│       ├── cli.py                   # Unified `fitness-health` CLI (info, list, sync, pipeline, demo-db, run, report, notebooks, brief)
+│       ├── ingestion/               # DB init, WHOOP/Garmin/Google Health sync, daily_pipeline, synthetic demo_db, backfill (10)
+│       ├── causal/                  # RDD, DiD, Synthetic Control, CausalImpact, DML/AIPW, Uplift, Cox, Sleep Architecture Causal (13)
 │       ├── mmm/                     # Ridge + Hill MMM, Bayesian HalfNormal MAP MMM, PyMC-Marketing MCMC (3)
 │       ├── glucose/                 # Dexcom Stelo CGM, diet sensitivity, SHAP, GlucoFM & 2s HR glucose AI (24)
-│       ├── physiology/              # 2-second Pixel HR models, post-run HRR kinetics, 5-way nutrition analytics (5)
-│       ├── modeling/                # XGBoost/SHAP, Offline RL, RNN/LSTM, GNN/Graphs, ABM, HMM/GP, GenAI, Frontier DS (16)
-│       └── reporting/               # explanations.py, daily_brief.py, runner.py, report_generator.py, notebook_builder.py
+│       ├── physiology/              # 2s Pixel HR, post-run HRR, 5-way nutrition, Optimal Meal Playbook, Race Predictor, Calibration Audit (8)
+│       ├── modeling/                # Illness Early-Warning, XGBoost/SHAP, Offline RL, RNN/LSTM, GNN/Graphs, ABM, HMM/GP, GenAI (17)
+│       └── reporting/               # explanations.py (66/66), simulator_builder.py, daily_brief.py, runner.py, report_generator.py, notebook_builder.py
 ├── outputs/
 │   ├── manifest.json                # Master machine-readable registry of every analysis run
 │   ├── summary/kpis_and_findings.json
 │   └── runs/<domain>/<module>/      # Structured metadata.json & stdout.txt per executed module
 ├── reports/
-│   ├── index.html & SUMMARY.md      # Executive Dashboard & Master Markdown Summary
-│   ├── guide.html & GUIDE.md        # Plain-English Data, Methods & Metrics Guide
-│   ├── <domain>.html & <domain>.md  # Per-domain HTML & Markdown reports
-│   └── figures/<domain>/*.png       # 99 canonical generated charts
+│   ├── index.html & SUMMARY.md      # Searchable Executive Dashboard & Master Markdown Summary
+│   ├── simulator.html               # Interactive HTML5+JS What-If Health Coach & Simulator
+│   ├── guide.html & GUIDE.md        # Searchable Plain-English Data, Methods & Metrics Guide
+│   ├── <domain>.html & <domain>.md  # Per-domain interactive HTML (filter + chart lightbox) & Markdown reports
+│   └── figures/<domain>/*.png       # 104 canonical generated charts
 ├── notebooks/                       # 5 executed Jupyter notebooks with inline tables & embedded charts
-└── tests/                           # 12 pytest tests (config, DB, OutputStore, 100% explanation coverage, syntax & CLI)
+└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, simulator, 66/66 explanations, syntax & CLI)
 ```
 
 </details>
@@ -215,26 +243,37 @@ fitness_lab/
 
 ## ⚡ Quickstart
 
+### Try It Instantly (No Private Data Needed)
+Anyone can clone `fitness_lab` and generate a realistic 180-day synthetic wearable database to run analyses and reports locally:
+
 ```bash
-# 1. Install with uv (pick extras as needed: deep, bayesian, frontier, notebooks, dev)
 uv venv .venv
+uv pip install --python .venv/bin/python -e ".[dev]"
+
+# Generate a synthetic multi-wearable SQLite database matching health.db's schema
+.venv/bin/fitness-health demo-db --out /tmp/demo_health.db --days 180
+HEALTH_DB_PATH=/tmp/demo_health.db .venv/bin/fitness-health info
+HEALTH_DB_PATH=/tmp/demo_health.db .venv/bin/fitness-health report
+```
+
+### Full Personal Pipeline (Live Wearables + Daily Automation)
+
+```bash
+# 1. Install full ML/Bayesian/Notebook stack
 uv pip install --python .venv/bin/python -e ".[deep,bayesian,frontier,notebooks,dev]"
 
-# 2. Inspect warehouse stats & registered analyses
-.venv/bin/fitness-health info
-.venv/bin/fitness-health list
+# 2. One-command daily pipeline: sync APIs -> refresh daily brief & illness risk -> rebuild reports (+ optional Drive DB backup)
+.venv/bin/fitness-health pipeline --days 5
+# Or with automatic Google Drive backup of health.db:
+.venv/bin/fitness-health pipeline --days 5 --backup-drive
 
-# 3. Sync latest data from WHOOP, Garmin, and Google Health
-.venv/bin/fitness-health sync --days 7
-
-# 4. Run analyses (bounded OpenMP/BLAS threads, idempotent --resume) & rebuild reports/notebooks
+# 3. Run all or core analyses & regenerate reports + simulator + executed notebooks
 .venv/bin/fitness-health run --core --workers 2
 .venv/bin/fitness-health report
 .venv/bin/fitness-health notebooks
-.venv/bin/fitness-health brief --no-email
 
-# 5. Test & lint
-make test   # pytest (12/12 passing)
+# 4. Test & lint
+make test   # pytest
 make lint   # ruff check
 ```
 
@@ -248,7 +287,7 @@ All paths and credentials are resolved centrally in [`src/fitness_health/config.
 | `HEALTH_DB_PATH` | `<repo>/health.db` | Path to SQLite multi-wearable warehouse |
 | `HEALTH_TOKEN_DIR` | `~/.health_tokens` | Local OAuth token & email config directory (gitignored) |
 | `HEALTH_OUTPUT_DIR` | `<repo>/outputs` | Structured `manifest.json` and per-run metadata/logs |
-| `HEALTH_REPORTS_DIR` | `<repo>/reports` | Generated HTML & Markdown reports and canonical figures |
+| `HEALTH_REPORTS_DIR` | `<repo>/reports` | Generated HTML/Markdown reports, simulator & canonical figures |
 | `HEALTH_NOTEBOOKS_DIR` | `<repo>/notebooks` | Generated & executed Jupyter notebooks |
 | `HEALTH_SYNC_TZ` | `America/New_York` | Local timezone for daily rollups and briefs |
 | `WHOOP_CLIENT_ID`, `WHOOP_CLIENT_SECRET_RAW` | — | WHOOP OAuth2 credentials (`http://localhost:3000/callback`) |

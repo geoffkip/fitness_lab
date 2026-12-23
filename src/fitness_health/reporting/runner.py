@@ -104,6 +104,11 @@ ANALYSIS_REGISTRY: list[AnalysisSpec] = [
         "Causal drivers of Dexcom Stelo CGM levels across meals, activity, and sleep.",
         tier="core",
     ),
+    AnalysisSpec(
+        "causal", "run_sleep_architecture_causal", "Deep & REM Sleep Architecture Causal Optimizer",
+        "5-fold cross-fitted AIPW causal effects of habits, exercise, and consistency on Deep vs. REM sleep.",
+        tier="core",
+    ),
     # --- Marketing Mix Modeling (MMM) ---
     AnalysisSpec(
         "mmm", "run_health_mmm", "Health Marketing Mix Model (Ridge + Hill)",
@@ -267,7 +272,27 @@ ANALYSIS_REGISTRY: list[AnalysisSpec] = [
         "Intraday heart-rate zones and circadian dynamics snapshot.",
         tier="snapshot",
     ),
+    AnalysisSpec(
+        "physiology", "run_optimal_meal_playbook", "Personal Optimal Meal Playbook & Recommender",
+        "Ranks real Macroscope meals by low glycemic spike, high protein/fiber, and low next-day sodium/RHR penalty.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "physiology", "run_race_time_predictor", "Running Race-Time & Aerobic Threshold Predictor",
+        "Models pace-vs-HR efficiency across 2,700+ Garmin runs and projects 5K/10K/Half/Marathon times.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "physiology", "run_sensor_calibration_audit", "3-Wearable Sensor Calibration & Agreement Audit",
+        "Bland-Altman bias, correlation, and calibration across WHOOP, Garmin, and Pixel Watch (RHR, HRV, VO2 Max).",
+        tier="core",
+    ),
     # --- Predictive ML, RL, DL, Graph & Frontier DS ---
+    AnalysisSpec(
+        "modeling", "run_illness_early_warning", "48-Hour Illness & Overtraining Early-Warning Detector",
+        "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
+        tier="core",
+    ),
     AnalysisSpec(
         "modeling", "train_shap_models", "6 XGBoost Predictive Models + SHAP",
         "Trains 6 time-series-split XGBoost models (Recovery, HRV, RHR, VO2, Sleep, Strain) with SHAP.",

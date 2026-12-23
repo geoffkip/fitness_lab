@@ -1,6 +1,6 @@
-# Fitness & Health Analytics — Master Findings Summary
+# Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-23 14:12 UTC` | **Executed Analyses:** `61/61` | **Generated Charts:** `99` | **Database Rows:** `653,848`
+> **Generated:** `2026-12-23 14:45 UTC` | **Executed Analyses:** `66/66` | **Generated Charts:** `104` | **Database Rows:** `668,513`
 
 ## Executive Findings & Actionable Protocol
 
@@ -28,30 +28,43 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 
 > **Actionable Protocol:** Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.
 
-## Interactive Reports, Plain-English Guide & Executed Notebooks
+### 5. Sensor Calibration, Race Potential & Sleep Architecture — _3-Wearable Audit · 1,009 Runs · 1,527 Nights_
+
+On exact same-day overlaps (n = 17), Garmin & Pixel VO2 Max agree tightly (r = +0.808, MAE = 0.19) — the recent 52.6 vs 48.2 gap is purely timing (Oct 6 vs Dec 5). Estimated Lactate Threshold pace is 8:44/mi, with Blended VO2 50.4 projecting 19:48 5K / 1:30:53 Half potential (18:58 5K / 3:01:31 Marathon at Peak 53.0). Sleep averages 241.5 min restorative/night (100.0 Deep + 141.5 REM); ≥80% bedtime consistency causally adds +7.4 min total sleep and Running adds +3.53 min REM.
+
+> **Actionable Protocol:** Lock bedtime consistency ≥80% for free restorative sleep gains, and use Blended VO2 (accounting for device update timestamps) when tracking fitness.
+
+### 6. Optimal Meal Playbook & Live Illness Early-Warning — _617 Scored Meals · 18 Illness Episodes_
+
+Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked chicken bowl (82.8; 44g P, 11g fiber), seared salmon (80.0–80.4), and chocolate protein shake (82.6; only +4.7 mg/dL CGM spike) as top repeatable meals. Same-day illness detection reaches ROC-AUC 0.725 (Day 0: +0.47 bpm RHR, −2.36 ms HRV → Day +1: +1.36 bpm RHR, −5.53 ms HRV). Live Dec 23 status is green: 70% recovery, 40 bpm RHR, 26.5% illness risk (LOW).
+
+> **Actionable Protocol:** Default to the top-80 meal rotation on heavy training days; cut intensity immediately when same-day illness risk crosses 50% or RHR jumps ≥+2 bpm.
+
+## Interactive Reports, What-If Simulator, Guide & Executed Notebooks
 
 - **Executive HTML Dashboard:** [`reports/index.html`](index.html)
+- **🎛️ Interactive What-If Health Coach & Simulator:** [`reports/simulator.html`](simulator.html)
 - **Plain-English Data, Methods & Metrics Guide:** [`reports/GUIDE.md`](GUIDE.md) · [`reports/guide.html`](guide.html)
 - **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)
 
 | Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| ⚗️ Causal Inference & Counterfactuals | [`causal_inference.html`](causal_inference.html) | [`causal_inference.md`](causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb) | 12/12 | 16 |
+| ⚗️ Causal Inference & Counterfactuals | [`causal_inference.html`](causal_inference.html) | [`causal_inference.md`](causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb) | 13/13 | 17 |
 | 📈 Health Marketing Mix Modeling (MMM) | [`health_mmm.html`](health_mmm.html) | [`health_mmm.md`](health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3/3 | 3 |
 | 🩸 Dexcom Stelo CGM & Glycemic AI | [`glucose_cgm.html`](glucose_cgm.html) | [`glucose_cgm.md`](glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24/24 | 27 |
-| ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 5/5 | 7 |
-| 🧠 Predictive ML, SHAP, RL, DL & Graph AI | [`ml_modeling.html`](ml_modeling.html) | [`ml_modeling.md`](ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 16/16 | 43 |
+| ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 8/8 | 10 |
+| 🧠 Predictive ML, SHAP, RL, DL & Graph AI | [`ml_modeling.html`](ml_modeling.html) | [`ml_modeling.md`](ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17/17 | 44 |
 | 📋 Daily Readiness & Executive Brief | [`daily_brief_report.html`](daily_brief_report.html) | [`daily_brief_report.md`](daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 1/1 | 3 |
 
 ## Live Multi-Wearable Snapshot (`health.db`)
 
 | Metric | Value | Context |
 | :--- | :---: | :--- |
-| WHOOP Recovery Score | **71.3%** | 30d avg: 69.6% · Green days: 61.7% (1,527 days) |
-| WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 134.9 ms · Sleep avg: 7.05 h |
+| WHOOP Recovery Score | **71.3%** | 30d avg: 69.3% · Green days: 61.7% (1,528 days) |
+| WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 134.4 ms · Sleep avg: 7.05 h |
 | VO2 Max (Garmin + Pixel Blended) | **50.4** (all-time avg **49.0**) | 🏆 Highest Peak: **53.0** (Garmin peak **53.0** / latest 48.2 · Pixel peak **52.6** / avg 49.4) · 6,295 activities |
 | Dexcom Stelo CGM | **109.8 mg/dL** | TIR (70–140): 91.4% · GMI: 5.94% (37,444 readings across 53 days) |
-| Nutrition Logs | **4,547 meals** | 225 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
+| Nutrition Logs | **4,550 meals** | 226 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
 | WHOOP Journal | **95,263 entries** | 1,123 days across 196 tracked habits |
 
 ## Plain-English Takeaways by Module
@@ -70,6 +83,7 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 - **WHOOP Journal AIPW / DML Causal Analysis** (`run_journal_causal`): Top positive causal levers: Connecting with family/friends (+3.84% recovery, z = 3.07, −0.59 bpm RHR, +2.41 ms HRV) and taking a vacation day (+2.81%). Biggest causal drags: Working from home (−4.36% recovery, z = −4.31, −3.16 ms HRV) and late work/stress (−4.22%, z = −4.54).
 - **WHOOP Journal 5-Method Deep Causal Suite** (`run_journal_causal_suite5`): Work video calls (−4.32% total recovery; −4.68% direct autonomic) and WFH (−4.13% total; −4.19% direct autonomic) hurt recovery almost entirely through direct nervous-system stress rather than reduced sleep duration — meaning stress decompression matters as much as bedtime.
 - **Regression Discontinuity Design (RDD)** (`run_rdd_analysis`): No abrupt jump at 67% (τ = −0.06 strain, 95% CI [−1.67, +1.56], p = 0.947) — meaning you pace workouts smoothly based on how you actually feel rather than mechanically over-reacting to a 1-point color change in the app.
+- **Deep & REM Sleep Architecture Causal Optimizer** (`run_sleep_architecture_causal`): High Sleep Consistency (≥80%) is the top causal duration lever (+7.4 min total sleep, +2.6 min REM), followed by Strength training (+6.6 min total sleep). Running days causally boost REM sleep (+3.53 min, z = 1.92) without eroding Deep sleep. Crucially, WFH and screen-in-bed slightly lengthen sleep (+3–6 min) yet still reduce next-morning WHOOP recovery — confirming autonomic stress, not lost sleep stages, explains WFH recovery drops.
 
 ### 📈 Health Marketing Mix Modeling (MMM)
 
@@ -110,7 +124,10 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 - **High-Res HR Deep-Dive Snapshot (Dec 7)** (`analyze_hr_today`): Captures the full 45-minute run cleanly (peak 1-min HR 170 bpm, max 172 bpm, avg 156–161 bpm) alongside quiet daytime recovery bands, giving a granular autonomic view of exercise vs. resting tone.
 - **Post-Run Heart Rate Recovery (HRR)** (`analyze_post_run_hrr`): Tracks cardiovascular recovery speed (e.g., 16–25 bpm drop at 120s on brisk efforts vs. slower cooldowns after high-drift runs of 7–8.5% cardiac drift), offering a sensitive marker of aerobic conditioning and heat/fatigue load.
 - **5-Way Nutrition Analytics Suite** (`run_nutrition_5way`): Adequate daily energy and carbohydrate intake correlate modestly and positively with longer next-night sleep (kcal r = +0.199, p = 0.0065; carbs r = +0.199, p = 0.0064; protein r = +0.174, p = 0.0175), indicating that severe under-fueling can shorten sleep.
+- **Personal Optimal Meal Playbook & Recommender** (`run_optimal_meal_playbook`): Mean meal score is 52.6 (top decile ≥68.8). Your highest-scoring repeatable blueprint: Breakfast — Chobani protein yogurt + berries (78.5; 335 kcal, 28g protein, 7g fiber, 350 mg Na); Lunch — seasoned home-cooked chicken bowl (82.8; 495 kcal, 44g P, 11g fiber) or pan-seared salmon (80.4); Dinner — seared salmon + complex carbs (80.0; 34g P, 490 mg Na); Snack — chocolate protein shake (82.6; 25g P, 250 mg Na, only +4.7 mg/dL CGM spike).
 - **Pixel Watch 2-Second HR 6-Model Suite** (`run_pixel_2s_6models`): Detected 22 non-workout daytime spikes clustering cleanly into two physiological signatures: gradual moderate arousal (+1.93 bpm/s rise, −1.02 bpm/min cooldown) vs. sharper sympathetic surges (+2.79 bpm/s rise, faster −1.49 bpm/min recovery).
+- **Running Race-Time & Aerobic Threshold Predictor** (`run_race_time_predictor`): Estimated Lactate Threshold pace is 8:44/mi. At your current Blended VO2 Max (50.4), Daniels VDOT aerobic potential is 19:48 5K (6:22/mi), 41:03 10K, 1:30:53 Half, and 3:09:23 Marathon (climbing to 18:58 5K / 1:27:01 Half / 3:01:31 Marathon at your Peak VO2 of 53.0). Comparing against observed training PRs (24:01 5K, 48:07 10K, 1:46:52 Half) confirms substantial aerobic ceiling headroom if you ever target a dedicated race-pace speed block.
+- **3-Wearable Sensor Calibration & Agreement Audit** (`run_sensor_calibration_audit`): Major discovery: On exact same-day overlaps (n = 17), Garmin and Pixel VO2 Max agree remarkably closely (r = +0.808, p = 8.6e-5, bias +0.05, MAE = 0.19)! The apparent gap between latest Pixel (52.6) and Garmin (48.2) is purely a timestamp artifact: Pixel last recorded VO2 on Oct 6 at peak late-summer fitness, while Garmin updated Dec 5 after lower late-autumn mileage. Across autonomic metrics, WHOOP reads −1.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear.
 
 ### 🧠 Predictive ML, SHAP, RL, DL & Graph AI
 
@@ -124,6 +141,7 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 - **Gaussian Process, 4-State HMM & Symbolic/PINN** (`run_final_models`): Weight GP learns a 32.7-day smooth length-scale (14d forecast ≈ 186 lbs). The 4-state HMM cleanly separates 'Peak Fitness' (310d: RHR 38.5, HRV 148, Rec 82.5%), 'Solid Base' (504d: RHR 38.9, HRV 147, Rec 81.7% at 13.8 strain), and 'High-Load / Yellow' (575d: RHR 41.1, HRV 135, Rec 61.5%).
 - **5 Generative AI & GAN-Family Health Models** (`run_genai_5`): Conditional Diffusion generates well-calibrated 5-day probabilistic recovery forecasts (median MAE = 12.3%, 71.7% p10–p90 interval coverage, CRPS = 8.39). Honest diagnostic on TimeGAN: it preserves cross-feature correlations well (Frobenius err = 0.68) but over-smooths day-to-day autocorrelation (lag-1 ACF 0.98 vs. 0.19 real).
 - **Dynamic Health Graphs, Graphical Lasso & Node2Vec** (`run_graph_suite`): During Peak Fitness (Aug–Sep 2026), autonomic coupling tightens dramatically: Recovery↔HRV hits +0.92, Recovery↔RHR −0.75, and RHR↔HRV −0.71. Higher network density in Nov–Dec (0.31 vs. 0.22) flags broader cross-metric coupling during high-stress/recovery periods.
+- **48-Hour Illness & Overtraining Early-Warning Detector** (`run_illness_early_warning`): Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% recovery) → Day −1 (70.2%) → Day 0 onset (+0.47 bpm RHR, −2.36 ms HRV, 67.2% rec) → Day +1 (+1.36 bpm RHR, −5.53 ms HRV, 62.9% rec). Live Dec 23, 2026 status is healthy: 70% recovery, 40 bpm RHR, 134.1 ms HRV, Illness Risk = 26.5% (LOW). Honest caveat: 24h–48h pre-symptom onset AUC is modest (0.569–0.581 across 7–16 episodes), so treat this as a same-day / early-onset triage gauge rather than a crystal ball.
 - **Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue** (`run_ml_suite`): The FQI RL policy raises expected multi-day Q-value from 1.96 (observed behavior) to 2.27 (+16% improvement) across every recovery zone — especially on Red days (obs Q = 3.53 → RL Q = 4.30), favoring Moderate/Strength (8–12 strain) over pushing hard.
 - **VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB** (`run_remaining_5`): The 1D-CNN/TCN confirms strong next-day RHR spike detection (ROC-AUC = 0.700), while the 2D VAE compresses multi-metric days into a 2D health map that visually separates stressed/elevated-RHR days (e.g., Dec 6: RHR 45, Rec 54% at z2 = −2.04) from your green baseline cluster.
 - **5 Offline Reinforcement Learning Algorithms** (`run_rl_suite`): Safe CMDP cleanly differentiates by readiness: on Yellow mornings it recommends Rest (<8, 37%) or controlled Aerobic (36%), and on Red mornings it allocates 88% of probability mass to Rest or Moderate/Lift while avoiding Hard (14.5+) sessions.

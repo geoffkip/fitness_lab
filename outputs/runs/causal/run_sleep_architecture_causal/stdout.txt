@@ -1,0 +1,163 @@
+{
+  "avg_deep_min": 100.0,
+  "avg_rem_min": 141.5,
+  "avg_total_sleep_hrs": 7.05,
+  "causal_effects": [
+    {
+      "behavior": "Worked from home?",
+      "n_yes": 318,
+      "n_total": 828,
+      "deep_ate_min": 2.01,
+      "deep_se": 1.41,
+      "deep_z": 1.43,
+      "rem_ate_min": 5.24,
+      "rem_se": 2.33,
+      "rem_z": 2.25,
+      "total_sleep_ate_min": 5.8
+    },
+    {
+      "behavior": "Work video calls?",
+      "n_yes": 480,
+      "n_total": 1084,
+      "deep_ate_min": 0.56,
+      "deep_se": 1.22,
+      "deep_z": 0.46,
+      "rem_ate_min": 2.84,
+      "rem_se": 2.13,
+      "rem_z": 1.33,
+      "total_sleep_ate_min": 3.7
+    },
+    {
+      "behavior": "Strength Day",
+      "n_yes": 278,
+      "n_total": 1527,
+      "deep_ate_min": 0.37,
+      "deep_se": 1.01,
+      "deep_z": 0.37,
+      "rem_ate_min": -0.92,
+      "rem_se": 1.78,
+      "rem_z": -0.52,
+      "total_sleep_ate_min": 6.6
+    },
+    {
+      "behavior": "High Strain (\u226514)",
+      "n_yes": 418,
+      "n_total": 1527,
+      "deep_ate_min": 0.34,
+      "deep_se": 0.48,
+      "deep_z": 0.71,
+      "rem_ate_min": 1.27,
+      "rem_se": 0.82,
+      "rem_z": 1.56,
+      "total_sleep_ate_min": 6.6
+    },
+    {
+      "behavior": "High Sleep Consistency (\u226580%)",
+      "n_yes": 1023,
+      "n_total": 1527,
+      "deep_ate_min": 0.11,
+      "deep_se": 1.05,
+      "deep_z": 0.11,
+      "rem_ate_min": 2.6,
+      "rem_se": 1.88,
+      "rem_z": 1.38,
+      "total_sleep_ate_min": 7.4
+    },
+    {
+      "behavior": "Consumed caffeine?",
+      "n_yes": 811,
+      "n_total": 1094,
+      "deep_ate_min": 0.03,
+      "deep_se": 1.91,
+      "deep_z": 0.02,
+      "rem_ate_min": 3.25,
+      "rem_se": 3.83,
+      "rem_z": 0.85,
+      "total_sleep_ate_min": 14.5
+    },
+    {
+      "behavior": "Running Day",
+      "n_yes": 619,
+      "n_total": 1527,
+      "deep_ate_min": -0.9,
+      "deep_se": 0.96,
+      "deep_z": -0.94,
+      "rem_ate_min": 3.53,
+      "rem_se": 1.84,
+      "rem_z": 1.92,
+      "total_sleep_ate_min": -3.4
+    },
+    {
+      "behavior": "Screen in bed?",
+      "n_yes": 604,
+      "n_total": 1100,
+      "deep_ate_min": -1.25,
+      "deep_se": 1.36,
+      "deep_z": -0.92,
+      "rem_ate_min": 5.95,
+      "rem_se": 2.34,
+      "rem_z": 2.54,
+      "total_sleep_ate_min": 3.0
+    },
+    {
+      "behavior": "Connected with family/friends?",
+      "n_yes": 177,
+      "n_total": 1042,
+      "deep_ate_min": -2.06,
+      "deep_se": 1.6,
+      "deep_z": -1.29,
+      "rem_ate_min": -4.15,
+      "rem_se": 2.6,
+      "rem_z": -1.59,
+      "total_sleep_ate_min": -6.2
+    },
+    {
+      "behavior": "Experienced stress?",
+      "n_yes": 320,
+      "n_total": 840,
+      "deep_ate_min": -3.34,
+      "deep_se": 1.59,
+      "deep_z": -2.1,
+      "rem_ate_min": 1.66,
+      "rem_se": 2.58,
+      "rem_z": 0.64,
+      "total_sleep_ate_min": -1.4
+    },
+    {
+      "behavior": "Hydrated sufficiently?",
+      "n_yes": 720,
+      "n_total": 1115,
+      "deep_ate_min": -3.35,
+      "deep_se": 1.27,
+      "deep_z": -2.64,
+      "rem_ate_min": -2.2,
+      "rem_se": 2.25,
+      "rem_z": -0.98,
+      "total_sleep_ate_min": -4.0
+    },
+    {
+      "behavior": "Ate close to bedtime?",
+      "n_yes": 30,
+      "n_total": 1098,
+      "deep_ate_min": -3.74,
+      "deep_se": 1.29,
+      "deep_z": -2.9,
+      "rem_ate_min": 14.9,
+      "rem_se": 2.46,
+      "rem_z": 6.06,
+      "total_sleep_ate_min": 11.1
+    },
+    {
+      "behavior": "Cycling Day",
+      "n_yes": 62,
+      "n_total": 1527,
+      "deep_ate_min": -5.81,
+      "deep_se": 1.69,
+      "deep_z": -3.44,
+      "rem_ate_min": -3.02,
+      "rem_se": 2.81,
+      "rem_z": -1.08,
+      "total_sleep_ate_min": -3.8
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "n_meals_scored": 617,
+  "n_cgm_paired": 70,
+  "mean_meal_score": 52.6,
+  "p90_meal_score": 68.8,
+  "top_by_slot": {
+    "breakfast": [
+      {
+        "date": "2026-04-16",
+        "meal": "High-protein breakfast consisting of a Chobani protein yogurt cup with b",
+        "score": 78.5,
+        "kcal": 335.0,
+        "protein_g": 28.0,
+        "fiber_g": 7.0,
+        "sodium_mg": 350.0,
+        "cgm_spike": null
+      },
+      {
+        "date": "2026-04-15",
+        "meal": "A high-protein snack consisting of one 150g container of Chobani Lactose",
+        "score": 76.2,
+        "kcal": 202.0,
+        "protein_g": 22.0,
+        "fiber_g": 8.0,
+        "sodium_mg": 116.0,
+        "cgm_spike": null
+      },
+      {
+        "date": "2026-04-17",
+        "meal": "A high-protein breakfast featuring a Chobani Complete yogurt cup with fr",
+        "score": 74.3,
+        "kcal": 355.0,
+        "protein_g": 30.3,
+        "fiber_g": 8.5,
+        "sodium_mg": 332.0,
+        "cgm_spike": null
+      }
+    ],
+    "lunch": [
+      {
+        "date": "2026-02-06",
+        "meal": "Analysis of a balanced home-cooked meal consisting of a seasoned chicken",
+        "score": 82.8,
+        "kcal": 495.0,
+        "protein_g": 44.0,
+        "fiber_g": 11.0,
+        "sodium_mg": 850.0,
+        "cgm_spike": null
+      },
+      {
+        "date": "2026-05-05",
+        "meal": "Analysis of a home-cooked balanced meal featuring pan-seared salmon piec",
+        "score": 80.4,
+        "kcal": 545.0,
+        "protein_g": 38.0,
+        "fiber_g": 6.0,
+        "sodium_mg": 320.0,
+        "cgm_spike": null
+      },
+      {
+        "date": "2026-04-29",
+        "meal": "A meal consisting of cheese and spinach ravioli topped with marinara sau",
+        "score": 78.3,
+        "kcal": 590.0,
+        "protein_g": 57.0,
+        "fiber_g": 4.0,
+        "sodium_mg": 700.0,
+        "cgm_spike": null
+      }
+    ],
+    "dinner": [
+      {
+        "date": "2026-04-27",
+        "meal": "A well-balanced meal featuring a lean protein (seared salmon), complex c",
+        "score": 80.0,
+        "kcal": 495.0,
+        "protein_g": 34.0,
+        "fiber_g": 7.0,
+        "sodium_mg": 490.0,
+        "cgm_spike": null
+      },
+      {
+        "date": "2026-05-04",
+        "meal": "A nutritionally balanced meal consisting of a seared salmon fillet, a po",
+        "score": 77.6,
+        "kcal": 610.0,
+        "protein_g": 35.0,
+        "fiber_g": 9.5,
+        "sodium_mg": 295.0,
+        "cgm_spike": null
+      },
+      {
+        "date": "2026-04-19",
+        "meal": "Homemade meal consisting of white rice topped with a generous portion of",
+        "score": 77.0,
+        "kcal": 965.0,
+        "protein_g": 65.0,
+        "fiber_g": 11.0,
+        "sodium_mg": 681.0,
+        "cgm_spike": null
+      }
+    ],
+    "snack": [
+      {
+        "date": "2026-01-15",
+        "meal": "Analysis of a chocolate protein shake or smoothie based on the residue i",
+        "score": 82.6,
+        "kcal": 150.0,
+        "protein_g": 25.0,
+        "fiber_g": 1.0,
+        "sodium_mg": 250.0,
+        "cgm_spike": 4.7
+      },
+      {
+        "date": "2026-01-21",
+        "meal": "Analysis of a chocolate-colored smoothie or protein shake, approximately",
+        "score": 78.9,
+        "kcal": 200.0,
+        "protein_g": 25.0,
+        "fiber_g": 1.0,
+        "sodium_mg": 180.0,
+        "cgm_spike": 14.6
+      },
+      {
+        "date": "2026-01-26",
+        "meal": "Scanned from Nutrition Label",
+        "score": 77.5,
+        "kcal": 140.0,
+        "protein_g": 20.0,
+        "fiber_g": 4.0,
+        "sodium_mg": 350.0,
+        "cgm_spike": null
+      }
+    ]
+  },
+  "lowest_scoring_examples": [
+    {
+      "date": "2026-01-22",
+      "meal": "A healthy homemade meal consisting of a bowl of traditi",
+      "score": 16.6,
+      "sodium_mg": 1300.0,
+      "protein_g": 14.5
+    },
+    {
+      "date": "2026-01-12",
+      "meal": "A lunch plate consisting of half a grilled turkey and c",
+      "score": 19.0,
+      "sodium_mg": 1160.0,
+      "protein_g": 21.0
+    },
+    {
+      "date": "2026-01-31",
+      "meal": "Analysis of a hot chocolate with whipped cream and two ",
+      "score": 20.3,
+      "sodium_mg": 535.0,
+      "protein_g": 19.0
+    },
+    {
+      "date": "2026-01-12",
+      "meal": "Visual analysis of a dense slice of chocolate cake or b",
+      "score": 23.0,
+      "sodium_mg": 150.0,
+      "protein_g": 2.5
+    }
+  ]
+}

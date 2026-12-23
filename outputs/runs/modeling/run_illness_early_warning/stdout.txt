@@ -1,0 +1,135 @@
+{
+  "n_total_days": 1528,
+  "n_journal_days": 1036,
+  "n_sick_days": 66,
+  "n_sick_episodes": 18,
+  "onset_biomarker_timeline": {
+    "Day_-2": {
+      "n": 18,
+      "rhr_delta_bpm": -0.72,
+      "hrv_delta_ms": 1.65,
+      "resp_delta": 0.11,
+      "recovery_score": 74.1,
+      "stress_index": -0.23
+    },
+    "Day_-1": {
+      "n": 18,
+      "rhr_delta_bpm": -0.06,
+      "hrv_delta_ms": -0.11,
+      "resp_delta": -0.06,
+      "recovery_score": 70.2,
+      "stress_index": -0.05
+    },
+    "Day_0_Sick": {
+      "n": 18,
+      "rhr_delta_bpm": 0.47,
+      "hrv_delta_ms": -2.36,
+      "resp_delta": 0.07,
+      "recovery_score": 67.2,
+      "stress_index": 0.21
+    },
+    "Day_+1": {
+      "n": 18,
+      "rhr_delta_bpm": 1.36,
+      "hrv_delta_ms": -5.53,
+      "resp_delta": 0.19,
+      "recovery_score": 62.9,
+      "stress_index": 0.48
+    },
+    "Healthy_Baseline": {
+      "n": 970,
+      "rhr_delta_bpm": 0.06,
+      "hrv_delta_ms": 0.29,
+      "resp_delta": 0.03,
+      "recovery_score": 72.0,
+      "stress_index": 0.05
+    }
+  },
+  "cv_backtest": {
+    "Same_Day_Illness": {
+      "n_eval": 688,
+      "positives": 44,
+      "logreg_roc_auc": 0.716,
+      "logreg_pr_auc": 0.132,
+      "gboost_roc_auc": 0.725,
+      "stress_index_auc": 0.579
+    },
+    "24h_Early_Warning": {
+      "n_eval": 516,
+      "positives": 7,
+      "logreg_roc_auc": 0.367,
+      "logreg_pr_auc": 0.027,
+      "gboost_roc_auc": 0.431,
+      "stress_index_auc": 0.581
+    },
+    "48h_Early_Warning": {
+      "n_eval": 688,
+      "positives": 16,
+      "logreg_roc_auc": 0.42,
+      "logreg_pr_auc": 0.022,
+      "gboost_roc_auc": 0.569,
+      "stress_index_auc": 0.436
+    }
+  },
+  "latest_7d_risk": [
+    {
+      "date": "2026-12-17",
+      "rhr_bpm": 40.0,
+      "hrv_rmssd_ms": 127.6,
+      "recovery_score": 59.0,
+      "stress_index": -0.2,
+      "illness_risk_pct": 67.5
+    },
+    {
+      "date": "2026-12-18",
+      "rhr_bpm": 38.0,
+      "hrv_rmssd_ms": 140.95,
+      "recovery_score": 83.0,
+      "stress_index": -0.61,
+      "illness_risk_pct": 37.0
+    },
+    {
+      "date": "2026-12-19",
+      "rhr_bpm": 40.0,
+      "hrv_rmssd_ms": 140.04,
+      "recovery_score": 85.0,
+      "stress_index": -0.38,
+      "illness_risk_pct": 31.9
+    },
+    {
+      "date": "2026-12-20",
+      "rhr_bpm": 41.0,
+      "hrv_rmssd_ms": 130.29,
+      "recovery_score": 66.0,
+      "stress_index": 0.53,
+      "illness_risk_pct": 14.5
+    },
+    {
+      "date": "2026-12-21",
+      "rhr_bpm": 41.0,
+      "hrv_rmssd_ms": 137.12,
+      "recovery_score": 81.0,
+      "stress_index": -0.02,
+      "illness_risk_pct": 35.6
+    },
+    {
+      "date": "2026-12-22",
+      "rhr_bpm": 39.0,
+      "hrv_rmssd_ms": 134.21,
+      "recovery_score": 71.0,
+      "stress_index": -0.44,
+      "illness_risk_pct": 23.8
+    },
+    {
+      "date": "2026-12-23",
+      "rhr_bpm": 40.0,
+      "hrv_rmssd_ms": 134.07,
+      "recovery_score": 70.0,
+      "stress_index": -0.07,
+      "illness_risk_pct": 26.5
+    }
+  ],
+  "current_alert_level": "LOW",
+  "current_date": "2026-12-23",
+  "current_risk_pct": 26.5
+}

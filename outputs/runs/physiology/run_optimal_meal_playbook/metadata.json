@@ -1,0 +1,37 @@
+{
+  "analysis_id": "physiology.run_optimal_meal_playbook",
+  "domain": "physiology",
+  "name": "run_optimal_meal_playbook",
+  "module": "fitness_health.physiology.run_optimal_meal_playbook",
+  "title": "Personal Optimal Meal Playbook & Recommender",
+  "description": "Ranks real Macroscope meals by low glycemic spike, high protein/fiber, and low next-day sodium/RHR penalty.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T14:39:44.466232+00:00",
+  "duration_sec": 11.22,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/physiology/run_optimal_meal_playbook/figures/optimal_meal_playbook.png"
+  ],
+  "highlights": [
+    "top_by_slot \u00b7 breakfast [2026-04-16]: date=2026-04-16, meal=High-protein breakfast consisting of a Chobani pro, score=78.5, kcal=335, protein_g=28, fiber_g=7, sodium_mg=350",
+    "top_by_slot \u00b7 breakfast [2026-04-15]: date=2026-04-15, meal=A high-protein snack consisting of one 150g contai, score=76.2, kcal=202, protein_g=22, fiber_g=8, sodium_mg=116",
+    "top_by_slot \u00b7 breakfast [2026-04-17]: date=2026-04-17, meal=A high-protein breakfast featuring a Chobani Compl, score=74.3, kcal=355, protein_g=30.3, fiber_g=8.5, sodium_mg=332",
+    "top_by_slot \u00b7 lunch [2026-02-06]: date=2026-02-06, meal=Analysis of a balanced home-cooked meal consisting, score=82.8, kcal=495, protein_g=44, fiber_g=11, sodium_mg=850",
+    "top_by_slot \u00b7 lunch [2026-05-05]: date=2026-05-05, meal=Analysis of a home-cooked balanced meal featuring , score=80.4, kcal=545, protein_g=38, fiber_g=6, sodium_mg=320",
+    "top_by_slot \u00b7 lunch [2026-04-29]: date=2026-04-29, meal=A meal consisting of cheese and spinach ravioli to, score=78.3, kcal=590, protein_g=57, fiber_g=4, sodium_mg=700",
+    "top_by_slot \u00b7 dinner [2026-04-27]: date=2026-04-27, meal=A well-balanced meal featuring a lean protein (sea, score=80, kcal=495, protein_g=34, fiber_g=7, sodium_mg=490",
+    "top_by_slot \u00b7 dinner [2026-05-04]: date=2026-05-04, meal=A nutritionally balanced meal consisting of a sear, score=77.6, kcal=610, protein_g=35, fiber_g=9.5, sodium_mg=295",
+    "top_by_slot \u00b7 dinner [2026-04-19]: date=2026-04-19, meal=Homemade meal consisting of white rice topped with, score=77, kcal=965, protein_g=65, fiber_g=11, sodium_mg=681",
+    "top_by_slot \u00b7 snack [2026-01-15]: date=2026-01-15, meal=Analysis of a chocolate protein shake or smoothie , score=82.6, kcal=150, protein_g=25, fiber_g=1, sodium_mg=250",
+    "top_by_slot \u00b7 snack [2026-01-21]: date=2026-01-21, meal=Analysis of a chocolate-colored smoothie or protei, score=78.9, kcal=200, protein_g=25, fiber_g=1, sodium_mg=180",
+    "top_by_slot \u00b7 snack [2026-01-26]: date=2026-01-26, meal=Scanned from Nutrition Label, score=77.5, kcal=140, protein_g=20, fiber_g=4, sodium_mg=350",
+    "lowest_scoring_examples [2026-01-22]: date=2026-01-22, meal=A healthy homemade meal consisting of a bowl of tr, score=16.6, sodium_mg=1.3e+03, protein_g=14.5",
+    "lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=A lunch plate consisting of half a grilled turkey , score=19, sodium_mg=1.16e+03, protein_g=21",
+    "lowest_scoring_examples [2026-01-31]: date=2026-01-31, meal=Analysis of a hot chocolate with whipped cream and, score=20.3, sodium_mg=535, protein_g=19",
+    "lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=Visual analysis of a dense slice of chocolate cake, score=23, sodium_mg=150, protein_g=2.5"
+  ],
+  "stdout_path": "outputs/runs/physiology/run_optimal_meal_playbook/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

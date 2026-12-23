@@ -1,0 +1,36 @@
+{
+  "analysis_id": "modeling.run_illness_early_warning",
+  "domain": "modeling",
+  "name": "run_illness_early_warning",
+  "module": "fitness_health.modeling.run_illness_early_warning",
+  "title": "48-Hour Illness & Overtraining Early-Warning Detector",
+  "description": "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T14:40:02.086639+00:00",
+  "duration_sec": 8.58,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/modeling/run_illness_early_warning/figures/illness_early_warning.png"
+  ],
+  "highlights": [
+    "onset_biomarker_timeline \u00b7 Day_-2: n=18, rhr_delta_bpm=-0.72, hrv_delta_ms=1.65, resp_delta=0.11, recovery_score=74.1, stress_index=-0.23",
+    "onset_biomarker_timeline \u00b7 Day_-1: n=18, rhr_delta_bpm=-0.06, hrv_delta_ms=-0.11, resp_delta=-0.06, recovery_score=70.2, stress_index=-0.05",
+    "onset_biomarker_timeline \u00b7 Day_0_Sick: n=18, rhr_delta_bpm=0.47, hrv_delta_ms=-2.36, resp_delta=0.07, recovery_score=67.2, stress_index=0.21",
+    "onset_biomarker_timeline \u00b7 Day_+1: n=18, rhr_delta_bpm=1.36, hrv_delta_ms=-5.53, resp_delta=0.19, recovery_score=62.9, stress_index=0.48",
+    "onset_biomarker_timeline \u00b7 Healthy_Baseline: n=970, rhr_delta_bpm=0.06, hrv_delta_ms=0.29, resp_delta=0.03, recovery_score=72, stress_index=0.05",
+    "cv_backtest \u00b7 Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579",
+    "cv_backtest \u00b7 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581",
+    "cv_backtest \u00b7 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436",
+    "latest_7d_risk [2026-12-17]: date=2026-12-17, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=59, stress_index=-0.2, illness_risk_pct=67.5",
+    "latest_7d_risk [2026-12-18]: date=2026-12-18, rhr_bpm=38, hrv_rmssd_ms=141, recovery_score=83, stress_index=-0.61, illness_risk_pct=37",
+    "latest_7d_risk [2026-12-19]: date=2026-12-19, rhr_bpm=40, hrv_rmssd_ms=140, recovery_score=85, stress_index=-0.38, illness_risk_pct=31.9",
+    "latest_7d_risk [2026-12-20]: date=2026-12-20, rhr_bpm=41, hrv_rmssd_ms=130, recovery_score=66, stress_index=0.53, illness_risk_pct=14.5",
+    "latest_7d_risk [2026-12-21]: date=2026-12-21, rhr_bpm=41, hrv_rmssd_ms=137, recovery_score=81, stress_index=-0.02, illness_risk_pct=35.6",
+    "latest_7d_risk [2026-12-22]: date=2026-12-22, rhr_bpm=39, hrv_rmssd_ms=134, recovery_score=71, stress_index=-0.44, illness_risk_pct=23.8",
+    "latest_7d_risk [2026-12-23]: date=2026-12-23, rhr_bpm=40, hrv_rmssd_ms=134, recovery_score=70, stress_index=-0.07, illness_risk_pct=26.5"
+  ],
+  "stdout_path": "outputs/runs/modeling/run_illness_early_warning/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

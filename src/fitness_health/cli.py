@@ -104,10 +104,31 @@ def cmd_brief(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_demo_db(args: argparse.Namespace) -> int:
+    from fitness_health.ingestion.demo_db import create_demo_database
+
+    out = create_demo_database(args.out, days=args.days)
+    print(f"Created privacy-free synthetic demo database at {out} ({args.days} days)")
+    return 0
+
+
+def cmd_pipeline(args: argparse.Namespace) -> int:
+    from fitness_health.ingestion.daily_pipeline import run_daily_pipeline
+
+    run_daily_pipeline(
+        days=args.days,
+        backup_drive=args.backup_drive,
+        drive_file_id=args.drive_file_id,
+        send_email=args.send_email,
+        rebuild_reports=not args.no_reports,
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="fitness-health",
-        description="Production CLI for Personal Fitness & Health Analytics",
+        description="Production CLI for Fitness Lab (Personal Multi-Wearable Health Analytics)",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -134,7 +155,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument("--json", action="store_true", help="Print JSON summary of run records")
     p_run.set_defaults(func=cmd_run)
 
-    p_rep = sub.add_parser("report", help="Generate executive and domain HTML & Markdown reports")
+    p_rep = sub.add_parser("report", help="Generate executive, simulator, guide, and domain HTML & Markdown reports")
     p_rep.set_defaults(func=cmd_report)
 
     p_nb = sub.add_parser("notebooks", help="Build and execute Jupyter notebooks for every domain")
@@ -144,6 +165,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_brief = sub.add_parser("brief", help="Generate Daily Health Brief (Markdown & HTML)")
     p_brief.add_argument("--no-email", action="store_true", help="Skip SMTP email send")
     p_brief.set_defaults(func=cmd_brief)
+
+    p_demo = sub.add_parser("demo-db", help="Generate a privacy-free synthetic demo SQLite database")
+    p_demo.add_argument("--out", default="demo_health.db", help="Output SQLite file path")
+    p_demo.add_argument("--days", type=int, default=180, help="Synthetic days to generate")
+    p_demo.set_defaults(func=cmd_demo_db)
+
+    p_pipe = sub.add_parser("pipeline", help="Run automated daily sync, brief, illness risk check & optional Drive backup")
+    p_pipe.add_argument("--days", type=int, default=7, help="Days of recent data to sync")
+    p_pipe.add_argument("--backup-drive", action="store_true", help="Back up health.db to Google Drive")
+    p_pipe.add_argument("--drive-file-id", default=None, help="Existing Google Drive file ID to update")
+    p_pipe.add_argument("--send-email", action="store_true", help="Email Daily Health Brief via SMTP")
+    p_pipe.add_argument("--no-reports", action="store_true", help="Skip regenerating HTML/Markdown reports")
+    p_pipe.set_defaults(func=cmd_pipeline)
 
     return parser
 

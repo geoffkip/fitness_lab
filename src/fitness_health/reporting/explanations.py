@@ -343,6 +343,16 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "rather than mechanically over-reacting to a 1-point color change in the app."
         ),
     ),
+    "run_sleep_architecture_causal": ModuleExplanation(
+        question="Which daily habits, workouts, and journal behaviors causally expand or shrink your Deep sleep, REM sleep, and total sleep duration?",
+        data="1,527 WHOOP sleep nights paired with Garmin/WHOOP workouts, sleep consistency, and WHOOP Journal entries (baseline average: 100.0 min Deep + 141.5 min REM = 241.5 min restorative sleep per 7.05h night).",
+        method="5-fold cross-fitted Double Machine Learning (DML) controlling for prior sleep debt, baseline RHR/HRV, day of week, and season across Deep, REM, and Total Sleep minutes.",
+        interpretation=(
+            "High Sleep Consistency (≥80%) is the top causal duration lever (+7.4 min total sleep, +2.6 min REM), followed by Strength training (+6.6 min total sleep). "
+            "Running days causally boost REM sleep (+3.53 min, z = 1.92) without eroding Deep sleep. Crucially, WFH and screen-in-bed slightly lengthen sleep (+3–6 min) "
+            "yet still reduce next-morning WHOOP recovery — confirming autonomic stress, not lost sleep stages, explains WFH recovery drops."
+        ),
+    ),
 
     # ==================== HEALTH MMM (3) ====================
     "run_health_mmm": ModuleExplanation(
@@ -635,8 +645,38 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "vs. sharper sympathetic surges (+2.79 bpm/s rise, faster −1.49 bpm/min recovery)."
         ),
     ),
+    "run_optimal_meal_playbook": ModuleExplanation(
+        question="Which exact meals from my own history score highest across protein density, fiber, low sodium, glycemic stability, and next-morning recovery?",
+        data="617 Macroscope logged meals (70 directly paired with Dexcom Stelo CGM windows + next-day WHOOP recovery/RHR).",
+        method="Computes a 0–100 composite Meal Health Score combining protein-per-kcal, fiber density, sodium moderation, CGM peak spike penalty, and next-day recovery delta, then ranks the top repeatable winners per meal slot.",
+        interpretation=(
+            "Mean meal score is 52.6 (top decile ≥68.8). Your highest-scoring repeatable blueprint: Breakfast — Chobani protein yogurt + berries (78.5; 335 kcal, 28g protein, 7g fiber, 350 mg Na); "
+            "Lunch — seasoned home-cooked chicken bowl (82.8; 495 kcal, 44g P, 11g fiber) or pan-seared salmon (80.4); Dinner — seared salmon + complex carbs (80.0; 34g P, 490 mg Na); "
+            "Snack — chocolate protein shake (82.6; 25g P, 250 mg Na, only +4.7 mg/dL CGM spike)."
+        ),
+    ),
+    "run_race_time_predictor": ModuleExplanation(
+        question="Based on 1,009 Garmin runs and my Blended VO2 Max (50.4 / Peak 53.0), what is my lactate threshold pace and true 5K–Marathon race potential?",
+        data="1,009 qualifying Garmin runs totaling 5,106.5 miles (2020–2026) paired with Garmin & Pixel VO2 Max history and heart-rate zones.",
+        method="Estimates aerobic Lactate Threshold (LT) pace from pace-vs-HR efficiency curves, computes Daniels VDOT race equivalents at current (50.4) and peak (53.0) VO2 Max, and compares them against observed training PRs.",
+        interpretation=(
+            "Estimated Lactate Threshold pace is 8:44/mi. At your current Blended VO2 Max (50.4), Daniels VDOT aerobic potential is 19:48 5K (6:22/mi), 41:03 10K, 1:30:53 Half, and 3:09:23 Marathon "
+            "(climbing to 18:58 5K / 1:27:01 Half / 3:01:31 Marathon at your Peak VO2 of 53.0). Comparing against observed training PRs (24:01 5K, 48:07 10K, 1:46:52 Half) "
+            "confirms substantial aerobic ceiling headroom if you ever target a dedicated race-pace speed block."
+        ),
+    ),
+    "run_sensor_calibration_audit": ModuleExplanation(
+        question="How closely do WHOOP, Garmin, and Pixel Watch agree on the exact same days — and why did Pixel VO2 (52.6) recently look higher than Garmin (48.2)?",
+        data="Same-day overlapping observations across all three wearables: VO2 Max (n = 17 exact shared days), RHR (n = 1,125 days), HRV (n = 458 days), and Steps (n = 35 days).",
+        method="Bland-Altman agreement analysis computing Pearson correlation (r), mean bias, Mean Absolute Error (MAE), and 95% limits of agreement between each wearable pair.",
+        interpretation=(
+            "Major discovery: On exact same-day overlaps (n = 17), Garmin and Pixel VO2 Max agree remarkably closely (r = +0.808, p = 8.6e-5, bias +0.05, MAE = 0.19)! "
+            "The apparent gap between latest Pixel (52.6) and Garmin (48.2) is purely a timestamp artifact: Pixel last recorded VO2 on Oct 6 at peak late-summer fitness, while Garmin updated Dec 5 after lower late-autumn mileage. "
+            "Across autonomic metrics, WHOOP reads −1.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear."
+        ),
+    ),
 
-    # ==================== PREDICTIVE ML, RL, DL & GRAPH AI (16) ====================
+    # ==================== PREDICTIVE ML, RL, DL & GRAPH AI (17) ====================
     "train_shap_models": ModuleExplanation(
         question="How accurately can XGBoost predict 6 key health targets out-of-sample, and which features matter most via SHAP?",
         data="Full longitudinal panel (1,511 WHOOP days, 2,819 VO2 Max days, 126 recent Garmin runs).",
@@ -781,6 +821,16 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "Chronos zero-shot forecasts 14-day forward RHR at a 41 bpm median (30d backtest MAE = 3.95 bpm; wider uncertainty during late-2026 regime shifts), "
             "Sentence-Transformer RAG accurately retrieves 'high protein homemade dinner low sodium' meals by semantic meaning (sim = 0.613), and EconML plots heterogeneous causal trees. "
             "(Note: TabPFN v2.5+ requires a one-time HuggingFace license acceptance and reports that cleanly without interrupting the suite.)"
+        ),
+    ),
+    "run_illness_early_warning": ModuleExplanation(
+        question="Can subtle shifts in RHR, HRV, respiratory rate, skin temperature, and recovery warn of approaching illness 24–48 hours before symptoms hit?",
+        data="1,528 WHOOP daily records + 1,036 WHOOP Journal days containing 66 logged sick days across 18 distinct illness onset episodes.",
+        method="Computes z-scored biomarker deviations vs. rolling 21-day personal baselines, aligns an event-study cascade around Day 0 onset, and benchmarks time-series cross-validated Gradient Boosting and Logistic Regression classifiers.",
+        interpretation=(
+            "Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% recovery) → Day −1 (70.2%) → "
+            "Day 0 onset (+0.47 bpm RHR, −2.36 ms HRV, 67.2% rec) → Day +1 (+1.36 bpm RHR, −5.53 ms HRV, 62.9% rec). Live Dec 23, 2026 status is healthy: 70% recovery, 40 bpm RHR, 134.1 ms HRV, "
+            "Illness Risk = 26.5% (LOW). Honest caveat: 24h–48h pre-symptom onset AUC is modest (0.569–0.581 across 7–16 episodes), so treat this as a same-day / early-onset triage gauge rather than a crystal ball."
         ),
     ),
 }

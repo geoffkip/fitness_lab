@@ -1,8 +1,8 @@
 # 📖 Plain-English Data, Methods & Metrics Guide
 
-> **Updated:** `2026-12-23 14:12 UTC` | **Interactive HTML Version:** [`guide.html`](guide.html) | **Executive Dashboard:** [`index.html`](index.html)
+> **Updated:** `2026-12-23 14:45 UTC` | **Interactive HTML Version:** [`guide.html`](guide.html) | **What-If Simulator:** [`simulator.html`](simulator.html) | **Executive Dashboard:** [`index.html`](index.html)
 
-No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our 61 analysis modules.
+No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our 66 analysis modules.
 
 ## 1. Wearable & Health Data Sources
 

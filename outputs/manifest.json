@@ -483,6 +483,39 @@
       "tier": "core",
       "title": "Regression Discontinuity Design (RDD)"
     },
+    "causal.run_sleep_architecture_causal": {
+      "analysis_id": "causal.run_sleep_architecture_causal",
+      "description": "5-fold cross-fitted AIPW causal effects of habits, exercise, and consistency on Deep vs. REM sleep.",
+      "domain": "causal",
+      "duration_sec": 53.56,
+      "exit_code": 0,
+      "extra_artifacts": [],
+      "figures": [
+        "outputs/runs/causal/run_sleep_architecture_causal/figures/sleep_architecture_causal.png"
+      ],
+      "highlights": [
+        "causal_effects [#1]: behavior=Worked from home?, n_yes=318, n_total=828, deep_ate_min=2.01, deep_se=1.41, deep_z=1.43, rem_ate_min=5.24",
+        "causal_effects [#2]: behavior=Work video calls?, n_yes=480, n_total=1084, deep_ate_min=0.56, deep_se=1.22, deep_z=0.46, rem_ate_min=2.84",
+        "causal_effects [#3]: behavior=Strength Day, n_yes=278, n_total=1527, deep_ate_min=0.37, deep_se=1.01, deep_z=0.37, rem_ate_min=-0.92",
+        "causal_effects [#4]: behavior=High Strain (\u226514), n_yes=418, n_total=1527, deep_ate_min=0.34, deep_se=0.48, deep_z=0.71, rem_ate_min=1.27",
+        "causal_effects [#5]: behavior=High Sleep Consistency (\u226580%), n_yes=1023, n_total=1527, deep_ate_min=0.11, deep_se=1.05, deep_z=0.11, rem_ate_min=2.6",
+        "causal_effects [#6]: behavior=Consumed caffeine?, n_yes=811, n_total=1094, deep_ate_min=0.03, deep_se=1.91, deep_z=0.02, rem_ate_min=3.25",
+        "causal_effects [#7]: behavior=Running Day, n_yes=619, n_total=1527, deep_ate_min=-0.9, deep_se=0.96, deep_z=-0.94, rem_ate_min=3.53",
+        "causal_effects [#8]: behavior=Screen in bed?, n_yes=604, n_total=1100, deep_ate_min=-1.25, deep_se=1.36, deep_z=-0.92, rem_ate_min=5.95",
+        "causal_effects [#9]: behavior=Connected with family/friends?, n_yes=177, n_total=1042, deep_ate_min=-2.06, deep_se=1.6, deep_z=-1.29, rem_ate_min=-4.15",
+        "causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66",
+        "causal_effects [#11]: behavior=Hydrated sufficiently?, n_yes=720, n_total=1115, deep_ate_min=-3.35, deep_se=1.27, deep_z=-2.64, rem_ate_min=-2.2",
+        "causal_effects [#12]: behavior=Ate close to bedtime?, n_yes=30, n_total=1098, deep_ate_min=-3.74, deep_se=1.29, deep_z=-2.9, rem_ate_min=14.9"
+      ],
+      "module": "fitness_health.causal.run_sleep_architecture_causal",
+      "name": "run_sleep_architecture_causal",
+      "ran_at": "2026-12-23T14:39:40.307838+00:00",
+      "status": "success",
+      "stderr_tail": "",
+      "stdout_path": "outputs/runs/causal/run_sleep_architecture_causal/stdout.txt",
+      "tier": "core",
+      "title": "Deep & REM Sleep Architecture Causal Optimizer"
+    },
     "glucose.analyze_lunch_response": {
       "analysis_id": "glucose.analyze_lunch_response",
       "description": "5-minute Stelo CGM response curve following a logged lunch.",
@@ -1997,6 +2030,42 @@
       "tier": "extended",
       "title": "Dynamic Health Graphs, Graphical Lasso & Node2Vec"
     },
+    "modeling.run_illness_early_warning": {
+      "analysis_id": "modeling.run_illness_early_warning",
+      "description": "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
+      "domain": "modeling",
+      "duration_sec": 8.58,
+      "exit_code": 0,
+      "extra_artifacts": [],
+      "figures": [
+        "outputs/runs/modeling/run_illness_early_warning/figures/illness_early_warning.png"
+      ],
+      "highlights": [
+        "onset_biomarker_timeline \u00b7 Day_-2: n=18, rhr_delta_bpm=-0.72, hrv_delta_ms=1.65, resp_delta=0.11, recovery_score=74.1, stress_index=-0.23",
+        "onset_biomarker_timeline \u00b7 Day_-1: n=18, rhr_delta_bpm=-0.06, hrv_delta_ms=-0.11, resp_delta=-0.06, recovery_score=70.2, stress_index=-0.05",
+        "onset_biomarker_timeline \u00b7 Day_0_Sick: n=18, rhr_delta_bpm=0.47, hrv_delta_ms=-2.36, resp_delta=0.07, recovery_score=67.2, stress_index=0.21",
+        "onset_biomarker_timeline \u00b7 Day_+1: n=18, rhr_delta_bpm=1.36, hrv_delta_ms=-5.53, resp_delta=0.19, recovery_score=62.9, stress_index=0.48",
+        "onset_biomarker_timeline \u00b7 Healthy_Baseline: n=970, rhr_delta_bpm=0.06, hrv_delta_ms=0.29, resp_delta=0.03, recovery_score=72, stress_index=0.05",
+        "cv_backtest \u00b7 Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579",
+        "cv_backtest \u00b7 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581",
+        "cv_backtest \u00b7 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436",
+        "latest_7d_risk [2026-12-17]: date=2026-12-17, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=59, stress_index=-0.2, illness_risk_pct=67.5",
+        "latest_7d_risk [2026-12-18]: date=2026-12-18, rhr_bpm=38, hrv_rmssd_ms=141, recovery_score=83, stress_index=-0.61, illness_risk_pct=37",
+        "latest_7d_risk [2026-12-19]: date=2026-12-19, rhr_bpm=40, hrv_rmssd_ms=140, recovery_score=85, stress_index=-0.38, illness_risk_pct=31.9",
+        "latest_7d_risk [2026-12-20]: date=2026-12-20, rhr_bpm=41, hrv_rmssd_ms=130, recovery_score=66, stress_index=0.53, illness_risk_pct=14.5",
+        "latest_7d_risk [2026-12-21]: date=2026-12-21, rhr_bpm=41, hrv_rmssd_ms=137, recovery_score=81, stress_index=-0.02, illness_risk_pct=35.6",
+        "latest_7d_risk [2026-12-22]: date=2026-12-22, rhr_bpm=39, hrv_rmssd_ms=134, recovery_score=71, stress_index=-0.44, illness_risk_pct=23.8",
+        "latest_7d_risk [2026-12-23]: date=2026-12-23, rhr_bpm=40, hrv_rmssd_ms=134, recovery_score=70, stress_index=-0.07, illness_risk_pct=26.5"
+      ],
+      "module": "fitness_health.modeling.run_illness_early_warning",
+      "name": "run_illness_early_warning",
+      "ran_at": "2026-12-23T14:40:02.086639+00:00",
+      "status": "success",
+      "stderr_tail": "",
+      "stdout_path": "outputs/runs/modeling/run_illness_early_warning/stdout.txt",
+      "tier": "core",
+      "title": "48-Hour Illness & Overtraining Early-Warning Detector"
+    },
     "modeling.run_ml_suite": {
       "analysis_id": "modeling.run_ml_suite",
       "description": "Fitted Q-Iteration, TF-IDF+NMF meal topics, Banister impulse-response, and anomaly detection.",
@@ -2392,6 +2461,43 @@
       "tier": "core",
       "title": "5-Way Nutrition Analytics Suite"
     },
+    "physiology.run_optimal_meal_playbook": {
+      "analysis_id": "physiology.run_optimal_meal_playbook",
+      "description": "Ranks real Macroscope meals by low glycemic spike, high protein/fiber, and low next-day sodium/RHR penalty.",
+      "domain": "physiology",
+      "duration_sec": 11.22,
+      "exit_code": 0,
+      "extra_artifacts": [],
+      "figures": [
+        "outputs/runs/physiology/run_optimal_meal_playbook/figures/optimal_meal_playbook.png"
+      ],
+      "highlights": [
+        "top_by_slot \u00b7 breakfast [2026-04-16]: date=2026-04-16, meal=High-protein breakfast consisting of a Chobani pro, score=78.5, kcal=335, protein_g=28, fiber_g=7, sodium_mg=350",
+        "top_by_slot \u00b7 breakfast [2026-04-15]: date=2026-04-15, meal=A high-protein snack consisting of one 150g contai, score=76.2, kcal=202, protein_g=22, fiber_g=8, sodium_mg=116",
+        "top_by_slot \u00b7 breakfast [2026-04-17]: date=2026-04-17, meal=A high-protein breakfast featuring a Chobani Compl, score=74.3, kcal=355, protein_g=30.3, fiber_g=8.5, sodium_mg=332",
+        "top_by_slot \u00b7 lunch [2026-02-06]: date=2026-02-06, meal=Analysis of a balanced home-cooked meal consisting, score=82.8, kcal=495, protein_g=44, fiber_g=11, sodium_mg=850",
+        "top_by_slot \u00b7 lunch [2026-05-05]: date=2026-05-05, meal=Analysis of a home-cooked balanced meal featuring , score=80.4, kcal=545, protein_g=38, fiber_g=6, sodium_mg=320",
+        "top_by_slot \u00b7 lunch [2026-04-29]: date=2026-04-29, meal=A meal consisting of cheese and spinach ravioli to, score=78.3, kcal=590, protein_g=57, fiber_g=4, sodium_mg=700",
+        "top_by_slot \u00b7 dinner [2026-04-27]: date=2026-04-27, meal=A well-balanced meal featuring a lean protein (sea, score=80, kcal=495, protein_g=34, fiber_g=7, sodium_mg=490",
+        "top_by_slot \u00b7 dinner [2026-05-04]: date=2026-05-04, meal=A nutritionally balanced meal consisting of a sear, score=77.6, kcal=610, protein_g=35, fiber_g=9.5, sodium_mg=295",
+        "top_by_slot \u00b7 dinner [2026-04-19]: date=2026-04-19, meal=Homemade meal consisting of white rice topped with, score=77, kcal=965, protein_g=65, fiber_g=11, sodium_mg=681",
+        "top_by_slot \u00b7 snack [2026-01-15]: date=2026-01-15, meal=Analysis of a chocolate protein shake or smoothie , score=82.6, kcal=150, protein_g=25, fiber_g=1, sodium_mg=250",
+        "top_by_slot \u00b7 snack [2026-01-21]: date=2026-01-21, meal=Analysis of a chocolate-colored smoothie or protei, score=78.9, kcal=200, protein_g=25, fiber_g=1, sodium_mg=180",
+        "top_by_slot \u00b7 snack [2026-01-26]: date=2026-01-26, meal=Scanned from Nutrition Label, score=77.5, kcal=140, protein_g=20, fiber_g=4, sodium_mg=350",
+        "lowest_scoring_examples [2026-01-22]: date=2026-01-22, meal=A healthy homemade meal consisting of a bowl of tr, score=16.6, sodium_mg=1.3e+03, protein_g=14.5",
+        "lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=A lunch plate consisting of half a grilled turkey , score=19, sodium_mg=1.16e+03, protein_g=21",
+        "lowest_scoring_examples [2026-01-31]: date=2026-01-31, meal=Analysis of a hot chocolate with whipped cream and, score=20.3, sodium_mg=535, protein_g=19",
+        "lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=Visual analysis of a dense slice of chocolate cake, score=23, sodium_mg=150, protein_g=2.5"
+      ],
+      "module": "fitness_health.physiology.run_optimal_meal_playbook",
+      "name": "run_optimal_meal_playbook",
+      "ran_at": "2026-12-23T14:39:44.466232+00:00",
+      "status": "success",
+      "stderr_tail": "",
+      "stdout_path": "outputs/runs/physiology/run_optimal_meal_playbook/stdout.txt",
+      "tier": "core",
+      "title": "Personal Optimal Meal Playbook & Recommender"
+    },
     "physiology.run_pixel_2s_6models": {
       "analysis_id": "physiology.run_pixel_2s_6models",
       "description": "Six high-frequency signal & ML models on 458k+ 2-second Pixel Watch HR samples.",
@@ -2437,11 +2543,79 @@
       "tier": "core",
       "title": "Pixel Watch 2-Second HR 6-Model Suite"
     },
+    "physiology.run_race_time_predictor": {
+      "analysis_id": "physiology.run_race_time_predictor",
+      "description": "Models pace-vs-HR efficiency across 2,700+ Garmin runs and projects 5K/10K/Half/Marathon times.",
+      "domain": "physiology",
+      "duration_sec": 2.33,
+      "exit_code": 0,
+      "extra_artifacts": [],
+      "figures": [
+        "outputs/runs/physiology/run_race_time_predictor/figures/race_time_and_threshold.png"
+      ],
+      "highlights": [
+        "predicted_races_blended_vo2 \u00b7 5K: time=19:48, pace=6:22/mi",
+        "predicted_races_blended_vo2 \u00b7 10K: time=41:03, pace=6:36/mi",
+        "predicted_races_blended_vo2 \u00b7 Half Marathon: time=1:30:53, pace=6:56/mi",
+        "predicted_races_blended_vo2 \u00b7 Marathon: time=3:09:23, pace=7:13/mi",
+        "predicted_races_peak_vo2 \u00b7 5K: time=18:58, pace=6:06/mi",
+        "predicted_races_peak_vo2 \u00b7 10K: time=39:19, pace=6:20/mi",
+        "predicted_races_peak_vo2 \u00b7 Half Marathon: time=1:27:01, pace=6:38/mi",
+        "predicted_races_peak_vo2 \u00b7 Marathon: time=3:01:31, pace=6:55/mi",
+        "observed_training_prs \u00b7 5K (3.0\u20133.5mi): date=2021-05-25, dist_mi=3.13, pace=7:41/mi, duration=24:01, avg_hr=165",
+        "observed_training_prs \u00b7 10K (6.0\u20136.6mi): date=2021-02-03, dist_mi=6.1, pace=7:53/mi, duration=48:07, avg_hr=155",
+        "observed_training_prs \u00b7 Half (12.8\u201313.6mi): date=2022-11-19, dist_mi=13.1, pace=8:10/mi, duration=1:46:52, avg_hr=169",
+        "observed_training_prs \u00b7 Marathon (25.5+mi): date=2021-03-27, dist_mi=26.2, pace=10:44/mi, duration=4:41:50, avg_hr=156",
+        "annual_progression \u00b7 2020: n_runs=134, total_mi=628, avg_pace=9.56, avg_hr=151, avg_ef=1.13, avg_cadence=162",
+        "annual_progression \u00b7 2021: n_runs=185, total_mi=1.09e+03, avg_pace=9.37, avg_hr=155, avg_ef=1.12, avg_cadence=164",
+        "annual_progression \u00b7 2022: n_runs=245, total_mi=1.36e+03, avg_pace=9.66, avg_hr=150, avg_ef=1.11, avg_cadence=165",
+        "annual_progression \u00b7 2023: n_runs=190, total_mi=926, avg_pace=9.81, avg_hr=152, avg_ef=1.09, avg_cadence=162",
+        "annual_progression \u00b7 2024: n_runs=126, total_mi=560, avg_pace=9.86, avg_hr=154, avg_ef=1.06, avg_cadence=161",
+        "annual_progression \u00b7 2025: n_runs=114, total_mi=464, avg_pace=9.91, avg_hr=154, avg_ef=1.06, avg_cadence=155",
+        "annual_progression \u00b7 2026: n_runs=15, total_mi=74.8, avg_pace=9.03, avg_hr=160, avg_ef=1.12, avg_cadence=163"
+      ],
+      "module": "fitness_health.physiology.run_race_time_predictor",
+      "name": "run_race_time_predictor",
+      "ran_at": "2026-12-23T14:39:55.693588+00:00",
+      "status": "success",
+      "stderr_tail": "",
+      "stdout_path": "outputs/runs/physiology/run_race_time_predictor/stdout.txt",
+      "tier": "core",
+      "title": "Running Race-Time & Aerobic Threshold Predictor"
+    },
+    "physiology.run_sensor_calibration_audit": {
+      "analysis_id": "physiology.run_sensor_calibration_audit",
+      "description": "Bland-Altman bias, correlation, and calibration across WHOOP, Garmin, and Pixel Watch (RHR, HRV, VO2 Max).",
+      "domain": "physiology",
+      "duration_sec": 4.04,
+      "exit_code": 0,
+      "extra_artifacts": [],
+      "figures": [
+        "outputs/runs/physiology/run_sensor_calibration_audit/figures/sensor_calibration_audit.png"
+      ],
+      "highlights": [
+        "vo2_consensus: garmin_latest=48.2, garmin_peak=53, garmin_avg=48.7, pixel_latest=52.6, pixel_peak=52.6, pixel_avg=49.4, blended_latest_avg=50.4",
+        "device_agreement \u00b7 RHR_WHOOP_vs_Pixel: n=1125, mean_a=39.7, mean_b=41.6, bias_a_minus_b=-1.88, sd_diff=2.56, mae=1.88, pearson_r=0.634",
+        "device_agreement \u00b7 RHR_WHOOP_vs_Garmin: n=130, mean_a=40.7, mean_b=54.6, bias_a_minus_b=-13.9, sd_diff=29.7, mae=16.5, pearson_r=-0.102",
+        "device_agreement \u00b7 RHR_Pixel_vs_Garmin: n=39, mean_a=43.6, mean_b=90.4, bias_a_minus_b=-46.8, sd_diff=31.7, mae=47.3, pearson_r=0.319",
+        "device_agreement \u00b7 HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154",
+        "device_agreement \u00b7 VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808",
+        "device_agreement \u00b7 Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924"
+      ],
+      "module": "fitness_health.physiology.run_sensor_calibration_audit",
+      "name": "run_sensor_calibration_audit",
+      "ran_at": "2026-12-23T14:39:58.028634+00:00",
+      "status": "success",
+      "stderr_tail": "",
+      "stdout_path": "outputs/runs/physiology/run_sensor_calibration_audit/stdout.txt",
+      "tier": "core",
+      "title": "3-Wearable Sensor Calibration & Agreement Audit"
+    },
     "reporting.daily_brief": {
       "analysis_id": "reporting.daily_brief",
       "description": "Chart-backed Markdown & HTML daily readiness, training load, and recovery brief.",
       "domain": "reporting",
-      "duration_sec": 5.37,
+      "duration_sec": 4.13,
       "exit_code": 0,
       "extra_artifacts": [],
       "figures": [
@@ -2454,7 +2628,7 @@
       ],
       "module": "fitness_health.reporting.daily_brief",
       "name": "daily_brief",
-      "ran_at": "2026-12-23T05:07:35.235098+00:00",
+      "ran_at": "2026-12-23T14:39:40.306815+00:00",
       "status": "success",
       "stderr_tail": "",
       "stdout_path": "outputs/runs/reporting/daily_brief/stdout.txt",
@@ -2463,5 +2637,5 @@
     }
   },
   "schema_version": "1.0",
-  "updated_at": "2026-12-23T13:17:53.002506+00:00"
+  "updated_at": "2026-12-23T14:40:33.873137+00:00"
 }

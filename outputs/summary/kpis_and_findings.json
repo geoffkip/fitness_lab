@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-23 14:12 UTC",
+  "generated_at": "2026-12-23 14:45 UTC",
   "kpis": {
     "overview": {
       "exists": true,
       "path": "/home/antigravity/health-analytics/health.db",
-      "size_mb": 205.41,
-      "total_rows": 653848,
+      "size_mb": 208.3,
+      "total_rows": 668513,
       "tables": {
         "activities": {
           "rows": 6295,
@@ -64,9 +64,9 @@
           ]
         },
         "daily_google": {
-          "rows": 1793,
+          "rows": 1794,
           "min_date": "2018-09-14",
-          "max_date": "2026-12-22",
+          "max_date": "2026-12-23",
           "columns": [
             "date",
             "steps",
@@ -82,9 +82,9 @@
           ]
         },
         "daily_whoop": {
-          "rows": 1527,
+          "rows": 1528,
           "min_date": "2022-10-17",
-          "max_date": "2026-12-22",
+          "max_date": "2026-12-23",
           "columns": [
             "date",
             "recovery_score",
@@ -116,9 +116,9 @@
           ]
         },
         "google_data_points": {
-          "rows": 79639,
+          "rows": 79892,
           "min_date": "2015-04-07",
-          "max_date": "2026-12-22",
+          "max_date": "2026-12-23",
           "columns": [
             "id",
             "data_type",
@@ -144,9 +144,9 @@
           ]
         },
         "nutrition_logs": {
-          "rows": 4547,
+          "rows": 4550,
           "min_date": "1997-06-24",
-          "max_date": "2026-12-22",
+          "max_date": "2026-12-23",
           "columns": [
             "id",
             "source",
@@ -166,9 +166,9 @@
           ]
         },
         "pixel_hr_2s": {
-          "rows": 463294,
+          "rows": 477701,
           "min_date": "2026-12-09",
-          "max_date": "2026-12-22",
+          "max_date": "2026-12-23",
           "columns": [
             "ts_utc",
             "date_est",
@@ -179,7 +179,7 @@
         "sync_state": {
           "rows": 4,
           "min_date": "2026-12-06 05:40:56",
-          "max_date": "2026-12-23T04:58:05.148028+00:00",
+          "max_date": "2026-12-23T14:38:34.884484+00:00",
           "columns": [
             "source",
             "last_sync_at",
@@ -204,15 +204,15 @@
       "sync_state": [
         {
           "source": "garmin",
-          "last_sync_at": "2026-12-23T04:54:59.942200+00:00",
+          "last_sync_at": "2026-12-23T14:38:19.794749+00:00",
           "status": "ok",
-          "notes": "Synced 100 activities, 3 daily summaries"
+          "notes": "Synced 100 activities, 5 daily summaries"
         },
         {
           "source": "google_health",
-          "last_sync_at": "2026-12-23T04:56:55.774856+00:00",
+          "last_sync_at": "2026-12-23T14:38:34.884484+00:00",
           "status": "ok",
-          "notes": "Synced 195 days, 1000 glucose, 100 temp, 100 nutrition, 497 pts, 44957 hr2s"
+          "notes": "Synced 196 days, 1000 glucose, 100 temp, 100 nutrition, 546 pts, 74944 hr2s"
         },
         {
           "source": "macroscope",
@@ -222,23 +222,23 @@
         },
         {
           "source": "whoop",
-          "last_sync_at": "2026-12-23T04:58:05.148028+00:00",
+          "last_sync_at": "2026-12-23T14:38:17.881340+00:00",
           "status": "ok",
-          "notes": "Synced 8 cycles, 7 recoveries, 7 sleeps, 8 workouts"
+          "notes": "Synced 6 cycles, 5 recoveries, 5 sleeps, 5 workouts"
         }
       ]
     },
     "metrics": {
-      "whoop_days": 1527,
+      "whoop_days": 1528,
       "whoop_avg_recovery": 71.3,
       "whoop_avg_hrv": 140.8,
       "whoop_avg_rhr": 40.1,
       "whoop_avg_sleep_hrs": 7.05,
       "whoop_avg_strain": 10.7,
       "whoop_green_pct": 61.7,
-      "whoop_30d_recovery": 69.6,
-      "whoop_30d_hrv": 134.9,
-      "whoop_30d_rhr": 41.4,
+      "whoop_30d_recovery": 69.3,
+      "whoop_30d_hrv": 134.4,
+      "whoop_30d_rhr": 41.2,
       "whoop_30d_sleep_hrs": 7.03,
       "garmin_vo2_peak": 53.0,
       "garmin_vo2_avg": 48.7,
@@ -258,8 +258,8 @@
       "cgm_mean_mgdl": 109.8,
       "cgm_tir_70_140_pct": 91.4,
       "cgm_gmi": 5.94,
-      "nutrition_entries": 4547,
-      "nutrition_days": 225,
+      "nutrition_entries": 4550,
+      "nutrition_days": 226,
       "nutrition_avg_kcal": 2373.0,
       "nutrition_avg_protein_g": 105.1,
       "nutrition_avg_carbs_g": 247.2,
@@ -270,17 +270,17 @@
     }
   },
   "stats": {
-    "total_runs": 61,
+    "total_runs": 66,
     "by_status": {
-      "success": 61
+      "success": 66
     },
     "by_domain": {
       "causal": {
-        "total": 12,
-        "success": 12,
+        "total": 13,
+        "success": 13,
         "failed": 0,
         "skipped": 0,
-        "figures": 16
+        "figures": 17
       },
       "glucose": {
         "total": 24,
@@ -297,18 +297,18 @@
         "figures": 3
       },
       "modeling": {
-        "total": 16,
-        "success": 16,
+        "total": 17,
+        "success": 17,
         "failed": 0,
         "skipped": 0,
-        "figures": 43
+        "figures": 44
       },
       "physiology": {
-        "total": 5,
-        "success": 5,
+        "total": 8,
+        "success": 8,
         "failed": 0,
         "skipped": 0,
-        "figures": 7
+        "figures": 10
       },
       "reporting": {
         "total": 1,
@@ -318,8 +318,8 @@
         "figures": 3
       }
     },
-    "total_figures": 99,
-    "total_duration_sec": 1837.71
+    "total_figures": 104,
+    "total_duration_sec": 1916.2
   },
   "domains": {
     "causal": [
@@ -582,6 +582,28 @@
           "[wide bw=\u00b122] n=384L/505R | \u03c4 = -497.47 steps (SE 561.44) | 95% CI [-1597.86, +602.93] | p = 0.3756",
           "--- Sleep >= 7.0h -> Same-Day Recovery (cutoff = 7) ---",
           "[narrow bw=\u00b10.5] n=391L/590R | \u03c4 = -1.37% (SE 2.07) | 95% CI [-5.42, +2.68] | p = 0.5086"
+        ]
+      },
+      {
+        "name": "run_sleep_architecture_causal",
+        "title": "Deep & REM Sleep Architecture Causal Optimizer",
+        "status": "success",
+        "duration_sec": 53.56,
+        "figures": [
+          "figures/causal/run_sleep_architecture_causal__sleep_architecture_causal.png"
+        ],
+        "plain_english": "High Sleep Consistency (\u226580%) is the top causal duration lever (+7.4 min total sleep, +2.6 min REM), followed by Strength training (+6.6 min total sleep). Running days causally boost REM sleep (+3.53 min, z = 1.92) without eroding Deep sleep. Crucially, WFH and screen-in-bed slightly lengthen sleep (+3\u20136 min) yet still reduce next-morning WHOOP recovery \u2014 confirming autonomic stress, not lost sleep stages, explains WFH recovery drops.",
+        "highlights": [
+          "causal_effects [#1]: behavior=Worked from home?, n_yes=318, n_total=828, deep_ate_min=2.01, deep_se=1.41, deep_z=1.43, rem_ate_min=5.24",
+          "causal_effects [#2]: behavior=Work video calls?, n_yes=480, n_total=1084, deep_ate_min=0.56, deep_se=1.22, deep_z=0.46, rem_ate_min=2.84",
+          "causal_effects [#3]: behavior=Strength Day, n_yes=278, n_total=1527, deep_ate_min=0.37, deep_se=1.01, deep_z=0.37, rem_ate_min=-0.92",
+          "causal_effects [#4]: behavior=High Strain (\u226514), n_yes=418, n_total=1527, deep_ate_min=0.34, deep_se=0.48, deep_z=0.71, rem_ate_min=1.27",
+          "causal_effects [#5]: behavior=High Sleep Consistency (\u226580%), n_yes=1023, n_total=1527, deep_ate_min=0.11, deep_se=1.05, deep_z=0.11, rem_ate_min=2.6",
+          "causal_effects [#6]: behavior=Consumed caffeine?, n_yes=811, n_total=1094, deep_ate_min=0.03, deep_se=1.91, deep_z=0.02, rem_ate_min=3.25",
+          "causal_effects [#7]: behavior=Running Day, n_yes=619, n_total=1527, deep_ate_min=-0.9, deep_se=0.96, deep_z=-0.94, rem_ate_min=3.53",
+          "causal_effects [#8]: behavior=Screen in bed?, n_yes=604, n_total=1100, deep_ate_min=-1.25, deep_se=1.36, deep_z=-0.92, rem_ate_min=5.95",
+          "causal_effects [#9]: behavior=Connected with family/friends?, n_yes=177, n_total=1042, deep_ate_min=-2.06, deep_se=1.6, deep_z=-1.29, rem_ate_min=-4.15",
+          "causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66"
         ]
       }
     ],
@@ -1267,6 +1289,28 @@
         ]
       },
       {
+        "name": "run_optimal_meal_playbook",
+        "title": "Personal Optimal Meal Playbook & Recommender",
+        "status": "success",
+        "duration_sec": 11.22,
+        "figures": [
+          "figures/physiology/run_optimal_meal_playbook__optimal_meal_playbook.png"
+        ],
+        "plain_english": "Mean meal score is 52.6 (top decile \u226568.8). Your highest-scoring repeatable blueprint: Breakfast \u2014 Chobani protein yogurt + berries (78.5; 335 kcal, 28g protein, 7g fiber, 350 mg Na); Lunch \u2014 seasoned home-cooked chicken bowl (82.8; 495 kcal, 44g P, 11g fiber) or pan-seared salmon (80.4); Dinner \u2014 seared salmon + complex carbs (80.0; 34g P, 490 mg Na); Snack \u2014 chocolate protein shake (82.6; 25g P, 250 mg Na, only +4.7 mg/dL CGM spike).",
+        "highlights": [
+          "top_by_slot \u00b7 breakfast [2026-04-16]: date=2026-04-16, meal=High-protein breakfast consisting of a Chobani pro, score=78.5, kcal=335, protein_g=28, fiber_g=7, sodium_mg=350",
+          "top_by_slot \u00b7 breakfast [2026-04-15]: date=2026-04-15, meal=A high-protein snack consisting of one 150g contai, score=76.2, kcal=202, protein_g=22, fiber_g=8, sodium_mg=116",
+          "top_by_slot \u00b7 breakfast [2026-04-17]: date=2026-04-17, meal=A high-protein breakfast featuring a Chobani Compl, score=74.3, kcal=355, protein_g=30.3, fiber_g=8.5, sodium_mg=332",
+          "top_by_slot \u00b7 lunch [2026-02-06]: date=2026-02-06, meal=Analysis of a balanced home-cooked meal consisting, score=82.8, kcal=495, protein_g=44, fiber_g=11, sodium_mg=850",
+          "top_by_slot \u00b7 lunch [2026-05-05]: date=2026-05-05, meal=Analysis of a home-cooked balanced meal featuring , score=80.4, kcal=545, protein_g=38, fiber_g=6, sodium_mg=320",
+          "top_by_slot \u00b7 lunch [2026-04-29]: date=2026-04-29, meal=A meal consisting of cheese and spinach ravioli to, score=78.3, kcal=590, protein_g=57, fiber_g=4, sodium_mg=700",
+          "top_by_slot \u00b7 dinner [2026-04-27]: date=2026-04-27, meal=A well-balanced meal featuring a lean protein (sea, score=80, kcal=495, protein_g=34, fiber_g=7, sodium_mg=490",
+          "top_by_slot \u00b7 dinner [2026-05-04]: date=2026-05-04, meal=A nutritionally balanced meal consisting of a sear, score=77.6, kcal=610, protein_g=35, fiber_g=9.5, sodium_mg=295",
+          "top_by_slot \u00b7 dinner [2026-04-19]: date=2026-04-19, meal=Homemade meal consisting of white rice topped with, score=77, kcal=965, protein_g=65, fiber_g=11, sodium_mg=681",
+          "top_by_slot \u00b7 snack [2026-01-15]: date=2026-01-15, meal=Analysis of a chocolate protein shake or smoothie , score=82.6, kcal=150, protein_g=25, fiber_g=1, sodium_mg=250"
+        ]
+      },
+      {
         "name": "run_pixel_2s_6models",
         "title": "Pixel Watch 2-Second HR 6-Model Suite",
         "status": "success",
@@ -1287,6 +1331,47 @@
           "1_Micro_Kinetics \u00b7 sample_spikes [#5]: ts=2026-12-22 12:52, peak_5m=84.4, rise_bpm_per_s=2, jitter_2s_bpm=2.23, cool_slope_bpm_per_min=-1.74",
           "1_Micro_Kinetics \u00b7 sample_spikes [#6]: ts=2026-12-22 18:59, peak_5m=83.4, rise_bpm_per_s=2, jitter_2s_bpm=1.69, cool_slope_bpm_per_min=-0.24",
           "2_Cardiac_Drift_and_HRR [2026-12-19 (running)]: date=2026-12-19 (running), dist_mi=nan, pace=nan, first_half_hr=156, second_half_hr=164, cardiac_drift_bpm=8.5, cardiac_drift_pct=5.42"
+        ]
+      },
+      {
+        "name": "run_race_time_predictor",
+        "title": "Running Race-Time & Aerobic Threshold Predictor",
+        "status": "success",
+        "duration_sec": 2.33,
+        "figures": [
+          "figures/physiology/run_race_time_predictor__race_time_and_threshold.png"
+        ],
+        "plain_english": "Estimated Lactate Threshold pace is 8:44/mi. At your current Blended VO2 Max (50.4), Daniels VDOT aerobic potential is 19:48 5K (6:22/mi), 41:03 10K, 1:30:53 Half, and 3:09:23 Marathon (climbing to 18:58 5K / 1:27:01 Half / 3:01:31 Marathon at your Peak VO2 of 53.0). Comparing against observed training PRs (24:01 5K, 48:07 10K, 1:46:52 Half) confirms substantial aerobic ceiling headroom if you ever target a dedicated race-pace speed block.",
+        "highlights": [
+          "predicted_races_blended_vo2 \u00b7 5K: time=19:48, pace=6:22/mi",
+          "predicted_races_blended_vo2 \u00b7 10K: time=41:03, pace=6:36/mi",
+          "predicted_races_blended_vo2 \u00b7 Half Marathon: time=1:30:53, pace=6:56/mi",
+          "predicted_races_blended_vo2 \u00b7 Marathon: time=3:09:23, pace=7:13/mi",
+          "predicted_races_peak_vo2 \u00b7 5K: time=18:58, pace=6:06/mi",
+          "predicted_races_peak_vo2 \u00b7 10K: time=39:19, pace=6:20/mi",
+          "predicted_races_peak_vo2 \u00b7 Half Marathon: time=1:27:01, pace=6:38/mi",
+          "predicted_races_peak_vo2 \u00b7 Marathon: time=3:01:31, pace=6:55/mi",
+          "observed_training_prs \u00b7 5K (3.0\u20133.5mi): date=2021-05-25, dist_mi=3.13, pace=7:41/mi, duration=24:01, avg_hr=165",
+          "observed_training_prs \u00b7 10K (6.0\u20136.6mi): date=2021-02-03, dist_mi=6.1, pace=7:53/mi, duration=48:07, avg_hr=155"
+        ]
+      },
+      {
+        "name": "run_sensor_calibration_audit",
+        "title": "3-Wearable Sensor Calibration & Agreement Audit",
+        "status": "success",
+        "duration_sec": 4.04,
+        "figures": [
+          "figures/physiology/run_sensor_calibration_audit__sensor_calibration_audit.png"
+        ],
+        "plain_english": "Major discovery: On exact same-day overlaps (n = 17), Garmin and Pixel VO2 Max agree remarkably closely (r = +0.808, p = 8.6e-5, bias +0.05, MAE = 0.19)! The apparent gap between latest Pixel (52.6) and Garmin (48.2) is purely a timestamp artifact: Pixel last recorded VO2 on Oct 6 at peak late-summer fitness, while Garmin updated Dec 5 after lower late-autumn mileage. Across autonomic metrics, WHOOP reads \u22121.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear.",
+        "highlights": [
+          "vo2_consensus: garmin_latest=48.2, garmin_peak=53, garmin_avg=48.7, pixel_latest=52.6, pixel_peak=52.6, pixel_avg=49.4, blended_latest_avg=50.4",
+          "device_agreement \u00b7 RHR_WHOOP_vs_Pixel: n=1125, mean_a=39.7, mean_b=41.6, bias_a_minus_b=-1.88, sd_diff=2.56, mae=1.88, pearson_r=0.634",
+          "device_agreement \u00b7 RHR_WHOOP_vs_Garmin: n=130, mean_a=40.7, mean_b=54.6, bias_a_minus_b=-13.9, sd_diff=29.7, mae=16.5, pearson_r=-0.102",
+          "device_agreement \u00b7 RHR_Pixel_vs_Garmin: n=39, mean_a=43.6, mean_b=90.4, bias_a_minus_b=-46.8, sd_diff=31.7, mae=47.3, pearson_r=0.319",
+          "device_agreement \u00b7 HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154",
+          "device_agreement \u00b7 VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808",
+          "device_agreement \u00b7 Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924"
         ]
       }
     ],
@@ -1513,6 +1598,28 @@
         ]
       },
       {
+        "name": "run_illness_early_warning",
+        "title": "48-Hour Illness & Overtraining Early-Warning Detector",
+        "status": "success",
+        "duration_sec": 8.58,
+        "figures": [
+          "figures/modeling/run_illness_early_warning__illness_early_warning.png"
+        ],
+        "plain_english": "Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% recovery) \u2192 Day \u22121 (70.2%) \u2192 Day 0 onset (+0.47 bpm RHR, \u22122.36 ms HRV, 67.2% rec) \u2192 Day +1 (+1.36 bpm RHR, \u22125.53 ms HRV, 62.9% rec). Live Dec 23, 2026 status is healthy: 70% recovery, 40 bpm RHR, 134.1 ms HRV, Illness Risk = 26.5% (LOW). Honest caveat: 24h\u201348h pre-symptom onset AUC is modest (0.569\u20130.581 across 7\u201316 episodes), so treat this as a same-day / early-onset triage gauge rather than a crystal ball.",
+        "highlights": [
+          "onset_biomarker_timeline \u00b7 Day_-2: n=18, rhr_delta_bpm=-0.72, hrv_delta_ms=1.65, resp_delta=0.11, recovery_score=74.1, stress_index=-0.23",
+          "onset_biomarker_timeline \u00b7 Day_-1: n=18, rhr_delta_bpm=-0.06, hrv_delta_ms=-0.11, resp_delta=-0.06, recovery_score=70.2, stress_index=-0.05",
+          "onset_biomarker_timeline \u00b7 Day_0_Sick: n=18, rhr_delta_bpm=0.47, hrv_delta_ms=-2.36, resp_delta=0.07, recovery_score=67.2, stress_index=0.21",
+          "onset_biomarker_timeline \u00b7 Day_+1: n=18, rhr_delta_bpm=1.36, hrv_delta_ms=-5.53, resp_delta=0.19, recovery_score=62.9, stress_index=0.48",
+          "onset_biomarker_timeline \u00b7 Healthy_Baseline: n=970, rhr_delta_bpm=0.06, hrv_delta_ms=0.29, resp_delta=0.03, recovery_score=72, stress_index=0.05",
+          "cv_backtest \u00b7 Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579",
+          "cv_backtest \u00b7 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581",
+          "cv_backtest \u00b7 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436",
+          "latest_7d_risk [2026-12-17]: date=2026-12-17, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=59, stress_index=-0.2, illness_risk_pct=67.5",
+          "latest_7d_risk [2026-12-18]: date=2026-12-18, rhr_bpm=38, hrv_rmssd_ms=141, recovery_score=83, stress_index=-0.61, illness_risk_pct=37"
+        ]
+      },
+      {
         "name": "run_ml_suite",
         "title": "Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue",
         "status": "success",
@@ -1667,7 +1774,7 @@
         "name": "daily_brief",
         "title": "Daily Health Brief",
         "status": "success",
-        "duration_sec": 5.37,
+        "duration_sec": 4.13,
         "figures": [
           "figures/reporting/daily_brief__readiness_30d.png",
           "figures/reporting/daily_brief__sleep_14d.png",

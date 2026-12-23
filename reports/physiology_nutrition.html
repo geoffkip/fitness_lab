@@ -178,24 +178,55 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
   color: #d1fae5;
 }
 .takeaway-box strong { color: #6ee7b7; }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: #0d1320; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: var(--text); font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: var(--surface-2); color: #fff;
+  border: 1px solid var(--border); border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
 .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="active">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <header class="topbar"><div class="brand">Fitness Lab Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="simulator.html" class="">🎛️ Simulator</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="active">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
   <main class="container">
     <section class="hero">
       <h1>❤️ Physiology, High-Res HR &amp; Nutrition</h1>
       <p>463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope &amp; Google Health nutrition modeling.</p>
       <div class="meta-row">
-        <span class="pill ok">5/5 modules succeeded</span>
-        <span class="pill">7 charts generated</span>
-        <span class="pill">Updated 2026-12-23 14:12 UTC</span>
+        <span class="pill ok">8/8 modules succeeded</span>
+        <span class="pill">10 charts generated</span>
+        <span class="pill">Updated 2026-12-23 14:45 UTC</span>
         <a class="btn primary" href="physiology_nutrition.md">View Markdown Report</a>
+        <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="../notebooks/01_data_overview_and_physiology.ipynb">Open Jupyter Notebook</a>
       </div>
     </section>
+    <div class="filter-bar">
+      <input type="search" id="filterInput" data-target=".analysis-card" placeholder="Search Physiology, High-Res HR &amp; Nutrition modules, metrics, or takeaways… (click any chart to zoom)">
+      <span class="filter-count" id="filterCount"></span>
+    </div>
     
         <article class="analysis-card" id="analyze_hr_dec9">
           <div class="analysis-header">
@@ -1650,6 +1681,198 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
         &quot;p</pre></details>
         </article>
         
+        <article class="analysis-card" id="run_optimal_meal_playbook">
+          <div class="analysis-header">
+            <div>
+              <h3>Personal Optimal Meal Playbook &amp; Recommender</h3>
+              <div class="code-tag">fitness_health.physiology.run_optimal_meal_playbook</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">11.2s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>Which exact meals from my own history score highest across protein density, fiber, low sodium, glycemic stability, and next-morning recovery?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>617 Macroscope logged meals (70 directly paired with Dexcom Stelo CGM windows + next-day WHOOP recovery/RHR).</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Computes a 0–100 composite Meal Health Score combining protein-per-kcal, fiber density, sodium moderation, CGM peak spike penalty, and next-day recovery delta, then ranks the top repeatable winners per meal slot.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Mean meal score is 52.6 (top decile ≥68.8). Your highest-scoring repeatable blueprint: Breakfast — Chobani protein yogurt + berries (78.5; 335 kcal, 28g protein, 7g fiber, 350 mg Na); Lunch — seasoned home-cooked chicken bowl (82.8; 495 kcal, 44g P, 11g fiber) or pan-seared salmon (80.4); Dinner — seared salmon + complex carbs (80.0; 34g P, 490 mg Na); Snack — chocolate protein shake (82.6; 25g P, 250 mg Na, only +4.7 mg/dL CGM spike).</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/run_optimal_meal_playbook__optimal_meal_playbook.png" target="_blank"><img src="figures/physiology/run_optimal_meal_playbook__optimal_meal_playbook.png" loading="lazy" alt="optimal meal playbook"></a><div class="fig-caption">optimal meal playbook</div></div></div>
+          <details><summary>Supporting technical metrics (16 lines)</summary><div class="highlights"><ul><li>top_by_slot · breakfast [2026-04-16]: date=2026-04-16, meal=High-protein breakfast consisting of a Chobani pro, score=78.5, kcal=335, protein_g=28, fiber_g=7, sodium_mg=350</li><li>top_by_slot · breakfast [2026-04-15]: date=2026-04-15, meal=A high-protein snack consisting of one 150g contai, score=76.2, kcal=202, protein_g=22, fiber_g=8, sodium_mg=116</li><li>top_by_slot · breakfast [2026-04-17]: date=2026-04-17, meal=A high-protein breakfast featuring a Chobani Compl, score=74.3, kcal=355, protein_g=30.3, fiber_g=8.5, sodium_mg=332</li><li>top_by_slot · lunch [2026-02-06]: date=2026-02-06, meal=Analysis of a balanced home-cooked meal consisting, score=82.8, kcal=495, protein_g=44, fiber_g=11, sodium_mg=850</li><li>top_by_slot · lunch [2026-05-05]: date=2026-05-05, meal=Analysis of a home-cooked balanced meal featuring , score=80.4, kcal=545, protein_g=38, fiber_g=6, sodium_mg=320</li><li>top_by_slot · lunch [2026-04-29]: date=2026-04-29, meal=A meal consisting of cheese and spinach ravioli to, score=78.3, kcal=590, protein_g=57, fiber_g=4, sodium_mg=700</li><li>top_by_slot · dinner [2026-04-27]: date=2026-04-27, meal=A well-balanced meal featuring a lean protein (sea, score=80, kcal=495, protein_g=34, fiber_g=7, sodium_mg=490</li><li>top_by_slot · dinner [2026-05-04]: date=2026-05-04, meal=A nutritionally balanced meal consisting of a sear, score=77.6, kcal=610, protein_g=35, fiber_g=9.5, sodium_mg=295</li><li>top_by_slot · dinner [2026-04-19]: date=2026-04-19, meal=Homemade meal consisting of white rice topped with, score=77, kcal=965, protein_g=65, fiber_g=11, sodium_mg=681</li><li>top_by_slot · snack [2026-01-15]: date=2026-01-15, meal=Analysis of a chocolate protein shake or smoothie , score=82.6, kcal=150, protein_g=25, fiber_g=1, sodium_mg=250</li><li>top_by_slot · snack [2026-01-21]: date=2026-01-21, meal=Analysis of a chocolate-colored smoothie or protei, score=78.9, kcal=200, protein_g=25, fiber_g=1, sodium_mg=180</li><li>top_by_slot · snack [2026-01-26]: date=2026-01-26, meal=Scanned from Nutrition Label, score=77.5, kcal=140, protein_g=20, fiber_g=4, sodium_mg=350</li><li>lowest_scoring_examples [2026-01-22]: date=2026-01-22, meal=A healthy homemade meal consisting of a bowl of tr, score=16.6, sodium_mg=1.3e+03, protein_g=14.5</li><li>lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=A lunch plate consisting of half a grilled turkey , score=19, sodium_mg=1.16e+03, protein_g=21</li><li>lowest_scoring_examples [2026-01-31]: date=2026-01-31, meal=Analysis of a hot chocolate with whipped cream and, score=20.3, sodium_mg=535, protein_g=19</li><li>lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=Visual analysis of a dense slice of chocolate cake, score=23, sodium_mg=150, protein_g=2.5</li></ul></div></details>
+          <details><summary>Full raw console output (166 lines)</summary><pre class="log">{
+  &quot;n_meals_scored&quot;: 617,
+  &quot;n_cgm_paired&quot;: 70,
+  &quot;mean_meal_score&quot;: 52.6,
+  &quot;p90_meal_score&quot;: 68.8,
+  &quot;top_by_slot&quot;: {
+    &quot;breakfast&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-04-16&quot;,
+        &quot;meal&quot;: &quot;High-protein breakfast consisting of a Chobani protein yogurt cup with b&quot;,
+        &quot;score&quot;: 78.5,
+        &quot;kcal&quot;: 335.0,
+        &quot;protein_g&quot;: 28.0,
+        &quot;fiber_g&quot;: 7.0,
+        &quot;sodium_mg&quot;: 350.0,
+        &quot;cgm_spike&quot;: null
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-15&quot;,
+        &quot;meal&quot;: &quot;A high-protein snack consisting of one 150g container of Chobani Lactose&quot;,
+        &quot;score&quot;: 76.2,
+        &quot;kcal&quot;: 202.0,
+        &quot;protein_g&quot;: 22.0,
+        &quot;fiber_g&quot;: 8.0,
+        &quot;sodium_mg&quot;: 116.0,
+        &quot;cgm_spike&quot;: null
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-17&quot;,
+        &quot;meal&quot;: &quot;A high-protein breakfast featuring a Chobani Complete yogurt cup with fr&quot;,
+        &quot;score&quot;: 74.3,
+        &quot;kcal&quot;: 355.0,
+        &quot;protein_g&quot;: 30.3,
+        &quot;fiber_g&quot;: 8.5,
+        &quot;sodium_mg&quot;: 332.0,
+        &quot;cgm_spike&quot;: null
+      }
+    ],
+    &quot;lunch&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-02-06&quot;,
+        &quot;meal&quot;: &quot;Analysis of a balanced home-cooked meal consisting of a seasoned chicken&quot;,
+        &quot;score&quot;: 82.8,
+        &quot;kcal&quot;: 495.0,
+        &quot;protein_g&quot;: 44.0,
+        &quot;fiber_g&quot;: 11.0,
+        &quot;sodium_mg&quot;: 850.0,
+        &quot;cgm_spike&quot;: null
+      },
+      {
+        &quot;date&quot;: &quot;2026-05-05&quot;,
+        &quot;meal&quot;: &quot;Analysis of a home-cooked balanced meal featuring pan-seared salmon piec&quot;,
+        &quot;score&quot;: 80.4,
+        &quot;kcal&quot;: 545.0,
+        &quot;protein_g&quot;: 38.0,
+        &quot;fiber_g&quot;: 6.0,
+        &quot;sodium_mg&quot;: 320.0,
+        &quot;cgm_spike&quot;: null
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-29&quot;,
+        &quot;meal&quot;: &quot;A meal consisting of cheese and spinach ravioli topped with marinara sau&quot;,
+        &quot;score&quot;: 78.3,
+        &quot;kcal&quot;: 590.0,
+        &quot;protein_g&quot;: 57.0,
+        &quot;fiber_g&quot;: 4.0,
+        &quot;sodium_mg&quot;: 700.0,
+        &quot;cgm_spike&quot;: null
+      }
+    ],
+    &quot;dinner&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-04-27&quot;,
+        &quot;meal&quot;: &quot;A well-balanced meal featuring a lean protein (seared salmon), complex c&quot;,
+        &quot;score&quot;: 80.0,
+        &quot;kcal&quot;: 495.0,
+        &quot;protein_g&quot;: 34.0,
+        &quot;fiber_g&quot;: 7.0,
+        &quot;sodium_mg&quot;: 490.0,
+        &quot;cgm_spike&quot;: null
+      },
+      {
+        &quot;date&quot;: &quot;2026-05-04&quot;,
+        &quot;meal&quot;: &quot;A nutritionally balanced meal consisting of a seared salmon fillet, a po&quot;,
+        &quot;score&quot;: 77.6,
+        &quot;kcal&quot;: 610.0,
+        &quot;protein_g&quot;: 35.0,
+        &quot;fiber_g&quot;: 9.5,
+        &quot;sodium_mg&quot;: 295.0,
+        &quot;cgm_spike&quot;: null
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-19&quot;,
+        &quot;meal&quot;: &quot;Homemade meal consisting of white rice topped with a generous portion of&quot;,
+        &quot;score&quot;: 77.0,
+        &quot;kcal&quot;: 965.0,
+        &quot;protein_g&quot;: 65.0,
+        &quot;fiber_g&quot;: 11.0,
+        &quot;sodium_mg&quot;: 681.0,
+        &quot;cgm_spike&quot;: null
+      }
+    ],
+    &quot;snack&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-01-15&quot;,
+        &quot;meal&quot;: &quot;Analysis of a chocolate protein shake or smoothie based on the residue i&quot;,
+        &quot;score&quot;: 82.6,
+        &quot;kcal&quot;: 150.0,
+        &quot;protein_g&quot;: 25.0,
+        &quot;fiber_g&quot;: 1.0,
+        &quot;sodium_mg&quot;: 250.0,
+        &quot;cgm_spike&quot;: 4.7
+      },
+      {
+        &quot;date&quot;: &quot;2026-01-21&quot;,
+        &quot;meal&quot;: &quot;Analysis of a chocolate-colored smoothie or protein shake, approximately&quot;,
+        &quot;score&quot;: 78.9,
+        &quot;kcal&quot;: 200.0,
+        &quot;protein_g&quot;: 25.0,
+        &quot;fiber_g&quot;: 1.0,
+        &quot;sodium_mg&quot;: 180.0,
+        &quot;cgm_spike&quot;: 14.6
+      },
+      {
+        &quot;date&quot;: &quot;2026-01-26&quot;,
+        &quot;meal&quot;: &quot;Scanned from Nutrition Label&quot;,
+        &quot;score&quot;: 77.5,
+        &quot;kcal&quot;: 140.0,
+        &quot;protein_g&quot;: 20.0,
+        &quot;fiber_g&quot;: 4.0,
+        &quot;sodium_mg&quot;: 350.0,
+        &quot;cgm_spike&quot;: null
+      }
+    ]
+  },
+  &quot;lowest_scoring_examples&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-01-22&quot;,
+      &quot;meal&quot;: &quot;A healthy homemade meal consisting of a bowl of traditi&quot;,
+      &quot;score&quot;: 16.6,
+      &quot;sodium_mg&quot;: 1300.0,
+      &quot;protein_g&quot;: 14.5
+    },
+    {
+      &quot;date&quot;: &quot;2026-01-12&quot;,
+      &quot;meal&quot;: &quot;A lunch plate consisting of half a grilled turkey and c&quot;,
+      &quot;score&quot;: 19.0,
+      &quot;sodium_mg&quot;: 1160.0,
+      &quot;protein_g&quot;: 21.0
+    },
+    {
+      &quot;date&quot;: &quot;2026-01-31&quot;,
+      &quot;meal&quot;: &quot;Analysis of a hot chocolate with whipped cream and two &quot;,
+      &quot;score&quot;: 20.3,
+      &quot;sodium_mg&quot;: 535.0,
+      &quot;protein_g&quot;: 19.0
+    },
+    {
+      &quot;date&quot;: &quot;2026-01-12&quot;,
+      &quot;meal&quot;: &quot;Visual analysis of a dense slice of chocolate cake or b&quot;,
+      &quot;score&quot;: 23.0,
+      &quot;sodium_mg&quot;: 150.0,
+      &quot;protein_g&quot;: 2.5
+    }
+  ]
+}
+</pre></details>
+        </article>
+        
         <article class="analysis-card" id="run_pixel_2s_6models">
           <div class="analysis-header">
             <div>
@@ -1880,9 +2103,330 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
 </pre></details>
         </article>
         
+        <article class="analysis-card" id="run_race_time_predictor">
+          <div class="analysis-header">
+            <div>
+              <h3>Running Race-Time &amp; Aerobic Threshold Predictor</h3>
+              <div class="code-tag">fitness_health.physiology.run_race_time_predictor</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">2.3s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>Based on 1,009 Garmin runs and my Blended VO2 Max (50.4 / Peak 53.0), what is my lactate threshold pace and true 5K–Marathon race potential?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>1,009 qualifying Garmin runs totaling 5,106.5 miles (2020–2026) paired with Garmin &amp; Pixel VO2 Max history and heart-rate zones.</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Estimates aerobic Lactate Threshold (LT) pace from pace-vs-HR efficiency curves, computes Daniels VDOT race equivalents at current (50.4) and peak (53.0) VO2 Max, and compares them against observed training PRs.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Estimated Lactate Threshold pace is 8:44/mi. At your current Blended VO2 Max (50.4), Daniels VDOT aerobic potential is 19:48 5K (6:22/mi), 41:03 10K, 1:30:53 Half, and 3:09:23 Marathon (climbing to 18:58 5K / 1:27:01 Half / 3:01:31 Marathon at your Peak VO2 of 53.0). Comparing against observed training PRs (24:01 5K, 48:07 10K, 1:46:52 Half) confirms substantial aerobic ceiling headroom if you ever target a dedicated race-pace speed block.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/run_race_time_predictor__race_time_and_threshold.png" target="_blank"><img src="figures/physiology/run_race_time_predictor__race_time_and_threshold.png" loading="lazy" alt="race time and threshold"></a><div class="fig-caption">race time and threshold</div></div></div>
+          <details><summary>Supporting technical metrics (19 lines)</summary><div class="highlights"><ul><li>predicted_races_blended_vo2 · 5K: time=19:48, pace=6:22/mi</li><li>predicted_races_blended_vo2 · 10K: time=41:03, pace=6:36/mi</li><li>predicted_races_blended_vo2 · Half Marathon: time=1:30:53, pace=6:56/mi</li><li>predicted_races_blended_vo2 · Marathon: time=3:09:23, pace=7:13/mi</li><li>predicted_races_peak_vo2 · 5K: time=18:58, pace=6:06/mi</li><li>predicted_races_peak_vo2 · 10K: time=39:19, pace=6:20/mi</li><li>predicted_races_peak_vo2 · Half Marathon: time=1:27:01, pace=6:38/mi</li><li>predicted_races_peak_vo2 · Marathon: time=3:01:31, pace=6:55/mi</li><li>observed_training_prs · 5K (3.0–3.5mi): date=2021-05-25, dist_mi=3.13, pace=7:41/mi, duration=24:01, avg_hr=165</li><li>observed_training_prs · 10K (6.0–6.6mi): date=2021-02-03, dist_mi=6.1, pace=7:53/mi, duration=48:07, avg_hr=155</li><li>observed_training_prs · Half (12.8–13.6mi): date=2022-11-19, dist_mi=13.1, pace=8:10/mi, duration=1:46:52, avg_hr=169</li><li>observed_training_prs · Marathon (25.5+mi): date=2021-03-27, dist_mi=26.2, pace=10:44/mi, duration=4:41:50, avg_hr=156</li><li>annual_progression · 2020: n_runs=134, total_mi=628, avg_pace=9.56, avg_hr=151, avg_ef=1.13, avg_cadence=162</li><li>annual_progression · 2021: n_runs=185, total_mi=1.09e+03, avg_pace=9.37, avg_hr=155, avg_ef=1.12, avg_cadence=164</li><li>annual_progression · 2022: n_runs=245, total_mi=1.36e+03, avg_pace=9.66, avg_hr=150, avg_ef=1.11, avg_cadence=165</li><li>annual_progression · 2023: n_runs=190, total_mi=926, avg_pace=9.81, avg_hr=152, avg_ef=1.09, avg_cadence=162</li><li>annual_progression · 2024: n_runs=126, total_mi=560, avg_pace=9.86, avg_hr=154, avg_ef=1.06, avg_cadence=161</li><li>annual_progression · 2025: n_runs=114, total_mi=464, avg_pace=9.91, avg_hr=154, avg_ef=1.06, avg_cadence=155</li><li>annual_progression · 2026: n_runs=15, total_mi=74.8, avg_pace=9.03, avg_hr=160, avg_ef=1.12, avg_cadence=163</li></ul></div></details>
+          <details><summary>Full raw console output (133 lines)</summary><pre class="log">{
+  &quot;total_runs_analyzed&quot;: 1009,
+  &quot;total_miles&quot;: 5106.5,
+  &quot;blended_vo2_current&quot;: 50.4,
+  &quot;garmin_vo2_latest&quot;: 48.2,
+  &quot;pixel_vo2_latest&quot;: 52.59,
+  &quot;peak_vo2_overall&quot;: 53.0,
+  &quot;estimated_lt_pace&quot;: &quot;8:44/mi&quot;,
+  &quot;predicted_races_blended_vo2&quot;: {
+    &quot;5K&quot;: {
+      &quot;time&quot;: &quot;19:48&quot;,
+      &quot;pace&quot;: &quot;6:22/mi&quot;
+    },
+    &quot;10K&quot;: {
+      &quot;time&quot;: &quot;41:03&quot;,
+      &quot;pace&quot;: &quot;6:36/mi&quot;
+    },
+    &quot;Half Marathon&quot;: {
+      &quot;time&quot;: &quot;1:30:53&quot;,
+      &quot;pace&quot;: &quot;6:56/mi&quot;
+    },
+    &quot;Marathon&quot;: {
+      &quot;time&quot;: &quot;3:09:23&quot;,
+      &quot;pace&quot;: &quot;7:13/mi&quot;
+    }
+  },
+  &quot;predicted_races_peak_vo2&quot;: {
+    &quot;5K&quot;: {
+      &quot;time&quot;: &quot;18:58&quot;,
+      &quot;pace&quot;: &quot;6:06/mi&quot;
+    },
+    &quot;10K&quot;: {
+      &quot;time&quot;: &quot;39:19&quot;,
+      &quot;pace&quot;: &quot;6:20/mi&quot;
+    },
+    &quot;Half Marathon&quot;: {
+      &quot;time&quot;: &quot;1:27:01&quot;,
+      &quot;pace&quot;: &quot;6:38/mi&quot;
+    },
+    &quot;Marathon&quot;: {
+      &quot;time&quot;: &quot;3:01:31&quot;,
+      &quot;pace&quot;: &quot;6:55/mi&quot;
+    }
+  },
+  &quot;observed_training_prs&quot;: {
+    &quot;5K (3.0\u20133.5mi)&quot;: {
+      &quot;date&quot;: &quot;2021-05-25&quot;,
+      &quot;dist_mi&quot;: 3.13,
+      &quot;pace&quot;: &quot;7:41/mi&quot;,
+      &quot;duration&quot;: &quot;24:01&quot;,
+      &quot;avg_hr&quot;: 165.0
+    },
+    &quot;10K (6.0\u20136.6mi)&quot;: {
+      &quot;date&quot;: &quot;2021-02-03&quot;,
+      &quot;dist_mi&quot;: 6.1,
+      &quot;pace&quot;: &quot;7:53/mi&quot;,
+      &quot;duration&quot;: &quot;48:07&quot;,
+      &quot;avg_hr&quot;: 155.0
+    },
+    &quot;Half (12.8\u201313.6mi)&quot;: {
+      &quot;date&quot;: &quot;2022-11-19&quot;,
+      &quot;dist_mi&quot;: 13.1,
+      &quot;pace&quot;: &quot;8:10/mi&quot;,
+      &quot;duration&quot;: &quot;1:46:52&quot;,
+      &quot;avg_hr&quot;: 169.0
+    },
+    &quot;Marathon (25.5+mi)&quot;: {
+      &quot;date&quot;: &quot;2021-03-27&quot;,
+      &quot;dist_mi&quot;: 26.24,
+      &quot;pace&quot;: &quot;10:44/mi&quot;,
+      &quot;duration&quot;: &quot;4:41:50&quot;,
+      &quot;avg_hr&quot;: 156.0
+    }
+  },
+  &quot;annual_progression&quot;: {
+    &quot;2020&quot;: {
+      &quot;n_runs&quot;: 134,
+      &quot;total_mi&quot;: 628.1,
+      &quot;avg_pace&quot;: 9.56,
+      &quot;avg_hr&quot;: 150.69,
+      &quot;avg_ef&quot;: 1.13,
+      &quot;avg_cadence&quot;: 161.69
+    },
+    &quot;2021&quot;: {
+      &quot;n_runs&quot;: 185,
+      &quot;total_mi&quot;: 1092.82,
+      &quot;avg_pace&quot;: 9.37,
+      &quot;avg_hr&quot;: 155.04,
+      &quot;avg_ef&quot;: 1.12,
+      &quot;avg_cadence&quot;: 164.0
+    },
+    &quot;2022&quot;: {
+      &quot;n_runs&quot;: 245,
+      &quot;total_mi&quot;: 1360.44,
+      &quot;avg_pace&quot;: 9.66,
+      &quot;avg_hr&quot;: 150.2,
+      &quot;avg_ef&quot;: 1.11,
+      &quot;avg_cadence&quot;: 165.0
+    },
+    &quot;2023&quot;: {
+      &quot;n_runs&quot;: 190,
+      &quot;total_mi&quot;: 926.18,
+      &quot;avg_pace&quot;: 9.81,
+      &quot;avg_hr&quot;: 151.79,
+      &quot;avg_ef&quot;: 1.09,
+      &quot;avg_cadence&quot;: 162.19
+    },
+    &quot;2024&quot;: {
+      &quot;n_runs&quot;: 126,
+      &quot;total_mi&quot;: 560.23,
+      &quot;avg_pace&quot;: 9.86,
+      &quot;avg_hr&quot;: 153.98,
+      &quot;avg_ef&quot;: 1.06,
+      &quot;avg_cadence&quot;: 160.56
+    },
+    &quot;2025&quot;: {
+      &quot;n_runs&quot;: 114,
+      &quot;total_mi&quot;: 463.96,
+      &quot;avg_pace&quot;: 9.91,
+      &quot;avg_hr&quot;: 154.32,
+      &quot;avg_ef&quot;: 1.06,
+      &quot;avg_cadence&quot;: 155.04
+    },
+    &quot;2026&quot;: {
+      &quot;n_runs&quot;: 15,
+      &quot;total_mi&quot;: 74.78,
+      &quot;avg_pace&quot;: 9.03,
+      &quot;avg_hr&quot;: 160.07,
+      &quot;avg_ef&quot;: 1.12,
+      &quot;avg_cadence&quot;: 163.07
+    }
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_sensor_calibration_audit">
+          <div class="analysis-header">
+            <div>
+              <h3>3-Wearable Sensor Calibration &amp; Agreement Audit</h3>
+              <div class="code-tag">fitness_health.physiology.run_sensor_calibration_audit</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">4.0s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>How closely do WHOOP, Garmin, and Pixel Watch agree on the exact same days — and why did Pixel VO2 (52.6) recently look higher than Garmin (48.2)?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>Same-day overlapping observations across all three wearables: VO2 Max (n = 17 exact shared days), RHR (n = 1,125 days), HRV (n = 458 days), and Steps (n = 35 days).</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Bland-Altman agreement analysis computing Pearson correlation (r), mean bias, Mean Absolute Error (MAE), and 95% limits of agreement between each wearable pair.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Major discovery: On exact same-day overlaps (n = 17), Garmin and Pixel VO2 Max agree remarkably closely (r = +0.808, p = 8.6e-5, bias +0.05, MAE = 0.19)! The apparent gap between latest Pixel (52.6) and Garmin (48.2) is purely a timestamp artifact: Pixel last recorded VO2 on Oct 6 at peak late-summer fitness, while Garmin updated Dec 5 after lower late-autumn mileage. Across autonomic metrics, WHOOP reads −1.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/run_sensor_calibration_audit__sensor_calibration_audit.png" target="_blank"><img src="figures/physiology/run_sensor_calibration_audit__sensor_calibration_audit.png" loading="lazy" alt="sensor calibration audit"></a><div class="fig-caption">sensor calibration audit</div></div></div>
+          <details><summary>Supporting technical metrics (7 lines)</summary><div class="highlights"><ul><li>vo2_consensus: garmin_latest=48.2, garmin_peak=53, garmin_avg=48.7, pixel_latest=52.6, pixel_peak=52.6, pixel_avg=49.4, blended_latest_avg=50.4</li><li>device_agreement · RHR_WHOOP_vs_Pixel: n=1125, mean_a=39.7, mean_b=41.6, bias_a_minus_b=-1.88, sd_diff=2.56, mae=1.88, pearson_r=0.634</li><li>device_agreement · RHR_WHOOP_vs_Garmin: n=130, mean_a=40.7, mean_b=54.6, bias_a_minus_b=-13.9, sd_diff=29.7, mae=16.5, pearson_r=-0.102</li><li>device_agreement · RHR_Pixel_vs_Garmin: n=39, mean_a=43.6, mean_b=90.4, bias_a_minus_b=-46.8, sd_diff=31.7, mae=47.3, pearson_r=0.319</li><li>device_agreement · HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154</li><li>device_agreement · VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808</li><li>device_agreement · Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924</li></ul></div></details>
+          <details><summary>Full raw console output (86 lines)</summary><pre class="log">{
+  &quot;vo2_consensus&quot;: {
+    &quot;garmin_latest&quot;: 48.2,
+    &quot;garmin_peak&quot;: 53.0,
+    &quot;garmin_avg&quot;: 48.67,
+    &quot;pixel_latest&quot;: 52.59,
+    &quot;pixel_peak&quot;: 52.59,
+    &quot;pixel_avg&quot;: 49.36,
+    &quot;blended_latest_avg&quot;: 50.4,
+    &quot;blended_alltime_avg&quot;: 49.02
+  },
+  &quot;device_agreement&quot;: {
+    &quot;RHR_WHOOP_vs_Pixel&quot;: {
+      &quot;n&quot;: 1125,
+      &quot;mean_a&quot;: 39.71,
+      &quot;mean_b&quot;: 41.59,
+      &quot;bias_a_minus_b&quot;: -1.88,
+      &quot;sd_diff&quot;: 2.56,
+      &quot;mae&quot;: 1.88,
+      &quot;pearson_r&quot;: 0.634,
+      &quot;p_value&quot;: 1.83e-127,
+      &quot;cal_slope&quot;: 0.601,
+      &quot;cal_intercept&quot;: 14.7
+    },
+    &quot;RHR_WHOOP_vs_Garmin&quot;: {
+      &quot;n&quot;: 130,
+      &quot;mean_a&quot;: 40.67,
+      &quot;mean_b&quot;: 54.61,
+      &quot;bias_a_minus_b&quot;: -13.94,
+      &quot;sd_diff&quot;: 29.73,
+      &quot;mae&quot;: 16.49,
+      &quot;pearson_r&quot;: -0.102,
+      &quot;p_value&quot;: 0.248,
+      &quot;cal_slope&quot;: -0.008,
+      &quot;cal_intercept&quot;: 41.1
+    },
+    &quot;RHR_Pixel_vs_Garmin&quot;: {
+      &quot;n&quot;: 39,
+      &quot;mean_a&quot;: 43.56,
+      &quot;mean_b&quot;: 90.36,
+      &quot;bias_a_minus_b&quot;: -46.79,
+      &quot;sd_diff&quot;: 31.69,
+      &quot;mae&quot;: 47.31,
+      &quot;pearson_r&quot;: 0.319,
+      &quot;p_value&quot;: 0.0479,
+      &quot;cal_slope&quot;: 0.029,
+      &quot;cal_intercept&quot;: 40.98
+    },
+    &quot;HRV_WHOOP_vs_Pixel&quot;: {
+      &quot;n&quot;: 458,
+      &quot;mean_a&quot;: 140.92,
+      &quot;mean_b&quot;: 130.58,
+      &quot;bias_a_minus_b&quot;: 10.34,
+      &quot;sd_diff&quot;: 19.96,
+      &quot;mae&quot;: 11.03,
+      &quot;pearson_r&quot;: 0.154,
+      &quot;p_value&quot;: 0.000909,
+      &quot;cal_slope&quot;: 0.079,
+      &quot;cal_intercept&quot;: 130.57
+    },
+    &quot;VO2_Garmin_vs_Pixel_ExactDay&quot;: {
+      &quot;n&quot;: 17,
+      &quot;mean_a&quot;: 48.23,
+      &quot;mean_b&quot;: 48.18,
+      &quot;bias_a_minus_b&quot;: 0.05,
+      &quot;sd_diff&quot;: 0.23,
+      &quot;mae&quot;: 0.19,
+      &quot;pearson_r&quot;: 0.808,
+      &quot;p_value&quot;: 8.57e-05,
+      &quot;cal_slope&quot;: 0.612,
+      &quot;cal_intercept&quot;: 18.75
+    },
+    &quot;Steps_Garmin_vs_Pixel&quot;: {
+      &quot;n&quot;: 35,
+      &quot;mean_a&quot;: 3206.29,
+      &quot;mean_b&quot;: 6277.83,
+      &quot;bias_a_minus_b&quot;: -3071.54,
+      &quot;sd_diff&quot;: 1591.87,
+      &quot;mae&quot;: 3071.54,
+      &quot;pearson_r&quot;: 0.924,
+      &quot;p_value&quot;: 2.29e-15,
+      &quot;cal_slope&quot;: 0.837,
+      &quot;cal_intercept&quot;: -2045.47
+    }
+  }
+}
+</pre></details>
+        </article>
+        
     <footer class="footer">
       Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
     </footer>
   </main>
+  
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
+
 </body>
 </html>

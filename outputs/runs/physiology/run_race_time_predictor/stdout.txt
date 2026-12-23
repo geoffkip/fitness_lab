@@ -1,0 +1,133 @@
+{
+  "total_runs_analyzed": 1009,
+  "total_miles": 5106.5,
+  "blended_vo2_current": 50.4,
+  "garmin_vo2_latest": 48.2,
+  "pixel_vo2_latest": 52.59,
+  "peak_vo2_overall": 53.0,
+  "estimated_lt_pace": "8:44/mi",
+  "predicted_races_blended_vo2": {
+    "5K": {
+      "time": "19:48",
+      "pace": "6:22/mi"
+    },
+    "10K": {
+      "time": "41:03",
+      "pace": "6:36/mi"
+    },
+    "Half Marathon": {
+      "time": "1:30:53",
+      "pace": "6:56/mi"
+    },
+    "Marathon": {
+      "time": "3:09:23",
+      "pace": "7:13/mi"
+    }
+  },
+  "predicted_races_peak_vo2": {
+    "5K": {
+      "time": "18:58",
+      "pace": "6:06/mi"
+    },
+    "10K": {
+      "time": "39:19",
+      "pace": "6:20/mi"
+    },
+    "Half Marathon": {
+      "time": "1:27:01",
+      "pace": "6:38/mi"
+    },
+    "Marathon": {
+      "time": "3:01:31",
+      "pace": "6:55/mi"
+    }
+  },
+  "observed_training_prs": {
+    "5K (3.0\u20133.5mi)": {
+      "date": "2021-05-25",
+      "dist_mi": 3.13,
+      "pace": "7:41/mi",
+      "duration": "24:01",
+      "avg_hr": 165.0
+    },
+    "10K (6.0\u20136.6mi)": {
+      "date": "2021-02-03",
+      "dist_mi": 6.1,
+      "pace": "7:53/mi",
+      "duration": "48:07",
+      "avg_hr": 155.0
+    },
+    "Half (12.8\u201313.6mi)": {
+      "date": "2022-11-19",
+      "dist_mi": 13.1,
+      "pace": "8:10/mi",
+      "duration": "1:46:52",
+      "avg_hr": 169.0
+    },
+    "Marathon (25.5+mi)": {
+      "date": "2021-03-27",
+      "dist_mi": 26.24,
+      "pace": "10:44/mi",
+      "duration": "4:41:50",
+      "avg_hr": 156.0
+    }
+  },
+  "annual_progression": {
+    "2020": {
+      "n_runs": 134,
+      "total_mi": 628.1,
+      "avg_pace": 9.56,
+      "avg_hr": 150.69,
+      "avg_ef": 1.13,
+      "avg_cadence": 161.69
+    },
+    "2021": {
+      "n_runs": 185,
+      "total_mi": 1092.82,
+      "avg_pace": 9.37,
+      "avg_hr": 155.04,
+      "avg_ef": 1.12,
+      "avg_cadence": 164.0
+    },
+    "2022": {
+      "n_runs": 245,
+      "total_mi": 1360.44,
+      "avg_pace": 9.66,
+      "avg_hr": 150.2,
+      "avg_ef": 1.11,
+      "avg_cadence": 165.0
+    },
+    "2023": {
+      "n_runs": 190,
+      "total_mi": 926.18,
+      "avg_pace": 9.81,
+      "avg_hr": 151.79,
+      "avg_ef": 1.09,
+      "avg_cadence": 162.19
+    },
+    "2024": {
+      "n_runs": 126,
+      "total_mi": 560.23,
+      "avg_pace": 9.86,
+      "avg_hr": 153.98,
+      "avg_ef": 1.06,
+      "avg_cadence": 160.56
+    },
+    "2025": {
+      "n_runs": 114,
+      "total_mi": 463.96,
+      "avg_pace": 9.91,
+      "avg_hr": 154.32,
+      "avg_ef": 1.06,
+      "avg_cadence": 155.04
+    },
+    "2026": {
+      "n_runs": 15,
+      "total_mi": 74.78,
+      "avg_pace": 9.03,
+      "avg_hr": 160.07,
+      "avg_ef": 1.12,
+      "avg_cadence": 163.07
+    }
+  }
+}

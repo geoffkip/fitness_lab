@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """Generate a rich, chart-backed Daily Health Brief (Markdown, HTML, and Gmail-ready multipart email)."""
-from fitness_health.config import get_artifact_dir, get_db_path, get_settings
-
 import argparse
 import json
 import os
@@ -12,9 +10,12 @@ from statistics import median
 from typing import Any, Dict, List, Optional, Tuple
 
 import matplotlib
+
+from fitness_health.config import get_db_path, get_settings
+
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
 
 DB_PATH = get_db_path()
 BRIEF_MD_PATH = os.environ.get("HEALTH_BRIEF_PATH", str(get_settings().reports_dir / "daily_brief.md"))

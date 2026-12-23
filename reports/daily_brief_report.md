@@ -2,7 +2,7 @@
 
 > Automated daily readiness, training load, nutrition, and multi-wearable trend brief.
 
-- **Updated:** `2026-12-23 14:12 UTC`
+- **Updated:** `2026-12-23 14:45 UTC`
 - **Modules Succeeded:** `1/1`
 - **Interactive HTML Version:** [`daily_brief_report.html`](daily_brief_report.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
@@ -12,13 +12,13 @@
 
 | Module | Title | Status | Duration | Charts |
 | :--- | :--- | :---: | :---: | :---: |
-| `daily_brief` | [Daily Health Brief](#daily-brief) | `success` | 5.4s | 3 |
+| `daily_brief` | [Daily Health Brief](#daily-brief) | `success` | 4.1s | 3 |
 
 ---
 
 ## Daily Health Brief
 
-**Module:** `fitness_health.reporting.daily_brief` | **Status:** `success` | **Duration:** `5.4s`
+**Module:** `fitness_health.reporting.daily_brief` | **Status:** `success` | **Duration:** `4.1s`
 
 - **Question:** What is my current readiness, recent training load, sleep trend, and nutrition status today?
 - **Data Used:** Latest 7–30 days from WHOOP, Garmin activities, Google Health, and Macroscope nutrition in health.db.

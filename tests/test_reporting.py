@@ -74,6 +74,7 @@ def test_generate_all_reports_end_to_end(tmp_path):
     written = generate_all_reports(settings)
     assert any(p.endswith("index.html") for p in written)
     assert any(p.endswith("SUMMARY.md") for p in written)
+    assert any(p.endswith("simulator.html") for p in written)
     assert any(p.endswith("guide.html") for p in written)
     assert any(p.endswith("GUIDE.md") for p in written)
     assert any(p.endswith("causal_inference.html") for p in written)
@@ -82,6 +83,27 @@ def test_generate_all_reports_end_to_end(tmp_path):
     summary_text = (tmp_path / "reports" / "SUMMARY.md").read_text()
     assert "2200.0 kcal" in summary_text
     assert "ATE = +2.5%" in summary_text
+    sim_html = (tmp_path / "reports" / "simulator.html").read_text()
+    assert "What-If Health Coach" in sim_html
+    assert "updateTraining()" in sim_html
+    assert "updateGlucose()" in sim_html
+    causal_html = (tmp_path / "reports" / "causal_inference.html").read_text()
+    assert 'id="filterInput"' in causal_html
+    assert 'id="chartLightbox"' in causal_html
+
+
+def test_create_demo_database(tmp_path):
+    from fitness_health.db import get_database_overview
+    from fitness_health.ingestion.demo_db import create_demo_database
+
+    demo_db = create_demo_database(tmp_path / "demo_health.db", days=30, seed=7)
+    assert demo_db.exists()
+    ov = get_database_overview(demo_db)
+    assert ov["exists"] is True
+    assert ov["total_rows"] > 1000
+    for tbl in ("daily_whoop", "daily_garmin", "daily_google", "activities", "nutrition_logs", "whoop_journal", "google_data_points"):
+        assert ov["tables"][tbl]["rows"] > 0, f"Expected synthetic rows in {tbl}"
+    assert "pixel_hr_2s" in ov["tables"]
 
 
 def test_all_registered_modules_have_plain_english_explanations():
@@ -93,6 +115,7 @@ def test_all_registered_modules_have_plain_english_explanations():
     from fitness_health.reporting.runner import ANALYSIS_REGISTRY
 
     reg_names = {s.name for s in ANALYSIS_REGISTRY}
+    assert len(reg_names) == 66
     assert reg_names == set(MODULE_EXPLANATIONS.keys())
     for name, exp in MODULE_EXPLANATIONS.items():
         assert exp.question and exp.data and exp.method and exp.interpretation, f"Incomplete explanation for {name}"

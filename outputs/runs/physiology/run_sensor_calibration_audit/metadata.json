@@ -1,0 +1,28 @@
+{
+  "analysis_id": "physiology.run_sensor_calibration_audit",
+  "domain": "physiology",
+  "name": "run_sensor_calibration_audit",
+  "module": "fitness_health.physiology.run_sensor_calibration_audit",
+  "title": "3-Wearable Sensor Calibration & Agreement Audit",
+  "description": "Bland-Altman bias, correlation, and calibration across WHOOP, Garmin, and Pixel Watch (RHR, HRV, VO2 Max).",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T14:39:58.028634+00:00",
+  "duration_sec": 4.04,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/physiology/run_sensor_calibration_audit/figures/sensor_calibration_audit.png"
+  ],
+  "highlights": [
+    "vo2_consensus: garmin_latest=48.2, garmin_peak=53, garmin_avg=48.7, pixel_latest=52.6, pixel_peak=52.6, pixel_avg=49.4, blended_latest_avg=50.4",
+    "device_agreement \u00b7 RHR_WHOOP_vs_Pixel: n=1125, mean_a=39.7, mean_b=41.6, bias_a_minus_b=-1.88, sd_diff=2.56, mae=1.88, pearson_r=0.634",
+    "device_agreement \u00b7 RHR_WHOOP_vs_Garmin: n=130, mean_a=40.7, mean_b=54.6, bias_a_minus_b=-13.9, sd_diff=29.7, mae=16.5, pearson_r=-0.102",
+    "device_agreement \u00b7 RHR_Pixel_vs_Garmin: n=39, mean_a=43.6, mean_b=90.4, bias_a_minus_b=-46.8, sd_diff=31.7, mae=47.3, pearson_r=0.319",
+    "device_agreement \u00b7 HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154",
+    "device_agreement \u00b7 VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808",
+    "device_agreement \u00b7 Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924"
+  ],
+  "stdout_path": "outputs/runs/physiology/run_sensor_calibration_audit/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

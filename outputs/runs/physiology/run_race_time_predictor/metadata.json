@@ -1,0 +1,40 @@
+{
+  "analysis_id": "physiology.run_race_time_predictor",
+  "domain": "physiology",
+  "name": "run_race_time_predictor",
+  "module": "fitness_health.physiology.run_race_time_predictor",
+  "title": "Running Race-Time & Aerobic Threshold Predictor",
+  "description": "Models pace-vs-HR efficiency across 2,700+ Garmin runs and projects 5K/10K/Half/Marathon times.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T14:39:55.693588+00:00",
+  "duration_sec": 2.33,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/physiology/run_race_time_predictor/figures/race_time_and_threshold.png"
+  ],
+  "highlights": [
+    "predicted_races_blended_vo2 \u00b7 5K: time=19:48, pace=6:22/mi",
+    "predicted_races_blended_vo2 \u00b7 10K: time=41:03, pace=6:36/mi",
+    "predicted_races_blended_vo2 \u00b7 Half Marathon: time=1:30:53, pace=6:56/mi",
+    "predicted_races_blended_vo2 \u00b7 Marathon: time=3:09:23, pace=7:13/mi",
+    "predicted_races_peak_vo2 \u00b7 5K: time=18:58, pace=6:06/mi",
+    "predicted_races_peak_vo2 \u00b7 10K: time=39:19, pace=6:20/mi",
+    "predicted_races_peak_vo2 \u00b7 Half Marathon: time=1:27:01, pace=6:38/mi",
+    "predicted_races_peak_vo2 \u00b7 Marathon: time=3:01:31, pace=6:55/mi",
+    "observed_training_prs \u00b7 5K (3.0\u20133.5mi): date=2021-05-25, dist_mi=3.13, pace=7:41/mi, duration=24:01, avg_hr=165",
+    "observed_training_prs \u00b7 10K (6.0\u20136.6mi): date=2021-02-03, dist_mi=6.1, pace=7:53/mi, duration=48:07, avg_hr=155",
+    "observed_training_prs \u00b7 Half (12.8\u201313.6mi): date=2022-11-19, dist_mi=13.1, pace=8:10/mi, duration=1:46:52, avg_hr=169",
+    "observed_training_prs \u00b7 Marathon (25.5+mi): date=2021-03-27, dist_mi=26.2, pace=10:44/mi, duration=4:41:50, avg_hr=156",
+    "annual_progression \u00b7 2020: n_runs=134, total_mi=628, avg_pace=9.56, avg_hr=151, avg_ef=1.13, avg_cadence=162",
+    "annual_progression \u00b7 2021: n_runs=185, total_mi=1.09e+03, avg_pace=9.37, avg_hr=155, avg_ef=1.12, avg_cadence=164",
+    "annual_progression \u00b7 2022: n_runs=245, total_mi=1.36e+03, avg_pace=9.66, avg_hr=150, avg_ef=1.11, avg_cadence=165",
+    "annual_progression \u00b7 2023: n_runs=190, total_mi=926, avg_pace=9.81, avg_hr=152, avg_ef=1.09, avg_cadence=162",
+    "annual_progression \u00b7 2024: n_runs=126, total_mi=560, avg_pace=9.86, avg_hr=154, avg_ef=1.06, avg_cadence=161",
+    "annual_progression \u00b7 2025: n_runs=114, total_mi=464, avg_pace=9.91, avg_hr=154, avg_ef=1.06, avg_cadence=155",
+    "annual_progression \u00b7 2026: n_runs=15, total_mi=74.8, avg_pace=9.03, avg_hr=160, avg_ef=1.12, avg_cadence=163"
+  ],
+  "stdout_path": "outputs/runs/physiology/run_race_time_predictor/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

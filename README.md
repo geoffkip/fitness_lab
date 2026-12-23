@@ -1,8 +1,8 @@
 <div align="center">
 
-# 🧬 Personal Fitness & Health Analytics
+# 🧬 Fitness Lab
 
-**A production multi-wearable intelligence platform turning 653,848 longitudinal health records into causal insights, optimal training budgets, non-invasive glycemic AI, and plain-English executive reports.**
+**Personal multi-wearable health science lab turning 653,848 longitudinal biometric records into causal insights, optimal training budgets, non-invasive glycemic AI, and plain-English executive reports.**
 
 [![Analyses Passing](https://img.shields.io/badge/Analyses-61%2F61%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](reports/index.html)
 [![Visual Charts](https://img.shields.io/badge/Charts-99%20Generated-38bdf8?style=for-the-badge&logo=plotly&logoColor=white)](reports/SUMMARY.md)
@@ -179,7 +179,7 @@ flowchart LR
 <summary><b>📁 Click to expand complete repository layout</b></summary>
 
 ```text
-fitness_health/
+fitness_lab/
 ├── pyproject.toml                   # PEP 621 package metadata, optional extras, CLI entrypoint, ruff & pytest config
 ├── Makefile                         # Repeatable targets: install, sync, run-core, run-all, report, notebooks, test, lint
 ├── README.md                        # Project showcase & documentation (this file)

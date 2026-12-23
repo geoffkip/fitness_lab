@@ -1,0 +1,40 @@
+{
+  "analysis_id": "glucose.run_2s_hr_glucose_model",
+  "domain": "glucose",
+  "name": "run_2s_hr_glucose_model",
+  "module": "fitness_health.glucose.run_2s_hr_glucose_model",
+  "title": "5-Minute Non-Invasive Glucose from 2s Pixel HR",
+  "description": "High-frequency autonomic HR features predicting 5-minute CGM readings.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:16:32.916358+00:00",
+  "duration_sec": 11.03,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/run_2s_hr_glucose_model/figures/model_2s_hr_glucose.png"
+  ],
+  "highlights": [
+    "date_est n_pts min_bpm avg_bpm",
+    "2026-12-09 20942 41.0 64.7",
+    "2026-12-10 36704 37.0 52.2",
+    "2026-12-11 33125 36.0 53.3",
+    "2026-12-12 34366 37.0 54.1",
+    "2026-12-13 32154 38.0 54.8",
+    "2026-12-14 36757 38.0 57.2",
+    "2026-12-15 35819 37.0 57.9",
+    "2026-12-16 37060 37.0 57.8",
+    "2026-12-17 34657 37.0 53.5",
+    "2026-12-18 31181 36.0 53.7",
+    "2026-12-19 35256 37.0 56.0",
+    "2026-12-20 26524 38.0 52.4",
+    "2026-12-21 35384 37.0 55.3",
+    "2026-12-22 33365 37.0 53.7",
+    "5-MINUTE GLUCOSE MODEL BENCHMARK (Contiguous 5-Fold Blocked CV, n=965 Stelo pts)",
+    "1. 2s Pixel HR Only (no food, no clock) : MAE = 15.32 mg/dL | R2 = -0.474",
+    "2. 2s Pixel HR + Circadian : MAE = 15.01 mg/dL | R2 = -0.183",
+    "3. 2s Pixel HR + Nutrition + Circadian : MAE = 15.82 mg/dL | R2 = -0.164"
+  ],
+  "stdout_path": "outputs/runs/glucose/run_2s_hr_glucose_model/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

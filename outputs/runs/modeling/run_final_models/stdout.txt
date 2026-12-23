@@ -1,0 +1,124 @@
+{
+  "1_Gaussian_Processes": {
+    "weight_gp_n": 85,
+    "weight_kernel": "3.83**2 * RBF(length_scale=32.7) + WhiteKernel(noise_level=3.19)",
+    "weight_14d_fwd_mean": 185.97,
+    "weight_14d_fwd_95ci": [
+      180.52,
+      191.41
+    ],
+    "vo2_gp_n": 115,
+    "vo2_kernel": "1.43**2 * RBF(length_scale=16.8) + WhiteKernel(noise_level=0.0168)",
+    "vo2_14d_fwd_mean": 47.7,
+    "vo2_14d_fwd_95ci": [
+      46.19,
+      49.21
+    ]
+  },
+  "2_Gaussian_HMM": {
+    "n_days": 1511,
+    "state_profiles": {
+      "0: Peak Fitness": {
+        "n": 310,
+        "rhr_bpm": 38.54,
+        "hrv_rmssd_ms": 148.34,
+        "recovery_score": 82.5,
+        "sleep_hrs": 7.11,
+        "day_strain": 5.53
+      },
+      "1: Solid Base": {
+        "n": 504,
+        "rhr_bpm": 38.89,
+        "hrv_rmssd_ms": 147.26,
+        "recovery_score": 81.71,
+        "sleep_hrs": 7.25,
+        "day_strain": 13.77
+      },
+      "2: High-Load / Yellow": {
+        "n": 575,
+        "rhr_bpm": 41.14,
+        "hrv_rmssd_ms": 134.54,
+        "recovery_score": 61.5,
+        "sleep_hrs": 7.02,
+        "day_strain": 10.93
+      },
+      "3: Strain / Immune Dip": {
+        "n": 122,
+        "rhr_bpm": 43.97,
+        "hrv_rmssd_ms": 125.3,
+        "recovery_score": 45.91,
+        "sleep_hrs": 6.13,
+        "day_strain": 10.43
+      }
+    },
+    "transition_matrix_pct": [
+      [
+        24.6,
+        52.1,
+        18.9,
+        4.4
+      ],
+      [
+        24.5,
+        33.2,
+        37.3,
+        5.0
+      ],
+      [
+        16.8,
+        27.1,
+        47.4,
+        8.7
+      ],
+      [
+        10.6,
+        19.2,
+        35.4,
+        34.8
+      ]
+    ],
+    "today_dec6_state": "2: High-Load / Yellow"
+  },
+  "3_Symbolic_and_PINN": {
+    "symbolic_pace_n": 67,
+    "symbolic_pace_r2": 0.756,
+    "symbolic_pace_mae": 0.377,
+    "symbolic_intercept": 9.668,
+    "symbolic_active_terms_std": [
+      [
+        "cad",
+        -0.6579
+      ],
+      [
+        "hr dist",
+        0.1005
+      ],
+      [
+        "dist^2",
+        0.079
+      ],
+      [
+        "cad dist",
+        0.0657
+      ],
+      [
+        "hr",
+        -0.0532
+      ],
+      [
+        "hr^2",
+        -0.0313
+      ],
+      [
+        "hr weight_ffill",
+        -0.0205
+      ]
+    ],
+    "pinn_banister_r2": 0.019,
+    "pinn_banister_mae": 2.243,
+    "pinn_tau1_fitness_days": 25.0,
+    "pinn_tau2_fatigue_days": 6.3,
+    "pinn_k1_fitness": -0.0139,
+    "pinn_k2_fatigue": 0.0518
+  }
+}

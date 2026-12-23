@@ -1,0 +1,240 @@
+{
+  "1_PreRun_Pace": {
+    "n": 126,
+    "cv_eval_n": 105,
+    "target_mean": 9.78,
+    "target_std": 0.85,
+    "cv_r2": 0.337,
+    "cv_mae": 0.544,
+    "cv_rmse": 0.705,
+    "baseline_mae": 0.721,
+    "top_shap": [
+      [
+        "cadence_spm",
+        0.415
+      ],
+      [
+        "distance_mi",
+        0.114
+      ],
+      [
+        "rhr_bpm",
+        0.0946
+      ],
+      [
+        "weight_ffill",
+        0.0563
+      ],
+      [
+        "hrv_rmssd_ms",
+        0.0454
+      ],
+      [
+        "sleep_hrs",
+        0.0332
+      ]
+    ]
+  },
+  "2_NextDay_Recovery": {
+    "n": 1511,
+    "cv_eval_n": 1255,
+    "target_mean": 71.29,
+    "target_std": 15.13,
+    "cv_r2": -0.051,
+    "cv_mae": 12.588,
+    "cv_rmse": 15.535,
+    "baseline_mae": 12.451,
+    "top_shap": [
+      [
+        "day_strain",
+        1.1781
+      ],
+      [
+        "hrv_rmssd_ms",
+        1.1778
+      ],
+      [
+        "respiratory_rate",
+        1.124
+      ],
+      [
+        "steps",
+        0.7338
+      ],
+      [
+        "spo2_pct",
+        0.729
+      ],
+      [
+        "rhr_vs_med",
+        0.6826
+      ]
+    ]
+  },
+  "3_VO2_14d_Forecast": {
+    "n": 2819,
+    "cv_eval_n": 2345,
+    "target_mean": 48.53,
+    "target_std": 2.48,
+    "cv_r2": 0.702,
+    "cv_mae": 1.025,
+    "cv_rmse": 1.417,
+    "baseline_mae": 2.361,
+    "top_shap": [
+      [
+        "vo2_combined",
+        1.8457
+      ],
+      [
+        "run_min_28d",
+        0.1703
+      ],
+      [
+        "weight_ffill",
+        0.1081
+      ],
+      [
+        "rhr_14d_avg",
+        0.0734
+      ],
+      [
+        "strain_14d_avg",
+        0.072
+      ],
+      [
+        "run_min_14d",
+        0.0515
+      ]
+    ]
+  },
+  "4_Sleep_Restorative_Pct": {
+    "n": 1511,
+    "cv_eval_n": 1255,
+    "target_mean": 57.08,
+    "target_std": 7.65,
+    "cv_r2": -0.13,
+    "cv_mae": 6.113,
+    "cv_rmse": 7.807,
+    "baseline_mae": 5.718,
+    "top_shap": [
+      [
+        "day_strain",
+        0.6214
+      ],
+      [
+        "sleep_hrs",
+        0.6124
+      ],
+      [
+        "hrv_rmssd_ms",
+        0.571
+      ],
+      [
+        "rhr_bpm",
+        0.5182
+      ],
+      [
+        "steps",
+        0.4848
+      ],
+      [
+        "energy_kcal",
+        0.2902
+      ]
+    ]
+  },
+  "5_Latent_Peak_Regime": {
+    "n": 1511,
+    "cv_eval_n": 1255,
+    "pos_rate": 0.351,
+    "cv_roc_auc": 0.576,
+    "cv_pr_auc": 0.421,
+    "cv_accuracy": 0.638,
+    "cv_f1": 0.324,
+    "top_shap": [
+      [
+        "day_strain",
+        0.2488
+      ],
+      [
+        "rhr_bpm",
+        0.1175
+      ],
+      [
+        "hrv_rmssd_ms",
+        0.1031
+      ],
+      [
+        "strain_7d_avg",
+        0.1008
+      ],
+      [
+        "recovery_score",
+        0.0876
+      ],
+      [
+        "sleep_hrs",
+        0.0837
+      ]
+    ],
+    "cluster_means": {
+      "0": {
+        "rhr_bpm": 38.8,
+        "hrv_rmssd_ms": 146.1,
+        "recovery_score": 79.0
+      },
+      "1": {
+        "rhr_bpm": 42.1,
+        "hrv_rmssd_ms": 132.0,
+        "recovery_score": 59.5
+      },
+      "2": {
+        "rhr_bpm": 38.7,
+        "hrv_rmssd_ms": 147.0,
+        "recovery_score": 81.0
+      },
+      "3": {
+        "rhr_bpm": 42.1,
+        "hrv_rmssd_ms": 133.8,
+        "recovery_score": 49.8
+      }
+    },
+    "peak_cluster": 2
+  },
+  "6_Weight_Delta_7d": {
+    "n": 556,
+    "cv_eval_n": 460,
+    "target_mean": -0.19,
+    "target_std": 1.94,
+    "cv_r2": -0.153,
+    "cv_mae": 1.523,
+    "cv_rmse": 2.109,
+    "baseline_mae": 1.167,
+    "top_shap": [
+      [
+        "weight_ffill",
+        0.7122
+      ],
+      [
+        "steps",
+        0.3321
+      ],
+      [
+        "day_strain",
+        0.104
+      ],
+      [
+        "energy_kcal",
+        0.0658
+      ],
+      [
+        "sodium_mg",
+        0.0399
+      ],
+      [
+        "kcal",
+        0.0333
+      ]
+    ]
+  }
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "question": "Connected with family and/or friends?",
+    "n_yes": 177,
+    "n_total": 1042,
+    "naive_rec_delta": 3.74,
+    "causal_ate_rec": 3.84,
+    "se_rec": 1.25,
+    "z_score": 3.07,
+    "causal_ate_rhr": -0.59,
+    "causal_ate_hrv": 2.41
+  },
+  {
+    "question": "Ate before workout?",
+    "n_yes": 49,
+    "n_total": 361,
+    "naive_rec_delta": 6.51,
+    "causal_ate_rec": 3.67,
+    "se_rec": 2.81,
+    "z_score": 1.31,
+    "causal_ate_rhr": 0.08,
+    "causal_ate_hrv": 1.15
+  },
+  {
+    "question": "Took a vacation day?",
+    "n_yes": 126,
+    "n_total": 1037,
+    "naive_rec_delta": 3.21,
+    "causal_ate_rec": 2.81,
+    "se_rec": 1.56,
+    "z_score": 1.8,
+    "causal_ate_rhr": -0.68,
+    "causal_ate_hrv": 2.51
+  },
+  {
+    "question": "Received massage therapy?",
+    "n_yes": 66,
+    "n_total": 1042,
+    "naive_rec_delta": 2.75,
+    "causal_ate_rec": 2.5,
+    "se_rec": 1.56,
+    "z_score": 1.6,
+    "causal_ate_rhr": -0.33,
+    "causal_ate_hrv": 1.52
+  },
+  {
+    "question": "Saw direct sunlight upon waking up?",
+    "n_yes": 355,
+    "n_total": 1109,
+    "naive_rec_delta": 1.6,
+    "causal_ate_rec": 2.37,
+    "se_rec": 0.92,
+    "z_score": 2.58,
+    "causal_ate_rhr": -0.15,
+    "causal_ate_hrv": 0.58
+  },
+  {
+    "question": "Ate food close to bedtime?",
+    "n_yes": 30,
+    "n_total": 1098,
+    "naive_rec_delta": 1.18,
+    "causal_ate_rec": 1.61,
+    "se_rec": 1.0,
+    "z_score": 1.61,
+    "causal_ate_rhr": -0.98,
+    "causal_ate_hrv": 2.36
+  },
+  {
+    "question": "Have any alcoholic drinks?",
+    "n_yes": 234,
+    "n_total": 1094,
+    "naive_rec_delta": -0.0,
+    "causal_ate_rec": 1.54,
+    "se_rec": 1.11,
+    "z_score": 1.38,
+    "causal_ate_rhr": -0.26,
+    "causal_ate_hrv": 2.31
+  },
+  {
+    "question": "Consumed dark chocolate?",
+    "n_yes": 30,
+    "n_total": 213,
+    "naive_rec_delta": 4.18,
+    "causal_ate_rec": 1.36,
+    "se_rec": 3.44,
+    "z_score": 0.4,
+    "causal_ate_rhr": 1.15,
+    "causal_ate_hrv": -3.84
+  },
+  {
+    "question": "Viewed a screen device in bed?",
+    "n_yes": 604,
+    "n_total": 1100,
+    "naive_rec_delta": 0.57,
+    "causal_ate_rec": 1.25,
+    "se_rec": 0.93,
+    "z_score": 1.34,
+    "causal_ate_rhr": 0.59,
+    "causal_ate_hrv": -0.45
+  },
+  {
+    "question": "Hydrated sufficiently?",
+    "n_yes": 720,
+    "n_total": 1115,
+    "naive_rec_delta": 0.06,
+    "causal_ate_rec": 0.02,
+    "se_rec": 0.94,
+    "z_score": 0.03,
+    "causal_ate_rhr": -0.18,
+    "causal_ate_hrv": 0.32
+  },
+  {
+    "question": "Worked late?",
+    "n_yes": 99,
+    "n_total": 1088,
+    "naive_rec_delta": -3.23,
+    "causal_ate_rec": -1.38,
+    "se_rec": 1.48,
+    "z_score": -0.93,
+    "causal_ate_rhr": 0.67,
+    "causal_ate_hrv": -1.67
+  },
+  {
+    "question": "Commuted to work?",
+    "n_yes": 96,
+    "n_total": 528,
+    "naive_rec_delta": -3.92,
+    "causal_ate_rec": -1.59,
+    "se_rec": 1.54,
+    "z_score": -1.03,
+    "causal_ate_rhr": 0.51,
+    "causal_ate_hrv": -1.37
+  },
+  {
+    "question": "Consumed caffeine?",
+    "n_yes": 811,
+    "n_total": 1094,
+    "naive_rec_delta": -0.51,
+    "causal_ate_rec": -2.41,
+    "se_rec": 1.17,
+    "z_score": -2.05,
+    "causal_ate_rhr": 0.31,
+    "causal_ate_hrv": -2.26
+  },
+  {
+    "question": "Feeling sick or ill?",
+    "n_yes": 66,
+    "n_total": 1036,
+    "naive_rec_delta": -5.44,
+    "causal_ate_rec": -2.75,
+    "se_rec": 2.03,
+    "z_score": -1.36,
+    "causal_ate_rhr": 0.77,
+    "causal_ate_hrv": 0.22
+  },
+  {
+    "question": "Avoided processed foods?",
+    "n_yes": 556,
+    "n_total": 1050,
+    "naive_rec_delta": -4.06,
+    "causal_ate_rec": -3.28,
+    "se_rec": 0.94,
+    "z_score": -3.49,
+    "causal_ate_rhr": 0.33,
+    "causal_ate_hrv": -2.55
+  },
+  {
+    "question": "Experienced stress?",
+    "n_yes": 320,
+    "n_total": 840,
+    "naive_rec_delta": -3.28,
+    "causal_ate_rec": -3.82,
+    "se_rec": 1.27,
+    "z_score": -3.01,
+    "causal_ate_rhr": 0.92,
+    "causal_ate_hrv": -2.86
+  },
+  {
+    "question": "Spent time on work video calls?",
+    "n_yes": 480,
+    "n_total": 1084,
+    "naive_rec_delta": -5.0,
+    "causal_ate_rec": -4.22,
+    "se_rec": 0.93,
+    "z_score": -4.54,
+    "causal_ate_rhr": 0.61,
+    "causal_ate_hrv": -2.79
+  },
+  {
+    "question": "Worked from home?",
+    "n_yes": 318,
+    "n_total": 828,
+    "naive_rec_delta": -4.39,
+    "causal_ate_rec": -4.36,
+    "se_rec": 1.01,
+    "z_score": -4.31,
+    "causal_ate_rhr": 0.62,
+    "causal_ate_hrv": -3.16
+  }
+]

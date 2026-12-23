@@ -1,0 +1,181 @@
+{
+  "1_LSTM_Sequence": {
+    "n_sequences": 1036,
+    "test_r2": -3.56,
+    "test_mae": 3.34,
+    "baseline_mae": 2.198,
+    "dates_test": [
+      "2026-05-06",
+      "2026-11-29"
+    ]
+  },
+  "2_Conformal_VO2": {
+    "n_total": 2819,
+    "q90_halfwidth": 1.125,
+    "test_coverage_target_90": 87.9,
+    "test_mae": 0.674
+  },
+  "3_Inverse_RL": {
+    "n": 1499,
+    "high_strain_rate": 0.49,
+    "inferred_policy_weights": {
+      "recovery_score": -0.066,
+      "rhr_vs_med": -0.302,
+      "hrv_rmssd_ms": -0.005,
+      "sleep_hrs": 0.136,
+      "strain_3d_sum": 1.121,
+      "run_min_7d": 0.132
+    }
+  },
+  "4_CausalImpact": {
+    "intervention": "2026-10-01 Indoor Cycling Pivot",
+    "post_days": 30,
+    "actual_post_rhr_mean": 39.0,
+    "counterfactual_rhr_mean": 38.86,
+    "avg_causal_effect_bpm": 0.14,
+    "ci_95_halfwidth": 1.73,
+    "pre_std": 1.82
+  },
+  "5_Mini_RAG": {
+    "clean_protein_meal_matches": [
+      {
+        "date": "2026-09-04",
+        "pro": 36.5,
+        "sod": 805.0,
+        "sim": 0.913,
+        "meal": "[dinner] Balanced meal consisting of seasoned chicken breast, yellow rice, steamed green b"
+      },
+      {
+        "date": "2026-03-17",
+        "pro": 49.0,
+        "sod": 800.0,
+        "sim": 0.908,
+        "meal": "[lunch] Homemade dinner consisting of a pasta dish with diced chicken and greens, served w"
+      },
+      {
+        "date": "2026-04-06",
+        "pro": 41.0,
+        "sod": 595.0,
+        "sim": 0.895,
+        "meal": "[dinner] A balanced meal consisting of a grilled chicken breast seasoned with scallions, a"
+      }
+    ],
+    "twin_runs_to_today": [
+      {
+        "date": "2026-10-25",
+        "mi": 5.0,
+        "pace": 9.08,
+        "avg_hr": 162.0,
+        "avg_power_w": 360.0,
+        "avg_cadence_spm": 162.766,
+        "sim": 0.983
+      },
+      {
+        "date": "2026-11-28",
+        "mi": 5.19,
+        "pace": 8.86,
+        "avg_hr": 164.0,
+        "avg_power_w": 369.0,
+        "avg_cadence_spm": 162.922,
+        "sim": 0.949
+      },
+      {
+        "date": "2023-07-08",
+        "mi": 5.0,
+        "pace": 9.29,
+        "avg_hr": 157.0,
+        "avg_power_w": 361.0,
+        "avg_cadence_spm": 162.266,
+        "sim": 0.928
+      }
+    ]
+  },
+  "6_MultiTask_NN": {
+    "n": 1051,
+    "test_metrics": {
+      "next_rhr": {
+        "r2": 0.348,
+        "mae": 1.53
+      },
+      "next_hrv": {
+        "r2": 0.025,
+        "mae": 7.49
+      },
+      "next_rec": {
+        "r2": 0.03,
+        "mae": 11.93
+      },
+      "next_rest_pct": {
+        "r2": -0.116,
+        "mae": 5.73
+      }
+    }
+  },
+  "7_GNN1_GAT_TwinDay": {
+    "n_nodes": 1509,
+    "n_edges": 10532,
+    "test_r2": -9.738,
+    "test_mae": 5.028,
+    "last_day": "2026-12-05",
+    "top5_twin_days_for_last": [
+      [
+        "2026-03-14",
+        0.96,
+        38.0,
+        39.0
+      ],
+      [
+        "2026-07-24",
+        0.948,
+        39.0,
+        39.0
+      ],
+      [
+        "2024-05-27",
+        0.94,
+        39.0,
+        40.0
+      ],
+      [
+        "2024-05-25",
+        0.938,
+        40.0,
+        40.0
+      ],
+      [
+        "2026-02-14",
+        0.933,
+        41.0,
+        46.0
+      ]
+    ]
+  },
+  "8_GNN2_Bipartite_Meal_GCN": {
+    "n_meal_nodes": 780,
+    "n_token_nodes": 80,
+    "test_r2_sodium": 0.538,
+    "test_mae_sodium_mg": 246.9
+  },
+  "9_GNN3_Subsystem_Graph": {
+    "rhr_shock_hop1": {
+      "run_min": -0.248,
+      "strength_min": -0.019,
+      "day_strain": -0.069,
+      "steps": -0.238,
+      "sleep_hrs": -0.368,
+      "deep_min": -0.586,
+      "hrv_rmssd_ms": -0.274,
+      "rhr_bpm": 1.352
+    },
+    "rhr_shock_hop2": {
+      "run_min": -0.12,
+      "strength_min": -0.046,
+      "day_strain": 0.003,
+      "steps": -0.164,
+      "sleep_hrs": -0.256,
+      "deep_min": -0.404,
+      "hrv_rmssd_ms": -0.24,
+      "rhr_bpm": 0.889
+    }
+  }
+}

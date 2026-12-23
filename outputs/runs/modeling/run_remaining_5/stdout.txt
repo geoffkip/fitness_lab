@@ -1,0 +1,117 @@
+{
+  "1_VAR_IRF": {
+    "n_days": 1510,
+    "cols": [
+      "day_strain",
+      "sleep_hrs",
+      "deep_min",
+      "hrv_rmssd_ms",
+      "rhr_bpm"
+    ],
+    "irf_plus1sd_strain_days0_to_5": {
+      "day_strain": [
+        0.981,
+        -0.094,
+        -0.091,
+        0.03,
+        0.024,
+        0.002
+      ],
+      "sleep_hrs": [
+        0.08,
+        0.042,
+        -0.069,
+        -0.014,
+        -0.012,
+        -0.012
+      ],
+      "deep_min": [
+        0.059,
+        -0.097,
+        -0.092,
+        -0.033,
+        -0.026,
+        -0.025
+      ],
+      "hrv_rmssd_ms": [
+        -0.016,
+        -0.068,
+        0.063,
+        0.001,
+        -0.009,
+        -0.007
+      ],
+      "rhr_bpm": [
+        0.045,
+        0.243,
+        0.023,
+        0.062,
+        0.058,
+        0.049
+      ]
+    }
+  },
+  "2_TCN_1DCNN": {
+    "n_sequences": 1488,
+    "tcn_roc_auc": {
+      "NextDay_YellowRed": 0.577,
+      "NextDay_RHR_Spike_2bpm": 0.7
+    }
+  },
+  "3_VAE_Manifold": {
+    "n_days": 1511,
+    "dec6_latent_coords": [
+      {
+        "z1": 0.07999999821186066,
+        "z2": -2.0399999618530273,
+        "recovery_score": 54.0,
+        "rhr_bpm": 45.0
+      }
+    ]
+  },
+  "4_DTW_Clustering": {
+    "n_shock_curves": 65,
+    "shapes": {
+      "Shape_0": {
+        "n": 63,
+        "mean_traj_rhr_delta": [
+          4.85,
+          1.56,
+          0.84,
+          0.39,
+          0.18,
+          0.44
+        ]
+      },
+      "Shape_1": {
+        "n": 1,
+        "mean_traj_rhr_delta": [
+          7.0,
+          7.0,
+          5.0,
+          5.0,
+          8.0,
+          8.0
+        ]
+      },
+      "Shape_2": {
+        "n": 1,
+        "mean_traj_rhr_delta": [
+          4.0,
+          1.0,
+          -2.0,
+          2.0,
+          10.0,
+          16.5
+        ]
+      }
+    }
+  },
+  "5_Quantile_XGBoost": {
+    "n_runs": 126,
+    "test_runs": 32,
+    "median_mae_min_per_mi": 0.519,
+    "p10_p90_coverage_pct": 37.5,
+    "avg_band_width_min_per_mi": 1.108
+  }
+}

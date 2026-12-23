@@ -1,0 +1,20 @@
+{
+  "analysis_id": "physiology.analyze_hr_dec9",
+  "domain": "physiology",
+  "name": "analyze_hr_dec9",
+  "module": "fitness_health.physiology.analyze_hr_dec9",
+  "title": "High-Res HR Deep-Dive Snapshot (Dec 9)",
+  "description": "Intraday heart-rate zones and circadian dynamics snapshot.",
+  "tier": "snapshot",
+  "status": "success",
+  "ran_at": "2026-12-23T05:27:36.986733+00:00",
+  "duration_sec": 15.43,
+  "exit_code": 0,
+  "figures": [],
+  "highlights": [
+    "error: No HR points found for 2026-12-09"
+  ],
+  "stdout_path": "outputs/runs/physiology/analyze_hr_dec9/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

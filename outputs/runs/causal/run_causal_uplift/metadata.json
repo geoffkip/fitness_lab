@@ -1,0 +1,30 @@
+{
+  "analysis_id": "causal.run_causal_uplift",
+  "domain": "causal",
+  "name": "run_causal_uplift",
+  "module": "fitness_health.causal.run_causal_uplift",
+  "title": "Causal Uplift Modeling (T/X/R-Learner)",
+  "description": "Heterogeneous treatment effect estimation with Qini/Gini uplift curves.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:14:50.206391+00:00",
+  "duration_sec": 4.84,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/causal/run_causal_uplift/figures/causal_qini_uplift.png"
+  ],
+  "highlights": [
+    "models \u00b7 T_Learner: qini_coeff=0.0795, qini_area_gain=5.14, auuc=0.124, auuc_gain=0.016",
+    "models \u00b7 X_Learner: qini_coeff=0.129, qini_area_gain=8.36, auuc=0.134, auuc_gain=0.026",
+    "models \u00b7 R_Learner_DML: qini_coeff=0.0115, qini_area_gain=0.75, auuc=0.111, auuc_gain=0.0032",
+    "quintile_uplift_test [#1]: quantile=Q1, n_total=91, n_treated=68, n_control=23, pred_uplift=0.394, emp_uplift=0.331, se=0.115",
+    "quintile_uplift_test [#2]: quantile=Q2, n_total=90, n_treated=66, n_control=24, pred_uplift=0.194, emp_uplift=0.307, se=0.114",
+    "quintile_uplift_test [#3]: quantile=Q3, n_total=90, n_treated=68, n_control=22, pred_uplift=0.0884, emp_uplift=0.128, se=0.115",
+    "quintile_uplift_test [#4]: quantile=Q4, n_total=90, n_treated=72, n_control=18, pred_uplift=-0.0125, emp_uplift=0.319, se=0.12",
+    "quintile_uplift_test [#5]: quantile=Q5, n_total=90, n_treated=71, n_control=19, pred_uplift=-0.142, emp_uplift=0.023, se=0.129",
+    "r_learner_heterogeneity_importance: strain_7d_avg=0.127, hrv_14d_avg=0.119, day_strain=0.11, recovery_score=0.106, hrv_rmssd_ms=0.0937, rhr_14d_avg=0.0885, strain_3d_sum=0.0868"
+  ],
+  "stdout_path": "outputs/runs/causal/run_causal_uplift/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

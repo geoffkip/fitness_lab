@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physiology, High-Res HR &amp; Nutrition — Fitness &amp; Health Analytics</title>
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="active">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <main class="container">
+    <section class="hero">
+      <h1>❤️ Physiology, High-Res HR &amp; Nutrition</h1>
+      <p>463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope &amp; Google Health nutrition modeling.</p>
+      <div class="meta-row">
+        <span class="pill ok">5/5 modules succeeded</span>
+        <span class="pill">5 charts generated</span>
+        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <a class="btn primary" href="physiology_nutrition.md">View Markdown Report</a>
+        <a class="btn" href="../notebooks/01_data_overview_and_physiology.ipynb">Open Jupyter Notebook</a>
+      </div>
+    </section>
+    
+        <article class="analysis-card" id="analyze_hr_dec9">
+          <div class="analysis-header">
+            <div>
+              <h3>High-Res HR Deep-Dive Snapshot (Dec 9)</h3>
+              <div class="code-tag">fitness_health.physiology.analyze_hr_dec9</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">15.4s</span>
+              <span class="pill">0 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Intraday heart-rate zones and circadian dynamics snapshot.</p>
+          
+          <div class="highlights"><ul><li>error: No HR points found for 2026-12-09</li></ul></div>
+          
+          <details><summary>Full analysis stdout (1 lines)</summary><pre class="log">{&quot;error&quot;: &quot;No HR points found for 2026-12-09&quot;}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="analyze_hr_today">
+          <div class="analysis-header">
+            <div>
+              <h3>High-Res HR Deep-Dive Snapshot (Dec 7)</h3>
+              <div class="code-tag">fitness_health.physiology.analyze_hr_today</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.3s</span>
+              <span class="pill">0 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Intraday heart-rate dynamics and stress profile from Google Health API.</p>
+          
+          <div class="highlights"><ul><li>error: No HR points found for 2026-12-07</li></ul></div>
+          
+          <details><summary>Full analysis stdout (1 lines)</summary><pre class="log">{&quot;error&quot;: &quot;No HR points found for 2026-12-07&quot;}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="analyze_post_run_hrr">
+          <div class="analysis-header">
+            <div>
+              <h3>Post-Run Heart Rate Recovery (HRR)</h3>
+              <div class="code-tag">fitness_health.physiology.analyze_post_run_hrr</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">9.2s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Computes 1-min and 2-min post-run HR recovery kinetics from 2-second Pixel HR.</p>
+          
+          <div class="highlights"><ul><li>runs [2025-10-01]: date=2025-10-01, dist_mi=5.01, pace=9.45, garmin_avg_hr=153, end_hr=160, drift_pct=3.39, hrr_120s=15.9</li><li>runs [2025-10-04]: date=2025-10-04, dist_mi=1.28, pace=10.5, garmin_avg_hr=159, end_hr=167, drift_pct=5.89, hrr_120s=24.9</li><li>runs [2025-10-07]: date=2025-10-07, dist_mi=5.02, pace=9.14, garmin_avg_hr=155, end_hr=162, drift_pct=4.92, hrr_120s=2.4</li><li>runs [2025-10-08]: date=2025-10-08, dist_mi=4.62, pace=9.45, garmin_avg_hr=155, end_hr=164, drift_pct=8.46, hrr_60s=4.3</li><li>runs [2025-10-14]: date=2025-10-14, dist_mi=5.04, pace=9.03, garmin_avg_hr=158, end_hr=159, drift_pct=6.95, hrr_60s=-0.1</li><li>runs [2026-10-03]: date=2026-10-03, dist_mi=5.03, pace=8.47, garmin_avg_hr=166, end_hr=171, drift_pct=7.38, hrr_120s=57.2</li><li>runs [2026-10-04]: date=2026-10-04, dist_mi=5.21, pace=8.71, garmin_avg_hr=157, end_hr=163, drift_pct=4.44, hrr_60s=21.4</li><li>runs [2026-10-08]: date=2026-10-08, dist_mi=5.2, pace=9.37, garmin_avg_hr=151, end_hr=156, drift_pct=4.34, hrr_120s=42.6</li><li>runs [2026-10-15]: date=2026-10-15, dist_mi=4.25, pace=9.35, garmin_avg_hr=155, end_hr=160, drift_pct=3.24, hrr_60s=14.4</li><li>runs [2026-10-20]: date=2026-10-20, dist_mi=5, pace=8.95, garmin_avg_hr=155, end_hr=158, drift_pct=7.19, hrr_120s=47.7</li><li>runs [2026-10-25]: date=2026-10-25, dist_mi=5, pace=9.08, garmin_avg_hr=162, end_hr=167, drift_pct=3.25, hrr_120s=25.7</li><li>runs [2026-11-20]: date=2026-11-20, dist_mi=5.01, pace=9.44, garmin_avg_hr=160, end_hr=169, drift_pct=4.92, hrr_120s=41.4</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/analyze_post_run_hrr__pixel_post_run_hrr.png" target="_blank"><img src="figures/physiology/analyze_post_run_hrr__pixel_post_run_hrr.png" loading="lazy" alt="pixel post run hrr"></a><div class="fig-caption">pixel post run hrr</div></div></div>
+          <details><summary>Full analysis stdout (221 lines)</summary><pre class="log">{
+  &quot;n_runs_with_pixel_post_hr&quot;: 18,
+  &quot;runs&quot;: [
+    {
+      &quot;date&quot;: &quot;2025-10-01&quot;,
+      &quot;dist_mi&quot;: 5.01,
+      &quot;pace&quot;: 9.45,
+      &quot;garmin_avg_hr&quot;: 153,
+      &quot;end_hr&quot;: 159.9,
+      &quot;drift_pct&quot;: 3.39,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 15.9,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2025-10-04&quot;,
+      &quot;dist_mi&quot;: 1.28,
+      &quot;pace&quot;: 10.48,
+      &quot;garmin_avg_hr&quot;: 159,
+      &quot;end_hr&quot;: 166.9,
+      &quot;drift_pct&quot;: 5.89,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 24.9,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2025-10-07&quot;,
+      &quot;dist_mi&quot;: 5.02,
+      &quot;pace&quot;: 9.14,
+      &quot;garmin_avg_hr&quot;: 155,
+      &quot;end_hr&quot;: 162.4,
+      &quot;drift_pct&quot;: 4.92,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 2.4,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2025-10-08&quot;,
+      &quot;dist_mi&quot;: 4.62,
+      &quot;pace&quot;: 9.45,
+      &quot;garmin_avg_hr&quot;: 155,
+      &quot;end_hr&quot;: 164.3,
+      &quot;drift_pct&quot;: 8.46,
+      &quot;hrr_60s&quot;: 4.3,
+      &quot;hrr_120s&quot;: null,
+      &quot;hrr_180s&quot;: 15.3,
+      &quot;hrr_300s&quot;: 46.3
+    },
+    {
+      &quot;date&quot;: &quot;2025-10-14&quot;,
+      &quot;dist_mi&quot;: 5.04,
+      &quot;pace&quot;: 9.03,
+      &quot;garmin_avg_hr&quot;: 158,
+      &quot;end_hr&quot;: 159.3,
+      &quot;drift_pct&quot;: 6.95,
+      &quot;hrr_60s&quot;: -0.1,
+      &quot;hrr_120s&quot;: 11.6,
+      &quot;hrr_180s&quot;: 34.7,
+      &quot;hrr_300s&quot;: 50.5
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-03&quot;,
+      &quot;dist_mi&quot;: 5.03,
+      &quot;pace&quot;: 8.47,
+      &quot;garmin_avg_hr&quot;: 166,
+      &quot;end_hr&quot;: 171.2,
+      &quot;drift_pct&quot;: 7.38,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 57.2,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-04&quot;,
+      &quot;dist_mi&quot;: 5.21,
+      &quot;pace&quot;: 8.71,
+      &quot;garmin_avg_hr&quot;: 157,
+      &quot;end_hr&quot;: 163.4,
+      &quot;drift_pct&quot;: 4.44,
+      &quot;hrr_60s&quot;: 21.4,
+      &quot;hrr_120s&quot;: null,
+      &quot;hrr_180s&quot;: 61.4,
+      &quot;hrr_300s&quot;: 68.4
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-08&quot;,
+      &quot;dist_mi&quot;: 5.2,
+      &quot;pace&quot;: 9.37,
+      &quot;garmin_avg_hr&quot;: 151,
+      &quot;end_hr&quot;: 155.6,
+      &quot;drift_pct&quot;: 4.34,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 42.6,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-15&quot;,
+      &quot;dist_mi&quot;: 4.25,
+      &quot;pace&quot;: 9.35,
+      &quot;garmin_avg_hr&quot;: 155,
+      &quot;end_hr&quot;: 160.4,
+      &quot;drift_pct&quot;: 3.24,
+      &quot;hrr_60s&quot;: 14.4,
+      &quot;hrr_120s&quot;: null,
+      &quot;hrr_180s&quot;: 31.4,
+      &quot;hrr_300s&quot;: 44.4
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-20&quot;,
+      &quot;dist_mi&quot;: 5.0,
+      &quot;pace&quot;: 8.95,
+      &quot;garmin_avg_hr&quot;: 155,
+      &quot;end_hr&quot;: 157.7,
+      &quot;drift_pct&quot;: 7.19,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 47.7,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-25&quot;,
+      &quot;dist_mi&quot;: 5.0,
+      &quot;pace&quot;: 9.08,
+      &quot;garmin_avg_hr&quot;: 162,
+      &quot;end_hr&quot;: 166.7,
+      &quot;drift_pct&quot;: 3.25,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 25.7,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-11-20&quot;,
+      &quot;dist_mi&quot;: 5.01,
+      &quot;pace&quot;: 9.44,
+      &quot;garmin_avg_hr&quot;: 160,
+      &quot;end_hr&quot;: 169.4,
+      &quot;drift_pct&quot;: 4.92,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 41.4,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-11-28&quot;,
+      &quot;dist_mi&quot;: 5.19,
+      &quot;pace&quot;: 8.86,
+      &quot;garmin_avg_hr&quot;: 164,
+      &quot;end_hr&quot;: 165.4,
+      &quot;drift_pct&quot;: 2.84,
+      &quot;hrr_60s&quot;: 14.4,
+      &quot;hrr_120s&quot;: null,
+      &quot;hrr_180s&quot;: 55.4,
+      &quot;hrr_300s&quot;: 58.4
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-05&quot;,
+      &quot;dist_mi&quot;: 4.92,
+      &quot;pace&quot;: 9.58,
+      &quot;garmin_avg_hr&quot;: 164,
+      &quot;end_hr&quot;: 164.6,
+      &quot;drift_pct&quot;: 3.31,
+      &quot;hrr_60s&quot;: 9.6,
+      &quot;hrr_120s&quot;: null,
+      &quot;hrr_180s&quot;: 48.6,
+      &quot;hrr_300s&quot;: 65.6
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-06&quot;,
+      &quot;dist_mi&quot;: 5.19,
+      &quot;pace&quot;: 9.16,
+      &quot;garmin_avg_hr&quot;: 162,
+      &quot;end_hr&quot;: 165.0,
+      &quot;drift_pct&quot;: 3.92,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 35.0,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-12&quot;,
+      &quot;dist_mi&quot;: 5.01,
+      &quot;pace&quot;: 8.9,
+      &quot;garmin_avg_hr&quot;: 163,
+      &quot;end_hr&quot;: 163.7,
+      &quot;drift_pct&quot;: 3.46,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 43.7,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-13&quot;,
+      &quot;dist_mi&quot;: 5.2,
+      &quot;pace&quot;: 8.69,
+      &quot;garmin_avg_hr&quot;: 163,
+      &quot;end_hr&quot;: 163.0,
+      &quot;drift_pct&quot;: 2.16,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 39.0,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-19&quot;,
+      &quot;dist_mi&quot;: 5.27,
+      &quot;pace&quot;: 8.85,
+      &quot;garmin_avg_hr&quot;: 161,
+      &quot;end_hr&quot;: 163.8,
+      &quot;drift_pct&quot;: 5.42,
+      &quot;hrr_60s&quot;: null,
+      &quot;hrr_120s&quot;: 22.8,
+      &quot;hrr_180s&quot;: null,
+      &quot;hrr_300s&quot;: null
+    }
+  ]
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_nutrition_5way">
+          <div class="analysis-header">
+            <div>
+              <h3>5-Way Nutrition Analytics Suite</h3>
+              <div class="code-tag">fitness_health.physiology.run_nutrition_5way</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">5.3s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Macros, meal timing (after-8pm penalty), micronutrients, clusters, and recovery links.</p>
+          
+          <div class="highlights"><ul><li>source_counts: macroscope=127, google_health=65</li><li>1_sleep_correlations · next_sleep_hrs · kcal: r=0.199, p=0.0065, n=186</li><li>1_sleep_correlations · next_sleep_hrs · protein_g: r=0.174, p=0.0175, n=186</li><li>1_sleep_correlations · next_sleep_hrs · carbs_g: r=0.199, p=0.0064, n=186</li><li>1_sleep_correlations · next_sleep_hrs · fat_g: r=0.163, p=0.0263, n=186</li><li>1_sleep_correlations · next_sleep_hrs · fiber_g: r=0.192, p=0.0087, n=186</li><li>1_sleep_correlations · next_sleep_hrs · sugar_g: r=0.185, p=0.0116, n=186</li><li>1_sleep_correlations · next_sleep_hrs · sodium_mg: r=0.027, p=0.719, n=186</li><li>1_sleep_correlations · next_sleep_hrs · last_meal_hr: r=0.068, p=0.353, n=186</li><li>1_sleep_correlations · next_deep_min · kcal: r=-0.022, p=0.769, n=186</li><li>1_sleep_correlations · next_deep_min · protein_g: r=-0.093, p=0.205, n=186</li><li>1_sleep_correlations · next_deep_min · carbs_g: r=0.059, p=0.424, n=186</li><li>1_sleep_correlations · next_deep_min · fat_g: r=-0.054, p=0.464, n=186</li><li>1_sleep_correlations · next_deep_min · fiber_g: r=0.073, p=0.325, n=186</li><li>1_sleep_correlations · next_deep_min · sugar_g: r=0.059, p=0.427, n=186</li><li>1_sleep_correlations · next_deep_min · sodium_mg: r=-0.008, p=0.917, n=186</li><li>1_sleep_correlations · next_deep_min · last_meal_hr: r=0.012, p=0.874, n=186</li><li>1_sleep_correlations · next_rem_min · kcal: r=0.11, p=0.136, n=186</li><li>1_sleep_correlations · next_rem_min · protein_g: r=0.106, p=0.148, n=186</li><li>1_sleep_correlations · next_rem_min · carbs_g: r=0.091, p=0.216, n=186</li><li>1_sleep_correlations · next_rem_min · fat_g: r=0.096, p=0.194, n=186</li><li>1_sleep_correlations · next_rem_min · fiber_g: r=0.066, p=0.371, n=186</li><li>1_sleep_correlations · next_rem_min · sugar_g: r=0.104, p=0.159, n=186</li><li>1_sleep_correlations · next_rem_min · sodium_mg: r=0.015, p=0.84, n=186</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/run_nutrition_5way__nut5_performance_form.png" target="_blank"><img src="figures/physiology/run_nutrition_5way__nut5_performance_form.png" loading="lazy" alt="nut5 performance form"></a><div class="fig-caption">nut5 performance form</div></div><div class="fig-box"><a href="figures/physiology/run_nutrition_5way__nut5_sleep_recovery_hr.png" target="_blank"><img src="figures/physiology/run_nutrition_5way__nut5_sleep_recovery_hr.png" loading="lazy" alt="nut5 sleep recovery hr"></a><div class="fig-caption">nut5 sleep recovery hr</div></div></div>
+          <details><summary>Full analysis stdout (672 lines)</summary><pre class="log">{
+  &quot;n_clean_nutrition_days&quot;: 192,
+  &quot;source_counts&quot;: {
+    &quot;macroscope&quot;: 127,
+    &quot;google_health&quot;: 65
+  },
+  &quot;n_prev_day_nutrition_plus_run&quot;: 4,
+  &quot;n_same_day_nutrition_plus_run&quot;: 5,
+  &quot;1_sleep_correlations&quot;: {
+    &quot;next_sleep_hrs&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: 0.199,
+        &quot;p&quot;: 0.0065,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.174,
+        &quot;p&quot;: 0.0175,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.199,
+        &quot;p&quot;: 0.0064,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: 0.163,
+        &quot;p&quot;: 0.0263,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.192,
+        &quot;p&quot;: 0.0087,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.185,
+        &quot;p&quot;: 0.0116,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: 0.027,
+        &quot;p&quot;: 0.7187,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.068,
+        &quot;p&quot;: 0.353,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_deep_min&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: -0.022,
+        &quot;p&quot;: 0.7688,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: -0.093,
+        &quot;p&quot;: 0.2052,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.059,
+        &quot;p&quot;: 0.4239,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: -0.054,
+        &quot;p&quot;: 0.4637,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.073,
+        &quot;p&quot;: 0.3246,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.059,
+        &quot;p&quot;: 0.4266,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: -0.008,
+        &quot;p&quot;: 0.9169,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.012,
+        &quot;p&quot;: 0.8737,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_rem_min&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: 0.11,
+        &quot;p&quot;: 0.1364,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.106,
+        &quot;p&quot;: 0.1483,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.091,
+        &quot;p&quot;: 0.2156,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: 0.096,
+        &quot;p&quot;: 0.194,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.066,
+        &quot;p&quot;: 0.3711,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.104,
+        &quot;p&quot;: 0.1591,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: 0.015,
+        &quot;p&quot;: 0.8397,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.063,
+        &quot;p&quot;: 0.3939,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_sleep_efficiency_pct&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: 0.159,
+        &quot;p&quot;: 0.03,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.128,
+        &quot;p&quot;: 0.0809,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.178,
+        &quot;p&quot;: 0.0153,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: 0.093,
+        &quot;p&quot;: 0.2065,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.109,
+        &quot;p&quot;: 0.14,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.183,
+        &quot;p&quot;: 0.0126,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: 0.017,
+        &quot;p&quot;: 0.8221,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.086,
+        &quot;p&quot;: 0.2417,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_awake_min&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: -0.114,
+        &quot;p&quot;: 0.1206,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: -0.09,
+        &quot;p&quot;: 0.2216,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: -0.128,
+        &quot;p&quot;: 0.081,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: -0.056,
+        &quot;p&quot;: 0.4506,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: -0.067,
+        &quot;p&quot;: 0.3629,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: -0.142,
+        &quot;p&quot;: 0.0524,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: -0.014,
+        &quot;p&quot;: 0.8454,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: -0.081,
+        &quot;p&quot;: 0.2708,
+        &quot;n&quot;: 186
+      }
+    }
+  },
+  &quot;1_sleep_controlled_betas&quot;: {
+    &quot;next_sleep_hrs&quot;: {
+      &quot;kcal&quot;: -0.06,
+      &quot;protein_g&quot;: 0.046,
+      &quot;carbs_g&quot;: 0.093,
+      &quot;fat_g&quot;: 0.073,
+      &quot;fiber_g&quot;: 0.067,
+      &quot;sodium_mg&quot;: -0.004,
+      &quot;last_meal_hr&quot;: 0.007
+    },
+    &quot;next_deep_min&quot;: {
+      &quot;kcal&quot;: 0.904,
+      &quot;protein_g&quot;: -3.026,
+      &quot;carbs_g&quot;: 1.329,
+      &quot;fat_g&quot;: -0.79,
+      &quot;fiber_g&quot;: 2.09,
+      &quot;sodium_mg&quot;: -0.167,
+      &quot;last_meal_hr&quot;: -0.971
+    },
+    &quot;next_rem_min&quot;: {
+      &quot;kcal&quot;: -1.598,
+      &quot;protein_g&quot;: 2.426,
+      &quot;carbs_g&quot;: 1.718,
+      &quot;fat_g&quot;: 1.432,
+      &quot;fiber_g&quot;: -0.649,
+      &quot;sodium_mg&quot;: -0.079,
+      &quot;last_meal_hr&quot;: 1.876
+    },
+    &quot;next_sleep_efficiency_pct&quot;: {
+      &quot;kcal&quot;: 0.273,
+      &quot;protein_g&quot;: 0.106,
+      &quot;carbs_g&quot;: 0.208,
+      &quot;fat_g&quot;: -0.178,
+      &quot;fiber_g&quot;: -0.049,
+      &quot;sodium_mg&quot;: -0.001,
+      &quot;last_meal_hr&quot;: 0.159
+    },
+    &quot;next_awake_min&quot;: {
+      &quot;kcal&quot;: -1.826,
+      &quot;protein_g&quot;: -0.307,
+      &quot;carbs_g&quot;: -0.43,
+      &quot;fat_g&quot;: 1.222,
+      &quot;fiber_g&quot;: 0.476,
+      &quot;sodium_mg&quot;: -0.053,
+      &quot;last_meal_hr&quot;: -0.827
+    }
+  },
+  &quot;2_3_recovery_hr_correlations&quot;: {
+    &quot;next_recovery_score&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: -0.031,
+        &quot;p&quot;: 0.6717,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.032,
+        &quot;p&quot;: 0.6618,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.036,
+        &quot;p&quot;: 0.6303,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: -0.046,
+        &quot;p&quot;: 0.5348,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.024,
+        &quot;p&quot;: 0.7443,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.027,
+        &quot;p&quot;: 0.7175,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: -0.005,
+        &quot;p&quot;: 0.9416,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.053,
+        &quot;p&quot;: 0.4709,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_rhr_bpm&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: 0.335,
+        &quot;p&quot;: 0.0,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.279,
+        &quot;p&quot;: 0.0001,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.24,
+        &quot;p&quot;: 0.0009,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: 0.318,
+        &quot;p&quot;: 0.0,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.215,
+        &quot;p&quot;: 0.0031,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.225,
+        &quot;p&quot;: 0.002,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: 0.029,
+        &quot;p&quot;: 0.6975,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: -0.058,
+        &quot;p&quot;: 0.4291,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_hrv_rmssd_ms&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: -0.202,
+        &quot;p&quot;: 0.0058,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: -0.15,
+        &quot;p&quot;: 0.0406,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: -0.142,
+        &quot;p&quot;: 0.0538,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: -0.183,
+        &quot;p&quot;: 0.0122,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: -0.118,
+        &quot;p&quot;: 0.1087,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: -0.115,
+        &quot;p&quot;: 0.1173,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: 0.03,
+        &quot;p&quot;: 0.6846,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.048,
+        &quot;p&quot;: 0.5196,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_respiratory_rate&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: 0.137,
+        &quot;p&quot;: 0.0621,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.112,
+        &quot;p&quot;: 0.128,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.013,
+        &quot;p&quot;: 0.8638,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: 0.188,
+        &quot;p&quot;: 0.01,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: -0.029,
+        &quot;p&quot;: 0.6921,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: -0.044,
+        &quot;p&quot;: 0.5507,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: 0.047,
+        &quot;p&quot;: 0.5274,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: -0.192,
+        &quot;p&quot;: 0.0085,
+        &quot;n&quot;: 186
+      }
+    },
+    &quot;next_pixel_rhr&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: 0.299,
+        &quot;p&quot;: 0.0,
+        &quot;n&quot;: 186
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: 0.253,
+        &quot;p&quot;: 0.0005,
+        &quot;n&quot;: 186
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: 0.269,
+        &quot;p&quot;: 0.0002,
+        &quot;n&quot;: 186
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: 0.266,
+        &quot;p&quot;: 0.0002,
+        &quot;n&quot;: 186
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: 0.295,
+        &quot;p&quot;: 0.0,
+        &quot;n&quot;: 186
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: 0.26,
+        &quot;p&quot;: 0.0003,
+        &quot;n&quot;: 186
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: -0.017,
+        &quot;p&quot;: 0.8157,
+        &quot;n&quot;: 186
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: 0.093,
+        &quot;p&quot;: 0.2069,
+        &quot;n&quot;: 186
+      }
+    }
+  },
+  &quot;2_3_recovery_hr_controlled_betas&quot;: {
+    &quot;next_recovery_score&quot;: {
+      &quot;kcal&quot;: -4.718,
+      &quot;protein_g&quot;: 1.454,
+      &quot;carbs_g&quot;: 2.871,
+      &quot;fat_g&quot;: 1.562,
+      &quot;fiber_g&quot;: -0.963,
+      &quot;sodium_mg&quot;: -0.007,
+      &quot;last_meal_hr&quot;: 0.697
+    },
+    &quot;next_rhr_bpm&quot;: {
+      &quot;kcal&quot;: 0.056,
+      &quot;protein_g&quot;: 0.263,
+      &quot;carbs_g&quot;: 0.083,
+      &quot;fat_g&quot;: 0.309,
+      &quot;fiber_g&quot;: 0.446,
+      &quot;sodium_mg&quot;: -0.052,
+      &quot;last_meal_hr&quot;: -0.283
+    },
+    &quot;next_hrv_rmssd_ms&quot;: {
+      &quot;kcal&quot;: -1.328,
+      &quot;protein_g&quot;: -0.284,
+      &quot;carbs_g&quot;: 0.225,
+      &quot;fat_g&quot;: -0.152,
+      &quot;fiber_g&quot;: -1.259,
+      &quot;sodium_mg&quot;: 0.593,
+      &quot;last_meal_hr&quot;: 0.863
+    },
+    &quot;next_respiratory_rate&quot;: {
+      &quot;kcal&quot;: 0.008,
+      &quot;protein_g&quot;: 0.034,
+      &quot;carbs_g&quot;: -0.061,
+      &quot;fat_g&quot;: 0.051,
+      &quot;fiber_g&quot;: 0.016,
+      &quot;sodium_mg&quot;: 0.016,
+      &quot;last_meal_hr&quot;: -0.086
+    },
+    &quot;next_pixel_rhr&quot;: {
+      &quot;kcal&quot;: -0.235,
+      &quot;protein_g&quot;: 0.159,
+      &quot;carbs_g&quot;: 0.273,
+      &quot;fat_g&quot;: 0.348,
+      &quot;fiber_g&quot;: 0.365,
+      &quot;sodium_mg&quot;: -0.124,
+      &quot;last_meal_hr&quot;: 0.006
+    }
+  },
+  &quot;4_performance_correlations&quot;: {
+    &quot;ef&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      }
+    },
+    &quot;pace_at_155&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      }
+    },
+    &quot;pace&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fiber_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;sugar_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;sodium_mg&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;last_meal_hr&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      }
+    },
+    &quot;avg_hr&quot;: {
+      &quot;kcal&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;protein_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;carbs_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p&quot;: null,
+        &quot;n&quot;: 4
+      },
+      &quot;fat_g&quot;: {
+        &quot;r&quot;: null,
+        &quot;p</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_pixel_2s_6models">
+          <div class="analysis-header">
+            <div>
+              <h3>Pixel Watch 2-Second HR 6-Model Suite</h3>
+              <div class="code-tag">fitness_health.physiology.run_pixel_2s_6models</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">36.2s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Six high-frequency signal &amp; ML models on 458k+ 2-second Pixel Watch HR samples.</p>
+          
+          <div class="highlights"><ul><li>1_Micro_Kinetics: n_nonworkout_spikes=22, spike_threshold_bpm=74.5</li><li>1_Micro_Kinetics · kinetics_clusters · 0: rise_bpm_per_s=1.93, jitter_2s_bpm=2.12, cool_slope_bpm_per_min=-1.02, peak_5m=79.6</li><li>1_Micro_Kinetics · kinetics_clusters · 1: rise_bpm_per_s=2.79, jitter_2s_bpm=2.62, cool_slope_bpm_per_min=-1.49, peak_5m=81.8</li><li>1_Micro_Kinetics · sample_spikes [#1]: ts=2026-12-21 13:28, peak_5m=85.6, rise_bpm_per_s=2, jitter_2s_bpm=2.23, cool_slope_bpm_per_min=-0.93</li><li>1_Micro_Kinetics · sample_spikes [#2]: ts=2026-12-21 10:49, peak_5m=85.6, rise_bpm_per_s=2, jitter_2s_bpm=2.28, cool_slope_bpm_per_min=-1.08</li><li>1_Micro_Kinetics · sample_spikes [#3]: ts=2026-12-19 17:20, peak_5m=85, rise_bpm_per_s=2, jitter_2s_bpm=2.4, cool_slope_bpm_per_min=-0.42</li><li>1_Micro_Kinetics · sample_spikes [#4]: ts=2026-12-19 12:39, peak_5m=84.8, rise_bpm_per_s=2, jitter_2s_bpm=2.16, cool_slope_bpm_per_min=-0.32</li><li>1_Micro_Kinetics · sample_spikes [#5]: ts=2026-12-22 12:52, peak_5m=84.4, rise_bpm_per_s=2, jitter_2s_bpm=2.23, cool_slope_bpm_per_min=-1.74</li><li>1_Micro_Kinetics · sample_spikes [#6]: ts=2026-12-22 18:59, peak_5m=83.4, rise_bpm_per_s=2, jitter_2s_bpm=1.69, cool_slope_bpm_per_min=-0.24</li><li>2_Cardiac_Drift_and_HRR [2026-12-19 (running)]: date=2026-12-19 (running), dist_mi=nan, pace=nan, first_half_hr=156, second_half_hr=164, cardiac_drift_bpm=8.5, cardiac_drift_pct=5.42</li><li>2_Cardiac_Drift_and_HRR [2026-12-22 (running)]: date=2026-12-22 (running), dist_mi=nan, pace=nan, first_half_hr=156, second_half_hr=163, cardiac_drift_bpm=7.1, cardiac_drift_pct=4.54</li><li>3_Hawkes_Stress_Process: n_stress_onsets=66, threshold_bpm=77.2, baseline_rate_mu_per_hr=0.195, excitation_alpha=0.712, decay_beta_per_hr=1.14, branching_ratio_contagion_pct=62.8, excitation_half_life_min=36.7</li><li>4_and_6_Nocturnal_Arousals_Nadir [2026-12-18]: date=2026-12-18, n_samples_2s=8383, micro_arousals=18, nadir_5m_bpm=37, overnight_median_bpm=39, overnight_2s_jitter=0.99, recovery_score=83</li><li>4_and_6_Nocturnal_Arousals_Nadir [2026-12-19]: date=2026-12-19, n_samples_2s=8415, micro_arousals=15, nadir_5m_bpm=37.7, overnight_median_bpm=40, overnight_2s_jitter=0.91, recovery_score=85</li><li>4_and_6_Nocturnal_Arousals_Nadir [2026-12-20]: date=2026-12-20, n_samples_2s=9290, micro_arousals=37, nadir_5m_bpm=39.1, overnight_median_bpm=46, overnight_2s_jitter=1.72, recovery_score=66</li><li>4_and_6_Nocturnal_Arousals_Nadir [2026-12-21]: date=2026-12-21, n_samples_2s=8649, micro_arousals=19, nadir_5m_bpm=38.7, overnight_median_bpm=42, overnight_2s_jitter=1.12, recovery_score=81</li><li>4_and_6_Nocturnal_Arousals_Nadir [2026-12-22]: date=2026-12-22, n_samples_2s=8396, micro_arousals=18, nadir_5m_bpm=37.1, overnight_median_bpm=39, overnight_2s_jitter=0.89, recovery_score=71</li><li>5_1DCNN_Patch_AE: n_15m_patches=441, recon_mse_norm=0.146</li><li>5_1DCNN_Patch_AE · discovered_states [#1]: state_id=4, n_15m_patches=201, pct_of_time=45.6, mean_bpm=43, within_patch_std=3.3</li><li>5_1DCNN_Patch_AE · discovered_states [#2]: state_id=0, n_15m_patches=164, pct_of_time=37.2, mean_bpm=56.2, within_patch_std=6.4</li><li>5_1DCNN_Patch_AE · discovered_states [#3]: state_id=2, n_15m_patches=61, pct_of_time=13.8, mean_bpm=70, within_patch_std=8.2</li><li>5_1DCNN_Patch_AE · discovered_states [#4]: state_id=1, n_15m_patches=11, pct_of_time=2.5, mean_bpm=98.3, within_patch_std=16.5</li><li>5_1DCNN_Patch_AE · discovered_states [#5]: state_id=3, n_15m_patches=4, pct_of_time=0.9, mean_bpm=162, within_patch_std=4.7</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/run_pixel_2s_6models__pixel2s_cnn_hawkes.png" target="_blank"><img src="figures/physiology/run_pixel_2s_6models__pixel2s_cnn_hawkes.png" loading="lazy" alt="pixel2s cnn hawkes"></a><div class="fig-caption">pixel2s cnn hawkes</div></div><div class="fig-box"><a href="figures/physiology/run_pixel_2s_6models__pixel2s_runs_nocturnal.png" target="_blank"><img src="figures/physiology/run_pixel_2s_6models__pixel2s_runs_nocturnal.png" loading="lazy" alt="pixel2s runs nocturnal"></a><div class="fig-caption">pixel2s runs nocturnal</div></div></div>
+          <details><summary>Full analysis stdout (204 lines)</summary><pre class="log">{
+  &quot;n_raw_2s_samples&quot;: 174842,
+  &quot;date_range&quot;: &quot;2026-12-17 to 2026-12-23&quot;,
+  &quot;1_Micro_Kinetics&quot;: {
+    &quot;n_nonworkout_spikes&quot;: 22,
+    &quot;spike_threshold_bpm&quot;: 74.5,
+    &quot;kinetics_clusters&quot;: {
+      &quot;0&quot;: {
+        &quot;rise_bpm_per_s&quot;: 1.925,
+        &quot;jitter_2s_bpm&quot;: 2.116,
+        &quot;cool_slope_bpm_per_min&quot;: -1.02,
+        &quot;peak_5m&quot;: 79.589
+      },
+      &quot;1&quot;: {
+        &quot;rise_bpm_per_s&quot;: 2.794,
+        &quot;jitter_2s_bpm&quot;: 2.617,
+        &quot;cool_slope_bpm_per_min&quot;: -1.485,
+        &quot;peak_5m&quot;: 81.8
+      }
+    },
+    &quot;sample_spikes&quot;: [
+      {
+        &quot;ts&quot;: &quot;2026-12-21 13:28&quot;,
+        &quot;peak_5m&quot;: 85.6,
+        &quot;rise_bpm_per_s&quot;: 2.0,
+        &quot;jitter_2s_bpm&quot;: 2.23,
+        &quot;cool_slope_bpm_per_min&quot;: -0.93
+      },
+      {
+        &quot;ts&quot;: &quot;2026-12-21 10:49&quot;,
+        &quot;peak_5m&quot;: 85.6,
+        &quot;rise_bpm_per_s&quot;: 2.0,
+        &quot;jitter_2s_bpm&quot;: 2.28,
+        &quot;cool_slope_bpm_per_min&quot;: -1.08
+      },
+      {
+        &quot;ts&quot;: &quot;2026-12-19 17:20&quot;,
+        &quot;peak_5m&quot;: 85.0,
+        &quot;rise_bpm_per_s&quot;: 2.0,
+        &quot;jitter_2s_bpm&quot;: 2.4,
+        &quot;cool_slope_bpm_per_min&quot;: -0.42
+      },
+      {
+        &quot;ts&quot;: &quot;2026-12-19 12:39&quot;,
+        &quot;peak_5m&quot;: 84.8,
+        &quot;rise_bpm_per_s&quot;: 2.0,
+        &quot;jitter_2s_bpm&quot;: 2.16,
+        &quot;cool_slope_bpm_per_min&quot;: -0.32
+      },
+      {
+        &quot;ts&quot;: &quot;2026-12-22 12:52&quot;,
+        &quot;peak_5m&quot;: 84.4,
+        &quot;rise_bpm_per_s&quot;: 2.0,
+        &quot;jitter_2s_bpm&quot;: 2.23,
+        &quot;cool_slope_bpm_per_min&quot;: -1.74
+      },
+      {
+        &quot;ts&quot;: &quot;2026-12-22 18:59&quot;,
+        &quot;peak_5m&quot;: 83.4,
+        &quot;rise_bpm_per_s&quot;: 2.0,
+        &quot;jitter_2s_bpm&quot;: 1.69,
+        &quot;cool_slope_bpm_per_min&quot;: -0.24
+      }
+    ]
+  },
+  &quot;2_Cardiac_Drift_and_HRR&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-12-19 (running)&quot;,
+      &quot;dist_mi&quot;: NaN,
+      &quot;pace&quot;: NaN,
+      &quot;first_half_hr&quot;: 155.9,
+      &quot;second_half_hr&quot;: 164.4,
+      &quot;cardiac_drift_bpm&quot;: 8.5,
+      &quot;cardiac_drift_pct&quot;: 5.42,
+      &quot;end_hr&quot;: 163.5,
+      &quot;hrr_60s_bpm&quot;: null,
+      &quot;hrr_120s_bpm&quot;: null
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-22 (running)&quot;,
+      &quot;dist_mi&quot;: NaN,
+      &quot;pace&quot;: NaN,
+      &quot;first_half_hr&quot;: 155.9,
+      &quot;second_half_hr&quot;: 163.0,
+      &quot;cardiac_drift_bpm&quot;: 7.1,
+      &quot;cardiac_drift_pct&quot;: 4.54,
+      &quot;end_hr&quot;: 160.8,
+      &quot;hrr_60s_bpm&quot;: null,
+      &quot;hrr_120s_bpm&quot;: null
+    }
+  ],
+  &quot;3_Hawkes_Stress_Process&quot;: {
+    &quot;n_stress_onsets&quot;: 66,
+    &quot;threshold_bpm&quot;: 77.2,
+    &quot;baseline_rate_mu_per_hr&quot;: 0.195,
+    &quot;excitation_alpha&quot;: 0.712,
+    &quot;decay_beta_per_hr&quot;: 1.135,
+    &quot;branching_ratio_contagion_pct&quot;: 62.8,
+    &quot;excitation_half_life_min&quot;: 36.7
+  },
+  &quot;4_and_6_Nocturnal_Arousals_Nadir&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-12-18&quot;,
+      &quot;n_samples_2s&quot;: 8383,
+      &quot;micro_arousals&quot;: 18,
+      &quot;nadir_5m_bpm&quot;: 37.0,
+      &quot;overnight_median_bpm&quot;: 39.0,
+      &quot;overnight_2s_jitter&quot;: 0.99,
+      &quot;recovery_score&quot;: 83.0,
+      &quot;rhr_bpm&quot;: 38.0,
+      &quot;awake_min&quot;: 22.6,
+      &quot;respiratory_rate&quot;: 15.73
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-19&quot;,
+      &quot;n_samples_2s&quot;: 8415,
+      &quot;micro_arousals&quot;: 15,
+      &quot;nadir_5m_bpm&quot;: 37.7,
+      &quot;overnight_median_bpm&quot;: 40.0,
+      &quot;overnight_2s_jitter&quot;: 0.91,
+      &quot;recovery_score&quot;: 85.0,
+      &quot;rhr_bpm&quot;: 40.0,
+      &quot;awake_min&quot;: 41.6,
+      &quot;respiratory_rate&quot;: 15.43
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-20&quot;,
+      &quot;n_samples_2s&quot;: 9290,
+      &quot;micro_arousals&quot;: 37,
+      &quot;nadir_5m_bpm&quot;: 39.1,
+      &quot;overnight_median_bpm&quot;: 46.0,
+      &quot;overnight_2s_jitter&quot;: 1.72,
+      &quot;recovery_score&quot;: 66.0,
+      &quot;rhr_bpm&quot;: 41.0,
+      &quot;awake_min&quot;: 9.0,
+      &quot;respiratory_rate&quot;: 15.94
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-21&quot;,
+      &quot;n_samples_2s&quot;: 8649,
+      &quot;micro_arousals&quot;: 19,
+      &quot;nadir_5m_bpm&quot;: 38.7,
+      &quot;overnight_median_bpm&quot;: 42.0,
+      &quot;overnight_2s_jitter&quot;: 1.12,
+      &quot;recovery_score&quot;: 81.0,
+      &quot;rhr_bpm&quot;: 41.0,
+      &quot;awake_min&quot;: 17.0,
+      &quot;respiratory_rate&quot;: 15.7
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-22&quot;,
+      &quot;n_samples_2s&quot;: 8396,
+      &quot;micro_arousals&quot;: 18,
+      &quot;nadir_5m_bpm&quot;: 37.1,
+      &quot;overnight_median_bpm&quot;: 39.0,
+      &quot;overnight_2s_jitter&quot;: 0.89,
+      &quot;recovery_score&quot;: 71.0,
+      &quot;rhr_bpm&quot;: 39.0,
+      &quot;awake_min&quot;: 25.0,
+      &quot;respiratory_rate&quot;: 15.47
+    }
+  ],
+  &quot;5_1DCNN_Patch_AE&quot;: {
+    &quot;n_15m_patches&quot;: 441,
+    &quot;recon_mse_norm&quot;: 0.146,
+    &quot;discovered_states&quot;: [
+      {
+        &quot;state_id&quot;: 4,
+        &quot;n_15m_patches&quot;: 201,
+        &quot;pct_of_time&quot;: 45.6,
+        &quot;mean_bpm&quot;: 43.0,
+        &quot;within_patch_std&quot;: 3.3
+      },
+      {
+        &quot;state_id&quot;: 0,
+        &quot;n_15m_patches&quot;: 164,
+        &quot;pct_of_time&quot;: 37.2,
+        &quot;mean_bpm&quot;: 56.2,
+        &quot;within_patch_std&quot;: 6.4
+      },
+      {
+        &quot;state_id&quot;: 2,
+        &quot;n_15m_patches&quot;: 61,
+        &quot;pct_of_time&quot;: 13.8,
+        &quot;mean_bpm&quot;: 70.0,
+        &quot;within_patch_std&quot;: 8.2
+      },
+      {
+        &quot;state_id&quot;: 1,
+        &quot;n_15m_patches&quot;: 11,
+        &quot;pct_of_time&quot;: 2.5,
+        &quot;mean_bpm&quot;: 98.3,
+        &quot;within_patch_std&quot;: 16.5
+      },
+      {
+        &quot;state_id&quot;: 3,
+        &quot;n_15m_patches&quot;: 4,
+        &quot;pct_of_time&quot;: 0.9,
+        &quot;mean_bpm&quot;: 162.2,
+        &quot;within_patch_std&quot;: 4.7
+      }
+    ]
+  }
+}
+</pre></details>
+        </article>
+        
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
+    </footer>
+  </main>
+</body>
+</html>

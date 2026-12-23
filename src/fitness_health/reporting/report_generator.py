@@ -1,0 +1,788 @@
+"""Executive & per-domain HTML and Markdown report generator for fitness_health."""
+
+from __future__ import annotations
+
+import html
+import json
+import shutil
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+from fitness_health.config import Settings, get_settings
+from fitness_health.db import connect_db, get_database_overview
+from fitness_health.output_store import OutputStore, RunRecord
+
+DOMAIN_META: dict[str, dict[str, str]] = {
+    "causal": {
+        "slug": "causal_inference",
+        "title": "Causal Inference & Counterfactuals",
+        "icon": "⚗️",
+        "notebook": "../notebooks/02_causal_inference_and_recovery.ipynb",
+        "summary": (
+            "Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, "
+            "journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics "
+            "(RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival)."
+        ),
+    },
+    "mmm": {
+        "slug": "health_mmm",
+        "title": "Health Marketing Mix Modeling (MMM)",
+        "icon": "📈",
+        "notebook": "../notebooks/04_health_mmm_and_habit_optimization.ipynb",
+        "summary": (
+            "Geometric adstock carryover, Hill diminishing-returns saturation curves, Ridge vs. "
+            "Bayesian HalfNormal MAP comparison, and SLSQP optimal weekly training-budget allocation."
+        ),
+    },
+    "glucose": {
+        "slug": "glucose_cgm",
+        "title": "Dexcom Stelo CGM & Glycemic AI",
+        "icon": "🩸",
+        "notebook": "../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb",
+        "summary": (
+            "Continuous glucose monitoring analytics (TIR, GMI, postprandial spikes, meal glycemic "
+            "sensitivity) and non-invasive blood glucose prediction from 2-second Pixel Watch HR & diet."
+        ),
+    },
+    "physiology": {
+        "slug": "physiology_nutrition",
+        "title": "Physiology, High-Res HR & Nutrition",
+        "icon": "❤️",
+        "notebook": "../notebooks/01_data_overview_and_physiology.ipynb",
+        "summary": (
+            "463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), "
+            "and 5-way Macroscope & Google Health nutrition modeling."
+        ),
+    },
+    "modeling": {
+        "slug": "ml_modeling",
+        "title": "Predictive ML, SHAP, RL, DL & Graph AI",
+        "icon": "🧠",
+        "notebook": "../notebooks/05_ml_shap_and_predictive_modeling.ipynb",
+        "summary": (
+            "XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, "
+            "HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI."
+        ),
+    },
+    "reporting": {
+        "slug": "daily_brief_report",
+        "title": "Daily Readiness & Executive Brief",
+        "icon": "📋",
+        "notebook": "../notebooks/01_data_overview_and_physiology.ipynb",
+        "summary": (
+            "Automated daily readiness, training load, nutrition, and multi-wearable trend brief."
+        ),
+    },
+}
+
+
+def compute_live_kpis(settings: Settings) -> dict[str, Any]:
+    """Query health.db for crisp top-level physiological & dataset KPIs."""
+    overview = get_database_overview(settings.db_path)
+    kpis: dict[str, Any] = {"overview": overview, "metrics": {}}
+    if not overview.get("exists"):
+        return kpis
+
+    with connect_db(settings.db_path, readonly=True) as conn:
+        cur = conn.cursor()
+
+        def q1(sql: str) -> Any:
+            try:
+                return cur.execute(sql).fetchone()
+            except sqlite3.Error:
+                return None
+
+        # WHOOP overall & 30d
+        w_all = q1("""
+            SELECT COUNT(*), AVG(recovery_score), AVG(hrv_rmssd_ms), AVG(rhr_bpm),
+                   AVG(sleep_duration_min)/60.0, AVG(day_strain),
+                   SUM(CASE WHEN recovery_zone='green' THEN 1 ELSE 0 END)*100.0/NULLIF(COUNT(recovery_score),0)
+            FROM daily_whoop
+        """)
+        w_30 = q1("""
+            SELECT AVG(recovery_score), AVG(hrv_rmssd_ms), AVG(rhr_bpm),
+                   AVG(sleep_duration_min)/60.0, AVG(day_strain)
+            FROM daily_whoop WHERE date >= (SELECT date(MAX(date), '-30 days') FROM daily_whoop)
+        """)
+        # Garmin VO2 max & activities
+        vo2 = q1("""
+            SELECT MAX(vo2_max), AVG(vo2_max),
+                   (SELECT vo2_max FROM daily_garmin WHERE vo2_max IS NOT NULL ORDER BY date DESC LIMIT 1)
+            FROM daily_garmin WHERE vo2_max IS NOT NULL
+        """)
+        acts = q1("""
+            SELECT COUNT(*),
+                   SUM(CASE WHEN LOWER(activity_type) LIKE '%run%' THEN 1 ELSE 0 END),
+                   SUM(CASE WHEN LOWER(activity_type) LIKE '%cycl%' OR LOWER(activity_type) LIKE '%bik%' THEN 1 ELSE 0 END),
+                   SUM(CASE WHEN LOWER(activity_type) LIKE '%strength%' OR LOWER(activity_type) LIKE '%weight%' THEN 1 ELSE 0 END)
+            FROM activities
+        """)
+        # CGM glucose
+        cgm = q1("""
+            SELECT COUNT(*), COUNT(DISTINCT date), AVG(value_num),
+                   SUM(CASE WHEN value_num BETWEEN 70 AND 140 THEN 1 ELSE 0 END)*100.0/NULLIF(COUNT(*),0),
+                   MIN(value_num), MAX(value_num)
+            FROM google_data_points WHERE data_type='blood-glucose' AND value_num BETWEEN 40 AND 400
+        """)
+        # Nutrition
+        nut_cnt = q1("SELECT COUNT(*), COUNT(DISTINCT date) FROM nutrition_logs")
+        nut_avg = q1("""
+            SELECT AVG(k), AVG(p), AVG(c), AVG(f) FROM (
+                SELECT date, SUM(calories) k, SUM(protein_g) p, SUM(carbs_g) c, SUM(fiber_g) f
+                FROM nutrition_logs WHERE source='macroscope' AND calories > 0
+                GROUP BY date HAVING SUM(calories) BETWEEN 800 AND 6000
+            )
+        """)
+        # Journal
+        jnl = q1("SELECT COUNT(*), COUNT(DISTINCT date), COUNT(DISTINCT question) FROM whoop_journal")
+
+        def r1(v: Any, digits: int = 1) -> float | None:
+            return round(float(v), digits) if v is not None else None
+
+        mean_g = float(cgm[2]) if (cgm and cgm[2] is not None) else None
+        gmi = round(3.31 + 0.02392 * mean_g, 2) if mean_g is not None else None
+
+        kpis["metrics"] = {
+            "whoop_days": int(w_all[0]) if w_all else 0,
+            "whoop_avg_recovery": r1(w_all[1]) if w_all else None,
+            "whoop_avg_hrv": r1(w_all[2]) if w_all else None,
+            "whoop_avg_rhr": r1(w_all[3]) if w_all else None,
+            "whoop_avg_sleep_hrs": r1(w_all[4], 2) if w_all else None,
+            "whoop_avg_strain": r1(w_all[5]) if w_all else None,
+            "whoop_green_pct": r1(w_all[6]) if w_all else None,
+            "whoop_30d_recovery": r1(w_30[0]) if w_30 else None,
+            "whoop_30d_hrv": r1(w_30[1]) if w_30 else None,
+            "whoop_30d_rhr": r1(w_30[2]) if w_30 else None,
+            "whoop_30d_sleep_hrs": r1(w_30[3], 2) if w_30 else None,
+            "garmin_vo2_peak": r1(vo2[0]) if vo2 else None,
+            "garmin_vo2_avg": r1(vo2[1]) if vo2 else None,
+            "garmin_vo2_latest": r1(vo2[2]) if vo2 else None,
+            "activities_total": int(acts[0]) if acts else 0,
+            "activities_runs": int(acts[1] or 0) if acts else 0,
+            "activities_rides": int(acts[2] or 0) if acts else 0,
+            "activities_strength": int(acts[3] or 0) if acts else 0,
+            "cgm_readings": int(cgm[0]) if cgm else 0,
+            "cgm_days": int(cgm[1]) if cgm else 0,
+            "cgm_mean_mgdl": r1(cgm[2]) if cgm else None,
+            "cgm_tir_70_140_pct": r1(cgm[3]) if cgm else None,
+            "cgm_gmi": gmi,
+            "nutrition_entries": int(nut_cnt[0]) if nut_cnt else 0,
+            "nutrition_days": int(nut_cnt[1]) if nut_cnt else 0,
+            "nutrition_avg_kcal": r1(nut_avg[0], 0) if nut_avg else None,
+            "nutrition_avg_protein_g": r1(nut_avg[1]) if nut_avg else None,
+            "nutrition_avg_carbs_g": r1(nut_avg[2]) if nut_avg else None,
+            "nutrition_avg_fiber_g": r1(nut_avg[3]) if nut_avg else None,
+            "journal_rows": int(jnl[0]) if jnl else 0,
+            "journal_days": int(jnl[1]) if jnl else 0,
+            "journal_questions": int(jnl[2]) if jnl else 0,
+        }
+    return kpis
+
+
+def _copy_figures_for_reports(runs: list[RunRecord], settings: Settings) -> dict[str, list[str]]:
+    """Copy run figures into reports/figures/<domain>/ and return relative paths from reports/."""
+    fig_map: dict[str, list[str]] = {}
+    for run in runs:
+        dest_dir = settings.reports_dir / "figures" / run.domain
+        dest_dir.mkdir(parents=True, exist_ok=True)
+        rels: list[str] = []
+        for fig_rel in run.figures:
+            src = settings.repo_root / fig_rel
+            if not src.exists():
+                continue
+            dst_name = f"{run.name}__{src.name}"
+            dst = dest_dir / dst_name
+            if not dst.exists() or src.stat().st_mtime > dst.stat().st_mtime:
+                shutil.copy2(src, dst)
+            rels.append(f"figures/{run.domain}/{dst_name}")
+        fig_map[run.analysis_id] = rels
+    return fig_map
+
+
+SHARED_CSS = """
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+"""
+
+
+def _nav_html(active_slug: str) -> str:
+    links = [('<a href="index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>')]
+    for dom, meta in DOMAIN_META.items():
+        cls = "active" if active_slug == meta["slug"] else ""
+        links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {meta["title"].split(" ")[0]}</a>')
+    return (
+        '<header class="topbar">'
+        '<div class="brand">Fitness &amp; Health Analytics</div>'
+        f'<nav class="nav">{"".join(links)}</nav>'
+        '</header>'
+    )
+
+
+def _status_pill(status: str) -> str:
+    cls = "ok" if status == "success" else ("skip" if status == "skipped" else "fail")
+    return f'<span class="pill {cls}">{html.escape(status.upper())}</span>'
+
+
+def _render_domain_html(
+    domain: str,
+    runs: list[RunRecord],
+    fig_map: dict[str, list[str]],
+    settings: Settings,
+    generated_at: str,
+) -> str:
+    meta = DOMAIN_META[domain]
+    ok = sum(1 for r in runs if r.status == "success")
+    figs = sum(len(fig_map.get(r.analysis_id, [])) for r in runs)
+
+    cards_html = []
+    for r in runs:
+        rel_figs = fig_map.get(r.analysis_id, [])
+        hl_items = "".join(f"<li>{html.escape(h)}</li>" for h in r.highlights)
+        hl_block = f'<div class="highlights"><ul>{hl_items}</ul></div>' if hl_items else ""
+
+        fig_boxes = []
+        for frel in rel_figs:
+            cap = Path(frel).name.split("__", 1)[-1].replace("_", " ").replace(".png", "")
+            fig_boxes.append(
+                f'<div class="fig-box">'
+                f'<a href="{html.escape(frel)}" target="_blank"><img src="{html.escape(frel)}" loading="lazy" alt="{html.escape(cap)}"></a>'
+                f'<div class="fig-caption">{html.escape(cap)}</div>'
+                f'</div>'
+            )
+        fig_block = f'<div class="fig-grid">{"".join(fig_boxes)}</div>' if fig_boxes else ""
+
+        stdout_text = ""
+        if r.stdout_path:
+            sp = settings.repo_root / r.stdout_path
+            if sp.exists():
+                stdout_text = sp.read_text(errors="replace")[:12000]
+        log_block = (
+            f'<details><summary>Full analysis stdout ({len(stdout_text.splitlines())} lines)</summary>'
+            f'<pre class="log">{html.escape(stdout_text)}</pre></details>'
+            if stdout_text.strip()
+            else ""
+        )
+        err_block = (
+            f'<p style="color:var(--amber);font-size:0.84rem;">Note: {html.escape(r.stderr_tail)}</p>'
+            if r.stderr_tail
+            else ""
+        )
+
+        cards_html.append(f"""
+        <article class="analysis-card" id="{html.escape(r.name)}">
+          <div class="analysis-header">
+            <div>
+              <h3>{html.escape(r.title)}</h3>
+              <div class="code-tag">{html.escape(r.module)}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              {_status_pill(r.status)}
+              <span class="pill">{r.duration_sec:.1f}s</span>
+              <span class="pill">{len(rel_figs)} fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">{html.escape(r.description)}</p>
+          {err_block}
+          {hl_block}
+          {fig_block}
+          {log_block}
+        </article>
+        """)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(meta["title"])} — Fitness &amp; Health Analytics</title>
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+  {_nav_html(meta["slug"])}
+  <main class="container">
+    <section class="hero">
+      <h1>{meta["icon"]} {html.escape(meta["title"])}</h1>
+      <p>{html.escape(meta["summary"])}</p>
+      <div class="meta-row">
+        <span class="pill ok">{ok}/{len(runs)} modules succeeded</span>
+        <span class="pill">{figs} charts generated</span>
+        <span class="pill">Updated {html.escape(generated_at)}</span>
+        <a class="btn primary" href="{html.escape(meta['slug'])}.md">View Markdown Report</a>
+        <a class="btn" href="{html.escape(meta['notebook'])}">Open Jupyter Notebook</a>
+      </div>
+    </section>
+    {"".join(cards_html)}
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
+    </footer>
+  </main>
+</body>
+</html>
+"""
+
+
+def _render_domain_md(
+    domain: str,
+    runs: list[RunRecord],
+    fig_map: dict[str, list[str]],
+    generated_at: str,
+) -> str:
+    meta = DOMAIN_META[domain]
+    ok = sum(1 for r in runs if r.status == "success")
+    lines = [
+        f"# {meta['icon']} {meta['title']}",
+        "",
+        f"> {meta['summary']}",
+        "",
+        f"- **Updated:** `{generated_at}`",
+        f"- **Modules Succeeded:** `{ok}/{len(runs)}`",
+        f"- **Interactive HTML Version:** [`{meta['slug']}.html`]({meta['slug']}.html)",
+        f"- **Companion Notebook:** [`{Path(meta['notebook']).name}`]({meta['notebook']})",
+        "",
+        "## Module Execution Summary",
+        "",
+        "| Module | Title | Status | Duration | Charts |",
+        "| :--- | :--- | :---: | :---: | :---: |",
+    ]
+    for r in runs:
+        rel_figs = fig_map.get(r.analysis_id, [])
+        lines.append(f"| `{r.name}` | [{r.title}](#{r.name.replace('_', '-')}) | `{r.status}` | {r.duration_sec:.1f}s | {len(rel_figs)} |")
+    lines.append("")
+
+    for r in runs:
+        rel_figs = fig_map.get(r.analysis_id, [])
+        lines.extend([
+            "---",
+            "",
+            f"## {r.title}",
+            "",
+            f"**Module:** `{r.module}` | **Status:** `{r.status}` | **Duration:** `{r.duration_sec:.1f}s`",
+            "",
+            r.description,
+            "",
+        ])
+        if r.stderr_tail:
+            lines.extend([f"> **Note:** `{r.stderr_tail[:300]}`", ""])
+        if r.highlights:
+            lines.append("### Key Findings & Metrics")
+            lines.append("")
+            for h in r.highlights[:18]:
+                lines.append(f"- `{h}`")
+            lines.append("")
+        if rel_figs:
+            lines.append("### Generated Figures")
+            lines.append("")
+            for frel in rel_figs:
+                cap = Path(frel).name.split("__", 1)[-1].replace("_", " ").replace(".png", "")
+                lines.append(f"![{cap}]({frel})")
+                lines.append("")
+    return "\n".join(lines)
+
+
+def _render_index_html(
+    kpis: dict[str, Any],
+    runs: list[RunRecord],
+    fig_map: dict[str, list[str]],
+    generated_at: str,
+) -> str:
+    m = kpis.get("metrics", {})
+    ov = kpis.get("overview", {})
+    ok = sum(1 for r in runs if r.status == "success")
+    skipped = sum(1 for r in runs if r.status == "skipped")
+    failed = len(runs) - ok - skipped
+    total_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in runs)
+
+    def fmt(val: Any, suffix: str = "") -> str:
+        if val is None:
+            return "—"
+        return f"{val}{suffix}"
+
+    kpi_cards = [
+        ("Total DB Records", f"{ov.get('total_rows', 0):,}", f"{len(ov.get('tables', {}))} tables ({ov.get('size_mb', 0)} MB)"),
+        ("WHOOP Avg Recovery", fmt(m.get("whoop_avg_recovery"), "%"), f"30d: {fmt(m.get('whoop_30d_recovery'), '%')} · Green {fmt(m.get('whoop_green_pct'), '%')}"),
+        ("WHOOP HRV / RHR", f"{fmt(m.get('whoop_avg_hrv'))} ms", f"RHR {fmt(m.get('whoop_avg_rhr'))} bpm · Sleep {fmt(m.get('whoop_avg_sleep_hrs'))}h"),
+        ("Garmin VO2 Max", fmt(m.get("garmin_vo2_latest")), f"Peak {fmt(m.get('garmin_vo2_peak'))} · {m.get('activities_total', 0):,} activities"),
+        ("Stelo CGM Mean", fmt(m.get("cgm_mean_mgdl"), " mg/dL"), f"TIR 70–140: {fmt(m.get('cgm_tir_70_140_pct'), '%')} · GMI {fmt(m.get('cgm_gmi'), '%')}"),
+        ("Nutrition & Journal", f"{m.get('nutrition_entries', 0):,} meals", f"{m.get('journal_rows', 0):,} WHOOP journal rows"),
+        ("Analytics Pipeline", f"{ok}/{len(runs)} Passed", f"{total_figs} charts · {skipped} skipped · {failed} failed"),
+    ]
+    kpi_html = "".join(
+        f'<div class="kpi"><div class="label">{label}</div><div class="val">{val}</div><div class="sub">{sub}</div></div>'
+        for label, val, sub in kpi_cards
+    )
+
+    domain_cards = []
+    for dom, meta in DOMAIN_META.items():
+        dom_runs = [r for r in runs if r.domain == dom]
+        dom_ok = sum(1 for r in dom_runs if r.status == "success")
+        dom_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in dom_runs)
+        sample_hl = next((r.highlights[0] for r in dom_runs if r.status == "success" and r.highlights), "")
+        hl_snippet = (
+            f'<div class="highlights" style="margin:10px 0 14px;padding:8px 12px;">{html.escape(sample_hl)}</div>'
+            if sample_hl else ""
+        )
+        domain_cards.append(f"""
+        <div class="card">
+          <h3>{meta["icon"]} {html.escape(meta["title"])}</h3>
+          <p>{html.escape(meta["summary"])}</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <span class="pill ok">{dom_ok}/{len(dom_runs)} passed</span>
+            <span class="pill">{dom_figs} charts</span>
+          </div>
+          {hl_snippet}
+          <div class="card-links">
+            <a class="btn primary" href="{meta['slug']}.html">HTML Report</a>
+            <a class="btn" href="{meta['slug']}.md">Markdown</a>
+            <a class="btn" href="{meta['notebook']}">Notebook</a>
+          </div>
+        </div>
+        """)
+
+    # Registry table rows
+    rows_html = []
+    for r in runs:
+        meta = DOMAIN_META.get(r.domain, {"slug": "index"})
+        rel_figs = fig_map.get(r.analysis_id, [])
+        top_hl = r.highlights[0] if r.highlights else (r.stderr_tail[:120] if r.stderr_tail else "—")
+        rows_html.append(
+            f"<tr>"
+            f"<td><span class='pill'>{html.escape(r.domain)}</span></td>"
+            f"<td><a href='{meta['slug']}.html#{html.escape(r.name)}'><strong>{html.escape(r.title)}</strong></a><br><span class='code-tag'>{html.escape(r.name)}</span></td>"
+            f"<td>{_status_pill(r.status)}</td>"
+            f"<td>{r.duration_sec:.1f}s</td>"
+            f"<td>{len(rel_figs)}</td>"
+            f"<td style='font-size:0.8rem;color:var(--muted);'>{html.escape(top_hl[:130])}</td>"
+            f"</tr>"
+        )
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Executive Health Analytics Dashboard</title>
+  <style>{SHARED_CSS}</style>
+</head>
+<body>
+  {_nav_html("index")}
+  <main class="container">
+    <section class="hero">
+      <h1>Personal Fitness &amp; Health Analytics</h1>
+      <p>Production multi-wearable intelligence platform unifying WHOOP, Garmin, Google Health / Pixel Watch (2-second HR), Dexcom Stelo CGM, and Macroscope nutrition into automated causal inference, Marketing Mix Modeling, predictive ML/SHAP, and glycemic AI reports.</p>
+      <div class="meta-row">
+        <span class="pill ok">Live SQLite Multi-Wearable Warehouse</span>
+        <span class="pill">{ok}/{len(runs)} Analyses Executed</span>
+        <span class="pill">{total_figs} Visual Charts</span>
+        <span class="pill">Generated {html.escape(generated_at)}</span>
+        <a class="btn primary" href="SUMMARY.md">Master Markdown Summary</a>
+        <a class="btn" href="daily_brief.html">Latest Daily Brief</a>
+      </div>
+    </section>
+
+    <section class="kpi-grid">{kpi_html}</section>
+
+    <h2 class="section-title">Analytics Domains &amp; Reports</h2>
+    <section class="domain-grid">{"".join(domain_cards)}</section>
+
+    <h2 class="section-title">Complete Analysis Execution Registry</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Domain</th>
+          <th>Analysis Module</th>
+          <th>Status</th>
+          <th>Runtime</th>
+          <th>Charts</th>
+          <th>Top Highlight</th>
+        </tr>
+      </thead>
+      <tbody>{"".join(rows_html)}</tbody>
+    </table>
+
+    <footer class="footer">
+      Built with <code>fitness-health</code> · Structured outputs stored in <code>outputs/manifest.json</code> · Executed notebooks in <code>notebooks/</code>
+    </footer>
+  </main>
+</body>
+</html>
+"""
+
+
+def _render_master_summary_md(
+    kpis: dict[str, Any],
+    runs: list[RunRecord],
+    fig_map: dict[str, list[str]],
+    generated_at: str,
+) -> str:
+    m = kpis.get("metrics", {})
+    ov = kpis.get("overview", {})
+    ok = sum(1 for r in runs if r.status == "success")
+    total_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in runs)
+
+    lines = [
+        "# Fitness & Health Analytics — Master Findings Summary",
+        "",
+        f"> **Generated:** `{generated_at}` | **Executed Analyses:** `{ok}/{len(runs)}` | **Generated Charts:** `{total_figs}` | **Database Rows:** `{ov.get('total_rows', 0):,}`",
+        "",
+        "## Interactive Reports & Executed Notebooks",
+        "",
+        "- **Executive HTML Dashboard:** [`reports/index.html`](index.html)",
+        "- **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)",
+        "",
+        "| Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |",
+        "| :--- | :--- | :--- | :--- | :---: | :---: |",
+    ]
+    for dom, meta in DOMAIN_META.items():
+        dom_runs = [r for r in runs if r.domain == dom]
+        dom_ok = sum(1 for r in dom_runs if r.status == "success")
+        dom_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in dom_runs)
+        nb_name = Path(meta["notebook"]).name
+        lines.append(
+            f"| {meta['icon']} {meta['title']} | [`{meta['slug']}.html`]({meta['slug']}.html) | "
+            f"[`{meta['slug']}.md`]({meta['slug']}.md) | [`{nb_name}`]({meta['notebook']}) | "
+            f"{dom_ok}/{len(dom_runs)} | {dom_figs} |"
+        )
+
+    lines.extend([
+        "",
+        "## Live Multi-Wearable Snapshot (`health.db`)",
+        "",
+        "| Metric | Value | Context |",
+        "| :--- | :---: | :--- |",
+        f"| WHOOP Recovery Score | **{m.get('whoop_avg_recovery', '—')}%** | 30d avg: {m.get('whoop_30d_recovery', '—')}% · Green days: {m.get('whoop_green_pct', '—')}% ({m.get('whoop_days', 0):,} days) |",
+        f"| WHOOP HRV / RHR | **{m.get('whoop_avg_hrv', '—')} ms / {m.get('whoop_avg_rhr', '—')} bpm** | 30d HRV: {m.get('whoop_30d_hrv', '—')} ms · Sleep avg: {m.get('whoop_avg_sleep_hrs', '—')} h |",
+        f"| Garmin VO2 Max | **{m.get('garmin_vo2_latest', '—')}** | Peak: {m.get('garmin_vo2_peak', '—')} · {m.get('activities_total', 0):,} activities ({m.get('activities_runs', 0)} runs, {m.get('activities_rides', 0)} rides, {m.get('activities_strength', 0)} strength) |",
+        f"| Dexcom Stelo CGM | **{m.get('cgm_mean_mgdl', '—')} mg/dL** | TIR (70–140): {m.get('cgm_tir_70_140_pct', '—')}% · GMI: {m.get('cgm_gmi', '—')}% ({m.get('cgm_readings', 0):,} readings across {m.get('cgm_days', 0)} days) |",
+        f"| Nutrition Logs | **{m.get('nutrition_entries', 0):,} meals** | {m.get('nutrition_days', 0)} days · Avg {m.get('nutrition_avg_kcal', '—')} kcal, {m.get('nutrition_avg_protein_g', '—')}g protein, {m.get('nutrition_avg_fiber_g', '—')}g fiber |",
+        f"| WHOOP Journal | **{m.get('journal_rows', 0):,} entries** | {m.get('journal_days', 0):,} days across {m.get('journal_questions', 0)} tracked habits |",
+        "",
+        "## Headline Findings by Domain",
+        "",
+    ])
+
+    for dom, meta in DOMAIN_META.items():
+        dom_runs = [r for r in runs if r.domain == dom and r.status == "success"]
+        if not dom_runs:
+            continue
+        lines.append(f"### {meta['icon']} {meta['title']}")
+        lines.append("")
+        for r in dom_runs:
+            if r.highlights:
+                lines.append(f"- **{r.title}** (`{r.name}`): `{r.highlights[0]}`")
+                if len(r.highlights) > 1:
+                    lines.append(f"  - `{r.highlights[1]}`")
+        lines.append("")
+
+    return "\n".join(lines)
+
+
+def generate_all_reports(settings: Settings | None = None) -> list[str]:
+    """Generate executive dashboard, per-domain HTML/Markdown reports, and JSON summary."""
+    settings = settings or get_settings()
+    settings.ensure_dirs()
+    store = OutputStore(settings)
+    runs = store.list_runs()
+    kpis = compute_live_kpis(settings)
+    fig_map = _copy_figures_for_reports(runs, settings)
+    generated_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+
+    written: list[str] = []
+
+    # Save machine-readable summary
+    summary_dir = settings.output_dir / "summary"
+    summary_dir.mkdir(parents=True, exist_ok=True)
+    summary_json = summary_dir / "kpis_and_findings.json"
+    summary_json.write_text(
+        json.dumps(
+            {
+                "generated_at": generated_at,
+                "kpis": kpis,
+                "stats": store.summary_stats(),
+                "domains": {
+                    dom: [
+                        {
+                            "name": r.name,
+                            "title": r.title,
+                            "status": r.status,
+                            "duration_sec": r.duration_sec,
+                            "figures": fig_map.get(r.analysis_id, []),
+                            "highlights": r.highlights[:10],
+                        }
+                        for r in runs
+                        if r.domain == dom
+                    ]
+                    for dom in DOMAIN_META
+                },
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    written.append(str(summary_json))
+
+    # Executive HTML dashboard + Master Markdown summary
+    index_html = settings.reports_dir / "index.html"
+    index_html.write_text(_render_index_html(kpis, runs, fig_map, generated_at))
+    written.append(str(index_html))
+
+    summary_md = settings.reports_dir / "SUMMARY.md"
+    summary_md.write_text(_render_master_summary_md(kpis, runs, fig_map, generated_at))
+    written.append(str(summary_md))
+
+    # Per-domain HTML & Markdown reports
+    for dom, meta in DOMAIN_META.items():
+        dom_runs = [r for r in runs if r.domain == dom]
+        if not dom_runs:
+            continue
+        html_path = settings.reports_dir / f"{meta['slug']}.html"
+        html_path.write_text(_render_domain_html(dom, dom_runs, fig_map, settings, generated_at))
+        written.append(str(html_path))
+
+        md_path = settings.reports_dir / f"{meta['slug']}.md"
+        md_path.write_text(_render_domain_md(dom, dom_runs, fig_map, generated_at))
+        written.append(str(md_path))
+
+    return written

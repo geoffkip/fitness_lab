@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Causal Inference &amp; Counterfactuals — Fitness &amp; Health Analytics</title>
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="causal_inference.html" class="active">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <main class="container">
+    <section class="hero">
+      <h1>⚗️ Causal Inference &amp; Counterfactuals</h1>
+      <p>Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).</p>
+      <div class="meta-row">
+        <span class="pill ok">12/12 modules succeeded</span>
+        <span class="pill">16 charts generated</span>
+        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <a class="btn primary" href="causal_inference.md">View Markdown Report</a>
+        <a class="btn" href="../notebooks/02_causal_inference_and_recovery.ipynb">Open Jupyter Notebook</a>
+      </div>
+    </section>
+    
+        <article class="analysis-card" id="run_advanced_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>Advanced 5-Method Causal Suite</h3>
+              <div class="code-tag">fitness_health.causal.run_advanced_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.9s</span>
+              <span class="pill">3 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">XGBoost DML, Difference-in-Differences, Dose-Response, Mediation, and Sleep-Extension.</p>
+          
+          <div class="highlights"><ul><li>dml_res · Running Day · Next_Recovery_%: n=1509, ate=-4.1, se=1.01, p_val=0, cate_mod0=-5.27, cate_mod1=-2.31, interact_p=0.155</li><li>dml_res · Running Day · Next_HRV_ms: n=1509, ate=-1.77, se=0.632, p_val=0.0052, cate_mod0=-2.25, cate_mod1=-1.02, interact_p=0.349</li><li>dml_res · Running Day · Next_RHR_bpm: n=1509, ate=1.45, se=0.143, p_val=0, cate_mod0=1.51, cate_mod1=1.36, interact_p=0.636</li><li>dml_res · Strength Day · Next_Recovery_%: n=1509, ate=1.75, se=1.1, p_val=0.111, cate_mod0=0.774, cate_mod1=3.64, interact_p=0.218</li><li>dml_res · Strength Day · Next_HRV_ms: n=1509, ate=0.512, se=0.707, p_val=0.469, cate_mod0=0.029, cate_mod1=1.49, interact_p=0.344</li><li>dml_res · Strength Day · Next_RHR_bpm: n=1509, ate=-0.264, se=0.154, p_val=0.0871, cate_mod0=-0.201, cate_mod1=-0.394, interact_p=0.568</li><li>dml_res · High Strain (&gt;=14) · Next_Recovery_%: n=1509, ate=-1.97, se=0.944, p_val=0.0366, cate_mod0=-2.94, cate_mod1=-0.37, interact_p=0.183</li><li>dml_res · High Strain (&gt;=14) · Next_HRV_ms: n=1509, ate=-0.747, se=0.565, p_val=0.186, cate_mod0=-1.18, cate_mod1=-0.029, interact_p=0.321</li><li>dml_res · High Strain (&gt;=14) · Next_RHR_bpm: n=1509, ate=0.856, se=0.141, p_val=0, cate_mod0=0.996, cate_mod1=0.623, interact_p=0.219</li><li>dml_res · High Sodium (&gt;3000mg) · Next_Recovery_%: n=136, ate=1.04, se=2.65, p_val=0.693, cate_mod0=-1.24, cate_mod1=5.52, interact_p=0.217</li><li>dml_res · High Sodium (&gt;3000mg) · Next_HRV_ms: n=136, ate=0.054, se=1.56, p_val=0.973, cate_mod0=-1.78, cate_mod1=3.65, interact_p=0.0709</li><li>dml_res · High Sodium (&gt;3000mg) · Next_RHR_bpm: n=136, ate=0.632, se=0.29, p_val=0.0292, cate_mod0=0.86, cate_mod1=0.179, interact_p=0.29</li><li>did_res · steps: n=90, did_effect=157, se=1.58e+03, p_val=0.921, pre_office=5.65e+03, post_office=4.3e+03, pre_wfh=5.35e+03</li><li>did_res · day_strain: n=90, did_effect=1.9, se=2.06, p_val=0.356, pre_office=7.6, post_office=8.84, pre_wfh=10.2</li><li>did_res · next_sleep_h: n=89, did_effect=-0.29, se=0.27, p_val=0.282, pre_office=7.17, post_office=6.96, pre_wfh=7.01</li><li>did_res · next_rec: n=89, did_effect=-6.52, se=6.89, p_val=0.344, pre_office=76.2, post_office=70.8, pre_wfh=70.5</li><li>did_res · next_rhr: n=89, did_effect=0.66, se=0.89, p_val=0.459, pre_office=36.4, post_office=40.4, pre_wfh=37.4</li><li>did_res · next_hrv: n=89, did_effect=-2.89, se=4.5, p_val=0.522, pre_office=147, post_office=137, pre_wfh=146</li><li>dose_vo2_linear: n=1497, ate=0.002, se=0, p_val=0</li><li>dose_rhr_linear: n=1497, ate=-0.005, se=0.001, p_val=0</li><li>dose_bins · 0 min: n=55, vo2_delta=-0.391, rhr_delta=0.604</li><li>dose_bins · 1–60: n=152, vo2_delta=-0.272, rhr_delta=0.359</li><li>dose_bins · 61–120: n=441, vo2_delta=0.004, rhr_delta=0.054</li><li>dose_bins · 121–180: n=550, vo2_delta=0.061, rhr_delta=-0.178</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_advanced_causal__adv_did_office_wfh.png" target="_blank"><img src="figures/causal/run_advanced_causal__adv_did_office_wfh.png" loading="lazy" alt="adv did office wfh"></a><div class="fig-caption">adv did office wfh</div></div><div class="fig-box"><a href="figures/causal/run_advanced_causal__adv_dml_cate.png" target="_blank"><img src="figures/causal/run_advanced_causal__adv_dml_cate.png" loading="lazy" alt="adv dml cate"></a><div class="fig-caption">adv dml cate</div></div><div class="fig-box"><a href="figures/causal/run_advanced_causal__adv_dose_response.png" target="_blank"><img src="figures/causal/run_advanced_causal__adv_dose_response.png" loading="lazy" alt="adv dose response"></a><div class="fig-caption">adv dose response</div></div></div>
+          <details><summary>Full analysis stdout (242 lines)</summary><pre class="log">{
+  &quot;dml_res&quot;: {
+    &quot;Running Day&quot;: {
+      &quot;Next_Recovery_%&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: -4.103,
+        &quot;se&quot;: 1.007,
+        &quot;p_val&quot;: 0.0,
+        &quot;cate_mod0&quot;: -5.268,
+        &quot;cate_mod1&quot;: -2.313,
+        &quot;interact_p&quot;: 0.1554
+      },
+      &quot;Next_HRV_ms&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: -1.766,
+        &quot;se&quot;: 0.632,
+        &quot;p_val&quot;: 0.0052,
+        &quot;cate_mod0&quot;: -2.253,
+        &quot;cate_mod1&quot;: -1.021,
+        &quot;interact_p&quot;: 0.3486
+      },
+      &quot;Next_RHR_bpm&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: 1.45,
+        &quot;se&quot;: 0.143,
+        &quot;p_val&quot;: 0.0,
+        &quot;cate_mod0&quot;: 1.507,
+        &quot;cate_mod1&quot;: 1.363,
+        &quot;interact_p&quot;: 0.6362
+      }
+    },
+    &quot;Strength Day&quot;: {
+      &quot;Next_Recovery_%&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: 1.752,
+        &quot;se&quot;: 1.1,
+        &quot;p_val&quot;: 0.1113,
+        &quot;cate_mod0&quot;: 0.774,
+        &quot;cate_mod1&quot;: 3.64,
+        &quot;interact_p&quot;: 0.2185
+      },
+      &quot;Next_HRV_ms&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: 0.512,
+        &quot;se&quot;: 0.707,
+        &quot;p_val&quot;: 0.4693,
+        &quot;cate_mod0&quot;: 0.029,
+        &quot;cate_mod1&quot;: 1.49,
+        &quot;interact_p&quot;: 0.3435
+      },
+      &quot;Next_RHR_bpm&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: -0.264,
+        &quot;se&quot;: 0.154,
+        &quot;p_val&quot;: 0.0871,
+        &quot;cate_mod0&quot;: -0.201,
+        &quot;cate_mod1&quot;: -0.394,
+        &quot;interact_p&quot;: 0.5682
+      }
+    },
+    &quot;High Strain (&gt;=14)&quot;: {
+      &quot;Next_Recovery_%&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: -1.974,
+        &quot;se&quot;: 0.944,
+        &quot;p_val&quot;: 0.0366,
+        &quot;cate_mod0&quot;: -2.94,
+        &quot;cate_mod1&quot;: -0.37,
+        &quot;interact_p&quot;: 0.1826
+      },
+      &quot;Next_HRV_ms&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: -0.747,
+        &quot;se&quot;: 0.565,
+        &quot;p_val&quot;: 0.1858,
+        &quot;cate_mod0&quot;: -1.177,
+        &quot;cate_mod1&quot;: -0.029,
+        &quot;interact_p&quot;: 0.3211
+      },
+      &quot;Next_RHR_bpm&quot;: {
+        &quot;n&quot;: 1509,
+        &quot;ate&quot;: 0.856,
+        &quot;se&quot;: 0.141,
+        &quot;p_val&quot;: 0.0,
+        &quot;cate_mod0&quot;: 0.996,
+        &quot;cate_mod1&quot;: 0.623,
+        &quot;interact_p&quot;: 0.2189
+      }
+    },
+    &quot;High Sodium (&gt;3000mg)&quot;: {
+      &quot;Next_Recovery_%&quot;: {
+        &quot;n&quot;: 136,
+        &quot;ate&quot;: 1.045,
+        &quot;se&quot;: 2.648,
+        &quot;p_val&quot;: 0.693,
+        &quot;cate_mod0&quot;: -1.239,
+        &quot;cate_mod1&quot;: 5.516,
+        &quot;interact_p&quot;: 0.217
+      },
+      &quot;Next_HRV_ms&quot;: {
+        &quot;n&quot;: 136,
+        &quot;ate&quot;: 0.054,
+        &quot;se&quot;: 1.559,
+        &quot;p_val&quot;: 0.9726,
+        &quot;cate_mod0&quot;: -1.777,
+        &quot;cate_mod1&quot;: 3.648,
+        &quot;interact_p&quot;: 0.0709
+      },
+      &quot;Next_RHR_bpm&quot;: {
+        &quot;n&quot;: 136,
+        &quot;ate&quot;: 0.632,
+        &quot;se&quot;: 0.29,
+        &quot;p_val&quot;: 0.0292,
+        &quot;cate_mod0&quot;: 0.86,
+        &quot;cate_mod1&quot;: 0.179,
+        &quot;interact_p&quot;: 0.2897
+      }
+    }
+  },
+  &quot;did_res&quot;: {
+    &quot;steps&quot;: {
+      &quot;n&quot;: 90,
+      &quot;did_effect&quot;: 156.94,
+      &quot;se&quot;: 1575.94,
+      &quot;p_val&quot;: 0.9207,
+      &quot;pre_office&quot;: 5653.29,
+      &quot;post_office&quot;: 4296.1,
+      &quot;pre_wfh&quot;: 5348.77,
+      &quot;post_wfh&quot;: 3834.64
+    },
+    &quot;day_strain&quot;: {
+      &quot;n&quot;: 90,
+      &quot;did_effect&quot;: 1.9,
+      &quot;se&quot;: 2.06,
+      &quot;p_val&quot;: 0.3564,
+      &quot;pre_office&quot;: 7.6,
+      &quot;post_office&quot;: 8.84,
+      &quot;pre_wfh&quot;: 10.22,
+      &quot;post_wfh&quot;: 9.56
+    },
+    &quot;next_sleep_h&quot;: {
+      &quot;n&quot;: 89,
+      &quot;did_effect&quot;: -0.29,
+      &quot;se&quot;: 0.27,
+      &quot;p_val&quot;: 0.2825,
+      &quot;pre_office&quot;: 7.17,
+      &quot;post_office&quot;: 6.96,
+      &quot;pre_wfh&quot;: 7.01,
+      &quot;post_wfh&quot;: 7.09
+    },
+    &quot;next_rec&quot;: {
+      &quot;n&quot;: 89,
+      &quot;did_effect&quot;: -6.52,
+      &quot;se&quot;: 6.89,
+      &quot;p_val&quot;: 0.3445,
+      &quot;pre_office&quot;: 76.21,
+      &quot;post_office&quot;: 70.85,
+      &quot;pre_wfh&quot;: 70.45,
+      &quot;post_wfh&quot;: 71.62
+    },
+    &quot;next_rhr&quot;: {
+      &quot;n&quot;: 89,
+      &quot;did_effect&quot;: 0.66,
+      &quot;se&quot;: 0.89,
+      &quot;p_val&quot;: 0.4592,
+      &quot;pre_office&quot;: 36.41,
+      &quot;post_office&quot;: 40.4,
+      &quot;pre_wfh&quot;: 37.36,
+      &quot;post_wfh&quot;: 40.69
+    },
+    &quot;next_hrv&quot;: {
+      &quot;n&quot;: 89,
+      &quot;did_effect&quot;: -2.89,
+      &quot;se&quot;: 4.5,
+      &quot;p_val&quot;: 0.5216,
+      &quot;pre_office&quot;: 147.18,
+      &quot;post_office&quot;: 136.99,
+      &quot;pre_wfh&quot;: 145.75,
+      &quot;post_wfh&quot;: 138.44
+    }
+  },
+  &quot;dose_vo2_linear&quot;: {
+    &quot;n&quot;: 1497,
+    &quot;ate&quot;: 0.002,
+    &quot;se&quot;: 0.0,
+    &quot;p_val&quot;: 0.0
+  },
+  &quot;dose_rhr_linear&quot;: {
+    &quot;n&quot;: 1497,
+    &quot;ate&quot;: -0.005,
+    &quot;se&quot;: 0.001,
+    &quot;p_val&quot;: 0.0
+  },
+  &quot;dose_bins&quot;: {
+    &quot;0 min&quot;: {
+      &quot;n&quot;: 55,
+      &quot;vo2_delta&quot;: -0.391,
+      &quot;rhr_delta&quot;: 0.604
+    },
+    &quot;1\u201360&quot;: {
+      &quot;n&quot;: 152,
+      &quot;vo2_delta&quot;: -0.272,
+      &quot;rhr_delta&quot;: 0.359
+    },
+    &quot;61\u2013120&quot;: {
+      &quot;n&quot;: 441,
+      &quot;vo2_delta&quot;: 0.004,
+      &quot;rhr_delta&quot;: 0.054
+    },
+    &quot;121\u2013180&quot;: {
+      &quot;n&quot;: 550,
+      &quot;vo2_delta&quot;: 0.061,
+      &quot;rhr_delta&quot;: -0.178
+    },
+    &quot;180+&quot;: {
+      &quot;n&quot;: 299,
+      &quot;vo2_delta&quot;: 0.082,
+      &quot;rhr_delta&quot;: -0.095
+    }
+  },
+  &quot;mediation&quot;: {
+    &quot;n&quot;: 67,
+    &quot;total_2026_effect_min_mi&quot;: 0.197,
+    &quot;total_p&quot;: 0.4721,
+    &quot;direct_2026_effect_min_mi&quot;: 0.938,
+    &quot;direct_p&quot;: 0.0,
+    &quot;weight_coef&quot;: -0.0029,
+    &quot;cadence_coef&quot;: -0.1723
+  },
+  &quot;sleep_hrv&quot;: {
+    &quot;n&quot;: 1509,
+    &quot;ate&quot;: 1.23,
+    &quot;se&quot;: 0.472,
+    &quot;p_val&quot;: 0.0092
+  },
+  &quot;sleep_eff&quot;: {
+    &quot;n&quot;: 322,
+    &quot;ate&quot;: 0.039,
+    &quot;se&quot;: 0.012,
+    &quot;p_val&quot;: 0.0008
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_bayesian_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>Bayesian Causal Inference</h3>
+              <div class="code-tag">fitness_health.causal.run_bayesian_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">19.1s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Posterior credible intervals for key training and recovery interventions.</p>
+          
+          <div class="highlights"><ul><li>Running Day → Next RHR (bpm): n=1509, post_mean=1.45, post_sd=0.144, p_gt_0=100, p_lt_0=0, thresh=1, p_gt_thresh=99.9</li><li>Running Day → Next Recovery (%): n=1509, post_mean=-4.06, post_sd=1.04, p_gt_0=0, p_lt_0=100, thresh=-2, p_gt_thresh=2.4</li><li>Strength Day → Next Recovery (%): n=1509, post_mean=1.73, post_sd=1.11, p_gt_0=94, p_lt_0=6, thresh=1, p_gt_thresh=74.5</li><li>High Strain (≥14) → Next RHR (bpm): n=1509, post_mean=0.856, post_sd=0.133, p_gt_0=100, p_lt_0=0, thresh=0.5, p_gt_thresh=99.6</li><li>+1 hr Sleep → Next HRV (ms): n=1509, post_mean=1.23, post_sd=0.316, p_gt_0=100, p_lt_0=0, thresh=1, p_gt_thresh=76.5</li><li>High Sodium (&gt;3g) → Next RHR (bpm): n=136, post_mean=0.63, post_sd=0.285, p_gt_0=98.7, p_lt_0=1.3, thresh=0.5, p_gt_thresh=67.6</li><li>After-8pm Meal → Next RHR (bpm): n=136, post_mean=-0.367, post_sd=0.304, p_gt_0=11.4, p_lt_0=88.6, thresh=0.5, p_gt_thresh=0.2</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_bayesian_causal__bayesian_posteriors.png" target="_blank"><img src="figures/causal/run_bayesian_causal__bayesian_posteriors.png" loading="lazy" alt="bayesian posteriors"></a><div class="fig-caption">bayesian posteriors</div></div></div>
+          <details><summary>Full analysis stdout (93 lines)</summary><pre class="log">{
+  &quot;Running Day \u2192 Next RHR (bpm)&quot;: {
+    &quot;n&quot;: 1509,
+    &quot;post_mean&quot;: 1.45,
+    &quot;post_sd&quot;: 0.144,
+    &quot;hdi_95&quot;: [
+      1.167,
+      1.732
+    ],
+    &quot;p_gt_0&quot;: 100.0,
+    &quot;p_lt_0&quot;: 0.0,
+    &quot;thresh&quot;: 1.0,
+    &quot;p_gt_thresh&quot;: 99.9
+  },
+  &quot;Running Day \u2192 Next Recovery (%)&quot;: {
+    &quot;n&quot;: 1509,
+    &quot;post_mean&quot;: -4.058,
+    &quot;post_sd&quot;: 1.044,
+    &quot;hdi_95&quot;: [
+      -6.104,
+      -2.013
+    ],
+    &quot;p_gt_0&quot;: 0.0,
+    &quot;p_lt_0&quot;: 100.0,
+    &quot;thresh&quot;: -2.0,
+    &quot;p_gt_thresh&quot;: 2.4
+  },
+  &quot;Strength Day \u2192 Next Recovery (%)&quot;: {
+    &quot;n&quot;: 1509,
+    &quot;post_mean&quot;: 1.731,
+    &quot;post_sd&quot;: 1.111,
+    &quot;hdi_95&quot;: [
+      -0.446,
+      3.909
+    ],
+    &quot;p_gt_0&quot;: 94.0,
+    &quot;p_lt_0&quot;: 6.0,
+    &quot;thresh&quot;: 1.0,
+    &quot;p_gt_thresh&quot;: 74.5
+  },
+  &quot;High Strain (\u226514) \u2192 Next RHR (bpm)&quot;: {
+    &quot;n&quot;: 1509,
+    &quot;post_mean&quot;: 0.856,
+    &quot;post_sd&quot;: 0.133,
+    &quot;hdi_95&quot;: [
+      0.596,
+      1.117
+    ],
+    &quot;p_gt_0&quot;: 100.0,
+    &quot;p_lt_0&quot;: 0.0,
+    &quot;thresh&quot;: 0.5,
+    &quot;p_gt_thresh&quot;: 99.6
+  },
+  &quot;+1 hr Sleep \u2192 Next HRV (ms)&quot;: {
+    &quot;n&quot;: 1509,
+    &quot;post_mean&quot;: 1.228,
+    &quot;post_sd&quot;: 0.316,
+    &quot;hdi_95&quot;: [
+      0.608,
+      1.848
+    ],
+    &quot;p_gt_0&quot;: 100.0,
+    &quot;p_lt_0&quot;: 0.0,
+    &quot;thresh&quot;: 1.0,
+    &quot;p_gt_thresh&quot;: 76.5
+  },
+  &quot;High Sodium (&gt;3g) \u2192 Next RHR (bpm)&quot;: {
+    &quot;n&quot;: 136,
+    &quot;post_mean&quot;: 0.63,
+    &quot;post_sd&quot;: 0.285,
+    &quot;hdi_95&quot;: [
+      0.072,
+      1.188
+    ],
+    &quot;p_gt_0&quot;: 98.7,
+    &quot;p_lt_0&quot;: 1.3,
+    &quot;thresh&quot;: 0.5,
+    &quot;p_gt_thresh&quot;: 67.6
+  },
+  &quot;After-8pm Meal \u2192 Next RHR (bpm)&quot;: {
+    &quot;n&quot;: 136,
+    &quot;post_mean&quot;: -0.367,
+    &quot;post_sd&quot;: 0.304,
+    &quot;hdi_95&quot;: [
+      -0.963,
+      0.23
+    ],
+    &quot;p_gt_0&quot;: 11.4,
+    &quot;p_lt_0&quot;: 88.6,
+    &quot;thresh&quot;: 0.5,
+    &quot;p_gt_thresh&quot;: 0.2
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_causal_impact_cycling">
+          <div class="analysis-header">
+            <div>
+              <h3>CausalImpact Structural Time-Series (Cycling)</h3>
+              <div class="code-tag">fitness_health.causal.run_causal_impact_cycling</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">7.4s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Bayesian structural time-series intervention analysis of cycling blocks.</p>
+          
+          <div class="highlights"><ul><li>Cycling hours: Pre (Jan–Sep) = 4.9h | Post (Oct–Dec 22) = 16.2h</li><li>--- 1. Running Efficiency Factor (EF, WHOOP HR) ---</li><li>Pre n=90 | Post n=15 | Pre R²=0.085 | Pre RMSE=0.067 | alpha=100.00</li><li>Post Actual Avg : 1.136</li><li>Counterfactual : 1.099 (95% CI [1.067, 1.134])</li><li>Avg Causal Effect: +0.037 (+3.4%) | SE=0.017 | 95% CI [+0.002, +0.068]</li><li>Cumulative Effect: +0.55 | Posterior tail-area p=0.0380</li><li>--- 2. WHOOP Resting Heart Rate (RHR) ---</li><li>Pre n=273 | Post n=83 | Pre R²=0.339 | Pre RMSE=1.815 bpm | alpha=21.54</li><li>Post Actual Avg : 39.867 bpm</li><li>Counterfactual : 39.157 bpm (95% CI [38.781, 39.557])</li><li>Avg Causal Effect: +0.710 bpm (+1.8%) | SE=0.204 | 95% CI [+0.310, +1.086]</li><li>Cumulative Effect: +58.96 bpm | Posterior tail-area p=0.0000</li><li>--- 3. WHOOP HRV (RMSSD) ---</li><li>Pre n=273 | Post n=83 | Pre R²=0.101 | Pre RMSE=9.231 ms | alpha=100.00</li><li>Post Actual Avg : 138.766 ms</li><li>Counterfactual : 140.259 ms (95% CI [138.231, 142.186])</li><li>Avg Causal Effect: -1.494 ms (-1.1%) | SE=1.016 | 95% CI [-3.420, +0.535]</li><li>Cumulative Effect: -123.97 ms | Posterior tail-area p=0.1520</li><li>--- 4. WHOOP Recovery Score ---</li><li>Pre n=273 | Post n=83 | Pre R²=0.120 | Pre RMSE=13.697% | alpha=68.13</li><li>Post Actual Avg : 70.120%</li><li>Counterfactual : 72.250% (95% CI [69.370, 75.045])</li><li>Avg Causal Effect: -2.129% (-2.9%) | SE=1.512 | 95% CI [-4.925, +0.750]</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_causal_impact_cycling__causal_impact_cycling.png" target="_blank"><img src="figures/causal/run_causal_impact_cycling__causal_impact_cycling.png" loading="lazy" alt="causal impact cycling"></a><div class="fig-caption">causal impact cycling</div></div></div>
+          <details><summary>Full analysis stdout (35 lines)</summary><pre class="log">==============================================================================================
+CAUSAL IMPACT ANALYSIS: OCT 1, 2026 CYCLING PIVOT (Pre: Jan–Sep 2026 | Post: Oct–Dec 22)
+==============================================================================================
+Daily rows: 356 | Apples-to-apples 2026 runs (WHOOP HR): 105
+Cycling hours: Pre (Jan–Sep) = 4.9h | Post (Oct–Dec 22) = 16.2h
+
+--- 1. Running Efficiency Factor (EF, WHOOP HR) ---
+  Pre n=90 | Post n=15 | Pre R²=0.085 | Pre RMSE=0.067 | alpha=100.00
+  Post Actual Avg  : 1.136
+  Counterfactual   : 1.099 (95% CI [1.067, 1.134])
+  Avg Causal Effect: +0.037 (+3.4%) | SE=0.017 | 95% CI [+0.002, +0.068]
+  Cumulative Effect: +0.55 | Posterior tail-area p=0.0380
+
+--- 2. WHOOP Resting Heart Rate (RHR) ---
+  Pre n=273 | Post n=83 | Pre R²=0.339 | Pre RMSE=1.815 bpm | alpha=21.54
+  Post Actual Avg  : 39.867 bpm
+  Counterfactual   : 39.157 bpm (95% CI [38.781, 39.557])
+  Avg Causal Effect: +0.710 bpm (+1.8%) | SE=0.204 | 95% CI [+0.310, +1.086]
+  Cumulative Effect: +58.96 bpm | Posterior tail-area p=0.0000
+
+--- 3. WHOOP HRV (RMSSD) ---
+  Pre n=273 | Post n=83 | Pre R²=0.101 | Pre RMSE=9.231 ms | alpha=100.00
+  Post Actual Avg  : 138.766 ms
+  Counterfactual   : 140.259 ms (95% CI [138.231, 142.186])
+  Avg Causal Effect: -1.494 ms (-1.1%) | SE=1.016 | 95% CI [-3.420, +0.535]
+  Cumulative Effect: -123.97 ms | Posterior tail-area p=0.1520
+
+--- 4. WHOOP Recovery Score ---
+  Pre n=273 | Post n=83 | Pre R²=0.120 | Pre RMSE=13.697% | alpha=68.13
+  Post Actual Avg  : 70.120%
+  Counterfactual   : 72.250% (95% CI [69.370, 75.045])
+  Avg Causal Effect: -2.129% (-2.9%) | SE=1.512 | 95% CI [-4.925, +0.750]
+  Cumulative Effect: -176.74% | Posterior tail-area p=0.2000
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_causal_impact_cycling/figures/causal_impact_cycling.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_causal_uplift">
+          <div class="analysis-header">
+            <div>
+              <h3>Causal Uplift Modeling (T/X/R-Learner)</h3>
+              <div class="code-tag">fitness_health.causal.run_causal_uplift</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">4.8s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Heterogeneous treatment effect estimation with Qini/Gini uplift curves.</p>
+          
+          <div class="highlights"><ul><li>models · T_Learner: qini_coeff=0.0795, qini_area_gain=5.14, auuc=0.124, auuc_gain=0.016</li><li>models · X_Learner: qini_coeff=0.129, qini_area_gain=8.36, auuc=0.134, auuc_gain=0.026</li><li>models · R_Learner_DML: qini_coeff=0.0115, qini_area_gain=0.75, auuc=0.111, auuc_gain=0.0032</li><li>quintile_uplift_test [#1]: quantile=Q1, n_total=91, n_treated=68, n_control=23, pred_uplift=0.394, emp_uplift=0.331, se=0.115</li><li>quintile_uplift_test [#2]: quantile=Q2, n_total=90, n_treated=66, n_control=24, pred_uplift=0.194, emp_uplift=0.307, se=0.114</li><li>quintile_uplift_test [#3]: quantile=Q3, n_total=90, n_treated=68, n_control=22, pred_uplift=0.0884, emp_uplift=0.128, se=0.115</li><li>quintile_uplift_test [#4]: quantile=Q4, n_total=90, n_treated=72, n_control=18, pred_uplift=-0.0125, emp_uplift=0.319, se=0.12</li><li>quintile_uplift_test [#5]: quantile=Q5, n_total=90, n_treated=71, n_control=19, pred_uplift=-0.142, emp_uplift=0.023, se=0.129</li><li>r_learner_heterogeneity_importance: strain_7d_avg=0.127, hrv_14d_avg=0.119, day_strain=0.11, recovery_score=0.106, hrv_rmssd_ms=0.0937, rhr_14d_avg=0.0885, strain_3d_sum=0.0868</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_causal_uplift__causal_qini_uplift.png" target="_blank"><img src="figures/causal/run_causal_uplift__causal_qini_uplift.png" loading="lazy" alt="causal qini uplift"></a><div class="fig-caption">causal qini uplift</div></div></div>
+          <details><summary>Full analysis stdout (90 lines)</summary><pre class="log">{
+  &quot;treatment&quot;: &quot;T = 1 if next-night sleep_hrs &gt;= 7.0h else 0&quot;,
+  &quot;outcome&quot;: &quot;Y = 1 if next-day recovery_score &gt;= 67 (Green) else 0&quot;,
+  &quot;n_total_days&quot;: 1502,
+  &quot;n_train&quot;: 1051,
+  &quot;n_test&quot;: 451,
+  &quot;test_treated_pct&quot;: 76.5,
+  &quot;test_naive_ate_pct_pts&quot;: 21.6,
+  &quot;models&quot;: {
+    &quot;T_Learner&quot;: {
+      &quot;qini_coeff&quot;: 0.0795,
+      &quot;qini_area_gain&quot;: 5.14,
+      &quot;auuc&quot;: 0.124,
+      &quot;auuc_gain&quot;: 0.016
+    },
+    &quot;X_Learner&quot;: {
+      &quot;qini_coeff&quot;: 0.1294,
+      &quot;qini_area_gain&quot;: 8.36,
+      &quot;auuc&quot;: 0.134,
+      &quot;auuc_gain&quot;: 0.026
+    },
+    &quot;R_Learner_DML&quot;: {
+      &quot;qini_coeff&quot;: 0.0115,
+      &quot;qini_area_gain&quot;: 0.75,
+      &quot;auuc&quot;: 0.1112,
+      &quot;auuc_gain&quot;: 0.0032
+    }
+  },
+  &quot;best_model&quot;: &quot;X_Learner&quot;,
+  &quot;quintile_uplift_test&quot;: [
+    {
+      &quot;quantile&quot;: &quot;Q1&quot;,
+      &quot;n_total&quot;: 91,
+      &quot;n_treated&quot;: 68,
+      &quot;n_control&quot;: 23,
+      &quot;pred_uplift&quot;: 0.3944,
+      &quot;emp_uplift&quot;: 0.3306,
+      &quot;se&quot;: 0.1146
+    },
+    {
+      &quot;quantile&quot;: &quot;Q2&quot;,
+      &quot;n_total&quot;: 90,
+      &quot;n_treated&quot;: 66,
+      &quot;n_control&quot;: 24,
+      &quot;pred_uplift&quot;: 0.194,
+      &quot;emp_uplift&quot;: 0.3068,
+      &quot;se&quot;: 0.1142
+    },
+    {
+      &quot;quantile&quot;: &quot;Q3&quot;,
+      &quot;n_total&quot;: 90,
+      &quot;n_treated&quot;: 68,
+      &quot;n_control&quot;: 22,
+      &quot;pred_uplift&quot;: 0.0884,
+      &quot;emp_uplift&quot;: 0.1283,
+      &quot;se&quot;: 0.1147
+    },
+    {
+      &quot;quantile&quot;: &quot;Q4&quot;,
+      &quot;n_total&quot;: 90,
+      &quot;n_treated&quot;: 72,
+      &quot;n_control&quot;: 18,
+      &quot;pred_uplift&quot;: -0.0125,
+      &quot;emp_uplift&quot;: 0.3194,
+      &quot;se&quot;: 0.1204
+    },
+    {
+      &quot;quantile&quot;: &quot;Q5&quot;,
+      &quot;n_total&quot;: 90,
+      &quot;n_treated&quot;: 71,
+      &quot;n_control&quot;: 19,
+      &quot;pred_uplift&quot;: -0.1416,
+      &quot;emp_uplift&quot;: 0.023,
+      &quot;se&quot;: 0.1289
+    }
+  ],
+  &quot;r_learner_heterogeneity_importance&quot;: {
+    &quot;strain_7d_avg&quot;: 0.1267,
+    &quot;hrv_14d_avg&quot;: 0.1192,
+    &quot;day_strain&quot;: 0.1098,
+    &quot;recovery_score&quot;: 0.1062,
+    &quot;hrv_rmssd_ms&quot;: 0.0937,
+    &quot;rhr_14d_avg&quot;: 0.0885,
+    &quot;strain_3d_sum&quot;: 0.0868,
+    &quot;strength_min_14d&quot;: 0.078,
+    &quot;rhr_vs_med&quot;: 0.067,
+    &quot;rhr_bpm&quot;: 0.0635,
+    &quot;run_min_7d&quot;: 0.0608
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_cox_model">
+          <div class="analysis-header">
+            <div>
+              <h3>Cox Proportional Hazards Survival Model</h3>
+              <div class="code-tag">fitness_health.causal.run_cox_model</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">16.7s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Time-varying survival analysis of Green-Recovery streaks.</p>
+          
+          <div class="highlights"><ul><li>time_varying_cox_summary · day_strain: coef=0.0339, exp(coef)=1.03, se(coef)=0.0241, exp(coef) lower 95%=0.987, exp(coef) upper 95%=1.08, p=0.16</li><li>time_varying_cox_summary · ran: coef=0.333, exp(coef)=1.39, se(coef)=0.202, exp(coef) lower 95%=0.94, exp(coef) upper 95%=2.07, p=0.0989</li><li>time_varying_cox_summary · lifted: coef=-0.194, exp(coef)=0.824, se(coef)=0.203, exp(coef) lower 95%=0.553, exp(coef) upper 95%=1.23, p=0.341</li><li>time_varying_cox_summary · sleep_hrs: coef=-0.206, exp(coef)=0.814, se(coef)=0.0966, exp(coef) lower 95%=0.673, exp(coef) upper 95%=0.983, p=0.0328</li><li>time_varying_cox_summary · rhr_vs_med: coef=0.0194, exp(coef)=1.02, se(coef)=0.0346, exp(coef) lower 95%=0.953, exp(coef) upper 95%=1.09, p=0.576</li><li>time_varying_cox_summary · hrv_vs_med: coef=-0.0028, exp(coef)=0.997, se(coef)=0.0088, exp(coef) lower 95%=0.98, exp(coef) upper 95%=1.01, p=0.745</li><li>time_varying_cox_summary · strain_3d_sum: coef=-0.0117, exp(coef)=0.988, se(coef)=0.01, exp(coef) lower 95%=0.969, exp(coef) upper 95%=1.01, p=0.244</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_cox_model__cox_hazard_ratios.png" target="_blank"><img src="figures/causal/run_cox_model__cox_hazard_ratios.png" loading="lazy" alt="cox hazard ratios"></a><div class="fig-caption">cox hazard ratios</div></div></div>
+          <details><summary>Full analysis stdout (64 lines)</summary><pre class="log">{
+  &quot;n_green_days&quot;: 925,
+  &quot;n_spells&quot;: 306,
+  &quot;n_drops_below_green&quot;: 305,
+  &quot;cph_concordance_index&quot;: 0.605,
+  &quot;time_varying_cox_summary&quot;: {
+    &quot;day_strain&quot;: {
+      &quot;coef&quot;: 0.0339,
+      &quot;exp(coef)&quot;: 1.0345,
+      &quot;se(coef)&quot;: 0.0241,
+      &quot;exp(coef) lower 95%&quot;: 0.9867,
+      &quot;exp(coef) upper 95%&quot;: 1.0846,
+      &quot;p&quot;: 0.1595
+    },
+    &quot;ran&quot;: {
+      &quot;coef&quot;: 0.3326,
+      &quot;exp(coef)&quot;: 1.3946,
+      &quot;se(coef)&quot;: 0.2015,
+      &quot;exp(coef) lower 95%&quot;: 0.9395,
+      &quot;exp(coef) upper 95%&quot;: 2.0701,
+      &quot;p&quot;: 0.0989
+    },
+    &quot;lifted&quot;: {
+      &quot;coef&quot;: -0.1936,
+      &quot;exp(coef)&quot;: 0.824,
+      &quot;se(coef)&quot;: 0.2031,
+      &quot;exp(coef) lower 95%&quot;: 0.5534,
+      &quot;exp(coef) upper 95%&quot;: 1.2268,
+      &quot;p&quot;: 0.3405
+    },
+    &quot;sleep_hrs&quot;: {
+      &quot;coef&quot;: -0.2062,
+      &quot;exp(coef)&quot;: 0.8137,
+      &quot;se(coef)&quot;: 0.0966,
+      &quot;exp(coef) lower 95%&quot;: 0.6734,
+      &quot;exp(coef) upper 95%&quot;: 0.9832,
+      &quot;p&quot;: 0.0328
+    },
+    &quot;rhr_vs_med&quot;: {
+      &quot;coef&quot;: 0.0194,
+      &quot;exp(coef)&quot;: 1.0196,
+      &quot;se(coef)&quot;: 0.0346,
+      &quot;exp(coef) lower 95%&quot;: 0.9527,
+      &quot;exp(coef) upper 95%&quot;: 1.0912,
+      &quot;p&quot;: 0.5756
+    },
+    &quot;hrv_vs_med&quot;: {
+      &quot;coef&quot;: -0.0028,
+      &quot;exp(coef)&quot;: 0.9972,
+      &quot;se(coef)&quot;: 0.0088,
+      &quot;exp(coef) lower 95%&quot;: 0.9802,
+      &quot;exp(coef) upper 95%&quot;: 1.0144,
+      &quot;p&quot;: 0.7452
+    },
+    &quot;strain_3d_sum&quot;: {
+      &quot;coef&quot;: -0.0117,
+      &quot;exp(coef)&quot;: 0.9884,
+      &quot;se(coef)&quot;: 0.01,
+      &quot;exp(coef) lower 95%&quot;: 0.9692,
+      &quot;exp(coef) upper 95%&quot;: 1.008,
+      &quot;p&quot;: 0.2439
+    }
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_cycling_cadence_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>Cycling -&gt; Running Cadence Causal Analysis</h3>
+              <div class="code-tag">fitness_health.causal.run_cycling_cadence_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">16.9s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Estimates causal effect of cycling cross-training on running cadence.</p>
+          
+          <div class="highlights"><ul><li>1. PROGRESSIVE FIXED-EFFECTS OLS (Testing Whether the Effect Survives Confounders &amp; Year FE)</li><li>Naive (no controls) (n=732) | t_14d= +1.69 spm (SE 0.38) | 95% CI [+0.95, +2.43] | p=0.0000</li><li>+ Pace only (n=732) | t_14d= +1.49 spm (SE 0.33) | 95% CI [+0.85, +2.12] | p=0.0000</li><li>+ Pace, HR, Dist, Elev, Vol (n=732) | t_14d= +2.19 spm (SE 0.27) | 95% CI [+1.67, +2.72] | p=0.0000</li><li>+ YEAR FIXED EFFECTS (core!) (n=732) | t_14d= +0.75 spm (SE 0.32) | 95% CI [+0.12, +1.38] | p=0.0200</li><li>Prior 7d + YEAR FE (n=732) | t_7d= +0.88 spm (SE 0.31) | 95% CI [+0.27, +1.49] | p=0.0047</li><li>WHOOP subset + Year FE (n=328) | t_14d= -0.56 spm (SE 0.38) | 95% CI [-1.31, +0.18] | p=0.1373</li><li>2. PROPENSITY SCORE MATCHING (1:1 NN) &amp; IPW (Including Year Fixed Effects)</li><li>Common-support sample (2020-2024): n=610 (253 treated / 357 control)</li><li>Stabilized IPW ATE : +0.65 spm (SE 0.51) | p=0.2016</li><li>1:1 PSM (caliper) ATT : +1.17 spm (SE 0.38, 253 pairs) | p=0.0026</li><li>5-Fold DML ATE (incl. Year FE): +0.31 spm (SE 0.31) | 95% CI [-0.30, +0.92] | p=0.3233</li><li>1-2d (n= 68): +1.14 spm (SE 0.44) | p=0.0105</li><li>3-5d (n= 84): +1.57 spm (SE 0.47) | p=0.0008</li><li>6-10d (n= 71): +1.00 spm (SE 0.45) | p=0.0259</li><li>11-20d (n= 94): +0.63 spm (SE 0.41) | p=0.1257</li><li>21-30d (n= 63): +0.56 spm (SE 0.39) | p=0.1439</li><li>5. PLACEBO / FALSIFICATION TEST (Does FUTURE Cycling Predict TODAY&#x27;S Cadence?)</li><li>REAL: Past 1-7d cycling : +0.88 spm (SE 0.31) | p=0.0047</li><li>PLACEBO: Future 1-7d cycling : +0.99 spm (SE 0.28) | p=0.0003</li><li>REAL: Past 1-14d cycling : +0.75 spm (SE 0.32) | p=0.0200</li><li>PLACEBO: Future 1-14d cycling : +0.99 spm (SE 0.25) | p=0.0001</li><li>Past 1-14d: +0.67 spm (SE 0.32) | p=0.0361</li><li>Future 1-14d: +0.94 spm (SE 0.25) | p=0.0002</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_cycling_cadence_causal__cycling_cadence_causal.png" target="_blank"><img src="figures/causal/run_cycling_cadence_causal__cycling_cadence_causal.png" loading="lazy" alt="cycling cadence causal"></a><div class="fig-caption">cycling cadence causal</div></div></div>
+          <details><summary>Full analysis stdout (54 lines)</summary><pre class="log">==============================================================================================
+1. PROGRESSIVE FIXED-EFFECTS OLS (Testing Whether the Effect Survives Confounders &amp; Year FE)
+==============================================================================================
+  Naive (no controls)            (n=732) | t_14d= +1.69 spm (SE 0.38) | 95% CI [+0.95, +2.43] | p=0.0000
+  + Pace only                    (n=732) | t_14d= +1.49 spm (SE 0.33) | 95% CI [+0.85, +2.12] | p=0.0000
+  + Pace, HR, Dist, Elev, Vol    (n=732) | t_14d= +2.19 spm (SE 0.27) | 95% CI [+1.67, +2.72] | p=0.0000
+  + YEAR FIXED EFFECTS (core!)   (n=732) | t_14d= +0.75 spm (SE 0.32) | 95% CI [+0.12, +1.38] | p=0.0200
+  Prior 7d + YEAR FE             (n=732) | t_7d= +0.88 spm (SE 0.31) | 95% CI [+0.27, +1.49] | p=0.0047
+  WHOOP subset + Year FE         (n=328) | t_14d= -0.56 spm (SE 0.38) | 95% CI [-1.31, +0.18] | p=0.1373
+
+==============================================================================================
+2. PROPENSITY SCORE MATCHING (1:1 NN) &amp; IPW (Including Year Fixed Effects)
+==============================================================================================
+  Common-support sample (2020-2024): n=610 (253 treated / 357 control)
+  Stabilized IPW ATE     :  +0.65 spm (SE 0.51) | p=0.2016
+  1:1 PSM (caliper) ATT  :  +1.17 spm (SE 0.38, 253 pairs) | p=0.0026
+
+==============================================================================================
+3. CROSS-FITTED DOUBLE MACHINE LEARNING (DML — Nonlinear Confounder Control)
+==============================================================================================
+  5-Fold DML ATE (incl. Year FE):  +0.31 spm (SE 0.31) | 95% CI [-0.30, +0.92] | p=0.3233
+
+==============================================================================================
+4. LAG-DECAY CURVE (Days Since Last Bike Ride, Controlling for Pace + Covs + Year FE)
+==============================================================================================
+  1-2d     (n= 68):  +1.14 spm (SE 0.44) | p=0.0105
+  3-5d     (n= 84):  +1.57 spm (SE 0.47) | p=0.0008
+  6-10d    (n= 71):  +1.00 spm (SE 0.45) | p=0.0259
+  11-20d   (n= 94):  +0.63 spm (SE 0.41) | p=0.1257
+  21-30d   (n= 63):  +0.56 spm (SE 0.39) | p=0.1439
+  (Reference: 31d+ no recent cycling, n=352)
+
+==============================================================================================
+5. PLACEBO / FALSIFICATION TEST (Does FUTURE Cycling Predict TODAY&#x27;S Cadence?)
+==============================================================================================
+  REAL:   Past 1-7d cycling     :  +0.88 spm (SE 0.31) | p=0.0047
+  PLACEBO: Future 1-7d cycling  :  +0.99 spm (SE 0.28) | p=0.0003
+  REAL:   Past 1-14d cycling    :  +0.75 spm (SE 0.32) | p=0.0200
+  PLACEBO: Future 1-14d cycling :  +0.99 spm (SE 0.25) | p=0.0001
+
+  Joint Horse-Race (BOTH in same Year-FE model):
+    Past   1-14d:  +0.67 spm (SE 0.32) | p=0.0361
+    Future 1-14d:  +0.94 spm (SE 0.25) | p=0.0002
+
+==============================================================================================
+6. WITHIN-YEAR STRATIFIED EFFECTS (Pace + Covs Controlled, Prior 14d Cycling)
+==============================================================================================
+  2020 (24T / 101C):  -0.05 spm (SE 1.14) | p=0.9615
+  2021 (118T / 26C):  -0.34 spm (SE 0.74) | p=0.6463
+  2022 (61T / 111C):  -1.69 spm (SE 0.48) | p=0.0005
+  2023 (23T / 83C):  -0.83 spm (SE 0.50) | p=0.0974
+  2024 (27T / 36C):  +0.27 spm (SE 0.47) | p=0.5628
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_cycling_cadence_causal/figures/cycling_cadence_causal.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_cycling_synthetic_control">
+          <div class="analysis-header">
+            <div>
+              <h3>Cycling Synthetic Control &amp; Counterfactuals</h3>
+              <div class="code-tag">fitness_health.causal.run_cycling_synthetic_control</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">10.4s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Constructs synthetic counterfactuals for cycling volume impact on aerobic performance.</p>
+          
+          <div class="highlights"><ul><li>No Cycling (&lt;0.5h) (n= 9) | avg gap=12.1d | avg cyc= 0.1h | ΔEF(return)=-0.019 | ΔEF(14d)=-0.015 | ΔVO2=-0.36</li><li>Light (0.5–3.0h) (n=11) | avg gap=19.4d | avg cyc= 1.3h | ΔEF(return)=+0.013 | ΔEF(14d)=+0.010 | ΔVO2=-0.40</li><li>Heavy Bridge (&gt;=3.0h) (n= 5) | avg gap=91.0d | avg cyc= 5.2h | ΔEF(return)=-0.034 | ΔEF(14d)=-0.044 | ΔVO2=-0.90</li><li>2020-09-02 → 2020-09-30 (28d) | cyc= 9 ( 5.8h) | pre EF=1.150 → ret=1.134 (Δ=-0.015) | ΔVO2=-0.66</li><li>2022-01-13 → 2022-02-01 (19d) | cyc= 8 ( 5.3h) | pre EF=1.030 → ret=1.022 (Δ=-0.007) | ΔVO2=-0.57</li><li>2023-08-12 → 2023-09-13 (32d) | cyc= 4 ( 3.0h) | pre EF=1.036 → ret=0.931 (Δ=-0.105) | ΔVO2=-1.42</li><li>2023-10-06 → 2023-11-11 (36d) | cyc= 3 ( 1.9h) | pre EF=0.955 → ret=0.925 (Δ=-0.030) | ΔVO2=-0.25</li><li>2023-11-22 → 2023-12-23 (31d) | cyc= 3 ( 2.0h) | pre EF=0.941 → ret=0.984 (Δ=+0.043) | ΔVO2=-0.25</li><li>2023-12-31 → 2024-01-24 (24d) | cyc= 2 ( 1.0h) | pre EF=1.007 → ret=1.058 (Δ=+0.051) | ΔVO2=-0.80</li><li>2024-01-24 → 2024-03-05 (41d) | cyc= 2 ( 1.5h) | pre EF=1.058 → ret=1.036 (Δ=-0.022) | ΔVO2=-0.95</li><li>2025-10-14 → 2026-10-03 (354d) | cyc= 8 ( 5.7h) | pre EF=1.133 → ret=1.144 (Δ=+0.012) | ΔVO2=-0.34</li><li>2026-10-29 → 2026-11-20 (22d) | cyc= 8 ( 6.0h) | pre EF=1.118 → ret=1.065 (Δ=-0.053) | ΔVO2=-1.49</li><li>Monthly EF Model (n=66, R²=0.642):</li><li>lag EF : +0.604 (p=0.0000)</li><li>run_mi : +0.00046 EF per mi (+0.0046 per 10 mi) | p=0.0041</li><li>cyc_hrs : +0.00198 EF per hr (+0.0198 per 10 hr) | p=0.3289</li><li>=&gt; 1 hr of cycling ≈ 4.4 running miles for preserving EF!</li><li>Monthly Garmin VO2 Max Model (n=68, R²=0.900):</li><li>lag VO2 : +0.919 (p=0.0000)</li><li>run_mi : +0.0062 VO2 per mi (+0.062 per 10 mi) | p=0.1196</li><li>cyc_hrs : -0.0336 VO2 per hr (-0.336 per 10 hr) | p=0.4395</li><li>=&gt; 1 hr of cycling ≈ -5.4 running miles for preserving VO2 Max!</li><li>Oct 2026: 34.0 run mi | 5.7 cyc hrs | EF=1.130 | VO2=50.37</li><li>Nov 2026: 10.2 run mi | 8.3 cyc hrs | EF=1.086 | VO2=48.85</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_cycling_synthetic_control__cycling_synthetic_control.png" target="_blank"><img src="figures/causal/run_cycling_synthetic_control__cycling_synthetic_control.png" loading="lazy" alt="cycling synthetic control"></a><div class="fig-caption">cycling synthetic control</div></div></div>
+          <details><summary>Full analysis stdout (54 lines)</summary><pre class="log">==============================================================================================
+1. ALL-TIME RUN-BREAK NATURAL EXPERIMENT (Every Garmin Run Gap &gt;= 10 Days, 2020-2026)
+==============================================================================================
+  Total run gaps &gt;= 10 days (2020-2026): n = 25
+  No Cycling (&lt;0.5h)     (n= 9) | avg gap=12.1d | avg cyc= 0.1h | ΔEF(return)=-0.019 | ΔEF(14d)=-0.015 | ΔVO2=-0.36
+  Light (0.5–3.0h)       (n=11) | avg gap=19.4d | avg cyc= 1.3h | ΔEF(return)=+0.013 | ΔEF(14d)=+0.010 | ΔVO2=-0.40
+  Heavy Bridge (&gt;=3.0h)  (n= 5) | avg gap=91.0d | avg cyc= 5.2h | ΔEF(return)=-0.034 | ΔEF(14d)=-0.044 | ΔVO2=-0.90
+
+  Notable Long Breaks (&gt;= 18 days) Across All Time:
+    2020-09-02 → 2020-09-30 (28d) | cyc= 9 ( 5.8h) | pre EF=1.150 → ret=1.134 (Δ=-0.015) | ΔVO2=-0.66
+    2022-01-13 → 2022-02-01 (19d) | cyc= 8 ( 5.3h) | pre EF=1.030 → ret=1.022 (Δ=-0.007) | ΔVO2=-0.57
+    2023-08-12 → 2023-09-13 (32d) | cyc= 4 ( 3.0h) | pre EF=1.036 → ret=0.931 (Δ=-0.105) | ΔVO2=-1.42
+    2023-10-06 → 2023-11-11 (36d) | cyc= 3 ( 1.9h) | pre EF=0.955 → ret=0.925 (Δ=-0.030) | ΔVO2=-0.25
+    2023-11-22 → 2023-12-23 (31d) | cyc= 3 ( 2.0h) | pre EF=0.941 → ret=0.984 (Δ=+0.043) | ΔVO2=-0.25
+    2023-12-31 → 2024-01-24 (24d) | cyc= 2 ( 1.0h) | pre EF=1.007 → ret=1.058 (Δ=+0.051) | ΔVO2=-0.80
+    2024-01-24 → 2024-03-05 (41d) | cyc= 2 ( 1.5h) | pre EF=1.058 → ret=1.036 (Δ=-0.022) | ΔVO2=-0.95
+    2025-10-14 → 2026-10-03 (354d) | cyc= 8 ( 5.7h) | pre EF=1.133 → ret=1.144 (Δ=+0.012) | ΔVO2=-0.34
+    2026-10-29 → 2026-11-20 (22d) | cyc= 8 ( 6.0h) | pre EF=1.118 → ret=1.065 (Δ=-0.053) | ΔVO2=-1.49
+
+==============================================================================================
+2. DYNAMIC COUNTERFACTUAL MODEL (Monthly Panel 2020-2026: Cycling vs Running Equivalence)
+==============================================================================================
+  Monthly EF Model (n=66, R²=0.642):
+    lag EF  : +0.604 (p=0.0000)
+    run_mi  : +0.00046 EF per mi   (+0.0046 per 10 mi) | p=0.0041
+    cyc_hrs : +0.00198 EF per hr   (+0.0198 per 10 hr) | p=0.3289
+    =&gt; 1 hr of cycling ≈ 4.4 running miles for preserving EF!
+
+  Monthly Garmin VO2 Max Model (n=68, R²=0.900):
+    lag VO2 : +0.919 (p=0.0000)
+    run_mi  : +0.0062 VO2 per mi   (+0.062 per 10 mi) | p=0.1196
+    cyc_hrs : -0.0336 VO2 per hr   (-0.336 per 10 hr) | p=0.4395
+    =&gt; 1 hr of cycling ≈ -5.4 running miles for preserving VO2 Max!
+
+==============================================================================================
+3. SYNTHETIC CONTROL / COUNTERFACTUAL: RECENT ACHILLES BREAK (Oct 29 → Dec 22, 2026)
+==============================================================================================
+  Recent Achilles Break Exposure:
+    Oct 2026: 34.0 run mi |  5.7 cyc hrs | EF=1.130 | VO2=50.37
+    Nov 2026: 10.2 run mi |  8.3 cyc hrs | EF=1.086 | VO2=48.85
+    Dec 2026: 30.6 run mi |  2.3 cyc hrs | EF=1.107 (Dec 22: 1.158) | VO2=49.0 (act)
+
+  A) Dynamic Panel Counterfactual (Actual 8.3h Nov + 2.3h Dec vs 0h Cycling):
+    Nov EF   : With cycling = 1.098 | No-cycling CF = 1.081 | Preserved = +0.016 (~+7.9 sec/mi)
+    Dec EF   : With cycling = 1.080 | No-cycling CF = 1.065 | Preserved = +0.014 (~+6.7 sec/mi)
+    Nov VO2  : With cycling = 49.24 | No-cycling CF = 49.52 | Preserved = -0.28 pts
+    Dec VO2  : With cycling = 48.56 | No-cycling CF = 48.89 | Preserved = -0.33 pts
+
+  B) Donor-Pool Synthetic Control (Historical Low-Cycle Gaps &gt;= 14d, n=7):
+    Avg historical low-cycling gap ΔEF : +0.013 (mean gap 25.1d, mean cyc 1.1h)
+    Actual Oct 29→Nov 20 break (22d, 6.0h cyc): pre=1.118 → return=1.065 (Δ=-0.053)
+    Gap vs Synthetic Donor Pool (no/low cycling): -0.066 EF
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_cycling_synthetic_control/figures/cycling_synthetic_control.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_glucose_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>Blood Glucose Causal Inference Suite</h3>
+              <div class="code-tag">fitness_health.causal.run_glucose_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">57.2s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Causal drivers of Dexcom Stelo CGM levels across meals, activity, and sleep.</p>
+          
+          <div class="highlights"><ul><li>1. CAUSAL ATEs ON DAILY MEAN &amp; OVERNIGHT GLUCOSE (Era + Strain + Sleep Controlled)</li><li>treatment outcome n n_treated ate_mgdl se p</li><li>High Sleep Debt (&gt;= 60m) Next-Night Fasting 45 16 -5.646 2.724 0.038</li><li>Good Sleep Consistency (&gt;= 80%) Same-Day Mean 49 21 -4.481 2.962 0.130</li><li>Ran Today (Garmin Run &gt; 0) Next-Night Fasting 45 12 7.183 5.615 0.201</li><li>High Sleep Debt (&gt;= 60m) Same-Day Mean 49 17 -2.377 1.949 0.223</li><li>Did Zone 2 cardio? Same-Day Mean 36 12 -2.399 2.127 0.259</li><li>Feeling sick or ill? Same-Day Mean 36 7 -2.980 2.678 0.266</li><li>High WHOOP Strain (&gt;= 12) Same-Day Mean 49 19 -2.913 2.673 0.276</li><li>Have any alcoholic drinks? Same-Day Mean 35 6 -2.246 2.402 0.350</li><li>Feeling sick or ill? Next-Night Fasting 34 7 4.539 6.549 0.488</li><li>High WHOOP Strain (&gt;= 12) Next-Night Fasting 45 18 -1.879 3.663 0.608</li><li>Consumed added sugar? Same-Day Mean 37 22 -0.820 1.952 0.674</li><li>Consumed added sugar? Next-Night Fasting 35 21 -1.252 4.060 0.758</li><li>Have any alcoholic drinks? Next-Night Fasting 33 6 0.963 3.421 0.778</li><li>Did Zone 2 cardio? Next-Night Fasting 34 11 0.694 3.322 0.835</li><li>Ran Today (Garmin Run &gt; 0) Same-Day Mean 49 12 0.743 4.084 0.856</li><li>High Steps (&gt;= 8,000/day) Same-Day Mean 49 17 -0.587 3.712 0.874</li><li>High Steps (&gt;= 8,000/day) Next-Night Fasting 45 16 -0.525 5.683 0.926</li><li>Good Sleep Consistency (&gt;= 80%) Next-Night Fasting 45 21 -0.308 3.495 0.930</li><li>WHOOP RHR (bpm) 49 5.479 1.734 0.002</li><li>WHOOP Skin Temp (°C) 49 3.818 1.512 0.012</li><li>WHOOP HRV (ms) 49 -2.870 1.193 0.016</li><li>REM Sleep (min) 49 2.690 1.292 0.037</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_glucose_causal__glucose_causal_suite.png" target="_blank"><img src="figures/causal/run_glucose_causal__glucose_causal_suite.png" loading="lazy" alt="glucose causal suite"></a><div class="fig-caption">glucose causal suite</div></div></div>
+          <details><summary>Full analysis stdout (70 lines)</summary><pre class="log">====================================================================================
+1. CAUSAL ATEs ON DAILY MEAN &amp; OVERNIGHT GLUCOSE (Era + Strain + Sleep Controlled)
+====================================================================================
+                      treatment            outcome  n  n_treated  ate_mgdl    se     p
+       High Sleep Debt (&gt;= 60m) Next-Night Fasting 45         16    -5.646 2.724 0.038
+Good Sleep Consistency (&gt;= 80%)      Same-Day Mean 49         21    -4.481 2.962 0.130
+     Ran Today (Garmin Run &gt; 0) Next-Night Fasting 45         12     7.183 5.615 0.201
+       High Sleep Debt (&gt;= 60m)      Same-Day Mean 49         17    -2.377 1.949 0.223
+             Did Zone 2 cardio?      Same-Day Mean 36         12    -2.399 2.127 0.259
+           Feeling sick or ill?      Same-Day Mean 36          7    -2.980 2.678 0.266
+      High WHOOP Strain (&gt;= 12)      Same-Day Mean 49         19    -2.913 2.673 0.276
+     Have any alcoholic drinks?      Same-Day Mean 35          6    -2.246 2.402 0.350
+           Feeling sick or ill? Next-Night Fasting 34          7     4.539 6.549 0.488
+      High WHOOP Strain (&gt;= 12) Next-Night Fasting 45         18    -1.879 3.663 0.608
+          Consumed added sugar?      Same-Day Mean 37         22    -0.820 1.952 0.674
+          Consumed added sugar? Next-Night Fasting 35         21    -1.252 4.060 0.758
+     Have any alcoholic drinks? Next-Night Fasting 33          6     0.963 3.421 0.778
+             Did Zone 2 cardio? Next-Night Fasting 34         11     0.694 3.322 0.835
+     Ran Today (Garmin Run &gt; 0)      Same-Day Mean 49         12     0.743 4.084 0.856
+      High Steps (&gt;= 8,000/day)      Same-Day Mean 49         17    -0.587 3.712 0.874
+      High Steps (&gt;= 8,000/day) Next-Night Fasting 45         16    -0.525 5.683 0.926
+Good Sleep Consistency (&gt;= 80%) Next-Night Fasting 45         21    -0.308 3.495 0.930
+
+====================================================================================
+2. STANDARDIZED DOSE-RESPONSE (+1 SD, Era-Controlled)
+====================================================================================
+                predictor  n  beta_per_1sd    se     p
+          WHOOP RHR (bpm) 49         5.479 1.734 0.002
+     WHOOP Skin Temp (°C) 49         3.818 1.512 0.012
+           WHOOP HRV (ms) 49        -2.870 1.193 0.016
+          REM Sleep (min) 49         2.690 1.292 0.037
+  Daily Carbs (g, Jan 26) 15         1.246 0.814 0.126
+  Daily Sugar (g, Jan 26) 15         2.009 1.318 0.127
+  Daily Fiber (g, Jan 26) 15         1.544 1.115 0.166
+         Deep Sleep (min) 49        -1.205 1.080 0.265
+         WHOOP Day Strain 49        -1.355 1.264 0.284
+Daily Protein (g, Jan 26) 15        -1.120 1.454 0.441
+     Sleep Duration (min) 49         0.628 1.163 0.589
+              Daily Steps 49        -0.477 1.211 0.694
+
+====================================================================================
+3. POSTPRANDIAL CAUSAL EVENT STUDY (t-2h to t+4h around Meals)
+====================================================================================
+Event Study Meals: High-Carb (&gt;=45g, n=43) vs Low-Carb (&lt;25g, n=37)
+  t=-120m: High-Carb Δ= -0.6 mg/dL | Low-Carb Δ= +0.9 mg/dL | DiD= -1.5 mg/dL
+  t= -90m: High-Carb Δ= -0.5 mg/dL | Low-Carb Δ= +3.0 mg/dL | DiD= -3.5 mg/dL
+  t= -60m: High-Carb Δ= +0.8 mg/dL | Low-Carb Δ= -5.3 mg/dL | DiD= +6.1 mg/dL
+  t= -30m: High-Carb Δ= -1.4 mg/dL | Low-Carb Δ= -2.4 mg/dL | DiD= +1.0 mg/dL
+  t=  +0m: High-Carb Δ= +1.1 mg/dL | Low-Carb Δ= +3.6 mg/dL | DiD= -2.5 mg/dL
+  t= +30m: High-Carb Δ=+28.6 mg/dL | Low-Carb Δ=+11.8 mg/dL | DiD=+16.7 mg/dL
+  t= +60m: High-Carb Δ=+17.6 mg/dL | Low-Carb Δ= +0.3 mg/dL | DiD=+17.2 mg/dL
+  t= +90m: High-Carb Δ=+10.6 mg/dL | Low-Carb Δ= -0.8 mg/dL | DiD=+11.4 mg/dL
+  t=+120m: High-Carb Δ=+11.5 mg/dL | Low-Carb Δ= -3.2 mg/dL | DiD=+14.6 mg/dL
+  t=+150m: High-Carb Δ= +6.2 mg/dL | Low-Carb Δ= -3.1 mg/dL | DiD= +9.3 mg/dL
+  t=+180m: High-Carb Δ= +4.1 mg/dL | Low-Carb Δ= -3.7 mg/dL | DiD= +7.9 mg/dL
+  t=+210m: High-Carb Δ= +3.1 mg/dL | Low-Carb Δ= -3.7 mg/dL | DiD= +6.8 mg/dL
+  t=+240m: High-Carb Δ= +0.9 mg/dL | Low-Carb Δ= -3.8 mg/dL | DiD= +4.6 mg/dL
+
+====================================================================================
+4. BIDIRECTIONAL TEMPORAL PRECEDENCE (Day t -&gt; Day t+1, Era-Controlled)
+====================================================================================
+  Glucose(t) -&gt; RHR(t+1)              : beta=+0.0698 (SE=0.0530, p=0.1879, n=45)
+  RHR(t) -&gt; Glucose(t+1)              : beta=+0.7820 (SE=0.4528, p=0.0841, n=45)
+  Glucose(t) -&gt; HRV(t+1)              : beta=-0.2245 (SE=0.1657, p=0.1755, n=45)
+  HRV(t) -&gt; Glucose(t+1)              : beta=-0.0458 (SE=0.0747, p=0.5398, n=45)
+  SleepDur(t) -&gt; OvernightGlu(t+1)    : beta=-0.0125 (SE=0.0182, p=0.4937, n=44)
+  Steps(t) -&gt; OvernightGlu(t+1)       : beta=-0.0001 (SE=0.0003, p=0.6382, n=44)
+  Strain(t) -&gt; OvernightGlu(t+1)      : beta=-0.2143 (SE=0.3352, p=0.5226, n=44)
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_glucose_causal/figures/glucose_causal_suite.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_journal_3_4_5">
+          <div class="analysis-header">
+            <div>
+              <h3>WHOOP Journal Deep-Dive (Parts 3-5)</h3>
+              <div class="code-tag">fitness_health.causal.run_journal_3_4_5</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">10.4s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Interaction, lag, and dose-response analysis of lifestyle behaviors.</p>
+          
+          <div class="highlights"><ul><li>PART 3: 2-DAY LAGGED (&#x27;HANGOVER&#x27;) EFFECTS (Day t+1 vs Day t+2)</li><li>Top Significant Day +2 (&#x27;Hangover&#x27; / Delayed) Effects (p &lt; 0.05, HC3 OLS):</li><li>Dimmed your lights after sunset? WHOOP RHR (bpm) 163 -1.591178 0.228092 3.036087e-12</li><li>Spent time on work video calls? WHOOP RHR (bpm) 479 1.085831 0.162039 2.069367e-11</li><li>Experienced stress? WHOOP RHR (bpm) 320 1.093996 0.174195 3.379438e-10</li><li>Had a cat in the room while sleeping? WHOOP RHR (bpm) 763 1.216084 0.212280 1.012153e-08</li><li>Slept in the same bed as usual? WHOOP HRV (ms) 787 -5.773839 1.030676 2.119032e-08</li><li>Had a cat in the room while sleeping? WHOOP HRV (ms) 763 -4.904710 0.900820 5.188834e-08</li><li>Commuted to work? WHOOP RHR (bpm) 96 1.094243 0.213685 3.042113e-07</li><li>Saw direct sunlight upon waking up? WHOOP RHR (bpm) 354 -0.889729 0.179718 7.394480e-07</li><li>Used social media? Pixel HRV (ms) 142 -14.044886 2.873248 1.017849e-06</li><li>Spend time outdoors? WHOOP RHR (bpm) 625 -0.913073 0.188298 1.240263e-06</li><li>Avoided processed foods? WHOOP HRV (ms) 556 -3.212136 0.670570 1.666492e-06</li><li>Connected with family and/or friends? WHOOP RHR (bpm) 177 -0.906223 0.195070 3.390583e-06</li><li>Slept in the same bed as usual? WHOOP RHR (bpm) 787 1.065456 0.232235 4.478640e-06</li><li>Ate food close to bedtime? WHOOP RHR (bpm) 30 -1.964468 0.438483 7.459217e-06</li><li>Viewed a screen device in bed? WHOOP RHR (bpm) 603 0.786071 0.189152 3.242074e-05</li><li>Listened to noise while asleep? Pixel HRV (ms) 145 -11.694084 2.814970 3.263592e-05</li><li>Took a vacation day? WHOOP HRV (ms) 126 3.894896 0.950379 4.162774e-05</li><li>Listened to noise while asleep? Recovery (%) 726 -8.531233 2.092336 4.554768e-05</li><li>Avoided processed foods? Recovery (%) 556 -3.998105 1.003613 6.784762e-05</li><li>Listened to noise while asleep? WHOOP HRV (ms) 726 -6.146904 1.589622 1.102294e-04</li><li>Took a hot shower before bed? WHOOP RHR (bpm) 89 -0.941263 0.245714 1.277655e-04</li><li>Spent time on work video calls? Recovery (%) 479 -3.618448 0.990715 2.598412e-04</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_journal_3_4_5__journal_lag2_and_bundles.png" target="_blank"><img src="figures/causal/run_journal_3_4_5__journal_lag2_and_bundles.png" loading="lazy" alt="journal lag2 and bundles"></a><div class="fig-caption">journal lag2 and bundles</div></div><div class="fig-box"><a href="figures/causal/run_journal_3_4_5__journal_sensor_crossval.png" target="_blank"><img src="figures/causal/run_journal_3_4_5__journal_sensor_crossval.png" loading="lazy" alt="journal sensor crossval"></a><div class="fig-caption">journal sensor crossval</div></div></div>
+          <details><summary>Full analysis stdout (133 lines)</summary><pre class="log">
+================================================================================
+PART 3: 2-DAY LAGGED (&#x27;HANGOVER&#x27;) EFFECTS (Day t+1 vs Day t+2)
+================================================================================
+
+Top Significant Day +2 (&#x27;Hangover&#x27; / Delayed) Effects (p &lt; 0.05, HC3 OLS):
+                             question   outcome_label  yes_days       beta       se            p
+     Dimmed your lights after sunset? WHOOP RHR (bpm)       163  -1.591178 0.228092 3.036087e-12
+      Spent time on work video calls? WHOOP RHR (bpm)       479   1.085831 0.162039 2.069367e-11
+                  Experienced stress? WHOOP RHR (bpm)       320   1.093996 0.174195 3.379438e-10
+Had a cat in the room while sleeping? WHOOP RHR (bpm)       763   1.216084 0.212280 1.012153e-08
+      Slept in the same bed as usual?  WHOOP HRV (ms)       787  -5.773839 1.030676 2.119032e-08
+Had a cat in the room while sleeping?  WHOOP HRV (ms)       763  -4.904710 0.900820 5.188834e-08
+                    Commuted to work? WHOOP RHR (bpm)        96   1.094243 0.213685 3.042113e-07
+  Saw direct sunlight upon waking up? WHOOP RHR (bpm)       354  -0.889729 0.179718 7.394480e-07
+                   Used social media?  Pixel HRV (ms)       142 -14.044886 2.873248 1.017849e-06
+                 Spend time outdoors? WHOOP RHR (bpm)       625  -0.913073 0.188298 1.240263e-06
+             Avoided processed foods?  WHOOP HRV (ms)       556  -3.212136 0.670570 1.666492e-06
+Connected with family and/or friends? WHOOP RHR (bpm)       177  -0.906223 0.195070 3.390583e-06
+      Slept in the same bed as usual? WHOOP RHR (bpm)       787   1.065456 0.232235 4.478640e-06
+           Ate food close to bedtime? WHOOP RHR (bpm)        30  -1.964468 0.438483 7.459217e-06
+       Viewed a screen device in bed? WHOOP RHR (bpm)       603   0.786071 0.189152 3.242074e-05
+      Listened to noise while asleep?  Pixel HRV (ms)       145 -11.694084 2.814970 3.263592e-05
+                 Took a vacation day?  WHOOP HRV (ms)       126   3.894896 0.950379 4.162774e-05
+      Listened to noise while asleep?    Recovery (%)       726  -8.531233 2.092336 4.554768e-05
+             Avoided processed foods?    Recovery (%)       556  -3.998105 1.003613 6.784762e-05
+      Listened to noise while asleep?  WHOOP HRV (ms)       726  -6.146904 1.589622 1.102294e-04
+        Took a hot shower before bed? WHOOP RHR (bpm)        89  -0.941263 0.245714 1.277655e-04
+      Spent time on work video calls?    Recovery (%)       479  -3.618448 0.990715 2.598412e-04
+                   Used social media? WHOOP RHR (bpm)       184   2.037243 0.572231 3.706021e-04
+      Spent time on work video calls?  WHOOP HRV (ms)       479  -2.392415 0.675271 3.957631e-04
+                  Ate before workout? WHOOP RHR (bpm)        49  -1.162416 0.331700 4.576101e-04
+
+Day +1 vs Day +2 Comparison for Key Behaviors (Recovery % &amp; HRV ms &amp; RHR bpm):
+                           question  yes  rec_b1  rec_p1  rec_b2  rec_p2  hrv_b1  hrv_b2  rhr_b1  rhr_b2
+         Ate food close to bedtime?   30   3.962   0.042   4.485   0.046   3.836   4.904  -1.557  -1.964
+              Consumed added sugar?  605   0.415   0.693   0.578   0.578   0.438   1.085   0.176   0.025
+                 Did Zone 2 cardio?  305   1.943   0.072   1.803   0.090   1.815   1.292  -0.299  -0.314
+               Experienced jet lag?   32   4.971   0.055   2.752   0.248   1.593   1.644  -0.866  -1.141
+                Experienced stress?  320  -3.629   0.001  -2.257   0.047  -1.996  -1.251   0.611   1.094
+               Feeling sick or ill?   66  -4.592   0.036  -4.064   0.075  -2.262  -1.953   0.857   0.578
+         Have any alcoholic drinks?  234   1.039   0.379   1.734   0.133   2.536   2.409  -0.382  -0.471
+          Received massage therapy?   66   1.424   0.393   1.242   0.505   0.237   0.376  -0.090  -0.403
+Saw direct sunlight upon waking up?  355   1.651   0.107   2.089   0.044   0.641   0.868  -0.640  -0.890
+               Took a vacation day?  126   2.581   0.082   3.004   0.043   2.536   3.895  -0.391  -0.646
+               Traveled on a plane?   31   4.895   0.051   4.215   0.157   1.694   3.250  -1.055  -1.110
+     Viewed a screen device in bed?  604   0.361   0.734   0.822   0.455  -0.712  -1.316   0.712   0.786
+                       Worked late?   99  -2.369   0.140  -1.881   0.278  -2.288  -1.174   0.725   0.626
+
+================================================================================
+PART 4: HABIT BUNDLES &amp; BEHAVIORAL ARCHETYPE CLUSTERING
+================================================================================
+Clustering on 26 habits across 910 active journal days.
+
+Top 10 Positive Habit Co-Occurrences:
+                              habit_1                             habit_2        r
+Had a cat in the room while sleeping?     Slept in the same bed as usual? 0.813993
+      Spent time on work video calls?                   Worked from home? 0.706653
+     Dimmed your lights after sunset? Saw direct sunlight upon waking up? 0.651469
+Connected with family and/or friends?            Felt socially fulfilled? 0.614501
+      Listened to noise while asleep?     Slept in the same bed as usual? 0.526825
+Had a cat in the room while sleeping?     Listened to noise while asleep? 0.481835
+Connected with family and/or friends?                Took a vacation day? 0.358981
+                    Worked from home?                        Worked late? 0.339265
+                   Did Zone 2 cardio?              Spent time stretching? 0.336564
+             Felt socially fulfilled?                Spend time outdoors? 0.335071
+
+Top 8 Negative Habit Trade-Offs:
+                              habit_1                         habit_2         r
+Connected with family and/or friends? Slept in the same bed as usual? -0.376408
+             Felt socially fulfilled?               Worked from home? -0.382679
+     Dimmed your lights after sunset?  Viewed a screen device in bed? -0.393593
+Connected with family and/or friends? Spent time on work video calls? -0.407595
+                 Spend time outdoors?               Worked from home? -0.420466
+      Spent time on work video calls?            Took a vacation day? -0.433271
+Had a cat in the room while sleeping?            Took a vacation day? -0.451803
+      Slept in the same bed as usual?            Took a vacation day? -0.546317
+
+Silhouette scores by k: {3: 0.0906, 4: 0.0855, 5: 0.0998, 6: 0.1022} -&gt; choosing k=6
+
+Behavioral Archetype Signatures (top distinguishing habits vs overall mean):
+  Cluster 0 (n=174 days):
+    + Over-indexed: [(&#x27;Dimmed your lights after sunset&#x27;, np.float64(80.0), np.float64(56.7)), (&#x27;Saw direct sunlight upon waking up&#x27;, np.float64(85.4), np.float64(45.8)), (&#x27;Snacked in between meals&#x27;, np.float64(83.4), np.float64(31.0)), (&#x27;Spent time on work video calls&#x27;, np.float64(72.6), np.float64(18.6))]
+    - Under-indexed: [(&#x27;Felt socially fulfilled&#x27;, np.float64(15.6), np.float64(-14.6)), (&#x27;Viewed a screen device in bed&#x27;, np.float64(27.4), np.float64(-40.6))]
+  Cluster 1 (n=259 days):
+    + Over-indexed: [(&#x27;Spent time stretching&#x27;, np.float64(39.9), np.float64(19.0)), (&#x27;Have any alcoholic drinks&#x27;, np.float64(44.9), np.float64(18.4)), (&#x27;Felt socially fulfilled&#x27;, np.float64(46.3), np.float64(16.1)), (&#x27;Spend time outdoors&#x27;, np.float64(85.5), np.float64(16.0))]
+    - Under-indexed: [(&#x27;Worked from home&#x27;, np.float64(14.2), np.float64(-32.3)), (&#x27;Spent time on work video calls&#x27;, np.float64(20.2), np.float64(-33.8))]
+  Cluster 2 (n=116 days):
+    + Over-indexed: [(&#x27;Engaged in spiritual practice&#x27;, np.float64(76.7), np.float64(64.6)), (&#x27;Saw direct sunlight upon waking up&#x27;, np.float64(69.0), np.float64(29.3)), (&#x27;Spent time on work video calls&#x27;, np.float64(71.6), np.float64(17.6)), (&#x27;Had a cat in the room while sleeping&#x27;, np.float64(98.3), np.float64(13.9))]
+    - Under-indexed: [(&#x27;Have any alcoholic drinks&#x27;, np.float64(11.3), np.float64(-15.2)), (&#x27;Hydrated sufficiently&#x27;, np.float64(38.6), np.float64(-41.0))]
+  Cluster 3 (n=96 days):
+    + Over-indexed: [(&#x27;Took a vacation day&#x27;, np.float64(74.3), np.float64(59.3)), (&#x27;Felt socially fulfilled&#x27;, np.float64(79.1), np.float64(48.9)), (&#x27;Connected with family and/or friends&#x27;, np.float64(67.9), np.float64(48.1)), (&#x27;Spend time outdoors&#x27;, np.float64(94.2), np.float64(24.6))]
+    - Under-indexed: [(&#x27;Had a cat in the room while sleeping&#x27;, np.float64(1.0), np.float64(-83.4)), (&#x27;Slept in the same bed as usual&#x27;, np.float64(3.9), np.float64(-84.4))]
+  Cluster 4 (n=71 days):
+    + Over-indexed: [(&#x27;Did Zone 2 cardio&#x27;, np.float64(56.9), np.float64(19.6)), (&#x27;Avoided processed foods&#x27;, np.float64(69.0), np.float64(7.3)), (&#x27;Spent time on work video calls&#x27;, np.float64(59.9), np.float64(5.9)), (&#x27;Had a cat in the room while sleeping&#x27;, np.float64(85.9), np.float64(1.5))]
+    - Under-indexed: [(&#x27;Snacked in between meals&#x27;, np.float64(17.6), np.float64(-34.8)), (&#x27;Consumed dairy&#x27;, np.float64(0.0), np.float64(-89.8))]
+  Cluster 5 (n=194 days):
+    + Over-indexed: [(&#x27;Worked from home&#x27;, np.float64(93.4), np.float64(46.9)), (&#x27;Spent time on work video calls&#x27;, np.float64(94.6), np.float64(40.6)), (&#x27;Worked late&#x27;, np.float64(31.6), np.float64(20.5)), (&#x27;Viewed a screen device in bed&#x27;, np.float64(85.4), np.float64(17.4))]
+    - Under-indexed: [(&#x27;Saw direct sunlight upon waking up&#x27;, np.float64(15.8), np.float64(-23.9)), (&#x27;Spend time outdoors&#x27;, np.float64(36.1), np.float64(-33.4))]
+
+Next-Day (t+1) Physiological Outcomes by Behavioral Archetype:
+         recovery_score_t1  hrv_rmssd_ms_t1  rhr_bpm_t1  deep_min_t1  rem_min_t1  sleep_efficiency_pct_t1  pixel_hrv_ms_t1  n_days
+cluster                                                                                                                           
+0                    71.44           141.27       38.53       106.74      140.76                    95.78           130.37     174
+1                    74.41           142.51       40.86        96.51      145.20                    91.98           132.41     259
+2                    69.39           137.98       40.16       102.80      136.46                    94.38           120.74     116
+3                    74.50           144.92       39.26        97.66      128.44                    92.35           134.50      96
+4                    70.52           140.69       40.97        93.68      146.82                    92.44           132.30      71
+5                    68.66           138.57       41.51        95.30      149.30                    91.39           137.14     194
+
+Across-Cluster Statistical Tests (Kruskal-Wallis):
+  recovery_score_t1         : H=26.70, p=6.525e-05
+  hrv_rmssd_ms_t1           : H=37.25, p=5.332e-07
+  rhr_bpm_t1                : H=129.60, p=2.899e-26
+  deep_min_t1               : H=48.66, p=2.61e-09
+  rem_min_t1                : H=30.89, p=9.83e-06
+  sleep_efficiency_pct_t1   : H=271.02, p=1.69e-56
+  pixel_hrv_ms_t1           : H=12.80, p=0.01229
+
+================================================================================
+PART 5: CROSS-VALIDATION AGAINST OBJECTIVE SENSORS &amp; NUTRITION LOGS
+================================================================================
+
+Journal vs. Objective Sensor &amp; Nutrition Validation Results:
+                journal_q         objective_metric  n_yes  n_no  mean_yes   mean_no     diff  p_mwu
+    Consumed added sugar?     Logged Sugar (g/day)     52    29   113.063    89.797   23.267  0.474
+    Consumed added sugar?     Logged Carbs (g/day)     52    29  1105.498  1101.703    3.795  0.980
+    Consumed added sugar?   Logged Calories (kcal)     52    29 10850.527 10716.431  134.096  0.585
+ Avoided processed foods?   Logged Sodium (mg/day)     45    34  4445.380  2785.441 1659.939  0.012
+ Avoided processed foods?     Logged Fiber (g/day)     45    34    40.153    24.951   15.201  0.014
+ Avoided processed foods?     Logged Sugar (g/day)     45    34   128.983    76.016   52.967  0.017
+Snacked in between meals? Logged Meals/Entries (#)     71     8    28.859    21.000    7.859  0.092
+      Experien</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_journal_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>WHOOP Journal AIPW / DML Causal Analysis</h3>
+              <div class="code-tag">fitness_health.causal.run_journal_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">18.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">5-fold cross-fitted doubly robust causal effects across 95k WHOOP journal entries.</p>
+          
+          <div class="highlights"><ul><li>Connected with family and/or friends?: question=Connected with family and/or friends?, n_yes=177, n_total=1042, naive_rec_delta=3.74, causal_ate_rec=3.84, se_rec=1.25, z_score=3.07</li><li>Ate before workout?: question=Ate before workout?, n_yes=49, n_total=361, naive_rec_delta=6.51, causal_ate_rec=3.67, se_rec=2.81, z_score=1.31</li><li>Took a vacation day?: question=Took a vacation day?, n_yes=126, n_total=1037, naive_rec_delta=3.21, causal_ate_rec=2.81, se_rec=1.56, z_score=1.8</li><li>Received massage therapy?: question=Received massage therapy?, n_yes=66, n_total=1042, naive_rec_delta=2.75, causal_ate_rec=2.5, se_rec=1.56, z_score=1.6</li><li>Saw direct sunlight upon waking up?: question=Saw direct sunlight upon waking up?, n_yes=355, n_total=1109, naive_rec_delta=1.6, causal_ate_rec=2.37, se_rec=0.92, z_score=2.58</li><li>Ate food close to bedtime?: question=Ate food close to bedtime?, n_yes=30, n_total=1098, naive_rec_delta=1.18, causal_ate_rec=1.61, se_rec=1, z_score=1.61</li><li>Have any alcoholic drinks?: question=Have any alcoholic drinks?, n_yes=234, n_total=1094, naive_rec_delta=-0, causal_ate_rec=1.54, se_rec=1.11, z_score=1.38</li><li>Consumed dark chocolate?: question=Consumed dark chocolate?, n_yes=30, n_total=213, naive_rec_delta=4.18, causal_ate_rec=1.36, se_rec=3.44, z_score=0.4</li><li>Viewed a screen device in bed?: question=Viewed a screen device in bed?, n_yes=604, n_total=1100, naive_rec_delta=0.57, causal_ate_rec=1.25, se_rec=0.93, z_score=1.34</li><li>Hydrated sufficiently?: question=Hydrated sufficiently?, n_yes=720, n_total=1115, naive_rec_delta=0.06, causal_ate_rec=0.02, se_rec=0.94, z_score=0.03</li><li>Worked late?: question=Worked late?, n_yes=99, n_total=1088, naive_rec_delta=-3.23, causal_ate_rec=-1.38, se_rec=1.48, z_score=-0.93</li><li>Commuted to work?: question=Commuted to work?, n_yes=96, n_total=528, naive_rec_delta=-3.92, causal_ate_rec=-1.59, se_rec=1.54, z_score=-1.03</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_journal_causal__whoop_journal_causal_ate.png" target="_blank"><img src="figures/causal/run_journal_causal__whoop_journal_causal_ate.png" loading="lazy" alt="whoop journal causal ate"></a><div class="fig-caption">whoop journal causal ate</div></div></div>
+          <details><summary>Full analysis stdout (200 lines)</summary><pre class="log">[
+  {
+    &quot;question&quot;: &quot;Connected with family and/or friends?&quot;,
+    &quot;n_yes&quot;: 177,
+    &quot;n_total&quot;: 1042,
+    &quot;naive_rec_delta&quot;: 3.74,
+    &quot;causal_ate_rec&quot;: 3.84,
+    &quot;se_rec&quot;: 1.25,
+    &quot;z_score&quot;: 3.07,
+    &quot;causal_ate_rhr&quot;: -0.59,
+    &quot;causal_ate_hrv&quot;: 2.41
+  },
+  {
+    &quot;question&quot;: &quot;Ate before workout?&quot;,
+    &quot;n_yes&quot;: 49,
+    &quot;n_total&quot;: 361,
+    &quot;naive_rec_delta&quot;: 6.51,
+    &quot;causal_ate_rec&quot;: 3.67,
+    &quot;se_rec&quot;: 2.81,
+    &quot;z_score&quot;: 1.31,
+    &quot;causal_ate_rhr&quot;: 0.08,
+    &quot;causal_ate_hrv&quot;: 1.15
+  },
+  {
+    &quot;question&quot;: &quot;Took a vacation day?&quot;,
+    &quot;n_yes&quot;: 126,
+    &quot;n_total&quot;: 1037,
+    &quot;naive_rec_delta&quot;: 3.21,
+    &quot;causal_ate_rec&quot;: 2.81,
+    &quot;se_rec&quot;: 1.56,
+    &quot;z_score&quot;: 1.8,
+    &quot;causal_ate_rhr&quot;: -0.68,
+    &quot;causal_ate_hrv&quot;: 2.51
+  },
+  {
+    &quot;question&quot;: &quot;Received massage therapy?&quot;,
+    &quot;n_yes&quot;: 66,
+    &quot;n_total&quot;: 1042,
+    &quot;naive_rec_delta&quot;: 2.75,
+    &quot;causal_ate_rec&quot;: 2.5,
+    &quot;se_rec&quot;: 1.56,
+    &quot;z_score&quot;: 1.6,
+    &quot;causal_ate_rhr&quot;: -0.33,
+    &quot;causal_ate_hrv&quot;: 1.52
+  },
+  {
+    &quot;question&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+    &quot;n_yes&quot;: 355,
+    &quot;n_total&quot;: 1109,
+    &quot;naive_rec_delta&quot;: 1.6,
+    &quot;causal_ate_rec&quot;: 2.37,
+    &quot;se_rec&quot;: 0.92,
+    &quot;z_score&quot;: 2.58,
+    &quot;causal_ate_rhr&quot;: -0.15,
+    &quot;causal_ate_hrv&quot;: 0.58
+  },
+  {
+    &quot;question&quot;: &quot;Ate food close to bedtime?&quot;,
+    &quot;n_yes&quot;: 30,
+    &quot;n_total&quot;: 1098,
+    &quot;naive_rec_delta&quot;: 1.18,
+    &quot;causal_ate_rec&quot;: 1.61,
+    &quot;se_rec&quot;: 1.0,
+    &quot;z_score&quot;: 1.61,
+    &quot;causal_ate_rhr&quot;: -0.98,
+    &quot;causal_ate_hrv&quot;: 2.36
+  },
+  {
+    &quot;question&quot;: &quot;Have any alcoholic drinks?&quot;,
+    &quot;n_yes&quot;: 234,
+    &quot;n_total&quot;: 1094,
+    &quot;naive_rec_delta&quot;: -0.0,
+    &quot;causal_ate_rec&quot;: 1.54,
+    &quot;se_rec&quot;: 1.11,
+    &quot;z_score&quot;: 1.38,
+    &quot;causal_ate_rhr&quot;: -0.26,
+    &quot;causal_ate_hrv&quot;: 2.31
+  },
+  {
+    &quot;question&quot;: &quot;Consumed dark chocolate?&quot;,
+    &quot;n_yes&quot;: 30,
+    &quot;n_total&quot;: 213,
+    &quot;naive_rec_delta&quot;: 4.18,
+    &quot;causal_ate_rec&quot;: 1.36,
+    &quot;se_rec&quot;: 3.44,
+    &quot;z_score&quot;: 0.4,
+    &quot;causal_ate_rhr&quot;: 1.15,
+    &quot;causal_ate_hrv&quot;: -3.84
+  },
+  {
+    &quot;question&quot;: &quot;Viewed a screen device in bed?&quot;,
+    &quot;n_yes&quot;: 604,
+    &quot;n_total&quot;: 1100,
+    &quot;naive_rec_delta&quot;: 0.57,
+    &quot;causal_ate_rec&quot;: 1.25,
+    &quot;se_rec&quot;: 0.93,
+    &quot;z_score&quot;: 1.34,
+    &quot;causal_ate_rhr&quot;: 0.59,
+    &quot;causal_ate_hrv&quot;: -0.45
+  },
+  {
+    &quot;question&quot;: &quot;Hydrated sufficiently?&quot;,
+    &quot;n_yes&quot;: 720,
+    &quot;n_total&quot;: 1115,
+    &quot;naive_rec_delta&quot;: 0.06,
+    &quot;causal_ate_rec&quot;: 0.02,
+    &quot;se_rec&quot;: 0.94,
+    &quot;z_score&quot;: 0.03,
+    &quot;causal_ate_rhr&quot;: -0.18,
+    &quot;causal_ate_hrv&quot;: 0.32
+  },
+  {
+    &quot;question&quot;: &quot;Worked late?&quot;,
+    &quot;n_yes&quot;: 99,
+    &quot;n_total&quot;: 1088,
+    &quot;naive_rec_delta&quot;: -3.23,
+    &quot;causal_ate_rec&quot;: -1.38,
+    &quot;se_rec&quot;: 1.48,
+    &quot;z_score&quot;: -0.93,
+    &quot;causal_ate_rhr&quot;: 0.67,
+    &quot;causal_ate_hrv&quot;: -1.67
+  },
+  {
+    &quot;question&quot;: &quot;Commuted to work?&quot;,
+    &quot;n_yes&quot;: 96,
+    &quot;n_total&quot;: 528,
+    &quot;naive_rec_delta&quot;: -3.92,
+    &quot;causal_ate_rec&quot;: -1.59,
+    &quot;se_rec&quot;: 1.54,
+    &quot;z_score&quot;: -1.03,
+    &quot;causal_ate_rhr&quot;: 0.51,
+    &quot;causal_ate_hrv&quot;: -1.37
+  },
+  {
+    &quot;question&quot;: &quot;Consumed caffeine?&quot;,
+    &quot;n_yes&quot;: 811,
+    &quot;n_total&quot;: 1094,
+    &quot;naive_rec_delta&quot;: -0.51,
+    &quot;causal_ate_rec&quot;: -2.41,
+    &quot;se_rec&quot;: 1.17,
+    &quot;z_score&quot;: -2.05,
+    &quot;causal_ate_rhr&quot;: 0.31,
+    &quot;causal_ate_hrv&quot;: -2.26
+  },
+  {
+    &quot;question&quot;: &quot;Feeling sick or ill?&quot;,
+    &quot;n_yes&quot;: 66,
+    &quot;n_total&quot;: 1036,
+    &quot;naive_rec_delta&quot;: -5.44,
+    &quot;causal_ate_rec&quot;: -2.75,
+    &quot;se_rec&quot;: 2.03,
+    &quot;z_score&quot;: -1.36,
+    &quot;causal_ate_rhr&quot;: 0.77,
+    &quot;causal_ate_hrv&quot;: 0.22
+  },
+  {
+    &quot;question&quot;: &quot;Avoided processed foods?&quot;,
+    &quot;n_yes&quot;: 556,
+    &quot;n_total&quot;: 1050,
+    &quot;naive_rec_delta&quot;: -4.06,
+    &quot;causal_ate_rec&quot;: -3.28,
+    &quot;se_rec&quot;: 0.94,
+    &quot;z_score&quot;: -3.49,
+    &quot;causal_ate_rhr&quot;: 0.33,
+    &quot;causal_ate_hrv&quot;: -2.55
+  },
+  {
+    &quot;question&quot;: &quot;Experienced stress?&quot;,
+    &quot;n_yes&quot;: 320,
+    &quot;n_total&quot;: 840,
+    &quot;naive_rec_delta&quot;: -3.28,
+    &quot;causal_ate_rec&quot;: -3.82,
+    &quot;se_rec&quot;: 1.27,
+    &quot;z_score&quot;: -3.01,
+    &quot;causal_ate_rhr&quot;: 0.92,
+    &quot;causal_ate_hrv&quot;: -2.86
+  },
+  {
+    &quot;question&quot;: &quot;Spent time on work video calls?&quot;,
+    &quot;n_yes&quot;: 480,
+    &quot;n_total&quot;: 1084,
+    &quot;naive_rec_delta&quot;: -5.0,
+    &quot;causal_ate_rec&quot;: -4.22,
+    &quot;se_rec&quot;: 0.93,
+    &quot;z_score&quot;: -4.54,
+    &quot;causal_ate_rhr&quot;: 0.61,
+    &quot;causal_ate_hrv&quot;: -2.79
+  },
+  {
+    &quot;question&quot;: &quot;Worked from home?&quot;,
+    &quot;n_yes&quot;: 318,
+    &quot;n_total&quot;: 828,
+    &quot;naive_rec_delta&quot;: -4.39,
+    &quot;causal_ate_rec&quot;: -4.36,
+    &quot;se_rec&quot;: 1.01,
+    &quot;z_score&quot;: -4.31,
+    &quot;causal_ate_rhr&quot;: 0.62,
+    &quot;causal_ate_hrv&quot;: -3.16
+  }
+]
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_journal_causal_suite5">
+          <div class="analysis-header">
+            <div>
+              <h3>WHOOP Journal 5-Method Deep Causal Suite</h3>
+              <div class="code-tag">fitness_health.causal.run_journal_causal_suite5</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">20.4s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Five complementary causal estimators on WHOOP journal habits and recovery.</p>
+          
+          <div class="highlights"><ul><li>1_Mediation [#1]: behavior=Spent time on work video calls?, total_ate_rec=-4.32, direct_autonomic_ate=-4.68, indirect_via_sleep_ate=0.37, pct_mediated_by_sleep=-8.5</li><li>1_Mediation [#2]: behavior=Worked from home?, total_ate_rec=-4.13, direct_autonomic_ate=-4.19, indirect_via_sleep_ate=0.06, pct_mediated_by_sleep=-1.4</li><li>1_Mediation [#3]: behavior=Experienced stress?, total_ate_rec=-4.43, direct_autonomic_ate=-4.5, indirect_via_sleep_ate=0.06, pct_mediated_by_sleep=-1.4</li><li>1_Mediation [#4]: behavior=Consumed caffeine?, total_ate_rec=-0.22, direct_autonomic_ate=-1.54, indirect_via_sleep_ate=1.32, pct_mediated_by_sleep=-597</li><li>1_Mediation [#5]: behavior=Connected with family and/or friends?, total_ate_rec=3.23, direct_autonomic_ate=3.61, indirect_via_sleep_ate=-0.38, pct_mediated_by_sleep=-11.8</li><li>1_Mediation [#6]: behavior=Saw direct sunlight upon waking up?, total_ate_rec=2.82, direct_autonomic_ate=2.45, indirect_via_sleep_ate=0.37, pct_mediated_by_sleep=13.1</li><li>2_CATE_Subgroups [#1]: behavior=Consumed caffeine?, subgroup=High Debt (&gt;=60m), n=502, n_yes=365, causal_ate_rec=-3.37, se=1.99</li><li>2_CATE_Subgroups [#2]: behavior=Consumed caffeine?, subgroup=Low Debt (&lt;60m), n=592, n_yes=446, causal_ate_rec=2.43, se=2.23</li><li>2_CATE_Subgroups [#3]: behavior=Consumed caffeine?, subgroup=High 3d Strain (&gt;=35), n=381, n_yes=301, causal_ate_rec=-3.59, se=1.84</li><li>2_CATE_Subgroups [#4]: behavior=Consumed caffeine?, subgroup=Low 3d Strain (&lt;35), n=713, n_yes=510, causal_ate_rec=1.51, se=1.96</li><li>2_CATE_Subgroups [#5]: behavior=Spent time on work video calls?, subgroup=High Debt (&gt;=60m), n=493, n_yes=202, causal_ate_rec=-4.33, se=1.58</li><li>2_CATE_Subgroups [#6]: behavior=Spent time on work video calls?, subgroup=Low Debt (&lt;60m), n=591, n_yes=278, causal_ate_rec=-4.32, se=1.31</li><li>2_CATE_Subgroups [#7]: behavior=Spent time on work video calls?, subgroup=High 3d Strain (&gt;=35), n=376, n_yes=144, causal_ate_rec=-6.09, se=1.57</li><li>2_CATE_Subgroups [#8]: behavior=Spent time on work video calls?, subgroup=Low 3d Strain (&lt;35), n=708, n_yes=336, causal_ate_rec=-3.58, se=1.37</li><li>2_CATE_Subgroups [#9]: behavior=Worked from home?, subgroup=High Debt (&gt;=60m), n=421, n_yes=150, causal_ate_rec=-3.7, se=1.74</li><li>2_CATE_Subgroups [#10]: behavior=Worked from home?, subgroup=Low Debt (&lt;60m), n=407, n_yes=168, causal_ate_rec=-5.36, se=1.53</li><li>2_CATE_Subgroups [#11]: behavior=Worked from home?, subgroup=High 3d Strain (&gt;=35), n=333, n_yes=115, causal_ate_rec=-5.18, se=1.54</li><li>2_CATE_Subgroups [#12]: behavior=Worked from home?, subgroup=Low 3d Strain (&lt;35), n=495, n_yes=203, causal_ate_rec=-2.81, se=1.5</li><li>3_Stress_Antidotes [#1]: context=Work Video Call Days, antidote=Saw direct sunlight upon waking up?, n_context=473, n_yes=183, ate_rec_pct=2.08, se_rec=1.64, z_score=1.27</li><li>3_Stress_Antidotes [#2]: context=Work Video Call Days, antidote=Connected with family and/or friends?, n_context=474, n_yes=23, ate_rec_pct=-0.37, se_rec=3.24, z_score=-0.11</li><li>3_Stress_Antidotes [#3]: context=Work Video Call Days, antidote=Spent time stretching?, n_context=477, n_yes=79, ate_rec_pct=1.93, se_rec=1.81, z_score=1.07</li><li>3_Stress_Antidotes [#4]: context=Work Video Call Days, antidote=Spend time outdoors?, n_context=479, n_yes=275, ate_rec_pct=0.64, se_rec=1.36, z_score=0.47</li><li>3_Stress_Antidotes [#5]: context=Work Video Call Days, antidote=Hydrated sufficiently?, n_context=477, n_yes=386, ate_rec_pct=0.66, se_rec=1.58, z_score=0.42</li><li>3_Stress_Antidotes [#6]: context=High Stress Days, antidote=Saw direct sunlight upon waking up?, n_context=319, n_yes=37, ate_rec_pct=-2.85, se_rec=2.48, z_score=-1.15</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_journal_causal_suite5__journal5_cate_doseresponse.png" target="_blank"><img src="figures/causal/run_journal_causal_suite5__journal5_cate_doseresponse.png" loading="lazy" alt="journal5 cate doseresponse"></a><div class="fig-caption">journal5 cate doseresponse</div></div><div class="fig-box"><a href="figures/causal/run_journal_causal_suite5__journal5_mediation_antidotes.png" target="_blank"><img src="figures/causal/run_journal_causal_suite5__journal5_mediation_antidotes.png" loading="lazy" alt="journal5 mediation antidotes"></a><div class="fig-caption">journal5 mediation antidotes</div></div></div>
+          <details><summary>Full analysis stdout (440 lines)</summary><pre class="log">{
+  &quot;1_Mediation&quot;: [
+    {
+      &quot;behavior&quot;: &quot;Spent time on work video calls?&quot;,
+      &quot;total_ate_rec&quot;: -4.32,
+      &quot;direct_autonomic_ate&quot;: -4.68,
+      &quot;indirect_via_sleep_ate&quot;: 0.37,
+      &quot;pct_mediated_by_sleep&quot;: -8.5
+    },
+    {
+      &quot;behavior&quot;: &quot;Worked from home?&quot;,
+      &quot;total_ate_rec&quot;: -4.13,
+      &quot;direct_autonomic_ate&quot;: -4.19,
+      &quot;indirect_via_sleep_ate&quot;: 0.06,
+      &quot;pct_mediated_by_sleep&quot;: -1.4
+    },
+    {
+      &quot;behavior&quot;: &quot;Experienced stress?&quot;,
+      &quot;total_ate_rec&quot;: -4.43,
+      &quot;direct_autonomic_ate&quot;: -4.5,
+      &quot;indirect_via_sleep_ate&quot;: 0.06,
+      &quot;pct_mediated_by_sleep&quot;: -1.4
+    },
+    {
+      &quot;behavior&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;total_ate_rec&quot;: -0.22,
+      &quot;direct_autonomic_ate&quot;: -1.54,
+      &quot;indirect_via_sleep_ate&quot;: 1.32,
+      &quot;pct_mediated_by_sleep&quot;: -596.7
+    },
+    {
+      &quot;behavior&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;total_ate_rec&quot;: 3.23,
+      &quot;direct_autonomic_ate&quot;: 3.61,
+      &quot;indirect_via_sleep_ate&quot;: -0.38,
+      &quot;pct_mediated_by_sleep&quot;: -11.8
+    },
+    {
+      &quot;behavior&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;total_ate_rec&quot;: 2.82,
+      &quot;direct_autonomic_ate&quot;: 2.45,
+      &quot;indirect_via_sleep_ate&quot;: 0.37,
+      &quot;pct_mediated_by_sleep&quot;: 13.1
+    }
+  ],
+  &quot;2_CATE_Subgroups&quot;: [
+    {
+      &quot;behavior&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;subgroup&quot;: &quot;High Debt (&gt;=60m)&quot;,
+      &quot;n&quot;: 502,
+      &quot;n_yes&quot;: 365,
+      &quot;causal_ate_rec&quot;: -3.37,
+      &quot;se&quot;: 1.99
+    },
+    {
+      &quot;behavior&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;subgroup&quot;: &quot;Low Debt (&lt;60m)&quot;,
+      &quot;n&quot;: 592,
+      &quot;n_yes&quot;: 446,
+      &quot;causal_ate_rec&quot;: 2.43,
+      &quot;se&quot;: 2.23
+    },
+    {
+      &quot;behavior&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;subgroup&quot;: &quot;High 3d Strain (&gt;=35)&quot;,
+      &quot;n&quot;: 381,
+      &quot;n_yes&quot;: 301,
+      &quot;causal_ate_rec&quot;: -3.59,
+      &quot;se&quot;: 1.84
+    },
+    {
+      &quot;behavior&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;subgroup&quot;: &quot;Low 3d Strain (&lt;35)&quot;,
+      &quot;n&quot;: 713,
+      &quot;n_yes&quot;: 510,
+      &quot;causal_ate_rec&quot;: 1.51,
+      &quot;se&quot;: 1.96
+    },
+    {
+      &quot;behavior&quot;: &quot;Spent time on work video calls?&quot;,
+      &quot;subgroup&quot;: &quot;High Debt (&gt;=60m)&quot;,
+      &quot;n&quot;: 493,
+      &quot;n_yes&quot;: 202,
+      &quot;causal_ate_rec&quot;: -4.33,
+      &quot;se&quot;: 1.58
+    },
+    {
+      &quot;behavior&quot;: &quot;Spent time on work video calls?&quot;,
+      &quot;subgroup&quot;: &quot;Low Debt (&lt;60m)&quot;,
+      &quot;n&quot;: 591,
+      &quot;n_yes&quot;: 278,
+      &quot;causal_ate_rec&quot;: -4.32,
+      &quot;se&quot;: 1.31
+    },
+    {
+      &quot;behavior&quot;: &quot;Spent time on work video calls?&quot;,
+      &quot;subgroup&quot;: &quot;High 3d Strain (&gt;=35)&quot;,
+      &quot;n&quot;: 376,
+      &quot;n_yes&quot;: 144,
+      &quot;causal_ate_rec&quot;: -6.09,
+      &quot;se&quot;: 1.57
+    },
+    {
+      &quot;behavior&quot;: &quot;Spent time on work video calls?&quot;,
+      &quot;subgroup&quot;: &quot;Low 3d Strain (&lt;35)&quot;,
+      &quot;n&quot;: 708,
+      &quot;n_yes&quot;: 336,
+      &quot;causal_ate_rec&quot;: -3.58,
+      &quot;se&quot;: 1.37
+    },
+    {
+      &quot;behavior&quot;: &quot;Worked from home?&quot;,
+      &quot;subgroup&quot;: &quot;High Debt (&gt;=60m)&quot;,
+      &quot;n&quot;: 421,
+      &quot;n_yes&quot;: 150,
+      &quot;causal_ate_rec&quot;: -3.7,
+      &quot;se&quot;: 1.74
+    },
+    {
+      &quot;behavior&quot;: &quot;Worked from home?&quot;,
+      &quot;subgroup&quot;: &quot;Low Debt (&lt;60m)&quot;,
+      &quot;n&quot;: 407,
+      &quot;n_yes&quot;: 168,
+      &quot;causal_ate_rec&quot;: -5.36,
+      &quot;se&quot;: 1.53
+    },
+    {
+      &quot;behavior&quot;: &quot;Worked from home?&quot;,
+      &quot;subgroup&quot;: &quot;High 3d Strain (&gt;=35)&quot;,
+      &quot;n&quot;: 333,
+      &quot;n_yes&quot;: 115,
+      &quot;causal_ate_rec&quot;: -5.18,
+      &quot;se&quot;: 1.54
+    },
+    {
+      &quot;behavior&quot;: &quot;Worked from home?&quot;,
+      &quot;subgroup&quot;: &quot;Low 3d Strain (&lt;35)&quot;,
+      &quot;n&quot;: 495,
+      &quot;n_yes&quot;: 203,
+      &quot;causal_ate_rec&quot;: -2.81,
+      &quot;se&quot;: 1.5
+    },
+    {
+      &quot;behavior&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;subgroup&quot;: &quot;High Debt (&gt;=60m)&quot;,
+      &quot;n&quot;: 506,
+      &quot;n_yes&quot;: 91,
+      &quot;causal_ate_rec&quot;: 3.44,
+      &quot;se&quot;: 1.49
+    },
+    {
+      &quot;behavior&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;subgroup&quot;: &quot;Low Debt (&lt;60m)&quot;,
+      &quot;n&quot;: 603,
+      &quot;n_yes&quot;: 264,
+      &quot;causal_ate_rec&quot;: 2.22,
+      &quot;se&quot;: 1.21
+    },
+    {
+      &quot;behavior&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;subgroup&quot;: &quot;High 3d Strain (&gt;=35)&quot;,
+      &quot;n&quot;: 383,
+      &quot;n_yes&quot;: 87,
+      &quot;causal_ate_rec&quot;: 2.81,
+      &quot;se&quot;: 1.83
+    },
+    {
+      &quot;behavior&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;subgroup&quot;: &quot;Low 3d Strain (&lt;35)&quot;,
+      &quot;n&quot;: 726,
+      &quot;n_yes&quot;: 268,
+      &quot;causal_ate_rec&quot;: 3.12,
+      &quot;se&quot;: 1.13
+    },
+    {
+      &quot;behavior&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;subgroup&quot;: &quot;High Debt (&gt;=60m)&quot;,
+      &quot;n&quot;: 481,
+      &quot;n_yes&quot;: 106,
+      &quot;causal_ate_rec&quot;: 3.18,
+      &quot;se&quot;: 1.72
+    },
+    {
+      &quot;behavior&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;subgroup&quot;: &quot;Low Debt (&lt;60m)&quot;,
+      &quot;n&quot;: 561,
+      &quot;n_yes&quot;: 71,
+      &quot;causal_ate_rec&quot;: 4.99,
+      &quot;se&quot;: 2.14
+    },
+    {
+      &quot;behavior&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;subgroup&quot;: &quot;High 3d Strain (&gt;=35)&quot;,
+      &quot;n&quot;: 365,
+      &quot;n_yes&quot;: 73,
+      &quot;causal_ate_rec&quot;: 6.6,
+      &quot;se&quot;: 1.71
+    },
+    {
+      &quot;behavior&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;subgroup&quot;: &quot;Low 3d Strain (&lt;35)&quot;,
+      &quot;n&quot;: 677,
+      &quot;n_yes&quot;: 104,
+      &quot;causal_ate_rec&quot;: 2.08,
+      &quot;se&quot;: 1.84
+    }
+  ],
+  &quot;3_Stress_Antidotes&quot;: [
+    {
+      &quot;context&quot;: &quot;Work Video Call Days&quot;,
+      &quot;antidote&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;n_context&quot;: 473,
+      &quot;n_yes&quot;: 183,
+      &quot;ate_rec_pct&quot;: 2.08,
+      &quot;se_rec&quot;: 1.64,
+      &quot;z_score&quot;: 1.27,
+      &quot;ate_hrv_ms&quot;: 0.14
+    },
+    {
+      &quot;context&quot;: &quot;Work Video Call Days&quot;,
+      &quot;antidote&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;n_context&quot;: 474,
+      &quot;n_yes&quot;: 23,
+      &quot;ate_rec_pct&quot;: -0.37,
+      &quot;se_rec&quot;: 3.24,
+      &quot;z_score&quot;: -0.11,
+      &quot;ate_hrv_ms&quot;: -3.18
+    },
+    {
+      &quot;context&quot;: &quot;Work Video Call Days&quot;,
+      &quot;antidote&quot;: &quot;Spent time stretching?&quot;,
+      &quot;n_context&quot;: 477,
+      &quot;n_yes&quot;: 79,
+      &quot;ate_rec_pct&quot;: 1.93,
+      &quot;se_rec&quot;: 1.81,
+      &quot;z_score&quot;: 1.07,
+      &quot;ate_hrv_ms&quot;: 2.17
+    },
+    {
+      &quot;context&quot;: &quot;Work Video Call Days&quot;,
+      &quot;antidote&quot;: &quot;Spend time outdoors?&quot;,
+      &quot;n_context&quot;: 479,
+      &quot;n_yes&quot;: 275,
+      &quot;ate_rec_pct&quot;: 0.64,
+      &quot;se_rec&quot;: 1.36,
+      &quot;z_score&quot;: 0.47,
+      &quot;ate_hrv_ms&quot;: 0.8
+    },
+    {
+      &quot;context&quot;: &quot;Work Video Call Days&quot;,
+      &quot;antidote&quot;: &quot;Hydrated sufficiently?&quot;,
+      &quot;n_context&quot;: 477,
+      &quot;n_yes&quot;: 386,
+      &quot;ate_rec_pct&quot;: 0.66,
+      &quot;se_rec&quot;: 1.58,
+      &quot;z_score&quot;: 0.42,
+      &quot;ate_hrv_ms&quot;: 0.7
+    },
+    {
+      &quot;context&quot;: &quot;High Stress Days&quot;,
+      &quot;antidote&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;n_context&quot;: 319,
+      &quot;n_yes&quot;: 37,
+      &quot;ate_rec_pct&quot;: -2.85,
+      &quot;se_rec&quot;: 2.48,
+      &quot;z_score&quot;: -1.15,
+      &quot;ate_hrv_ms&quot;: -1.22
+    },
+    {
+      &quot;context&quot;: &quot;High Stress Days&quot;,
+      &quot;antidote&quot;: &quot;Connected with family and/or friends?&quot;,
+      &quot;n_context&quot;: 319,
+      &quot;n_yes&quot;: 30,
+      &quot;ate_rec_pct&quot;: 7.89,
+      &quot;se_rec&quot;: 5.14,
+      &quot;z_score&quot;: 1.54,
+      &quot;ate_hrv_ms&quot;: 4.84
+    },
+    {
+      &quot;context&quot;: &quot;High Stress Days&quot;,
+      &quot;antidote&quot;: &quot;Spent time stretching?&quot;,
+      &quot;n_context&quot;: 319,
+      &quot;n_yes&quot;: 70,
+      &quot;ate_rec_pct&quot;: 0.61,
+      &quot;se_rec&quot;: 1.85,
+      &quot;z_score&quot;: 0.33,
+      &quot;ate_hrv_ms&quot;: 1.34
+    },
+    {
+      &quot;context&quot;: &quot;High Stress Days&quot;,
+      &quot;antidote&quot;: &quot;Spend time outdoors?&quot;,
+      &quot;n_context&quot;: 319,
+      &quot;n_yes&quot;: 189,
+      &quot;ate_rec_pct&quot;: 0.87,
+      &quot;se_rec&quot;: 1.64,
+      &quot;z_score&quot;: 0.53,
+      &quot;ate_hrv_ms&quot;: -0.08
+    },
+    {
+      &quot;context&quot;: &quot;High Stress Days&quot;,
+      &quot;antidote&quot;: &quot;Hydrated sufficiently?&quot;,
+      &quot;n_context&quot;: 320,
+      &quot;n_yes&quot;: 274,
+      &quot;ate_rec_pct&quot;: -1.97,
+      &quot;se_rec&quot;: 2.49,
+      &quot;z_score&quot;: -0.79,
+      &quot;ate_hrv_ms&quot;: -1.12
+    }
+  ],
+  &quot;4_Journal_to_Running_EF&quot;: [
+    {
+      &quot;behavior_prev_day&quot;: &quot;Consumed caffeine?&quot;,
+      &quot;n_runs&quot;: 321,
+      &quot;n_yes&quot;: 242,
+      &quot;causal_ate_ef&quot;: -0.0035,
+      &quot;z_ef&quot;: -0.26,
+      &quot;causal_ate_pace155&quot;: 0.036
+    },
+    {
+      &quot;behavior_prev_day&quot;: &quot;Hydrated sufficiently?&quot;,
+      &quot;n_runs&quot;: 328,
+      &quot;n_yes&quot;: 208,
+      &quot;causal_ate_ef&quot;: 0.0315,
+      &quot;z_ef&quot;: 3.32,
+      &quot;causal_ate_pace155&quot;: -0.279
+    },
+    {
+      &quot;behavior_prev_day&quot;: &quot;Saw direct sunlight upon waking up?&quot;,
+      &quot;n_runs&quot;: 325,
+      &quot;n_yes&quot;: 142,
+      &quot;causal_ate_ef&quot;: 0.0042,
+      &quot;z_ef&quot;: 0.5,
+      &quot;causal_ate_pace155&quot;: -0.034
+    },
+    {
+      &quot;behavior_prev_day&quot;: &quot;Experienced stress?&quot;,
+      &quot;n_runs&quot;: 225,
+      &quot;n_yes&quot;: 81,
+      &quot;causal_ate_ef&quot;: -0.0203,
+      &quot;z_ef&quot;: -1.56,
+      &quot;causal_ate_pace155&quot;: 0.17
+    },
+    {
+      &quot;behavior_prev_day&quot;: &quot;Spent time on work video calls?&quot;,
+      &quot;n_runs&quot;: 319,
+      &quot;n_yes&quot;: 173,
+      &quot;causal_ate_ef&quot;: -0.01,
+      &quot;z_ef&quot;: -1.13,
+      &quot;causal_ate_pace155&quot;: 0.098
+    },
+    {
+      &quot;behavior_prev_day&quot;: &quot;high_sleep_consistency&quot;,
+      &quot;n_runs&quot;: 330,
+      &quot;n_yes&quot;: 237,
+      &quot;causal_ate_ef&quot;: 0.0141,
+      &quot;z_ef&quot;: 1.32,
+      &quot;causal_ate_pace155&quot;: -0.137
+    }
+  ],
+  &quot;5_DoseResponse_and_Notes&quot;: {
+    &quot;consistency_dose_response&quot;: [
+      {
+        &quot;bin&quot;: &quot;&lt;60%&quot;,
+        &quot;n&quot;: 71,
+        &quot;recovery&quot;: 66.3,
+        &quot;rhr&quot;: 40.69,
+        &quot;hrv&quot;: 138.27,
+        &quot;deep_min&quot;: 95.68
+      },
+      {
+        &quot;bin&quot;: &quot;60-75%&quot;,
+        &quot;n&quot;: 180,
+        &quot;recovery&quot;: 69.58,
+        &quot;rhr&quot;: 40.76,
+        &quot;hrv&quot;: 139.49,
+        &quot;deep_min&quot;: 98.42
+      },
+      {
+        &quot;bin&quot;: &quot;75-85%&quot;,
+        &quot;n&quot;: 373,
+        &quot;recovery&quot;: 72.41,
+        &quot;rhr&quot;: 40.31,
+        &quot;hrv&quot;: 141.58,
+        &quot;deep_min&quot;: 100.09
+      },
+      {
+        &quot;bin&quot;: &quot;85%+&quot;,
+        &quot;n&quot;: 496,
+        &quot;recovery&quot;: 72.65,
+        &quot;rhr&quot;: 39.3,
+        &quot;hrv&quot;: 142.07,
+        &quot;deep_min&quot;: 103.09
+      }
+    ],
+    &quot;sleep_debt_dose_response&quot;: [
+      {
+        &quot;bin&quot;: &quot;&lt;30m&quot;,
+        &quot;n&quot;: 173,
+        &quot;recovery&quot;: 72.05,
+        &quot;rhr&quot;: 38.65,
+        &quot;hrv&quot;: 141.7,
+        &quot;deep_min&quot;: 103.47
+      },
+      {
+        &quot;bin&quot;: &quot;30-60m&quot;,
+        &quot;n&quot;: 449,
+        &quot;recovery&quot;: 72.56,
+        &quot;rhr&quot;: 39.78,
+        &quot;hrv&quot;: 141.77,
+        &quot;deep_min&quot;: 100.68
+      },
+      {
+        &quot;bin&quot;: &quot;60-90m&quot;,
+        &quot;n&quot;: 406,
+        &quot;recovery&quot;: 71.05,
+        &quot;rhr&quot;: 40.7,
+        &quot;hrv&quot;: 140.73,
+        &quot;deep_min&quot;: 99.47
+      },
+      {
+        &quot;bin&quot;: &quot;90m+&quot;,
+        &quot;n&quot;: 95,
+        &quot;recovery&quot;: 70.12,
+        &quot;rhr&quot;: 39.93,
+        &quot;hrv&quot;: 140.45,
+        &quot;deep_min&quot;: 102.18
+      }
+    ],
+    &quot;n_notes&quot;: 228,
+    &quot;note_themes&quot;: [
+      {
+        &quot;theme&quot;: &quot;sick_ill_covid_cold&quot;,
+        &quot;n_notes&quot;: 172,
+        &quot;mean_next_rec&quot;: 46.5,
+        &quot;mean_next_rhr&quot;: 49.5,
+        &quot;sample_note&quot;: &quot;I tested positive for COVID-19 yesterday &quot;
+      }
+    ]
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_rdd_analysis">
+          <div class="analysis-header">
+            <div>
+              <h3>Regression Discontinuity Design (RDD)</h3>
+              <div class="code-tag">fitness_health.causal.run_rdd_analysis</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">12.7s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Quasi-experimental RDD around sleep, strain, and habit thresholds.</p>
+          
+          <div class="highlights"><ul><li>--- WHOOP Green Flip -&gt; Same-Day Strain (cutoff = 67) ---</li><li>[narrow bw=±8] n=266L/308R | τ = -0.06 (SE 0.83) | 95% CI [-1.67, +1.56] | p = 0.9468</li><li>[MAIN bw=±15] n=446L/523R | τ = +0.20 (SE 0.58) | 95% CI [-0.94, +1.34] | p = 0.7270</li><li>[wide bw=±22] n=541L/740R | τ = +0.17 (SE 0.49) | 95% CI [-0.78, +1.13] | p = 0.7219</li><li>--- WHOOP Green Flip -&gt; Same-Day Steps (cutoff = 67) ---</li><li>[narrow bw=±8] n=189L/224R | τ = -1569.96 steps (SE 1004.07) | 95% CI [-3537.90, +397.98] | p = 0.1179</li><li>[MAIN bw=±15] n=314L/354R | τ = -475.95 steps (SE 676.16) | 95% CI [-1801.21, +849.30] | p = 0.4815</li><li>[wide bw=±22] n=384L/505R | τ = -497.47 steps (SE 561.44) | 95% CI [-1597.86, +602.93] | p = 0.3756</li><li>--- Sleep &gt;= 7.0h -&gt; Same-Day Recovery (cutoff = 7) ---</li><li>[narrow bw=±0.5] n=391L/590R | τ = -1.37% (SE 2.07) | 95% CI [-5.42, +2.68] | p = 0.5086</li><li>[MAIN bw=±1] n=496L/846R | τ = -1.93% (SE 1.55) | 95% CI [-4.97, +1.10] | p = 0.2116</li><li>[wide bw=±1.5] n=553L/898R | τ = -1.45% (SE 1.33) | 95% CI [-4.05, +1.15] | p = 0.2746</li><li>--- Sleep &gt;= 7.0h -&gt; Same-Day HRV (cutoff = 7) ---</li><li>[narrow bw=±0.5] n=391L/590R | τ = -0.62 ms (SE 1.47) | 95% CI [-3.49, +2.25] | p = 0.6715</li><li>[MAIN bw=±1] n=496L/846R | τ = -1.19 ms (SE 1.09) | 95% CI [-3.32, +0.94] | p = 0.2748</li><li>[wide bw=±1.5] n=553L/898R | τ = -0.78 ms (SE 0.93) | 95% CI [-2.60, +1.04] | p = 0.3992</li><li>--- Strain &gt;= 14.0 -&gt; Next-Day Recovery (cutoff = 14) ---</li><li>[narrow bw=±2] n=375L/342R | τ = -3.11% (SE 1.91) | 95% CI [-6.86, +0.64] | p = 0.1036</li><li>[MAIN bw=±3.5] n=491L/394R | τ = -2.77% (SE 1.57) | 95% CI [-5.86, +0.31] | p = 0.0782</li><li>[wide bw=±5] n=567L/414R | τ = -2.60% (SE 1.43) | 95% CI [-5.41, +0.20] | p = 0.0692</li><li>--- Strain &gt;= 14.0 -&gt; Next-Day HRV (cutoff = 14) ---</li><li>[narrow bw=±2] n=375L/342R | τ = -1.08 ms (SE 1.19) | 95% CI [-3.42, +1.26] | p = 0.3670</li><li>[MAIN bw=±3.5] n=491L/394R | τ = -1.19 ms (SE 0.98) | 95% CI [-3.11, +0.73] | p = 0.2245</li><li>[wide bw=±5] n=567L/414R | τ = -1.10 ms (SE 0.89) | 95% CI [-2.85, +0.65] | p = 0.2193</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_rdd_analysis__rdd_analysis.png" target="_blank"><img src="figures/causal/run_rdd_analysis__rdd_analysis.png" loading="lazy" alt="rdd analysis"></a><div class="fig-caption">rdd analysis</div></div></div>
+          <details><summary>Full analysis stdout (61 lines)</summary><pre class="log">==============================================================================================
+REGRESSION DISCONTINUITY DESIGN (RDD) — LOCAL LINEAR, TRIANGULAR KERNEL, HC1 ROBUST SE
+==============================================================================================
+Dataset: 1527 days (2022-10-17 to 2026-12-22)
+
+--- WHOOP Green Flip -&gt; Same-Day Strain (cutoff = 67) ---
+  [narrow bw=±8] n=266L/308R | τ =    -0.06 (SE 0.83) | 95% CI [-1.67, +1.56] | p = 0.9468
+  [MAIN   bw=±15] n=446L/523R | τ =    +0.20 (SE 0.58) | 95% CI [-0.94, +1.34] | p = 0.7270
+  [wide   bw=±22] n=541L/740R | τ =    +0.17 (SE 0.49) | 95% CI [-0.78, +1.13] | p = 0.7219
+
+--- WHOOP Green Flip -&gt; Same-Day Steps (cutoff = 67) ---
+  [narrow bw=±8] n=189L/224R | τ = -1569.96 steps (SE 1004.07) | 95% CI [-3537.90, +397.98] | p = 0.1179
+  [MAIN   bw=±15] n=314L/354R | τ =  -475.95 steps (SE 676.16) | 95% CI [-1801.21, +849.30] | p = 0.4815
+  [wide   bw=±22] n=384L/505R | τ =  -497.47 steps (SE 561.44) | 95% CI [-1597.86, +602.93] | p = 0.3756
+
+--- Sleep &gt;= 7.0h -&gt; Same-Day Recovery (cutoff = 7) ---
+  [narrow bw=±0.5] n=391L/590R | τ =    -1.37% (SE 2.07) | 95% CI [-5.42, +2.68] | p = 0.5086
+  [MAIN   bw=±1] n=496L/846R | τ =    -1.93% (SE 1.55) | 95% CI [-4.97, +1.10] | p = 0.2116
+  [wide   bw=±1.5] n=553L/898R | τ =    -1.45% (SE 1.33) | 95% CI [-4.05, +1.15] | p = 0.2746
+
+--- Sleep &gt;= 7.0h -&gt; Same-Day HRV (cutoff = 7) ---
+  [narrow bw=±0.5] n=391L/590R | τ =    -0.62 ms (SE 1.47) | 95% CI [-3.49, +2.25] | p = 0.6715
+  [MAIN   bw=±1] n=496L/846R | τ =    -1.19 ms (SE 1.09) | 95% CI [-3.32, +0.94] | p = 0.2748
+  [wide   bw=±1.5] n=553L/898R | τ =    -0.78 ms (SE 0.93) | 95% CI [-2.60, +1.04] | p = 0.3992
+
+--- Strain &gt;= 14.0 -&gt; Next-Day Recovery (cutoff = 14) ---
+  [narrow bw=±2] n=375L/342R | τ =    -3.11% (SE 1.91) | 95% CI [-6.86, +0.64] | p = 0.1036
+  [MAIN   bw=±3.5] n=491L/394R | τ =    -2.77% (SE 1.57) | 95% CI [-5.86, +0.31] | p = 0.0782
+  [wide   bw=±5] n=567L/414R | τ =    -2.60% (SE 1.43) | 95% CI [-5.41, +0.20] | p = 0.0692
+
+--- Strain &gt;= 14.0 -&gt; Next-Day HRV (cutoff = 14) ---
+  [narrow bw=±2] n=375L/342R | τ =    -1.08 ms (SE 1.19) | 95% CI [-3.42, +1.26] | p = 0.3670
+  [MAIN   bw=±3.5] n=491L/394R | τ =    -1.19 ms (SE 0.98) | 95% CI [-3.11, +0.73] | p = 0.2245
+  [wide   bw=±5] n=567L/414R | τ =    -1.10 ms (SE 0.89) | 95% CI [-2.85, +0.65] | p = 0.2193
+
+--- Steps &gt;= 10k -&gt; Next-Day Recovery (cutoff = 10000) ---
+  [narrow bw=±1500] n=170L/ 80R | τ =    +3.76% (SE 4.45) | 95% CI [-4.96, +12.47] | p = 0.3983
+  [MAIN   bw=±3000] n=250L/122R | τ =    +0.43% (SE 3.21) | 95% CI [-5.86, +6.72] | p = 0.8935
+  [wide   bw=±4500] n=352L/145R | τ =    +1.54% (SE 2.61) | 95% CI [-3.58, +6.66] | p = 0.5561
+
+--- Steps &gt;= 10k -&gt; Next-Day HRV (cutoff = 10000) ---
+  [narrow bw=±1500] n=170L/ 80R | τ =    +5.03 ms (SE 2.91) | 95% CI [-0.67, +10.74] | p = 0.0837
+  [MAIN   bw=±3000] n=250L/122R | τ =    +2.30 ms (SE 2.07) | 95% CI [-1.75, +6.35] | p = 0.2661
+  [wide   bw=±4500] n=352L/145R | τ =    +3.31 ms (SE 1.67) | 95% CI [+0.04, +6.57] | p = 0.0472
+
+==============================================================================================
+DENSITY / BUNCHING CHECK AROUND CUTOFFS (Binomial Test, H0: 50/50 split)
+==============================================================================================
+  recovery_score  @      67 (±3): 102 below / 115 above | p=0.4154 [smooth]
+  sleep_hrs       @       7 (±0.25): 215 below / 293 above | p=0.0006 [BUNCHING/SKEW]
+  day_strain      @      14 (±1): 260 below / 247 above | p=0.5941 [smooth]
+  steps           @   10000 (±1000):  98 below /  61 above | p=0.0042 [BUNCHING/SKEW]
+
+==============================================================================================
+PLACEBO CUTOFF CHECK — WHOOP Recovery Score -&gt; Same-Day Strain (bw=±12)
+==============================================================================================
+  [placebo    ] cutoff=  55: n=175L/410R | τ = +0.87 (SE 0.85) | p = 0.3056
+  [REAL CUTOFF] cutoff=  67: n=373L/435R | τ = +0.03 (SE 0.65) | p = 0.9611
+  [placebo    ] cutoff=  78: n=411L/384R | τ = -0.02 (SE 0.65) | p = 0.9793
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_rdd_analysis/figures/rdd_analysis.png
+</pre></details>
+        </article>
+        
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
+    </footer>
+  </main>
+</body>
+</html>

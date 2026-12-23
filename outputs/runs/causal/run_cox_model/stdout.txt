@@ -1,0 +1,64 @@
+{
+  "n_green_days": 925,
+  "n_spells": 306,
+  "n_drops_below_green": 305,
+  "cph_concordance_index": 0.605,
+  "time_varying_cox_summary": {
+    "day_strain": {
+      "coef": 0.0339,
+      "exp(coef)": 1.0345,
+      "se(coef)": 0.0241,
+      "exp(coef) lower 95%": 0.9867,
+      "exp(coef) upper 95%": 1.0846,
+      "p": 0.1595
+    },
+    "ran": {
+      "coef": 0.3326,
+      "exp(coef)": 1.3946,
+      "se(coef)": 0.2015,
+      "exp(coef) lower 95%": 0.9395,
+      "exp(coef) upper 95%": 2.0701,
+      "p": 0.0989
+    },
+    "lifted": {
+      "coef": -0.1936,
+      "exp(coef)": 0.824,
+      "se(coef)": 0.2031,
+      "exp(coef) lower 95%": 0.5534,
+      "exp(coef) upper 95%": 1.2268,
+      "p": 0.3405
+    },
+    "sleep_hrs": {
+      "coef": -0.2062,
+      "exp(coef)": 0.8137,
+      "se(coef)": 0.0966,
+      "exp(coef) lower 95%": 0.6734,
+      "exp(coef) upper 95%": 0.9832,
+      "p": 0.0328
+    },
+    "rhr_vs_med": {
+      "coef": 0.0194,
+      "exp(coef)": 1.0196,
+      "se(coef)": 0.0346,
+      "exp(coef) lower 95%": 0.9527,
+      "exp(coef) upper 95%": 1.0912,
+      "p": 0.5756
+    },
+    "hrv_vs_med": {
+      "coef": -0.0028,
+      "exp(coef)": 0.9972,
+      "se(coef)": 0.0088,
+      "exp(coef) lower 95%": 0.9802,
+      "exp(coef) upper 95%": 1.0144,
+      "p": 0.7452
+    },
+    "strain_3d_sum": {
+      "coef": -0.0117,
+      "exp(coef)": 0.9884,
+      "se(coef)": 0.01,
+      "exp(coef) lower 95%": 0.9692,
+      "exp(coef) upper 95%": 1.008,
+      "p": 0.2439
+    }
+  }
+}

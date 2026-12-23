@@ -1,0 +1,18 @@
+{
+  "analysis_id": "modeling.run_sota_suite",
+  "domain": "modeling",
+  "name": "run_sota_suite",
+  "module": "fitness_health.modeling.run_sota_suite",
+  "title": "SOTA Foundation Models (TabPFN, Chronos, EconML)",
+  "description": "Zero-shot forecasting and foundation tabular models (requires optional [frontier] extra).",
+  "tier": "optional_dep",
+  "status": "skipped",
+  "ran_at": "2026-12-23T05:25:55.445451+00:00",
+  "duration_sec": 0.0,
+  "exit_code": 0,
+  "figures": [],
+  "highlights": [],
+  "stdout_path": "outputs/runs/modeling/run_sota_suite/stdout.txt",
+  "stderr_tail": "Missing optional packages: tabpfn, chronos, econml, sentence_transformers",
+  "extra_artifacts": []
+}

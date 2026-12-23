@@ -1,0 +1,2 @@
+/home/antigravity/health-analytics/src/fitness_health/causal/run_advanced_causal.py:108: Pandas4Warning: Series.dt.weekday is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  df2["wd"] = df2["dt"].dt.weekday

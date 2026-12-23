@@ -1,0 +1,28 @@
+{
+  "analysis_id": "causal.run_cox_model",
+  "domain": "causal",
+  "name": "run_cox_model",
+  "module": "fitness_health.causal.run_cox_model",
+  "title": "Cox Proportional Hazards Survival Model",
+  "description": "Time-varying survival analysis of Green-Recovery streaks.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:07:52.130220+00:00",
+  "duration_sec": 16.72,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/causal/run_cox_model/figures/cox_hazard_ratios.png"
+  ],
+  "highlights": [
+    "time_varying_cox_summary \u00b7 day_strain: coef=0.0339, exp(coef)=1.03, se(coef)=0.0241, exp(coef) lower 95%=0.987, exp(coef) upper 95%=1.08, p=0.16",
+    "time_varying_cox_summary \u00b7 ran: coef=0.333, exp(coef)=1.39, se(coef)=0.202, exp(coef) lower 95%=0.94, exp(coef) upper 95%=2.07, p=0.0989",
+    "time_varying_cox_summary \u00b7 lifted: coef=-0.194, exp(coef)=0.824, se(coef)=0.203, exp(coef) lower 95%=0.553, exp(coef) upper 95%=1.23, p=0.341",
+    "time_varying_cox_summary \u00b7 sleep_hrs: coef=-0.206, exp(coef)=0.814, se(coef)=0.0966, exp(coef) lower 95%=0.673, exp(coef) upper 95%=0.983, p=0.0328",
+    "time_varying_cox_summary \u00b7 rhr_vs_med: coef=0.0194, exp(coef)=1.02, se(coef)=0.0346, exp(coef) lower 95%=0.953, exp(coef) upper 95%=1.09, p=0.576",
+    "time_varying_cox_summary \u00b7 hrv_vs_med: coef=-0.0028, exp(coef)=0.997, se(coef)=0.0088, exp(coef) lower 95%=0.98, exp(coef) upper 95%=1.01, p=0.745",
+    "time_varying_cox_summary \u00b7 strain_3d_sum: coef=-0.0117, exp(coef)=0.988, se(coef)=0.01, exp(coef) lower 95%=0.969, exp(coef) upper 95%=1.01, p=0.244"
+  ],
+  "stdout_path": "outputs/runs/causal/run_cox_model/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

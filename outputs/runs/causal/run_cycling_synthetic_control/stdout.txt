@@ -1,0 +1,54 @@
+==============================================================================================
+1. ALL-TIME RUN-BREAK NATURAL EXPERIMENT (Every Garmin Run Gap >= 10 Days, 2020-2026)
+==============================================================================================
+  Total run gaps >= 10 days (2020-2026): n = 25
+  No Cycling (<0.5h)     (n= 9) | avg gap=12.1d | avg cyc= 0.1h | ΔEF(return)=-0.019 | ΔEF(14d)=-0.015 | ΔVO2=-0.36
+  Light (0.5–3.0h)       (n=11) | avg gap=19.4d | avg cyc= 1.3h | ΔEF(return)=+0.013 | ΔEF(14d)=+0.010 | ΔVO2=-0.40
+  Heavy Bridge (>=3.0h)  (n= 5) | avg gap=91.0d | avg cyc= 5.2h | ΔEF(return)=-0.034 | ΔEF(14d)=-0.044 | ΔVO2=-0.90
+
+  Notable Long Breaks (>= 18 days) Across All Time:
+    2020-09-02 → 2020-09-30 (28d) | cyc= 9 ( 5.8h) | pre EF=1.150 → ret=1.134 (Δ=-0.015) | ΔVO2=-0.66
+    2022-01-13 → 2022-02-01 (19d) | cyc= 8 ( 5.3h) | pre EF=1.030 → ret=1.022 (Δ=-0.007) | ΔVO2=-0.57
+    2023-08-12 → 2023-09-13 (32d) | cyc= 4 ( 3.0h) | pre EF=1.036 → ret=0.931 (Δ=-0.105) | ΔVO2=-1.42
+    2023-10-06 → 2023-11-11 (36d) | cyc= 3 ( 1.9h) | pre EF=0.955 → ret=0.925 (Δ=-0.030) | ΔVO2=-0.25
+    2023-11-22 → 2023-12-23 (31d) | cyc= 3 ( 2.0h) | pre EF=0.941 → ret=0.984 (Δ=+0.043) | ΔVO2=-0.25
+    2023-12-31 → 2024-01-24 (24d) | cyc= 2 ( 1.0h) | pre EF=1.007 → ret=1.058 (Δ=+0.051) | ΔVO2=-0.80
+    2024-01-24 → 2024-03-05 (41d) | cyc= 2 ( 1.5h) | pre EF=1.058 → ret=1.036 (Δ=-0.022) | ΔVO2=-0.95
+    2025-10-14 → 2026-10-03 (354d) | cyc= 8 ( 5.7h) | pre EF=1.133 → ret=1.144 (Δ=+0.012) | ΔVO2=-0.34
+    2026-10-29 → 2026-11-20 (22d) | cyc= 8 ( 6.0h) | pre EF=1.118 → ret=1.065 (Δ=-0.053) | ΔVO2=-1.49
+
+==============================================================================================
+2. DYNAMIC COUNTERFACTUAL MODEL (Monthly Panel 2020-2026: Cycling vs Running Equivalence)
+==============================================================================================
+  Monthly EF Model (n=66, R²=0.642):
+    lag EF  : +0.604 (p=0.0000)
+    run_mi  : +0.00046 EF per mi   (+0.0046 per 10 mi) | p=0.0041
+    cyc_hrs : +0.00198 EF per hr   (+0.0198 per 10 hr) | p=0.3289
+    => 1 hr of cycling ≈ 4.4 running miles for preserving EF!
+
+  Monthly Garmin VO2 Max Model (n=68, R²=0.900):
+    lag VO2 : +0.919 (p=0.0000)
+    run_mi  : +0.0062 VO2 per mi   (+0.062 per 10 mi) | p=0.1196
+    cyc_hrs : -0.0336 VO2 per hr   (-0.336 per 10 hr) | p=0.4395
+    => 1 hr of cycling ≈ -5.4 running miles for preserving VO2 Max!
+
+==============================================================================================
+3. SYNTHETIC CONTROL / COUNTERFACTUAL: RECENT ACHILLES BREAK (Oct 29 → Dec 22, 2026)
+==============================================================================================
+  Recent Achilles Break Exposure:
+    Oct 2026: 34.0 run mi |  5.7 cyc hrs | EF=1.130 | VO2=50.37
+    Nov 2026: 10.2 run mi |  8.3 cyc hrs | EF=1.086 | VO2=48.85
+    Dec 2026: 30.6 run mi |  2.3 cyc hrs | EF=1.107 (Dec 22: 1.158) | VO2=49.0 (act)
+
+  A) Dynamic Panel Counterfactual (Actual 8.3h Nov + 2.3h Dec vs 0h Cycling):
+    Nov EF   : With cycling = 1.098 | No-cycling CF = 1.081 | Preserved = +0.016 (~+7.9 sec/mi)
+    Dec EF   : With cycling = 1.080 | No-cycling CF = 1.065 | Preserved = +0.014 (~+6.7 sec/mi)
+    Nov VO2  : With cycling = 49.24 | No-cycling CF = 49.52 | Preserved = -0.28 pts
+    Dec VO2  : With cycling = 48.56 | No-cycling CF = 48.89 | Preserved = -0.33 pts
+
+  B) Donor-Pool Synthetic Control (Historical Low-Cycle Gaps >= 14d, n=7):
+    Avg historical low-cycling gap ΔEF : +0.013 (mean gap 25.1d, mean cyc 1.1h)
+    Actual Oct 29→Nov 20 break (22d, 6.0h cyc): pre=1.118 → return=1.065 (Δ=-0.053)
+    Gap vs Synthetic Donor Pool (no/low cycling): -0.066 EF
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_cycling_synthetic_control/figures/cycling_synthetic_control.png

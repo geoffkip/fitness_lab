@@ -1,0 +1,38 @@
+{
+  "analysis_id": "glucose.run_learning_curve_dec16",
+  "domain": "glucose",
+  "name": "run_learning_curve_dec16",
+  "module": "fitness_health.glucose.run_learning_curve_dec16",
+  "title": "CGM Model Learning Curve (Dec 13-16)",
+  "description": "Tracks prediction error reduction as paired 5-minute training points grow.",
+  "tier": "snapshot",
+  "status": "success",
+  "ran_at": "2026-12-23T05:27:21.549478+00:00",
+  "duration_sec": 11.94,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/run_learning_curve_dec16/figures/learning_curve_dec16.png"
+  ],
+  "highlights": [
+    "Train = 1 Day (Dec 13) (n=123) -> Test Blind on Dec 16 (n=276):",
+    "HR Only (Ridge) : MAE = 19.23 mg/dL | R2 = -2.873 | r = +0.219",
+    "HR + Nut (Ridge) : MAE = 12.95 mg/dL | R2 = +0.170 | r = +0.617",
+    "HR + Nut (ExtraTrees) : MAE = 14.42 mg/dL | R2 = -0.003 | r = +0.446",
+    "Train = 2 Days (Dec 13-14) (n=403) -> Test Blind on Dec 16 (n=276):",
+    "HR Only (Ridge) : MAE = 16.19 mg/dL | R2 = -0.181 | r = +0.676",
+    "HR + Nut (Ridge) : MAE = 14.65 mg/dL | R2 = -0.047 | r = +0.565",
+    "HR + Nut (ExtraTrees) : MAE = 15.12 mg/dL | R2 = -0.144 | r = +0.618",
+    "Train = 3 Days (Dec 13-15) (n=689) -> Test Blind on Dec 16 (n=276):",
+    "HR Only (Ridge) : MAE = 17.97 mg/dL | R2 = -0.959 | r = +0.301",
+    "HR + Nut (Ridge) : MAE = 14.85 mg/dL | R2 = -0.094 | r = +0.532",
+    "HR + Nut (ExtraTrees) : MAE = 13.48 mg/dL | R2 = +0.116 | r = +0.693",
+    "Dec 16 Hourly MAE (3-Day Train, n=24 hrs): Ridge = 13.63 | ExtraTrees = 12.03 mg/dL",
+    "5-FOLD CONTIGUOUS BLOCKED CV ACROSS ALL 4 DAYS (n=965 pts)",
+    "HR Only (Ridge) : MAE = 15.33 mg/dL | R2 = -0.495",
+    "HR + Nut (Ridge) : MAE = 14.77 mg/dL | R2 = -0.083",
+    "HR + Nut (ExtraTrees) : MAE = 12.05 mg/dL | R2 = +0.352"
+  ],
+  "stdout_path": "outputs/runs/glucose/run_learning_curve_dec16/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

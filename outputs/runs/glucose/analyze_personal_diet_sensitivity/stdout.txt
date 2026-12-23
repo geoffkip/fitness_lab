@@ -1,0 +1,23 @@
+============================================================================================
+PERSONAL GLYCEMIC SENSITIVITY BY FOOD TYPE (n=111 CGM-Paired Meals)
+Excess = Actual Peak Rise minus Expected Rise for same Carbs, Pre-Meal BG, Time & Era
+============================================================================================
+                              n_meals  mean_carbs  mean_delta  excess_vs_expected  delta_per_g  mean_iauc
+category                                                                                                 
+Rice & Noodles / Pasta             16      308.64       52.75               18.20         0.28    2537.97
+Protein / Meat / Eggs / Veg        41      252.39       43.36                9.91         0.30    2093.61
+Liquid Sugar / Juice               16      308.35       43.72                8.81         0.24    2057.79
+Bread / Toast / Pizza / Pita       29      249.58       37.43                6.26         0.31    1817.92
+Ethiopian / Injera                  4      112.80       39.00                3.84         0.36    2062.89
+Fruit / Yogurt / Oats              41      204.27       36.03                3.75         0.42    1636.33
+Sweets / Chocolate / Cookies       24      235.27       24.41               -5.97         0.16     969.30
+Mixed / Other                      36      268.69       18.60               -8.07         0.60     527.42
+
+Macro Buffering Effects (per +10g, holding Carbs, Pre-Meal BG & Time constant):
+  carbs_g   : -0.04 mg/dL per +10g
+  sugar_g   : +1.33 mg/dL per +10g
+  protein_g : +0.11 mg/dL per +10g
+  fat_g     : -0.02 mg/dL per +10g
+  fiber_g   : +13.83 mg/dL per +10g
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/analyze_personal_diet_sensitivity/figures/personal_diet_sensitivity.png

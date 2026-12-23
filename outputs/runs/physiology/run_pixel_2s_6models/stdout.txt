@@ -1,0 +1,204 @@
+{
+  "n_raw_2s_samples": 174842,
+  "date_range": "2026-12-17 to 2026-12-23",
+  "1_Micro_Kinetics": {
+    "n_nonworkout_spikes": 22,
+    "spike_threshold_bpm": 74.5,
+    "kinetics_clusters": {
+      "0": {
+        "rise_bpm_per_s": 1.925,
+        "jitter_2s_bpm": 2.116,
+        "cool_slope_bpm_per_min": -1.02,
+        "peak_5m": 79.589
+      },
+      "1": {
+        "rise_bpm_per_s": 2.794,
+        "jitter_2s_bpm": 2.617,
+        "cool_slope_bpm_per_min": -1.485,
+        "peak_5m": 81.8
+      }
+    },
+    "sample_spikes": [
+      {
+        "ts": "2026-12-21 13:28",
+        "peak_5m": 85.6,
+        "rise_bpm_per_s": 2.0,
+        "jitter_2s_bpm": 2.23,
+        "cool_slope_bpm_per_min": -0.93
+      },
+      {
+        "ts": "2026-12-21 10:49",
+        "peak_5m": 85.6,
+        "rise_bpm_per_s": 2.0,
+        "jitter_2s_bpm": 2.28,
+        "cool_slope_bpm_per_min": -1.08
+      },
+      {
+        "ts": "2026-12-19 17:20",
+        "peak_5m": 85.0,
+        "rise_bpm_per_s": 2.0,
+        "jitter_2s_bpm": 2.4,
+        "cool_slope_bpm_per_min": -0.42
+      },
+      {
+        "ts": "2026-12-19 12:39",
+        "peak_5m": 84.8,
+        "rise_bpm_per_s": 2.0,
+        "jitter_2s_bpm": 2.16,
+        "cool_slope_bpm_per_min": -0.32
+      },
+      {
+        "ts": "2026-12-22 12:52",
+        "peak_5m": 84.4,
+        "rise_bpm_per_s": 2.0,
+        "jitter_2s_bpm": 2.23,
+        "cool_slope_bpm_per_min": -1.74
+      },
+      {
+        "ts": "2026-12-22 18:59",
+        "peak_5m": 83.4,
+        "rise_bpm_per_s": 2.0,
+        "jitter_2s_bpm": 1.69,
+        "cool_slope_bpm_per_min": -0.24
+      }
+    ]
+  },
+  "2_Cardiac_Drift_and_HRR": [
+    {
+      "date": "2026-12-19 (running)",
+      "dist_mi": NaN,
+      "pace": NaN,
+      "first_half_hr": 155.9,
+      "second_half_hr": 164.4,
+      "cardiac_drift_bpm": 8.5,
+      "cardiac_drift_pct": 5.42,
+      "end_hr": 163.5,
+      "hrr_60s_bpm": null,
+      "hrr_120s_bpm": null
+    },
+    {
+      "date": "2026-12-22 (running)",
+      "dist_mi": NaN,
+      "pace": NaN,
+      "first_half_hr": 155.9,
+      "second_half_hr": 163.0,
+      "cardiac_drift_bpm": 7.1,
+      "cardiac_drift_pct": 4.54,
+      "end_hr": 160.8,
+      "hrr_60s_bpm": null,
+      "hrr_120s_bpm": null
+    }
+  ],
+  "3_Hawkes_Stress_Process": {
+    "n_stress_onsets": 66,
+    "threshold_bpm": 77.2,
+    "baseline_rate_mu_per_hr": 0.195,
+    "excitation_alpha": 0.712,
+    "decay_beta_per_hr": 1.135,
+    "branching_ratio_contagion_pct": 62.8,
+    "excitation_half_life_min": 36.7
+  },
+  "4_and_6_Nocturnal_Arousals_Nadir": [
+    {
+      "date": "2026-12-18",
+      "n_samples_2s": 8383,
+      "micro_arousals": 18,
+      "nadir_5m_bpm": 37.0,
+      "overnight_median_bpm": 39.0,
+      "overnight_2s_jitter": 0.99,
+      "recovery_score": 83.0,
+      "rhr_bpm": 38.0,
+      "awake_min": 22.6,
+      "respiratory_rate": 15.73
+    },
+    {
+      "date": "2026-12-19",
+      "n_samples_2s": 8415,
+      "micro_arousals": 15,
+      "nadir_5m_bpm": 37.7,
+      "overnight_median_bpm": 40.0,
+      "overnight_2s_jitter": 0.91,
+      "recovery_score": 85.0,
+      "rhr_bpm": 40.0,
+      "awake_min": 41.6,
+      "respiratory_rate": 15.43
+    },
+    {
+      "date": "2026-12-20",
+      "n_samples_2s": 9290,
+      "micro_arousals": 37,
+      "nadir_5m_bpm": 39.1,
+      "overnight_median_bpm": 46.0,
+      "overnight_2s_jitter": 1.72,
+      "recovery_score": 66.0,
+      "rhr_bpm": 41.0,
+      "awake_min": 9.0,
+      "respiratory_rate": 15.94
+    },
+    {
+      "date": "2026-12-21",
+      "n_samples_2s": 8649,
+      "micro_arousals": 19,
+      "nadir_5m_bpm": 38.7,
+      "overnight_median_bpm": 42.0,
+      "overnight_2s_jitter": 1.12,
+      "recovery_score": 81.0,
+      "rhr_bpm": 41.0,
+      "awake_min": 17.0,
+      "respiratory_rate": 15.7
+    },
+    {
+      "date": "2026-12-22",
+      "n_samples_2s": 8396,
+      "micro_arousals": 18,
+      "nadir_5m_bpm": 37.1,
+      "overnight_median_bpm": 39.0,
+      "overnight_2s_jitter": 0.89,
+      "recovery_score": 71.0,
+      "rhr_bpm": 39.0,
+      "awake_min": 25.0,
+      "respiratory_rate": 15.47
+    }
+  ],
+  "5_1DCNN_Patch_AE": {
+    "n_15m_patches": 441,
+    "recon_mse_norm": 0.146,
+    "discovered_states": [
+      {
+        "state_id": 4,
+        "n_15m_patches": 201,
+        "pct_of_time": 45.6,
+        "mean_bpm": 43.0,
+        "within_patch_std": 3.3
+      },
+      {
+        "state_id": 0,
+        "n_15m_patches": 164,
+        "pct_of_time": 37.2,
+        "mean_bpm": 56.2,
+        "within_patch_std": 6.4
+      },
+      {
+        "state_id": 2,
+        "n_15m_patches": 61,
+        "pct_of_time": 13.8,
+        "mean_bpm": 70.0,
+        "within_patch_std": 8.2
+      },
+      {
+        "state_id": 1,
+        "n_15m_patches": 11,
+        "pct_of_time": 2.5,
+        "mean_bpm": 98.3,
+        "within_patch_std": 16.5
+      },
+      {
+        "state_id": 3,
+        "n_15m_patches": 4,
+        "pct_of_time": 0.9,
+        "mean_bpm": 162.2,
+        "within_patch_std": 4.7
+      }
+    ]
+  }
+}

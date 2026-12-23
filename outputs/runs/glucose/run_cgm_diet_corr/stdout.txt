@@ -1,0 +1,70 @@
+================================================================================
+1. DAILY DIET vs. GLUCOSE CORRELATIONS (n=15 full Jan 2026 days, Macroscope)
+================================================================================
+           macro     glucose_metric      r     p  n
+      late_meals          pct_gt140 -0.639 0.010 15
+         sugar_g             cv_glu -0.600 0.018 15
+         sugar_g           mean_glu  0.436 0.104 15
+      late_meals           mean_glu -0.418 0.121 15
+         sugar_g next_overnight_glu  0.415 0.140 14
+carb_fiber_ratio            max_glu  0.381 0.162 15
+      late_meals            max_glu  0.366 0.179 15
+carb_fiber_ratio             cv_glu  0.357 0.192 15
+         fiber_g           mean_glu  0.335 0.222 15
+         sugar_g            max_glu -0.333 0.225 15
+         fiber_g             cv_glu -0.293 0.290 15
+       protein_g            max_glu -0.285 0.303 15
+           fat_g          pct_gt140  0.282 0.309 15
+         carbs_g           mean_glu  0.270 0.330 15
+       protein_g           mean_glu -0.243 0.383 15
+         fiber_g next_overnight_glu  0.253 0.383 14
+     net_carbs_g           mean_glu  0.242 0.384 15
+         carbs_g next_overnight_glu  0.241 0.406 14
+
+================================================================================
+2. MEAL-LEVEL POSTPRANDIAL GLUCOSE SPIKES (-30m baseline -> +120m peak)
+================================================================================
+Analyzed 96 individual timestamped meals.
+
+Meal Macro Correlations with Post-Meal Glucose Excursion (delta_peak & peak_glu):
+  kcal      : delta_peak r=+0.312 (p=0.0020) | peak_glu r=+0.264 (p=0.0094) | delta_mean r=+0.305 (p=0.0025)
+  carbs_g   : delta_peak r=+0.334 (p=0.0009) | peak_glu r=+0.270 (p=0.0079) | delta_mean r=+0.335 (p=0.0008)
+  sugar_g   : delta_peak r=+0.041 (p=0.6941) | peak_glu r=-0.062 (p=0.5476) | delta_mean r=+0.133 (p=0.1948)
+  fiber_g   : delta_peak r=+0.309 (p=0.0022) | peak_glu r=+0.199 (p=0.0515) | delta_mean r=+0.309 (p=0.0022)
+  protein_g : delta_peak r=+0.336 (p=0.0008) | peak_glu r=+0.228 (p=0.0252) | delta_mean r=+0.358 (p=0.0003)
+  fat_g     : delta_peak r=+0.198 (p=0.0535) | peak_glu r=+0.201 (p=0.0494) | delta_mean r=+0.181 (p=0.0768)
+  hour      : delta_peak r=-0.226 (p=0.0271) | peak_glu r=-0.073 (p=0.4826) | delta_mean r=-0.204 (p=0.0465)
+
+High-Carb Meals (>=45g, n=43) vs Low-Carb Meals (<25g, n=37):
+  delta_peak: +45.7 vs +29.2 mg/dL (p=0.0006)
+  peak_glu  : 174.6 vs 164.0 mg/dL
+High-Sugar Meals (>=20g, n=32) vs Low-Sugar (<8g, n=44):
+  delta_peak: +38.5 vs +35.9 mg/dL (p=0.5988)
+
+Top 10 Highest Glucose-Spiking Meals (delta_peak):
+      date  time                                  meal_name  carbs_g  sugar_g  protein_g  pre_glu  peak_glu  delta_peak
+2026-01-17 14:27       [snack] Scanned from Nutrition Label      9.0      1.0        1.0    124.5     221.0        96.5
+2026-01-21 13:15 [lunch] A home-style meal consisting of a      80.0     24.0       26.0    133.3     215.0        81.7
+2026-01-18 14:57 [lunch] Analysis of a meal featuring a stu     69.0     14.0       34.0    114.3     195.0        80.7
+2026-01-11 13:44 [lunch] A portion of Chicken Pancit Bihon      55.0      3.0       28.0    126.8     207.0        80.2
+2026-01-16 19:28 [dinner] A balanced Mexican-style home mea    110.0     29.0       28.0    117.5     194.0        76.5
+2026-01-15 18:56 [breakfast] Mandarin, Seedless (1x serving     13.4      0.0        1.0    125.3     196.0        70.7
+2026-01-17 20:35 [dinner] A homemade meal consisting of a h     69.0     10.0       23.0    106.5     172.0        65.5
+2026-01-12 12:56 [lunch] A lunch plate consisting of half a     47.0      9.0       21.0    130.7     196.0        65.3
+2026-01-15 18:49 [lunch] A balanced meal featuring cubed co     76.0     20.0       29.0    131.8     196.0        64.2
+2026-01-14 12:14 [lunch] A balanced home-style meal featuri     50.0      5.0       37.0    141.7     205.0        63.3
+
+Top 10 Flattest / Lowest-Spike Meals (with >=300 kcal):
+      date  time                                  meal_name  carbs_g  sugar_g  protein_g  pre_glu  peak_glu  delta_peak
+2026-01-15 21:48 [snack] Analysis of two thick, medium-larg     52.0     32.0        4.5    139.3     152.0        12.7
+2026-01-19 20:35 [snack] Analysis of a dessert bowl contain     50.0     37.0        7.0    137.8     154.0        16.2
+2026-01-14 18:32 [dinner] A breakfast meal consisting of a      73.0     29.0       19.0    142.3     160.0        17.7
+2026-01-17 17:45 [lunch] Analysis of a Mexican-style home-c    109.0      9.0       31.0    134.2     154.0        19.8
+2026-01-20 21:10 [snack] Analysis of two thick-style chocol     48.0     30.0        4.0    135.0     155.0        20.0
+2026-01-15 12:35 [dinner] A meal consisting of a deli-style     57.0     17.0       50.0    122.5     144.0        21.5
+2026-01-12 19:17 [dinner] Analysis of two slices of Detroit     92.0     12.0       32.0    176.0     198.0        22.0
+2026-01-12 19:18 [dinner] Restaurant appetizer featuring cr     27.0     10.5        5.5    176.0     198.0        22.0
+2026-01-18 21:01 [snack] Analysis of two thick, bakery-styl     58.0     36.0        4.0    122.3     145.0        22.7
+2026-01-13 13:03 [lunch] Analysis based on a toasted sandwi     57.0     11.0       34.0    136.5     160.0        23.5
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_diet_corr/figures/cgm_diet_correlations.png

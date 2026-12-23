@@ -1,0 +1,38 @@
+{
+  "analysis_id": "modeling.run_7_frontier_ds",
+  "domain": "modeling",
+  "name": "run_7_frontier_ds",
+  "module": "fitness_health.modeling.run_7_frontier_ds",
+  "title": "7 Frontier Data Science Techniques",
+  "description": "Conformal prediction, optimal transport, topological/spectral, and causal discovery.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:25:13.035937+00:00",
+  "duration_sec": 49.29,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/modeling/run_7_frontier_ds/figures/frontier_fpca_tensor.png",
+    "outputs/runs/modeling/run_7_frontier_ds/figures/frontier_notears_irl.png",
+    "outputs/runs/modeling/run_7_frontier_ds/figures/frontier_tda_node_wavelet.png"
+  ],
+  "highlights": [
+    "1_TDA_Mapper: n_days=1512, mapper_nodes=18, mapper_edges=48, mapper_components=1, h0_max_persistence=3.38, h1_cycle_rank_at_8pct_rad=4552",
+    "2_Neural_ODE: n_7d_windows=1506, test_windows=302",
+    "2_Neural_ODE \u00b7 test_6d_continuous_mae: recovery_score=11.8, rhr_bpm=1.73, hrv_rmssd_ms=7.5",
+    "3_Wavelet_Entropy_RQA: intraday_5min_points=779, dominant_wavelet_period_min=1.44e+03, ultradian_le_120m_power_pct=3.8, sample_entropy_rhr_60d=1.49, sample_entropy_rhr_365d=1.98, sample_entropy_hrv_60d=0, sample_entropy_",
+    "4_NOTEARS_Causal_DAG: n_days=1512, n_discovered_edges=5",
+    "4_NOTEARS_Causal_DAG \u00b7 top_edges [#1]: from=hrv_rmssd_ms, to=recovery_score, weight=0.692",
+    "4_NOTEARS_Causal_DAG \u00b7 top_edges [#2]: from=hrv_rmssd_ms, to=rhr_bpm, weight=-0.466",
+    "4_NOTEARS_Causal_DAG \u00b7 top_edges [#3]: from=sleep_hrs, to=deep_min, weight=0.309",
+    "4_NOTEARS_Causal_DAG \u00b7 top_edges [#4]: from=recovery_score, to=sleep_hrs, weight=0.23",
+    "4_NOTEARS_Causal_DAG \u00b7 top_edges [#5]: from=recovery_score, to=respiratory_rate, weight=-0.17",
+    "5_Inverse_RL: n_decision_days=1501, policy_accuracy_pct=41.4",
+    "5_Inverse_RL \u00b7 action_counts: Rest (<8)=487, Moderate (8-14)=606, Hard (>=14)=408",
+    "5_Inverse_RL \u00b7 implicit_reward_mod_vs_rest: recovery_score=-0.017, rhr_vs_med=-0.114, hrv_rmssd_ms=-0.153, sleep_hrs=0.067, prev_strain_3d=-0.169",
+    "5_Inverse_RL \u00b7 implicit_reward_hard_vs_rest: recovery_score=0.065, rhr_vs_med=-0.012, hrv_rmssd_ms=-0.141, sleep_hrs=0.206, prev_strain_3d=-0.256",
+    "6_7_FPCA_and_CP_Tensor: fpca_n_days=3, tensor_rank2_var_explained_pct=-0.6"
+  ],
+  "stdout_path": "outputs/runs/modeling/run_7_frontier_ds/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

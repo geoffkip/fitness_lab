@@ -1,0 +1,73 @@
+============================================================================================
+1. DYNAMIC GRAPH TOPOLOGY (2026 ERA COMPARISON — |Spearman r|)
+============================================================================================
+  Winter_2026 (Jan-Feb)  (n=59) | Fiedler λ₂=0.717 | Density(|r|>=0.25)=0.22 (8/36) | Avg Strength=1.59
+    Top edges: Rec↔HRV (+0.84), Strain↔Steps (+0.67), RHR↔HRV (-0.65), Rec↔RHR (-0.62)
+  Peak_2026 (Aug-Sep)    (n=61) | Fiedler λ₂=0.417 | Density(|r|>=0.25)=0.22 (8/36) | Avg Strength=1.71
+    Top edges: Rec↔HRV (+0.92), Rec↔RHR (-0.75), RHR↔HRV (-0.71), RHR↔Resp (+0.61)
+  Recent_2026 (Nov-Dec)  (n=52) | Fiedler λ₂=0.750 | Density(|r|>=0.25)=0.31 (11/36) | Avg Strength=1.78
+    Top edges: Rec↔HRV (+0.95), Rec↔RHR (-0.67), RHR↔HRV (-0.64), Sleep↔REM (+0.46)
+
+  Pairwise Edge Rewiring (mean |Δr| across all 36 metric pairs):
+    Winter_2026 (Jan-Feb) vs Peak_2026 (Aug-Sep): mean |Δr| = 0.151 | biggest shift: REM↔Steps (+0.17 → -0.24)
+    Winter_2026 (Jan-Feb) vs Recent_2026 (Nov-Dec): mean |Δr| = 0.135 | biggest shift: Strain↔Steps (+0.67 → +0.24)
+    Peak_2026 (Aug-Sep) vs Recent_2026 (Nov-Dec): mean |Δr| = 0.131 | biggest shift: Rec↔Strain (-0.13 → +0.26)
+
+============================================================================================
+2. GRAPHICAL LASSO (DIRECT PARTIAL CORRELATIONS) + MST & BETWEENNESS
+============================================================================================
+  n=1527 complete days | optimal alpha=0.0127 | active edges=26/28 (sparsity=7.1% zeroed)
+  Top 8 direct partial-correlation edges:
+    Rec    ↔ HRV    : partial r = +0.723
+    Sleep  ↔ REM    : partial r = +0.457
+    RHR    ↔ HRV    : partial r = -0.370
+    Sleep  ↔ Deep   : partial r = +0.324
+    Rec    ↔ Sleep  : partial r = +0.276
+    RHR    ↔ REM    : partial r = +0.248
+    RHR    ↔ Deep   : partial r = -0.238
+    Rec    ↔ Resp   : partial r = -0.181
+
+  MST Backbone Edges (most direct physiological skeleton):
+    Rec    — HRV    (|partial r|=0.723, signed=+0.723)
+    Sleep  — REM    (|partial r|=0.457, signed=+0.457)
+    RHR    — HRV    (|partial r|=0.370, signed=-0.370)
+    Sleep  — Deep   (|partial r|=0.324, signed=+0.324)
+    Rec    — Sleep  (|partial r|=0.276, signed=+0.276)
+    Rec    — Resp   (|partial r|=0.181, signed=-0.181)
+    Resp   — Strain (|partial r|=0.072, signed=-0.072)
+  MST Betweenness Centrality (bridges): Rec: 0.76, Sleep: 0.52, HRV: 0.29, Resp: 0.29
+
+============================================================================================
+3. NODE2VEC-STYLE RANDOM-WALK EMBEDDINGS (INGREDIENT CO-OCCURRENCE GRAPH)
+============================================================================================
+  Ingredient Graph: 120 nodes, 4449 edges | 1920 biased walks (p=1.0, q=0.5, len=12)
+    chicken   → yellow (0.83), sauce (0.78), meat (0.75), vegetable (0.72)
+    rice      → seasoned (0.88), yellow (0.80), beef (0.74), savory (0.72)
+    eggs      → tablespoon (0.78), butter (0.77), scrambled (0.75), toast (0.71)
+    yogurt    → greek (0.99), coffee (0.93), blueberries (0.92), muffin (0.91)
+    pasta     → home (0.78), sauce (0.75), carrots (0.74), creamy (0.73)
+    salmon    → pan (0.88), potatoes (0.75), mashed (0.66), broccoli (0.63)
+    avocado   → wheat (0.87), toast (0.86), grain (0.85), spread (0.82)
+
+============================================================================================
+4. LIGHTWEIGHT MEAL–INGREDIENT GRAPH TRANSFORMER (vs RIDGE TF-IDF BASELINE)
+============================================================================================
+  Usable meals: 1539 (train=1231, test=308 chronological) | vocab=300 tokens | max_len=12
+
+  Chronological Test Set Performance (20% future meals):
+    Target      | GraphTrans MAE      R² |  Ridge MAE      R²
+    calories    |       90.6 kcal  +0.390 |   91.4 kcal  +0.394
+    protein_g   |        4.7 g     +0.551 |    4.8 g     +0.578
+    sodium_mg   |      118.7 mg    -0.038 |  142.1 mg    -0.003
+
+  Top Learned Ingredient Synergy Pairs (avg self-attention, n>=6):
+    coffee       ↔ milk         | avg attn=0.335 (n=22)
+    chip         ↔ chocolate    | avg attn=0.321 (n=6)
+    blueberries  ↔ yogurt       | avg attn=0.315 (n=6)
+    chips        ↔ tortilla     | avg attn=0.314 (n=6)
+    greek        ↔ yogurt       | avg attn=0.310 (n=14)
+    eggs         ↔ scrambled    | avg attn=0.298 (n=12)
+    sandwich     ↔ turkey       | avg attn=0.295 (n=6)
+    rice         ↔ yellow       | avg attn=0.290 (n=8)
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_graph_suite/figures/advanced_graph_suite.png

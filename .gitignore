@@ -1,11 +1,11 @@
-# Private health data & databases
+# Private health databases (NEVER commit)
 *.db
 *.db-shm
 *.db-wal
 *.sqlite*
 health.db*
 
-# Credentials, tokens & local config
+# Credentials, tokens & local config (NEVER commit)
 .health_tokens/
 *token*.json
 *pkce*.json
@@ -13,17 +13,27 @@ email_config.json
 .env
 .env.*
 
-# Raw exports & uploads
+# Raw exports, uploads & temporary media
 *.csv
 *.zip
+data/
+upload/
 *.jpg
 *.jpeg
 *.png
-upload/
 
-# Python cache
+# Track canonical report figures explicitly (avoid duplicating PNGs in outputs/runs/)
+!reports/**/*.png
+
+# Python & virtual environment artifacts
 __pycache__/
 *.py[cod]
+*.egg-info/
 .venv/
 venv/
+dist/
+build/
 .pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+auto_sync.log

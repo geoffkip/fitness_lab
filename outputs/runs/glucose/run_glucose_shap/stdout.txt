@@ -1,0 +1,41 @@
+================================================================================
+TOP SHAP INTERACTIONS — PIXEL WATCH ONLY (17 features)
+================================================================================
+feature_1       feature_2  mean_abs_interaction_mgdl
+   sin_hr       pixel_rhr                      1.714
+   sin_hr          cos_hr                      1.206
+pixel_rhr pixel_resp_rate                      0.924
+   cos_hr       pixel_rhr                      0.760
+pixel_rhr         dow_sin                      0.688
+   cos_hr pixel_resp_rate                      0.492
+    steps       pixel_rhr                      0.486
+pixel_rhr    pixel_hrv_ms                      0.470
+   cos_hr         dow_sin                      0.425
+   cos_hr         sin_hr2                      0.383
+   sin_hr           steps                      0.370
+   sin_hr         sin_hr2                      0.352
+
+================================================================================
+TOP SHAP INTERACTIONS — FULL ALL-FEATURE MODEL (90 features)
+================================================================================
+     feature_1     feature_2  mean_abs_interaction_mgdl
+        sin_hr        cos_hr                      0.526
+hrs_since_meal     pixel_rhr                      0.473
+ meal_carb_120     pixel_rhr                      0.417
+        cos_hr     pixel_rhr                      0.353
+ meal_prot_180 rhr_bpm_roll3                      0.319
+        cos_hr    day_strain                      0.309
+        cos_hr       sin_hr2                      0.281
+ meal_carb_120  rhr_bpm_lag1                      0.270
+        sin_hr       sin_hr2                      0.237
+  meal_carb_45 rhr_bpm_roll3                      0.229
+       rhr_bpm     pixel_rhr                      0.225
+  meal_carb_45 meal_prot_180                      0.222
+ meal_carb_120        cos_hr                      0.217
+        sin_hr     pixel_rhr                      0.217
+ meal_prot_180   j_total_yes                      0.206
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_shap/figures/shap_glucose_pixel_beeswarm.png
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_shap/figures/shap_glucose_full_beeswarm.png
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_shap/figures/shap_glucose_scatter_interactions.png

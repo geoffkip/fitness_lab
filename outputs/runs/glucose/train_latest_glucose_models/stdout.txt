@@ -1,0 +1,51 @@
+============================================================================================
+1. NON-INVASIVE 5-MIN MODELS — ALL PAIRED DEC 13-16 DATA (n=965 Stelo pts, 4 full days)
+============================================================================================
+  2s HR Only (Ridge)           | LODO MAE=15.07 (R2=-0.229, r=+0.235) | BCV MAE=15.33 (R2=-0.495)
+  2s HR Only (ExtraTrees)      | LODO MAE=12.46 (R2=+0.350, r=+0.602) | BCV MAE=12.27 (R2=+0.366)
+  2s HR + Nut (Ridge)          | LODO MAE=14.83 (R2=+0.023, r=+0.380) | BCV MAE=14.77 (R2=-0.083)
+  2s HR + Nut (ExtraTrees)     | LODO MAE=12.25 (R2=+0.348, r=+0.599) | BCV MAE=12.04 (R2=+0.353)
+  2s HR + Nut + Baseline (ET)  | LODO MAE=11.81 (R2=+0.385, r=+0.621) | BCV MAE=11.79 (R2=+0.386)
+
+  >>> BEST STRICT ZERO-LEAKAGE (LODO) MODEL: 2s HR + Nut + Baseline (ET) (MAE=11.81 mg/dL)
+  Per-Day Blind LODO Breakdown (2s HR + Nut + Baseline (ET)):
+    2026-12-13 (n=123): Actual=124.0 | Pred=126.8 | MAE=12.94 | r=+0.602
+    2026-12-14 (n=280): Actual=127.1 | Pred=118.5 | MAE=12.20 | r=+0.708
+    2026-12-15 (n=286): Actual=118.8 | Pred=117.6 | MAE=10.35 | r=+0.692
+    2026-12-16 (n=276): Actual=110.0 | Pred=118.9 | MAE=12.43 | r=+0.683
+
+============================================================================================
+2. GlucoFM DUAL-STREAM (State+Event) DELTA-BG TRANSFORMER — ALL CGM ERAS
+============================================================================================
+  Loaded 13,129 deduplicated 5-min CGM pts across 52 days (3,513 2h->2h windows)
+  Held-out 2h Delta-BG MAE (n=1319 windows):
+    Persistence (Delta=0)         : 13.24 mg/dL
+    Single-Stream Transformer     : 11.16 mg/dL
+    GlucoFM Dual-Stream           : 10.90 mg/dL
+  Specifically on Dec 13-16 Stelo (271 2h windows):
+    Persistence=13.87 | Single-Stream=11.53 | GlucoFM Dual-Stream=11.33 mg/dL
+
+============================================================================================
+3. TODAY (DEC 19) NON-INVASIVE ESTIMATED GLUCOSE — USING RETRAINED 2s HR + Nut + Baseline (ET)
+============================================================================================
+  Today (00:00-15:45 EST) Estimated Mean=104.8 mg/dL | Overnight(00-06h)=99.8 mg/dL
+      hr_bpm  est_bg  min_bg  max_bg
+hour                                
+0       49.5   109.4    98.1   117.3
+1       44.9    99.1    94.0   105.6
+2       42.1    98.9    96.2   101.6
+3       40.9    98.1    96.2    99.6
+4       42.6    97.2    95.0    99.5
+5       39.9    96.0    92.1    99.0
+6       40.0    91.7    89.6    93.9
+7       43.6    92.4    87.2    98.5
+8       42.0    99.1    97.4   102.0
+9       47.0   102.7    95.2   110.6
+10      47.6   105.9   100.1   111.7
+11      63.7   116.3   101.0   124.1
+12      78.6   127.6   125.4   128.6
+13     137.8   115.6   111.5   127.1
+14      88.6   117.9   111.2   123.7
+15      57.8   114.4   109.0   119.4
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/train_latest_glucose_models/figures/latest_retrained_glucose_models.png

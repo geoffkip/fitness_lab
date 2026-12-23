@@ -1,0 +1,25 @@
+{
+  "analysis_id": "glucose.compare_today_pred_vs_stelo",
+  "domain": "glucose",
+  "name": "compare_today_pred_vs_stelo",
+  "module": "fitness_health.glucose.compare_today_pred_vs_stelo",
+  "title": "Forecast vs. Actual Stelo CGM Evaluation",
+  "description": "Evaluates predicted hourly glucose trajectory against observed Stelo CGM.",
+  "tier": "snapshot",
+  "status": "success",
+  "ran_at": "2026-12-23T05:26:59.184607+00:00",
+  "duration_sec": 12.96,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/compare_today_pred_vs_stelo/figures/today_pred_vs_stelo_screenshot.png"
+  ],
+  "highlights": [
+    "Hour 13:00 | Stelo (from graph) \u2248 148.0 | Direct Pred (RHR=45) = 149.5 (err -1.5) | Healthy-Ref = 132.9 (err +15.1)",
+    "Hour 14:00 | Stelo (from graph) \u2248 123.0 | Direct Pred (RHR=45) = 142.7 (err -19.7) | Healthy-Ref = 129.2 (err -6.2)",
+    "Hour 15:00 | Stelo (from graph) \u2248 108.0 | Direct Pred (RHR=45) = 136.2 (err -28.2) | Healthy-Ref = 123.7 (err -15.7)",
+    "3-Hour Window MAE: Direct (RHR=45) = 16.5 mg/dL | Healthy-Ref = 12.3 mg/dL"
+  ],
+  "stdout_path": "outputs/runs/glucose/compare_today_pred_vs_stelo/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

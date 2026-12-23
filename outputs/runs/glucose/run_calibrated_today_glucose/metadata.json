@@ -1,0 +1,27 @@
+{
+  "analysis_id": "glucose.run_calibrated_today_glucose",
+  "domain": "glucose",
+  "name": "run_calibrated_today_glucose",
+  "module": "fitness_health.glucose.run_calibrated_today_glucose",
+  "title": "Calibrated Glucose Forecast Snapshot",
+  "description": "Bias-calibrated hourly glucose prediction comparison.",
+  "tier": "snapshot",
+  "status": "success",
+  "ran_at": "2026-12-23T05:27:02.540578+00:00",
+  "duration_sec": 12.76,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/run_calibrated_today_glucose/figures/today_calibrated_glucose_forecast.png"
+  ],
+  "highlights": [
+    "CALIBRATED HEALTHY-BASELINE INFERENCE FOR TODAY (2026-12-13)",
+    "3-Hour Observed Window (13:00-15:00) MAE: 7.8 mg/dL (down from 20.1 mg/dL!)",
+    "Projected 24h Daily Mean : 109.3 mg/dL",
+    "Overnight Fasting (00-06h) : 93.4 mg/dL (nadir 91.5 @ 05:00)",
+    "Pre-Dinner Steady (16-18h) : 110.0 mg/dL",
+    "Evening (19-23h, pre-food) : 113.7 mg/dL"
+  ],
+  "stdout_path": "outputs/runs/glucose/run_calibrated_today_glucose/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

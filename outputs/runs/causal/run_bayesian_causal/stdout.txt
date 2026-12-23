@@ -1,0 +1,93 @@
+{
+  "Running Day \u2192 Next RHR (bpm)": {
+    "n": 1509,
+    "post_mean": 1.45,
+    "post_sd": 0.144,
+    "hdi_95": [
+      1.167,
+      1.732
+    ],
+    "p_gt_0": 100.0,
+    "p_lt_0": 0.0,
+    "thresh": 1.0,
+    "p_gt_thresh": 99.9
+  },
+  "Running Day \u2192 Next Recovery (%)": {
+    "n": 1509,
+    "post_mean": -4.058,
+    "post_sd": 1.044,
+    "hdi_95": [
+      -6.104,
+      -2.013
+    ],
+    "p_gt_0": 0.0,
+    "p_lt_0": 100.0,
+    "thresh": -2.0,
+    "p_gt_thresh": 2.4
+  },
+  "Strength Day \u2192 Next Recovery (%)": {
+    "n": 1509,
+    "post_mean": 1.731,
+    "post_sd": 1.111,
+    "hdi_95": [
+      -0.446,
+      3.909
+    ],
+    "p_gt_0": 94.0,
+    "p_lt_0": 6.0,
+    "thresh": 1.0,
+    "p_gt_thresh": 74.5
+  },
+  "High Strain (\u226514) \u2192 Next RHR (bpm)": {
+    "n": 1509,
+    "post_mean": 0.856,
+    "post_sd": 0.133,
+    "hdi_95": [
+      0.596,
+      1.117
+    ],
+    "p_gt_0": 100.0,
+    "p_lt_0": 0.0,
+    "thresh": 0.5,
+    "p_gt_thresh": 99.6
+  },
+  "+1 hr Sleep \u2192 Next HRV (ms)": {
+    "n": 1509,
+    "post_mean": 1.228,
+    "post_sd": 0.316,
+    "hdi_95": [
+      0.608,
+      1.848
+    ],
+    "p_gt_0": 100.0,
+    "p_lt_0": 0.0,
+    "thresh": 1.0,
+    "p_gt_thresh": 76.5
+  },
+  "High Sodium (>3g) \u2192 Next RHR (bpm)": {
+    "n": 136,
+    "post_mean": 0.63,
+    "post_sd": 0.285,
+    "hdi_95": [
+      0.072,
+      1.188
+    ],
+    "p_gt_0": 98.7,
+    "p_lt_0": 1.3,
+    "thresh": 0.5,
+    "p_gt_thresh": 67.6
+  },
+  "After-8pm Meal \u2192 Next RHR (bpm)": {
+    "n": 136,
+    "post_mean": -0.367,
+    "post_sd": 0.304,
+    "hdi_95": [
+      -0.963,
+      0.23
+    ],
+    "p_gt_0": 11.4,
+    "p_lt_0": 88.6,
+    "thresh": 0.5,
+    "p_gt_thresh": 0.2
+  }
+}

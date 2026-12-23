@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antigravity/health-analytics/src/fitness_health/glucose/analyze_pixel_hr_vs_glucose.py", line 188, in <module>
+    main()
+  File "/home/antigravity/health-analytics/src/fitness_health/glucose/analyze_pixel_hr_vs_glucose.py", line 122, in main
+    df_hr = fetch_today_2s_hr()
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/src/fitness_health/glucose/analyze_pixel_hr_vs_glucose.py", line 47, in fetch_today_2s_hr
+    cached["ts_est"] = pd.to_datetime(cached["ts_utc"], utc=True).dt.tz_convert("America/New_York")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/pandas/core/tools/datetimes.py", line 1239, in to_datetime
+    values = convert_listlike(arg._values, format)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/pandas/core/tools/datetimes.py", line 484, in _convert_listlike_datetimes
+    return _array_strptime_with_fallback(arg, name, utc, format, exact, errors)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/pandas/core/tools/datetimes.py", line 518, in _array_strptime_with_fallback
+    result, tz_out = array_strptime(arg, fmt, exact=exact, errors=errors, utc=utc)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/tslibs/strptime.pyx", line 644, in pandas._libs.tslibs.strptime.array_strptime
+  File "pandas/_libs/tslibs/strptime.pyx", line 561, in pandas._libs.tslibs.strptime.array_strptime
+  File "pandas/_libs/tslibs/strptime.pyx", line 701, in pandas._libs.tslibs.strptime._parse_with_format
+ValueError: time data "2026-12-13T15:19:59.920Z" doesn't match format "%Y-%m-%dT%H:%M:%S%z". You might want to try:
+    - passing `format` if your strings have a consistent format;
+    - passing `format='ISO8601'` if your strings are all ISO8601 but not necessarily in exactly the same format;
+    - passing `format='mixed'`, and the format will be inferred for each element individually. You might want to use `dayfirst` alongside this.

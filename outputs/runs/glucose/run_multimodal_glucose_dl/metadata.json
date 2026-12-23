@@ -1,0 +1,41 @@
+{
+  "analysis_id": "glucose.run_multimodal_glucose_dl",
+  "domain": "glucose",
+  "name": "run_multimodal_glucose_dl",
+  "module": "fitness_health.glucose.run_multimodal_glucose_dl",
+  "title": "Multi-Modal Glucose Deep Learning Benchmark",
+  "description": "End-to-end benchmark of tabular and neural models across wearable + diet streams.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:33:54.201254+00:00",
+  "duration_sec": 385.54,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/run_multimodal_glucose_dl/figures/multimodal_dl_glucose_benchmark.png"
+  ],
+  "highlights": [
+    "--- TRACK A: HOURLY GLUCOSE (5-Fold Date-Grouped CV, n=1157 hours) ---",
+    "Model R2 r r_within_era MAE RMSE",
+    "ExtraTrees 0.692 0.832 0.622 8.472 11.077",
+    "XGBoost 0.666 0.816 0.599 8.739 11.533",
+    "LightGBM 0.658 0.811 0.584 8.912 11.670",
+    "Ridge 0.642 0.806 0.555 9.316 11.940",
+    "PyTorch Transformer 0.613 0.791 0.561 9.368 12.409",
+    "PyTorch ResNet 0.598 0.779 0.538 9.724 12.646",
+    "PyTorch Bi-GRU 0.582 0.770 0.516 9.790 12.902",
+    "--- TRACK B: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days, 79 features) ---",
+    "Model R2 r r_within_era MAE",
+    "XGBoost 0.791 0.897 0.468 5.483",
+    "ExtraTrees 0.777 0.883 0.387 5.018",
+    "Ridge 0.695 0.838 0.335 6.587",
+    "LightGBM 0.585 0.765 0.101 7.501",
+    "--- TRACK B: Daily 24h Mean Glucose (LOOCV, n=49 days, 79 features) ---",
+    "ExtraTrees 0.893 0.948 0.401 3.719",
+    "XGBoost 0.877 0.940 0.233 3.863",
+    "Ridge 0.812 0.904 0.256 5.238",
+    "LightGBM 0.735 0.866 0.008 5.893"
+  ],
+  "stdout_path": "outputs/runs/glucose/run_multimodal_glucose_dl/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

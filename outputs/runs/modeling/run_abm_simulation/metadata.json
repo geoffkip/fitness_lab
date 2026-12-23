@@ -1,0 +1,26 @@
+{
+  "analysis_id": "modeling.run_abm_simulation",
+  "domain": "modeling",
+  "name": "run_abm_simulation",
+  "module": "fitness_health.modeling.run_abm_simulation",
+  "title": "90-Day Digital-Twin Agent-Based Simulation",
+  "description": "Simulates 200 digital-twin agents across 4 habit strategies calibrated to health.db.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:17:43.160964+00:00",
+  "duration_sec": 3.44,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/modeling/run_abm_simulation/figures/abm_90d_outcomes.png",
+    "outputs/runs/modeling/run_abm_simulation/figures/abm_90d_trajectories.png"
+  ],
+  "highlights": [
+    "A_Alternating_Pro: final_vo2_mean=48.9, final_vo2_sd=0.07, final_wt_mean=170, final_rhr_mean=41.6, green_days_pct=59.7, avg_red_days_in_90d=0",
+    "B_BackToBack_Sod: final_vo2_mean=49, final_vo2_sd=0, final_wt_mean=187, final_rhr_mean=40.4, green_days_pct=39.1, avg_red_days_in_90d=0.14",
+    "C_Bike_Strength: final_vo2_mean=48.3, final_vo2_sd=0, final_wt_mean=177, final_rhr_mean=40.8, green_days_pct=69.9, avg_red_days_in_90d=0.02",
+    "D_Current_Baseline: final_vo2_mean=48.9, final_vo2_sd=0, final_wt_mean=184, final_rhr_mean=42.3, green_days_pct=52.1, avg_red_days_in_90d=0.04"
+  ],
+  "stdout_path": "outputs/runs/modeling/run_abm_simulation/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

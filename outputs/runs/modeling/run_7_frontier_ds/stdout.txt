@@ -1,0 +1,149 @@
+{
+  "1_TDA_Mapper": {
+    "n_days": 1512,
+    "mapper_nodes": 18,
+    "mapper_edges": 48,
+    "mapper_components": 1,
+    "h0_max_persistence": 3.384,
+    "h1_cycle_rank_at_8pct_rad": 4552,
+    "top_excursion_flares": []
+  },
+  "2_Neural_ODE": {
+    "n_7d_windows": 1506,
+    "test_windows": 302,
+    "test_6d_continuous_mae": {
+      "recovery_score": 11.76,
+      "rhr_bpm": 1.73,
+      "hrv_rmssd_ms": 7.5
+    },
+    "last_7d_dates": [
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "last_7d_true_rec": [
+      66.0,
+      64.0,
+      70.0,
+      92.0,
+      89.0,
+      80.0,
+      54.0
+    ],
+    "last_7d_node_pred_rec": [
+      66.0,
+      73.2,
+      64.8,
+      72.2,
+      73.7,
+      71.5,
+      66.3
+    ]
+  },
+  "3_Wavelet_Entropy_RQA": {
+    "intraday_5min_points": 779,
+    "dominant_wavelet_period_min": 1440.0,
+    "ultradian_le_120m_power_pct": 3.8,
+    "sample_entropy_rhr_60d": 1.491,
+    "sample_entropy_rhr_365d": 1.981,
+    "sample_entropy_hrv_60d": 0.0,
+    "sample_entropy_hrv_365d": 2.192,
+    "rqa_rhr_recurrence_rate": 0.081,
+    "rqa_rhr_determinism": 0.549,
+    "rqa_hrv_recurrence_rate": 0.064,
+    "rqa_hrv_determinism": 0.417
+  },
+  "4_NOTEARS_Causal_DAG": {
+    "n_days": 1512,
+    "cols": [
+      "day_strain",
+      "sleep_hrs",
+      "deep_min",
+      "rhr_bpm",
+      "hrv_rmssd_ms",
+      "respiratory_rate",
+      "recovery_score"
+    ],
+    "n_discovered_edges": 5,
+    "top_edges": [
+      {
+        "from": "hrv_rmssd_ms",
+        "to": "recovery_score",
+        "weight": 0.692
+      },
+      {
+        "from": "hrv_rmssd_ms",
+        "to": "rhr_bpm",
+        "weight": -0.466
+      },
+      {
+        "from": "sleep_hrs",
+        "to": "deep_min",
+        "weight": 0.309
+      },
+      {
+        "from": "recovery_score",
+        "to": "sleep_hrs",
+        "weight": 0.23
+      },
+      {
+        "from": "recovery_score",
+        "to": "respiratory_rate",
+        "weight": -0.17
+      }
+    ]
+  },
+  "5_Inverse_RL": {
+    "n_decision_days": 1501,
+    "action_counts": {
+      "Rest (<8)": 487,
+      "Moderate (8-14)": 606,
+      "Hard (>=14)": 408
+    },
+    "policy_accuracy_pct": 41.4,
+    "state_cols": [
+      "recovery_score",
+      "rhr_vs_med",
+      "hrv_rmssd_ms",
+      "sleep_hrs",
+      "prev_strain_3d"
+    ],
+    "implicit_reward_mod_vs_rest": {
+      "recovery_score": -0.017,
+      "rhr_vs_med": -0.114,
+      "hrv_rmssd_ms": -0.153,
+      "sleep_hrs": 0.067,
+      "prev_strain_3d": -0.169
+    },
+    "implicit_reward_hard_vs_rest": {
+      "recovery_score": 0.065,
+      "rhr_vs_med": -0.012,
+      "hrv_rmssd_ms": -0.141,
+      "sleep_hrs": 0.206,
+      "prev_strain_3d": -0.256
+    }
+  },
+  "6_7_FPCA_and_CP_Tensor": {
+    "fpca_n_days": 3,
+    "fpca_dates": [
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22"
+    ],
+    "fpca_explained_var_pct": [
+      85.7,
+      14.3,
+      0.0
+    ],
+    "tensor_shape": [
+      3,
+      24,
+      2
+    ],
+    "tensor_rank2_var_explained_pct": -0.6
+  }
+}

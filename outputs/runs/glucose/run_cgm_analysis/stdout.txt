@@ -1,0 +1,132 @@
+================================================================================
+1. CIRCADIAN & SENSOR-BLOCK GLYCEMIC PROFILE (n=13129 readings, 53 days)
+================================================================================
+            start         end  days     n    mean     sd    p50    max  tir_70_140  gt_140  cv_pct
+block                                                                                             
+1      2025-05-21  2025-06-05    16  3818   97.18  14.73   96.0  163.0       98.53    1.47    15.2
+2      2025-06-15  2025-06-30    16  4017  100.36  14.61   98.0  163.0       98.90    1.10    14.6
+3      2026-01-10  2026-01-25    16  4282  129.14  18.63  128.0  221.0       78.19   21.81    14.4
+4      2026-05-10  2026-05-10     1    47  128.72  16.30  130.0  175.0       80.85   19.15    12.7
+5      2026-12-13  2026-12-16     4   965  119.35  19.22  120.0  178.0       88.60   10.67    16.1
+
+Circadian Summary by Time Window:
+  Overnight Fasting (00-06h)  : mean=100.4, sd=17.5, >140=1.7%, max=165
+  Morning (06-12h)            : mean=109.7, sd=19.0, >140=5.3%, max=180
+  Afternoon (12-18h)          : mean=116.9, sd=22.8, >140=13.8%, max=221
+  Evening (18-24h)            : mean=113.7, sd=23.4, >140=13.7%, max=219
+
+Clean CGM days (>=100 readings): 49 / 53
+
+================================================================================
+2. CGM vs. NUTRITION LOGS
+================================================================================
+Overlapping clean CGM + Nutrition days: 8
+  calories     vs mean_glu  : r=+0.587 (p=0.126, n=8)
+  calories     vs max_glu   : r=+0.669 (p=0.070, n=8)
+  calories     vs pct_gt140 : r=+0.732 (p=0.039, n=8)
+  carbs_g      vs mean_glu  : r=+0.551 (p=0.157, n=8)
+  carbs_g      vs max_glu   : r=+0.518 (p=0.188, n=8)
+  carbs_g      vs pct_gt140 : r=+0.749 (p=0.033, n=8)
+  sugar_g      vs mean_glu  : r=+0.678 (p=0.064, n=8)
+  sugar_g      vs cv_glu    : r=-0.516 (p=0.190, n=8)
+  sugar_g      vs pct_gt140 : r=+0.803 (p=0.016, n=8)
+  fiber_g      vs max_glu   : r=-0.547 (p=0.160, n=8)
+  protein_g    vs mean_glu  : r=+0.394 (p=0.335, n=8)
+  protein_g    vs max_glu   : r=+0.705 (p=0.051, n=8)
+  protein_g    vs pct_gt140 : r=+0.468 (p=0.243, n=8)
+  fat_g        vs mean_glu  : r=+0.660 (p=0.075, n=8)
+  fat_g        vs max_glu   : r=+0.615 (p=0.105, n=8)
+  fat_g        vs pct_gt140 : r=+0.750 (p=0.032, n=8)
+  late_meals   vs max_glu   : r=+0.948 (p=0.000, n=8)
+  late_meals   vs cv_glu    : r=+0.535 (p=0.172, n=8)
+
+================================================================================
+3. GLUCOSE vs. SLEEP, HRV, RHR & RECOVERY (n=49 days)
+================================================================================
+Matched CGM + Sleep/Recovery days: 49
+
+Significant / Notable Correlations (|r| >= 0.20 or p < 0.15):
+  overnight_mean   vs recovery_score        : r=-0.244 (p=0.0945, n=48)
+  overnight_mean   vs hrv_rmssd_ms          : r=-0.335 (p=0.0199, n=48)
+  overnight_mean   vs rhr_bpm               : r=+0.745 (p=0.0000, n=48)
+  overnight_mean   vs rem_min               : r=+0.269 (p=0.0648, n=48)
+  overnight_mean   vs pixel_hrv_ms          : r=+0.480 (p=0.0152, n=25)
+  overnight_mean   vs pixel_rhr             : r=+0.838 (p=0.0000, n=48)
+  overnight_sd     vs hrv_rmssd_ms          : r=-0.259 (p=0.0754, n=48)
+  overnight_sd     vs rhr_bpm               : r=+0.381 (p=0.0076, n=48)
+  overnight_sd     vs pixel_rhr             : r=+0.410 (p=0.0038, n=48)
+  overnight_max    vs recovery_score        : r=-0.233 (p=0.1112, n=48)
+  overnight_max    vs hrv_rmssd_ms          : r=-0.332 (p=0.0211, n=48)
+  overnight_max    vs rhr_bpm               : r=+0.729 (p=0.0000, n=48)
+  overnight_max    vs pixel_hrv_ms          : r=+0.567 (p=0.0031, n=25)
+  overnight_max    vs pixel_rhr             : r=+0.841 (p=0.0000, n=48)
+  prev_eve_mean    vs hrv_rmssd_ms          : r=-0.277 (p=0.0563, n=48)
+  prev_eve_mean    vs rhr_bpm               : r=+0.705 (p=0.0000, n=48)
+  prev_eve_mean    vs pixel_hrv_ms          : r=+0.656 (p=0.0004, n=25)
+  prev_eve_mean    vs pixel_rhr             : r=+0.878 (p=0.0000, n=48)
+  prev_eve_max     vs hrv_rmssd_ms          : r=-0.237 (p=0.1048, n=48)
+  prev_eve_max     vs rhr_bpm               : r=+0.621 (p=0.0000, n=48)
+  prev_eve_max     vs pixel_hrv_ms          : r=+0.585 (p=0.0022, n=25)
+  prev_eve_max     vs pixel_rhr             : r=+0.792 (p=0.0000, n=48)
+  mean_glu         vs hrv_rmssd_ms          : r=-0.322 (p=0.0239, n=49)
+  mean_glu         vs rhr_bpm               : r=+0.735 (p=0.0000, n=49)
+  mean_glu         vs rem_min               : r=+0.260 (p=0.0712, n=49)
+  mean_glu         vs pixel_hrv_ms          : r=+0.628 (p=0.0006, n=26)
+  mean_glu         vs pixel_rhr             : r=+0.886 (p=0.0000, n=49)
+  cv_glu           vs rem_min               : r=-0.253 (p=0.0799, n=49)
+  cv_glu           vs sleep_efficiency_pct  : r=+0.222 (p=0.1259, n=49)
+  cv_glu           vs sleep_duration_min    : r=-0.276 (p=0.0548, n=49)
+
+Overnight Glucose Median Split (threshold = 95.7 mg/dL):
+  recovery_score        : Low (<96) = 74.75 vs High (>=96) = 65.71
+  hrv_rmssd_ms          : Low (<96) = 143.64 vs High (>=96) = 137.77
+  rhr_bpm               : Low (<96) = 36.50 vs High (>=96) = 39.46
+  deep_min              : Low (<96) = 111.05 vs High (>=96) = 103.98
+  rem_min               : Low (<96) = 127.57 vs High (>=96) = 132.74
+  sleep_efficiency_pct  : Low (<96) = 95.65 vs High (>=96) = 95.57
+
+================================================================================
+4. CGM vs. WHOOP JOURNAL BEHAVIORS (n=40 overlapping active days)
+================================================================================
+Clean CGM + Active Journal days: 37
+                      question  n_yes  n_no  mean_yes  mean_no  diff_mean  p_mean  diff_cv  p_cv
+      Consumed dark chocolate?      5    10    134.24   126.66       7.59    0.00    -1.98  0.25
+          Feeling sick or ill?      7    29    128.80   105.60      23.20    0.00    -2.23  0.01
+        Hydrated sufficiently?     25    12    116.59    97.56      19.03    0.00    -0.49  0.62
+             Took a probiotic?      9    28     97.47   114.58     -17.11    0.02     0.49  0.51
+    Have any alcoholic drinks?      6    29     95.98   112.51     -16.52    0.02    -0.03  0.75
+      Avoided processed foods?     25    12    112.67   105.72       6.96    0.05    -0.15  0.81
+ Took a hot shower before bed?      7    30    124.18   107.21      16.97    0.05    -0.77  0.81
+Viewed a screen device in bed?     12    23    104.11   112.58      -8.46    0.05    -0.01  0.72
+             Drank herbal tea?      7     7    131.65   127.82       3.83    0.13    -4.23  0.00
+          Spend time outdoors?     25    11    107.30   116.14      -8.84    0.14     1.27  0.35
+            Did Zone 2 cardio?     12    24    102.67   113.28     -10.60    0.14     1.20  0.17
+     Consumed chicken/poultry?      9     5    130.21   128.88       1.33    0.30     2.16  0.52
+          Walked after a meal?      6    30    106.41   110.85      -4.44    0.33     1.13  0.42
+              Took a rest day?      8     7    128.14   130.38      -2.24    0.34    -1.06  0.61
+         Consumed added sugar?     22    15    111.82   108.37       3.45    0.59    -1.26  0.16
+
+================================================================================
+5. CGM AROUND & DURING RUNS
+================================================================================
+Runs with full CGM window coverage: 13
+      date  dist_mi  pace  avg_hr  pre_30m_glu  intra_mean_glu  intra_peak_glu  post_60m_glu  delta_run
+2025-05-24     1.98 10.31   162.0       113.40           96.75           100.0         96.00       -7.0
+2025-05-24     3.14  8.20   158.0       129.17          111.75           134.0         97.56      -43.0
+2025-05-26     4.56  9.53   155.0       107.50          110.12           133.0        104.12      -33.0
+2025-05-28     4.64  9.71   152.0        92.80           94.38           112.0        102.00       10.0
+2025-05-31     2.02 11.17   156.0        89.60           80.20            88.0         93.92      -10.0
+2025-05-31     3.12  7.98   168.0       116.80           89.60            95.0         86.75      -11.0
+2025-06-03     3.75 10.51   150.0       106.20           84.67            91.0         89.90        1.0
+2025-06-17     4.28 11.39   154.0       130.83          120.10           143.0        113.83      -26.0
+2025-06-20     4.36 10.09   154.0       101.33          113.22           135.0        102.00      -11.0
+2025-06-21     4.64 10.36   156.0        98.33          102.60           120.0         95.09        4.0
+2025-06-26     4.19 11.44   148.0       104.83          111.56           122.0        115.17        3.0
+2025-06-28     4.19 11.15   157.0        94.33           93.86           104.0        113.67        3.0
+2025-06-29     4.27 10.40   155.0        90.83           87.89           100.0        106.75       10.0
+
+Mean across runs: Pre-run=105.8 mg/dL, Intra-run=99.7 mg/dL (peak 113.6), Post-60m=101.3 mg/dL, Start->End delta=-8.5 mg/dL
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_analysis/figures/cgm_circadian_and_sleep.png
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_analysis/figures/cgm_journal_and_runs.png

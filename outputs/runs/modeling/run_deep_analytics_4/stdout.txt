@@ -1,0 +1,173 @@
+{
+  "1_Intraday_Stress_HRV": {
+    "hr_samples_pulled": 64944,
+    "hr_date_range": "2026-12-21 to 2026-12-23",
+    "daytime_nonworkout_mean_bpm": 59.3,
+    "spike_threshold_bpm": 75.2,
+    "n_nonworkout_spikes_detected": 10,
+    "median_vagal_cooldown_half_life_min": 4.5,
+    "sleep_hrv_nights_analyzed": 46,
+    "sleep_hrv_1st_half_mean_ms": 120.8,
+    "sleep_hrv_2nd_half_mean_ms": 137.1,
+    "corr_1st_half_hrv_vs_recovery": 0.824,
+    "corr_2nd_half_hrv_vs_recovery": 0.576,
+    "corr_lf_hf_vs_recovery": -0.362
+  },
+  "2_Macroscope_Nutrition_Timing": {
+    "n_macroscope_days_matched": 136,
+    "after_8pm_days": 94,
+    "before_8pm_days": 42,
+    "after_8pm_vs_before_8pm": {
+      "next_rhr_bpm": [
+        39.52,
+        38.79
+      ],
+      "next_hrv_ms": [
+        139.6,
+        141.9
+      ],
+      "next_resp_rpm": [
+        15.35,
+        15.45
+      ],
+      "next_recovery_pct": [
+        73.3,
+        73.1
+      ]
+    },
+    "controlled_1sd_effects": {
+      "next_rhr_bpm": {
+        "last_meal_hr": -0.186,
+        "dinner_sodium": 0.406,
+        "dinner_protein": 0.115,
+        "total_kcal": 0.455
+      },
+      "next_hrv_rmssd_ms": {
+        "last_meal_hr": 0.452,
+        "dinner_sodium": -1.413,
+        "dinner_protein": -0.222,
+        "total_kcal": -1.062
+      },
+      "next_respiratory_rate": {
+        "last_meal_hr": -0.13,
+        "dinner_sodium": -0.007,
+        "dinner_protein": 0.004,
+        "total_kcal": 0.056
+      },
+      "next_recovery_score": {
+        "last_meal_hr": 1.636,
+        "dinner_sodium": -3.061,
+        "dinner_protein": 1.213,
+        "total_kcal": -0.206
+      }
+    }
+  },
+  "3_Running_Economy_2019_2026": {
+    "total_garmin_runs": 753,
+    "ef_by_year": [
+      {
+        "year": 2020,
+        "n_runs": 131,
+        "mean_ef": 1.129,
+        "pace_at_155bpm": 9.27,
+        "mean_pace": 9.52
+      },
+      {
+        "year": 2021,
+        "n_runs": 147,
+        "mean_ef": 1.105,
+        "pace_at_155bpm": 9.43,
+        "mean_pace": 9.43
+      },
+      {
+        "year": 2022,
+        "n_runs": 175,
+        "mean_ef": 1.113,
+        "pace_at_155bpm": 9.35,
+        "mean_pace": 9.6
+      },
+      {
+        "year": 2023,
+        "n_runs": 109,
+        "mean_ef": 1.105,
+        "pace_at_155bpm": 9.45,
+        "mean_pace": 9.59
+      },
+      {
+        "year": 2024,
+        "n_runs": 65,
+        "mean_ef": 1.026,
+        "pace_at_155bpm": 10.13,
+        "mean_pace": 10.14
+      },
+      {
+        "year": 2025,
+        "n_runs": 111,
+        "mean_ef": 1.062,
+        "pace_at_155bpm": 9.83,
+        "mean_pace": 9.88
+      },
+      {
+        "year": 2026,
+        "n_runs": 15,
+        "mean_ef": 1.115,
+        "pace_at_155bpm": 9.32,
+        "mean_pace": 9.03
+      }
+    ],
+    "recent_seasonal_ef": [
+      {
+        "season": "Fall",
+        "n": 50,
+        "mean_ef": 1.073,
+        "pace_at_155bpm": 9.72
+      },
+      {
+        "season": "Spring",
+        "n": 48,
+        "mean_ef": 1.055,
+        "pace_at_155bpm": 9.88
+      },
+      {
+        "season": "Summer",
+        "n": 56,
+        "mean_ef": 1.034,
+        "pace_at_155bpm": 10.1
+      },
+      {
+        "season": "Winter",
+        "n": 37,
+        "mean_ef": 1.059,
+        "pace_at_155bpm": 9.84
+      }
+    ],
+    "estimated_race_readiness_2025_26": {
+      "p75_ef": 1.129,
+      "est_5k_min": 25.3,
+      "est_10k_min": 52.6,
+      "est_hm_min": 116.9
+    }
+  },
+  "4_Sensor_Fusion_SpO2": {
+    "overlap_days_whoop_pixel": 441,
+    "corr_whoop_vs_pixel": {
+      "rhr": 0.644,
+      "hrv": 0.144,
+      "resp_rate": 0.535
+    },
+    "mean_bias_pixel_minus_whoop": {
+      "rhr_bpm": 4.49,
+      "hrv_ms": -10.45
+    },
+    "run_ef_prediction_n": 27,
+    "corr_whoop_recovery_vs_ef": -0.122,
+    "test_ef_mae_whoop_only": 0.0336,
+    "test_ef_mae_blended_3sensor": 0.0445,
+    "spo2_nights_audited": 65,
+    "spo2_overall_mean_pct": 94.79,
+    "spo2_mean_nightly_min_pct": 90.33,
+    "spo2_pct_readings_below_92": 3.67,
+    "corr_spo2_min_vs_awake_min": 0.083,
+    "corr_spo2_mean_vs_recovery": -0.05
+  }
+}

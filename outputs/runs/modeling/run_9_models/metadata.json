@@ -1,0 +1,43 @@
+{
+  "analysis_id": "modeling.run_9_models",
+  "domain": "modeling",
+  "name": "run_9_models",
+  "module": "fitness_health.modeling.run_9_models",
+  "title": "6 Advanced ML/AI Models + 3 GNNs",
+  "description": "End-to-end benchmark of deep tabular and Graph Neural Network architectures.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:23:26.504284+00:00",
+  "duration_sec": 16.37,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/modeling/run_9_models/figures/adv9_causal_impact.png",
+    "outputs/runs/modeling/run_9_models/figures/adv9_lstm_conformal.png",
+    "outputs/runs/modeling/run_9_models/figures/adv9_subsystem_graph.png"
+  ],
+  "highlights": [
+    "1_LSTM_Sequence: n_sequences=1036, test_r2=-3.56, test_mae=3.34, baseline_mae=2.2",
+    "2_Conformal_VO2: n_total=2819, q90_halfwidth=1.12, test_coverage_target_90=87.9, test_mae=0.674",
+    "3_Inverse_RL: n=1499, high_strain_rate=0.49",
+    "3_Inverse_RL \u00b7 inferred_policy_weights: recovery_score=-0.066, rhr_vs_med=-0.302, hrv_rmssd_ms=-0.005, sleep_hrs=0.136, strain_3d_sum=1.12, run_min_7d=0.132",
+    "4_CausalImpact: intervention=2026-10-01 Indoor Cycling Pivot, post_days=30, actual_post_rhr_mean=39, counterfactual_rhr_mean=38.9, avg_causal_effect_bpm=0.14, ci_95_halfwidth=1.73, pre_std=1.82",
+    "5_Mini_RAG \u00b7 clean_protein_meal_matches [2026-09-04]: date=2026-09-04, pro=36.5, sod=805, sim=0.913, meal=[dinner] Balanced meal consisting of seasoned chic",
+    "5_Mini_RAG \u00b7 clean_protein_meal_matches [2026-03-17]: date=2026-03-17, pro=49, sod=800, sim=0.908, meal=[lunch] Homemade dinner consisting of a pasta dish",
+    "5_Mini_RAG \u00b7 clean_protein_meal_matches [2026-04-06]: date=2026-04-06, pro=41, sod=595, sim=0.895, meal=[dinner] A balanced meal consisting of a grilled c",
+    "5_Mini_RAG \u00b7 twin_runs_to_today [2026-10-25]: date=2026-10-25, mi=5, pace=9.08, avg_hr=162, avg_power_w=360, avg_cadence_spm=163, sim=0.983",
+    "5_Mini_RAG \u00b7 twin_runs_to_today [2026-11-28]: date=2026-11-28, mi=5.19, pace=8.86, avg_hr=164, avg_power_w=369, avg_cadence_spm=163, sim=0.949",
+    "5_Mini_RAG \u00b7 twin_runs_to_today [2023-07-08]: date=2023-07-08, mi=5, pace=9.29, avg_hr=157, avg_power_w=361, avg_cadence_spm=162, sim=0.928",
+    "6_MultiTask_NN: n=1051",
+    "6_MultiTask_NN \u00b7 test_metrics \u00b7 next_rhr: r2=0.348, mae=1.53",
+    "6_MultiTask_NN \u00b7 test_metrics \u00b7 next_hrv: r2=0.025, mae=7.49",
+    "6_MultiTask_NN \u00b7 test_metrics \u00b7 next_rec: r2=0.03, mae=11.9",
+    "6_MultiTask_NN \u00b7 test_metrics \u00b7 next_rest_pct: r2=-0.116, mae=5.73",
+    "7_GNN1_GAT_TwinDay: n_nodes=1509, n_edges=10532, test_r2=-9.74, test_mae=5.03, last_day=2026-12-05",
+    "8_GNN2_Bipartite_Meal_GCN: n_meal_nodes=780, n_token_nodes=80, test_r2_sodium=0.538, test_mae_sodium_mg=247",
+    "9_GNN3_Subsystem_Graph \u00b7 rhr_shock_hop1: run_min=-0.248, strength_min=-0.019, day_strain=-0.069, steps=-0.238, sleep_hrs=-0.368, deep_min=-0.586, hrv_rmssd_ms=-0.274",
+    "9_GNN3_Subsystem_Graph \u00b7 rhr_shock_hop2: run_min=-0.12, strength_min=-0.046, day_strain=0.003, steps=-0.164, sleep_hrs=-0.256, deep_min=-0.404, hrv_rmssd_ms=-0.24"
+  ],
+  "stdout_path": "outputs/runs/modeling/run_9_models/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

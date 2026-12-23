@@ -1,0 +1,10 @@
+==================================================================================
+2026-12-13 PIXEL + NUTRITION PREDICTION vs. STELO SCREENSHOT (13:00-15:50 EST)
+==================================================================================
+Hour 13:00 | Stelo (from graph) ≈ 148.0 | Direct Pred (RHR=45) = 149.5 (err  -1.5) | Healthy-Ref = 132.9 (err +15.1)
+Hour 14:00 | Stelo (from graph) ≈ 123.0 | Direct Pred (RHR=45) = 142.7 (err -19.7) | Healthy-Ref = 129.2 (err  -6.2)
+Hour 15:00 | Stelo (from graph) ≈ 108.0 | Direct Pred (RHR=45) = 136.2 (err -28.2) | Healthy-Ref = 123.7 (err -15.7)
+
+3-Hour Window MAE: Direct (RHR=45) = 16.5 mg/dL | Healthy-Ref = 12.3 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/compare_today_pred_vs_stelo/figures/today_pred_vs_stelo_screenshot.png

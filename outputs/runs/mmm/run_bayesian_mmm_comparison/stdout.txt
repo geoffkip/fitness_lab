@@ -1,0 +1,23 @@
+==================================================================================================
+WEEKLY VO2 MAX MMM COMPARISON: UNCONSTRAINED RIDGE vs. BAYESIAN NON-NEGATIVE (MERIDIAN/PYMC STYLE)
+==================================================================================================
+  Ridge MMM (unconstrained)   : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34
+  Bayesian MMM (HalfNormal>=0): n=266 | R²=0.335 | MAE=1.814 pts | Baseline=43.84 | σ=2.22
+
+  Channel   |  Ridge β   Ridge C |  Bayes β           90% CI   Bayes C |  α (HL wks)  Sat k
+  running   |   +3.756   +1.163  |  +10.737 [ 3.27,  6.93]    +3.406  | 0.92 ( 8.2w)  5.17h
+  cycling   |   -2.722   -0.978  |   +0.000 [ 0.00,  0.40]    +0.000  | 0.73 ( 2.2w)  1.00h
+  strength  |   -2.708   -0.841  |   +0.000 [ 0.00,  0.23]    +0.000  | 0.57 ( 1.3w)  1.20h
+  walking   |   +4.584   +0.686  |   +6.472 [ 1.64,  4.41]    +1.118  | 0.82 ( 3.6w)  1.91h
+
+==================================================================================================
+OPTIMAL 6.0 HR/WK TRAINING MIX: RIDGE vs. BAYESIAN NON-NEGATIVE vs. ACTUAL 2026
+==================================================================================================
+  Channel   |  Actual 2026 |   Ridge Opt |   Bayes Opt |  Bayes +0.5h ROI
+  running   |      1.70 h  |     2.51 h  |     3.70 h  |      +0.597 pts
+  cycling   |      0.41 h  |     0.00 h  |     0.00 h  |      +0.000 pts
+  strength  |      1.62 h  |     0.00 h  |     0.00 h  |      +0.000 pts
+  walking   |      1.35 h  |     3.49 h  |     2.30 h  |      +0.601 pts
+  Bayes optimal 6.0h/wk predicted VO2 lift above baseline: +7.90 pts
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/mmm/run_bayesian_mmm_comparison/figures/bayesian_mmm_comparison.png

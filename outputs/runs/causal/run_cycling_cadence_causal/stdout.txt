@@ -1,0 +1,54 @@
+==============================================================================================
+1. PROGRESSIVE FIXED-EFFECTS OLS (Testing Whether the Effect Survives Confounders & Year FE)
+==============================================================================================
+  Naive (no controls)            (n=732) | t_14d= +1.69 spm (SE 0.38) | 95% CI [+0.95, +2.43] | p=0.0000
+  + Pace only                    (n=732) | t_14d= +1.49 spm (SE 0.33) | 95% CI [+0.85, +2.12] | p=0.0000
+  + Pace, HR, Dist, Elev, Vol    (n=732) | t_14d= +2.19 spm (SE 0.27) | 95% CI [+1.67, +2.72] | p=0.0000
+  + YEAR FIXED EFFECTS (core!)   (n=732) | t_14d= +0.75 spm (SE 0.32) | 95% CI [+0.12, +1.38] | p=0.0200
+  Prior 7d + YEAR FE             (n=732) | t_7d= +0.88 spm (SE 0.31) | 95% CI [+0.27, +1.49] | p=0.0047
+  WHOOP subset + Year FE         (n=328) | t_14d= -0.56 spm (SE 0.38) | 95% CI [-1.31, +0.18] | p=0.1373
+
+==============================================================================================
+2. PROPENSITY SCORE MATCHING (1:1 NN) & IPW (Including Year Fixed Effects)
+==============================================================================================
+  Common-support sample (2020-2024): n=610 (253 treated / 357 control)
+  Stabilized IPW ATE     :  +0.65 spm (SE 0.51) | p=0.2016
+  1:1 PSM (caliper) ATT  :  +1.17 spm (SE 0.38, 253 pairs) | p=0.0026
+
+==============================================================================================
+3. CROSS-FITTED DOUBLE MACHINE LEARNING (DML — Nonlinear Confounder Control)
+==============================================================================================
+  5-Fold DML ATE (incl. Year FE):  +0.31 spm (SE 0.31) | 95% CI [-0.30, +0.92] | p=0.3233
+
+==============================================================================================
+4. LAG-DECAY CURVE (Days Since Last Bike Ride, Controlling for Pace + Covs + Year FE)
+==============================================================================================
+  1-2d     (n= 68):  +1.14 spm (SE 0.44) | p=0.0105
+  3-5d     (n= 84):  +1.57 spm (SE 0.47) | p=0.0008
+  6-10d    (n= 71):  +1.00 spm (SE 0.45) | p=0.0259
+  11-20d   (n= 94):  +0.63 spm (SE 0.41) | p=0.1257
+  21-30d   (n= 63):  +0.56 spm (SE 0.39) | p=0.1439
+  (Reference: 31d+ no recent cycling, n=352)
+
+==============================================================================================
+5. PLACEBO / FALSIFICATION TEST (Does FUTURE Cycling Predict TODAY'S Cadence?)
+==============================================================================================
+  REAL:   Past 1-7d cycling     :  +0.88 spm (SE 0.31) | p=0.0047
+  PLACEBO: Future 1-7d cycling  :  +0.99 spm (SE 0.28) | p=0.0003
+  REAL:   Past 1-14d cycling    :  +0.75 spm (SE 0.32) | p=0.0200
+  PLACEBO: Future 1-14d cycling :  +0.99 spm (SE 0.25) | p=0.0001
+
+  Joint Horse-Race (BOTH in same Year-FE model):
+    Past   1-14d:  +0.67 spm (SE 0.32) | p=0.0361
+    Future 1-14d:  +0.94 spm (SE 0.25) | p=0.0002
+
+==============================================================================================
+6. WITHIN-YEAR STRATIFIED EFFECTS (Pace + Covs Controlled, Prior 14d Cycling)
+==============================================================================================
+  2020 (24T / 101C):  -0.05 spm (SE 1.14) | p=0.9615
+  2021 (118T / 26C):  -0.34 spm (SE 0.74) | p=0.6463
+  2022 (61T / 111C):  -1.69 spm (SE 0.48) | p=0.0005
+  2023 (23T / 83C):  -0.83 spm (SE 0.50) | p=0.0974
+  2024 (27T / 36C):  +0.27 spm (SE 0.47) | p=0.5628
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_cycling_cadence_causal/figures/cycling_cadence_causal.png

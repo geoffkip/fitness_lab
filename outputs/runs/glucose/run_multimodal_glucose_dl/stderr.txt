@@ -1,0 +1,33 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/antigravity/health-analytics/src/fitness_health/glucose/run_multimodal_glucose_dl.py", line 548, in <module>
+    main()
+  File "/home/antigravity/health-analytics/src/fitness_health/glucose/run_multimodal_glucose_dl.py", line 498, in main
+    m.fit(Xtr, y_d[tr])
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1403, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py", line 2808, in fit
+    super().fit(X, y, sample_weight=sample_weight, **params)
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py", line 2533, in fit
+    estimator.fit(
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/linear_model/_ridge.py", line 2200, in fit
+    X, y = validate_data(
+           ^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 3058, in validate_data
+    X, y = check_X_y(X, y, **check_params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1325, in check_X_y
+    y = _check_y(y, multi_output=multi_output, y_numeric=y_numeric, estimator=estimator)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1335, in _check_y
+    y = check_array(
+        ^^^^^^^^^^^^
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1083, in check_array
+    _assert_all_finite(
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 133, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/home/antigravity/health-analytics/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 182, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input y contains NaN.

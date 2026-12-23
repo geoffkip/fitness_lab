@@ -1,0 +1,32 @@
+{
+  "analysis_id": "modeling.run_remaining_5",
+  "domain": "modeling",
+  "name": "run_remaining_5",
+  "module": "fitness_health.modeling.run_remaining_5",
+  "title": "VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB",
+  "description": "Vector autoregression, temporal CNNs, variational autoencoders, DTW clustering, and quantiles.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:23:42.224370+00:00",
+  "duration_sec": 13.61,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/modeling/run_remaining_5/figures/rem5_vae_quantile.png",
+    "outputs/runs/modeling/run_remaining_5/figures/rem5_var_dtw.png"
+  ],
+  "highlights": [
+    "1_VAR_IRF: n_days=1510",
+    "2_TCN_1DCNN: n_sequences=1488",
+    "2_TCN_1DCNN \u00b7 tcn_roc_auc: NextDay_YellowRed=0.577, NextDay_RHR_Spike_2bpm=0.7",
+    "3_VAE_Manifold: n_days=1511",
+    "3_VAE_Manifold \u00b7 dec6_latent_coords [#1]: z1=0.08, z2=-2.04, recovery_score=54, rhr_bpm=45",
+    "4_DTW_Clustering: n_shock_curves=65",
+    "4_DTW_Clustering \u00b7 shapes \u00b7 Shape_0: n=63",
+    "4_DTW_Clustering \u00b7 shapes \u00b7 Shape_1: n=1",
+    "4_DTW_Clustering \u00b7 shapes \u00b7 Shape_2: n=1",
+    "5_Quantile_XGBoost: n_runs=126, test_runs=32, median_mae_min_per_mi=0.519, p10_p90_coverage_pct=37.5, avg_band_width_min_per_mi=1.11"
+  ],
+  "stdout_path": "outputs/runs/modeling/run_remaining_5/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

@@ -1,0 +1,1053 @@
+{
+  "n_clean_nutrition_days": 192,
+  "source_counts": {
+    "macroscope": 127,
+    "google_health": 65
+  },
+  "n_prev_day_nutrition_plus_run": 4,
+  "n_same_day_nutrition_plus_run": 5,
+  "1_sleep_correlations": {
+    "next_sleep_hrs": {
+      "kcal": {
+        "r": 0.199,
+        "p": 0.0065,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.174,
+        "p": 0.0175,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.199,
+        "p": 0.0064,
+        "n": 186
+      },
+      "fat_g": {
+        "r": 0.163,
+        "p": 0.0263,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.192,
+        "p": 0.0087,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.185,
+        "p": 0.0116,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": 0.027,
+        "p": 0.7187,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.068,
+        "p": 0.353,
+        "n": 186
+      }
+    },
+    "next_deep_min": {
+      "kcal": {
+        "r": -0.022,
+        "p": 0.7688,
+        "n": 186
+      },
+      "protein_g": {
+        "r": -0.093,
+        "p": 0.2052,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.059,
+        "p": 0.4239,
+        "n": 186
+      },
+      "fat_g": {
+        "r": -0.054,
+        "p": 0.4637,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.073,
+        "p": 0.3246,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.059,
+        "p": 0.4266,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": -0.008,
+        "p": 0.9169,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.012,
+        "p": 0.8737,
+        "n": 186
+      }
+    },
+    "next_rem_min": {
+      "kcal": {
+        "r": 0.11,
+        "p": 0.1364,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.106,
+        "p": 0.1483,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.091,
+        "p": 0.2156,
+        "n": 186
+      },
+      "fat_g": {
+        "r": 0.096,
+        "p": 0.194,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.066,
+        "p": 0.3711,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.104,
+        "p": 0.1591,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": 0.015,
+        "p": 0.8397,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.063,
+        "p": 0.3939,
+        "n": 186
+      }
+    },
+    "next_sleep_efficiency_pct": {
+      "kcal": {
+        "r": 0.159,
+        "p": 0.03,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.128,
+        "p": 0.0809,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.178,
+        "p": 0.0153,
+        "n": 186
+      },
+      "fat_g": {
+        "r": 0.093,
+        "p": 0.2065,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.109,
+        "p": 0.14,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.183,
+        "p": 0.0126,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": 0.017,
+        "p": 0.8221,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.086,
+        "p": 0.2417,
+        "n": 186
+      }
+    },
+    "next_awake_min": {
+      "kcal": {
+        "r": -0.114,
+        "p": 0.1206,
+        "n": 186
+      },
+      "protein_g": {
+        "r": -0.09,
+        "p": 0.2216,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": -0.128,
+        "p": 0.081,
+        "n": 186
+      },
+      "fat_g": {
+        "r": -0.056,
+        "p": 0.4506,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": -0.067,
+        "p": 0.3629,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": -0.142,
+        "p": 0.0524,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": -0.014,
+        "p": 0.8454,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": -0.081,
+        "p": 0.2708,
+        "n": 186
+      }
+    }
+  },
+  "1_sleep_controlled_betas": {
+    "next_sleep_hrs": {
+      "kcal": -0.06,
+      "protein_g": 0.046,
+      "carbs_g": 0.093,
+      "fat_g": 0.073,
+      "fiber_g": 0.067,
+      "sodium_mg": -0.004,
+      "last_meal_hr": 0.007
+    },
+    "next_deep_min": {
+      "kcal": 0.904,
+      "protein_g": -3.026,
+      "carbs_g": 1.329,
+      "fat_g": -0.79,
+      "fiber_g": 2.09,
+      "sodium_mg": -0.167,
+      "last_meal_hr": -0.971
+    },
+    "next_rem_min": {
+      "kcal": -1.598,
+      "protein_g": 2.426,
+      "carbs_g": 1.718,
+      "fat_g": 1.432,
+      "fiber_g": -0.649,
+      "sodium_mg": -0.079,
+      "last_meal_hr": 1.876
+    },
+    "next_sleep_efficiency_pct": {
+      "kcal": 0.273,
+      "protein_g": 0.106,
+      "carbs_g": 0.208,
+      "fat_g": -0.178,
+      "fiber_g": -0.049,
+      "sodium_mg": -0.001,
+      "last_meal_hr": 0.159
+    },
+    "next_awake_min": {
+      "kcal": -1.826,
+      "protein_g": -0.307,
+      "carbs_g": -0.43,
+      "fat_g": 1.222,
+      "fiber_g": 0.476,
+      "sodium_mg": -0.053,
+      "last_meal_hr": -0.827
+    }
+  },
+  "2_3_recovery_hr_correlations": {
+    "next_recovery_score": {
+      "kcal": {
+        "r": -0.031,
+        "p": 0.6717,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.032,
+        "p": 0.6618,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.036,
+        "p": 0.6303,
+        "n": 186
+      },
+      "fat_g": {
+        "r": -0.046,
+        "p": 0.5348,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.024,
+        "p": 0.7443,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.027,
+        "p": 0.7175,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": -0.005,
+        "p": 0.9416,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.053,
+        "p": 0.4709,
+        "n": 186
+      }
+    },
+    "next_rhr_bpm": {
+      "kcal": {
+        "r": 0.335,
+        "p": 0.0,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.279,
+        "p": 0.0001,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.24,
+        "p": 0.0009,
+        "n": 186
+      },
+      "fat_g": {
+        "r": 0.318,
+        "p": 0.0,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.215,
+        "p": 0.0031,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.225,
+        "p": 0.002,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": 0.029,
+        "p": 0.6975,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": -0.058,
+        "p": 0.4291,
+        "n": 186
+      }
+    },
+    "next_hrv_rmssd_ms": {
+      "kcal": {
+        "r": -0.202,
+        "p": 0.0058,
+        "n": 186
+      },
+      "protein_g": {
+        "r": -0.15,
+        "p": 0.0406,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": -0.142,
+        "p": 0.0538,
+        "n": 186
+      },
+      "fat_g": {
+        "r": -0.183,
+        "p": 0.0122,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": -0.118,
+        "p": 0.1087,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": -0.115,
+        "p": 0.1173,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": 0.03,
+        "p": 0.6846,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.048,
+        "p": 0.5196,
+        "n": 186
+      }
+    },
+    "next_respiratory_rate": {
+      "kcal": {
+        "r": 0.137,
+        "p": 0.0621,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.112,
+        "p": 0.128,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.013,
+        "p": 0.8638,
+        "n": 186
+      },
+      "fat_g": {
+        "r": 0.188,
+        "p": 0.01,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": -0.029,
+        "p": 0.6921,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": -0.044,
+        "p": 0.5507,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": 0.047,
+        "p": 0.5274,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": -0.192,
+        "p": 0.0085,
+        "n": 186
+      }
+    },
+    "next_pixel_rhr": {
+      "kcal": {
+        "r": 0.299,
+        "p": 0.0,
+        "n": 186
+      },
+      "protein_g": {
+        "r": 0.253,
+        "p": 0.0005,
+        "n": 186
+      },
+      "carbs_g": {
+        "r": 0.269,
+        "p": 0.0002,
+        "n": 186
+      },
+      "fat_g": {
+        "r": 0.266,
+        "p": 0.0002,
+        "n": 186
+      },
+      "fiber_g": {
+        "r": 0.295,
+        "p": 0.0,
+        "n": 186
+      },
+      "sugar_g": {
+        "r": 0.26,
+        "p": 0.0003,
+        "n": 186
+      },
+      "sodium_mg": {
+        "r": -0.017,
+        "p": 0.8157,
+        "n": 186
+      },
+      "last_meal_hr": {
+        "r": 0.093,
+        "p": 0.2069,
+        "n": 186
+      }
+    }
+  },
+  "2_3_recovery_hr_controlled_betas": {
+    "next_recovery_score": {
+      "kcal": -4.718,
+      "protein_g": 1.454,
+      "carbs_g": 2.871,
+      "fat_g": 1.562,
+      "fiber_g": -0.963,
+      "sodium_mg": -0.007,
+      "last_meal_hr": 0.697
+    },
+    "next_rhr_bpm": {
+      "kcal": 0.056,
+      "protein_g": 0.263,
+      "carbs_g": 0.083,
+      "fat_g": 0.309,
+      "fiber_g": 0.446,
+      "sodium_mg": -0.052,
+      "last_meal_hr": -0.283
+    },
+    "next_hrv_rmssd_ms": {
+      "kcal": -1.328,
+      "protein_g": -0.284,
+      "carbs_g": 0.225,
+      "fat_g": -0.152,
+      "fiber_g": -1.259,
+      "sodium_mg": 0.593,
+      "last_meal_hr": 0.863
+    },
+    "next_respiratory_rate": {
+      "kcal": 0.008,
+      "protein_g": 0.034,
+      "carbs_g": -0.061,
+      "fat_g": 0.051,
+      "fiber_g": 0.016,
+      "sodium_mg": 0.016,
+      "last_meal_hr": -0.086
+    },
+    "next_pixel_rhr": {
+      "kcal": -0.235,
+      "protein_g": 0.159,
+      "carbs_g": 0.273,
+      "fat_g": 0.348,
+      "fiber_g": 0.365,
+      "sodium_mg": -0.124,
+      "last_meal_hr": 0.006
+    }
+  },
+  "4_performance_correlations": {
+    "ef": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "pace_at_155": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "pace": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "avg_hr": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "power_w": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    }
+  },
+  "5_run_form_correlations": {
+    "cadence": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "stride_cm": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "gct_ms": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "vert_osc_cm": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    },
+    "vert_ratio_pct": {
+      "kcal": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "protein_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "carbs_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fat_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "fiber_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sugar_g": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "sodium_mg": {
+        "r": null,
+        "p": null,
+        "n": 4
+      },
+      "last_meal_hr": {
+        "r": null,
+        "p": null,
+        "n": 4
+      }
+    }
+  },
+  "high_vs_low_splits": {
+    "protein_ge_115g_vs_lt115g_nextday": {
+      "n_hi": 55,
+      "n_lo": 132,
+      "next_recovery_score": [
+        71.85,
+        73.18
+      ],
+      "next_rhr_bpm": [
+        39.96,
+        38.73
+      ],
+      "next_hrv_rmssd_ms": [
+        138.84,
+        141.62
+      ],
+      "next_deep_min": [
+        105.72,
+        108.36
+      ]
+    },
+    "sodium_ge_2800mg_vs_lt2800mg_nextday": {
+      "n_hi": 69,
+      "n_lo": 118,
+      "next_recovery_score": [
+        71.54,
+        73.52
+      ],
+      "next_rhr_bpm": [
+        39.99,
+        38.57
+      ],
+      "next_hrv_rmssd_ms": [
+        138.36,
+        142.24
+      ],
+      "next_respiratory_rate": [
+        15.37,
+        15.4
+      ]
+    },
+    "fiber_ge_28g_vs_lt28g_nextday": {
+      "n_hi": 73,
+      "n_lo": 114,
+      "next_recovery_score": [
+        73.55,
+        72.29
+      ],
+      "next_deep_min": [
+        108.74,
+        106.83
+      ],
+      "next_sleep_efficiency_pct": [
+        95.95,
+        95.41
+      ]
+    },
+    "carbs_ge_240g_vs_lt240g_nextday_run": {
+      "n_hi": 2,
+      "n_lo": 2,
+      "ef": [
+        1.15,
+        1.12
+      ],
+      "pace_at_155": [
+        9.05,
+        9.28
+      ],
+      "cadence": [
+        165.53,
+        165.38
+      ],
+      "gct_ms": [
+        268.65,
+        270.9
+      ],
+      "vert_ratio_pct": [
+        8.2,
+        8.32
+      ]
+    },
+    "kcal_ge_2400_vs_lt2400_nextday_run": {
+      "n_hi": 3,
+      "n_lo": 1,
+      "ef": [
+        1.13,
+        1.13
+      ],
+      "pace_at_155": [
+        9.15,
+        9.19
+      ],
+      "stride_cm": [
+        111.21,
+        108.87
+      ],
+      "power_w": [
+        366.67,
+        366.0
+      ]
+    }
+  }
+}

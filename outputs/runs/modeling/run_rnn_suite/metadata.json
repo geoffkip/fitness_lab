@@ -1,0 +1,34 @@
+{
+  "analysis_id": "modeling.run_rnn_suite",
+  "domain": "modeling",
+  "name": "run_rnn_suite",
+  "module": "fitness_health.modeling.run_rnn_suite",
+  "title": "RNN, GRU, Delta-LSTM & LSTM Autoencoder",
+  "description": "Sequence forecasting on stationary 14d deltas and 7d anomaly autoencoding.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:23:26.393877+00:00",
+  "duration_sec": 15.82,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/modeling/run_rnn_suite/figures/rnn_lstm_benchmark.png"
+  ],
+  "highlights": [
+    "classifiers \u00b7 TaskA_YellowRed_NextDay \u00b7 RNN: roc_auc=0.589, pr_auc=0.477, acc=0.584",
+    "classifiers \u00b7 TaskA_YellowRed_NextDay \u00b7 GRU: roc_auc=0.659, pr_auc=0.528, acc=0.617",
+    "classifiers \u00b7 TaskA_YellowRed_NextDay \u00b7 LSTM: roc_auc=0.56, pr_auc=0.446, acc=0.604",
+    "classifiers \u00b7 TaskB_RHR_Spike_2bpm \u00b7 RNN: roc_auc=0.807, pr_auc=0.561, acc=0.705",
+    "classifiers \u00b7 TaskB_RHR_Spike_2bpm \u00b7 GRU: roc_auc=0.801, pr_auc=0.58, acc=0.742",
+    "classifiers \u00b7 TaskB_RHR_Spike_2bpm \u00b7 LSTM: roc_auc=0.78, pr_auc=0.563, acc=0.721",
+    "lstm_autoencoder_top5 [2025-03-31]: date=2025-03-31, recon_mse=3.81",
+    "lstm_autoencoder_top5 [2025-04-03]: date=2025-04-03, recon_mse=3.68",
+    "lstm_autoencoder_top5 [2025-03-30]: date=2025-03-30, recon_mse=3.65",
+    "lstm_autoencoder_top5 [2025-04-01]: date=2025-04-01, recon_mse=3.52",
+    "lstm_autoencoder_top5 [2025-04-02]: date=2025-04-02, recon_mse=3.49",
+    "lstm_autoencoder_dec4_6 [2026-12-04]: date=2026-12-04, recon_mse=0.785",
+    "lstm_autoencoder_dec4_6 [2026-12-05]: date=2026-12-05, recon_mse=0.658"
+  ],
+  "stdout_path": "outputs/runs/modeling/run_rnn_suite/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

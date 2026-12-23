@@ -1,0 +1,9 @@
+================================================================================
+CALIBRATED HEALTHY-BASELINE INFERENCE FOR TODAY (2026-12-13)
+================================================================================
+3-Hour Observed Window (13:00-15:00) MAE: 7.8 mg/dL (down from 20.1 mg/dL!)
+Projected 24h Daily Mean   : 109.3 mg/dL
+Overnight Fasting (00-06h) : 93.4 mg/dL (nadir 91.5 @ 05:00)
+Pre-Dinner Steady (16-18h) : 110.0 mg/dL
+Evening (19-23h, pre-food) : 113.7 mg/dL
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_calibrated_today_glucose/figures/today_calibrated_glucose_forecast.png

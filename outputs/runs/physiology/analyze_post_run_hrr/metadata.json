@@ -1,0 +1,33 @@
+{
+  "analysis_id": "physiology.analyze_post_run_hrr",
+  "domain": "physiology",
+  "name": "analyze_post_run_hrr",
+  "module": "fitness_health.physiology.analyze_post_run_hrr",
+  "title": "Post-Run Heart Rate Recovery (HRR)",
+  "description": "Computes 1-min and 2-min post-run HR recovery kinetics from 2-second Pixel HR.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:22:48.439791+00:00",
+  "duration_sec": 9.17,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/physiology/analyze_post_run_hrr/figures/pixel_post_run_hrr.png"
+  ],
+  "highlights": [
+    "runs [2025-10-01]: date=2025-10-01, dist_mi=5.01, pace=9.45, garmin_avg_hr=153, end_hr=160, drift_pct=3.39, hrr_120s=15.9",
+    "runs [2025-10-04]: date=2025-10-04, dist_mi=1.28, pace=10.5, garmin_avg_hr=159, end_hr=167, drift_pct=5.89, hrr_120s=24.9",
+    "runs [2025-10-07]: date=2025-10-07, dist_mi=5.02, pace=9.14, garmin_avg_hr=155, end_hr=162, drift_pct=4.92, hrr_120s=2.4",
+    "runs [2025-10-08]: date=2025-10-08, dist_mi=4.62, pace=9.45, garmin_avg_hr=155, end_hr=164, drift_pct=8.46, hrr_60s=4.3",
+    "runs [2025-10-14]: date=2025-10-14, dist_mi=5.04, pace=9.03, garmin_avg_hr=158, end_hr=159, drift_pct=6.95, hrr_60s=-0.1",
+    "runs [2026-10-03]: date=2026-10-03, dist_mi=5.03, pace=8.47, garmin_avg_hr=166, end_hr=171, drift_pct=7.38, hrr_120s=57.2",
+    "runs [2026-10-04]: date=2026-10-04, dist_mi=5.21, pace=8.71, garmin_avg_hr=157, end_hr=163, drift_pct=4.44, hrr_60s=21.4",
+    "runs [2026-10-08]: date=2026-10-08, dist_mi=5.2, pace=9.37, garmin_avg_hr=151, end_hr=156, drift_pct=4.34, hrr_120s=42.6",
+    "runs [2026-10-15]: date=2026-10-15, dist_mi=4.25, pace=9.35, garmin_avg_hr=155, end_hr=160, drift_pct=3.24, hrr_60s=14.4",
+    "runs [2026-10-20]: date=2026-10-20, dist_mi=5, pace=8.95, garmin_avg_hr=155, end_hr=158, drift_pct=7.19, hrr_120s=47.7",
+    "runs [2026-10-25]: date=2026-10-25, dist_mi=5, pace=9.08, garmin_avg_hr=162, end_hr=167, drift_pct=3.25, hrr_120s=25.7",
+    "runs [2026-11-20]: date=2026-11-20, dist_mi=5.01, pace=9.44, garmin_avg_hr=160, end_hr=169, drift_pct=4.92, hrr_120s=41.4"
+  ],
+  "stdout_path": "outputs/runs/physiology/analyze_post_run_hrr/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

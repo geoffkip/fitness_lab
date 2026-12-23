@@ -1,0 +1,23 @@
+Loaded 13,129 CGM points across 53 days.
+Built 3,513 2h->2h CGM forecast windows across 52 days.
+Train windows: 2,194 | Held-out Test windows: 1,319 (incl. 2026-12-13)
+
+====================================================================================
+TASK A: HELD-OUT 2-HOUR (24-STEP) CGM TRAJECTORY FORECASTING
+====================================================================================
+1. Persistence Baseline (Last Value)       : MAE = 13.24 mg/dL
+2. Single-Stream Transformer (Raw CGM)     : MAE = 13.83 mg/dL
+3. ExtraTrees (Context + State/Event)      : MAE = 13.36 mg/dL
+4. GlucoFM-Style Dual-Stream Transformer   : MAE = 14.25 mg/dL
+
+On Today (2026-12-13, 30 2h-ahead windows):
+  Persistence=14.44 | Single-Stream=18.41 | ExtraTrees=17.69 | GlucoFM Dual-Stream=15.42 mg/dL
+
+====================================================================================
+TASK B: TODAY (2026-12-13, n=965) 5-MIN BLOCKED CV COMPARISON
+====================================================================================
+1. 2s Pixel HR Only                              : MAE = 15.32 mg/dL | R2 = -0.474
+2. 2s Pixel HR + Nutrition + Circadian           : MAE = 15.82 mg/dL | R2 = -0.164
+3. GlucoFM State/Event HR + Nutrition + Circadian: MAE = 15.50 mg/dL | R2 = -0.110
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_glucofm_style_model/figures/glucofm_style_comparison.png

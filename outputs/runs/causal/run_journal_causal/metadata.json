@@ -1,0 +1,33 @@
+{
+  "analysis_id": "causal.run_journal_causal",
+  "domain": "causal",
+  "name": "run_journal_causal",
+  "module": "fitness_health.causal.run_journal_causal",
+  "title": "WHOOP Journal AIPW / DML Causal Analysis",
+  "description": "5-fold cross-fitted doubly robust causal effects across 95k WHOOP journal entries.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:14:55.049225+00:00",
+  "duration_sec": 18.59,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/causal/run_journal_causal/figures/whoop_journal_causal_ate.png"
+  ],
+  "highlights": [
+    "Connected with family and/or friends?: question=Connected with family and/or friends?, n_yes=177, n_total=1042, naive_rec_delta=3.74, causal_ate_rec=3.84, se_rec=1.25, z_score=3.07",
+    "Ate before workout?: question=Ate before workout?, n_yes=49, n_total=361, naive_rec_delta=6.51, causal_ate_rec=3.67, se_rec=2.81, z_score=1.31",
+    "Took a vacation day?: question=Took a vacation day?, n_yes=126, n_total=1037, naive_rec_delta=3.21, causal_ate_rec=2.81, se_rec=1.56, z_score=1.8",
+    "Received massage therapy?: question=Received massage therapy?, n_yes=66, n_total=1042, naive_rec_delta=2.75, causal_ate_rec=2.5, se_rec=1.56, z_score=1.6",
+    "Saw direct sunlight upon waking up?: question=Saw direct sunlight upon waking up?, n_yes=355, n_total=1109, naive_rec_delta=1.6, causal_ate_rec=2.37, se_rec=0.92, z_score=2.58",
+    "Ate food close to bedtime?: question=Ate food close to bedtime?, n_yes=30, n_total=1098, naive_rec_delta=1.18, causal_ate_rec=1.61, se_rec=1, z_score=1.61",
+    "Have any alcoholic drinks?: question=Have any alcoholic drinks?, n_yes=234, n_total=1094, naive_rec_delta=-0, causal_ate_rec=1.54, se_rec=1.11, z_score=1.38",
+    "Consumed dark chocolate?: question=Consumed dark chocolate?, n_yes=30, n_total=213, naive_rec_delta=4.18, causal_ate_rec=1.36, se_rec=3.44, z_score=0.4",
+    "Viewed a screen device in bed?: question=Viewed a screen device in bed?, n_yes=604, n_total=1100, naive_rec_delta=0.57, causal_ate_rec=1.25, se_rec=0.93, z_score=1.34",
+    "Hydrated sufficiently?: question=Hydrated sufficiently?, n_yes=720, n_total=1115, naive_rec_delta=0.06, causal_ate_rec=0.02, se_rec=0.94, z_score=0.03",
+    "Worked late?: question=Worked late?, n_yes=99, n_total=1088, naive_rec_delta=-3.23, causal_ate_rec=-1.38, se_rec=1.48, z_score=-0.93",
+    "Commuted to work?: question=Commuted to work?, n_yes=96, n_total=528, naive_rec_delta=-3.92, causal_ate_rec=-1.59, se_rec=1.54, z_score=-1.03"
+  ],
+  "stdout_path": "outputs/runs/causal/run_journal_causal/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

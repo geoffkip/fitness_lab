@@ -1,0 +1,193 @@
+{
+  "1_TimeGAN": {
+    "n_real_14d_seqs": 1499,
+    "n_syn_14d_seqs": 500,
+    "cols": [
+      "day_strain",
+      "sleep_hrs",
+      "deep_min",
+      "hrv_rmssd_ms",
+      "rhr_bpm",
+      "recovery_score"
+    ],
+    "lag1_acf_real": {
+      "day_strain": -0.082,
+      "sleep_hrs": 0.101,
+      "deep_min": 0.16,
+      "hrv_rmssd_ms": 0.366,
+      "rhr_bpm": 0.623,
+      "recovery_score": 0.193
+    },
+    "lag1_acf_syn": {
+      "day_strain": 0.982,
+      "sleep_hrs": 0.985,
+      "deep_min": 0.989,
+      "hrv_rmssd_ms": 0.981,
+      "rhr_bpm": 0.989,
+      "recovery_score": 0.974
+    },
+    "cross_corr_frob_err": 0.684,
+    "discriminative_score": 0.5
+  },
+  "2_Conditional_Diffusion": {
+    "n_windows": 1501,
+    "test_windows": 301,
+    "metrics_5d": {
+      "recovery_score": {
+        "median_mae": 12.34,
+        "p10_p90_cov_pct": 71.7,
+        "crps": 8.39
+      },
+      "rhr_bpm": {
+        "median_mae": 1.63,
+        "p10_p90_cov_pct": 75.7,
+        "crps": 1.14
+      },
+      "hrv_rmssd_ms": {
+        "median_mae": 7.75,
+        "p10_p90_cov_pct": 74.7,
+        "crps": 5.47
+      }
+    },
+    "dec6_mod10_day1_to_5_median_rec": [
+      79.2,
+      72.2,
+      74.4,
+      79.7,
+      79.9
+    ],
+    "dec6_hvy17_day1_to_5_median_rec": [
+      77.0,
+      68.1,
+      73.9,
+      83.8,
+      84.0
+    ]
+  },
+  "3_Counterfactual_VAE_GAN": {
+    "n_days": 1512,
+    "dec6_actual_recovery": 54.0,
+    "dec6_pred_recovery": 54.2,
+    "counterfactual_pred_recovery": 84.2,
+    "original_dec6": {
+      "day_strain": 15.61,
+      "sleep_hrs": 5.95,
+      "deep_min": 98.1,
+      "hrv_rmssd_ms": 129.53,
+      "rhr_bpm": 45.0,
+      "restorative_sleep_pct": 66.9
+    },
+    "counterfactual_green": {
+      "day_strain": 18.01,
+      "sleep_hrs": 5.5,
+      "deep_min": 83.39,
+      "hrv_rmssd_ms": 113.63,
+      "rhr_bpm": 49.56,
+      "restorative_sleep_pct": 64.67
+    },
+    "minimal_deltas": {
+      "day_strain": 2.4,
+      "sleep_hrs": -0.45,
+      "deep_min": -14.71,
+      "hrv_rmssd_ms": -15.9,
+      "rhr_bpm": 4.56,
+      "restorative_sleep_pct": -2.23
+    }
+  },
+  "4_WGAN_GP": {
+    "n_real_runs": 122,
+    "n_syn_runs": 500,
+    "mean_std_wasserstein_dist": 0.267,
+    "ks_pass_count": "3/8",
+    "top_5_anomalous_runs": [
+      {
+        "date": "2025-01-19",
+        "pace": 11.42,
+        "dist_mi": 4.0,
+        "avg_hr": 155,
+        "recovery": 50.0,
+        "critic_score": -2.6
+      },
+      {
+        "date": "2026-11-28",
+        "pace": 8.86,
+        "dist_mi": 5.19,
+        "avg_hr": 164,
+        "recovery": 54.0,
+        "critic_score": -2.53
+      },
+      {
+        "date": "2025-07-06",
+        "pace": 9.87,
+        "dist_mi": 4.65,
+        "avg_hr": 154,
+        "recovery": 51.0,
+        "critic_score": -2.5
+      },
+      {
+        "date": "2025-08-26",
+        "pace": 8.6,
+        "dist_mi": 4.88,
+        "avg_hr": 156,
+        "recovery": 55.0,
+        "critic_score": -2.43
+      },
+      {
+        "date": "2025-09-21",
+        "pace": 8.44,
+        "dist_mi": 3.96,
+        "avg_hr": 159,
+        "recovery": 69.0,
+        "critic_score": -2.34
+      }
+    ]
+  },
+  "5_RealNVP_Flow": {
+    "n_days": 1512,
+    "test_nll_nats_per_dim": 1.204,
+    "dec6_log_prob": -7.96,
+    "dec6_density_percentile": 23.4,
+    "top_5_anomalous_days": [
+      {
+        "date": "2023-09-18",
+        "log_prob": -21.68,
+        "rhr": 58.0,
+        "hrv": 104.0,
+        "recovery": 11.0,
+        "strain": 10.8
+      },
+      {
+        "date": "2023-06-15",
+        "log_prob": -20.68,
+        "rhr": 49.0,
+        "hrv": 154.4,
+        "recovery": 17.0,
+        "strain": 6.0
+      },
+      {
+        "date": "2023-11-12",
+        "log_prob": -16.26,
+        "rhr": 52.0,
+        "hrv": 122.5,
+        "recovery": 32.0,
+        "strain": 16.2
+      },
+      {
+        "date": "2025-04-25",
+        "log_prob": -15.87,
+        "rhr": 42.0,
+        "hrv": 117.8,
+        "recovery": 71.0,
+        "strain": 6.9
+      },
+      {
+        "date": "2024-01-02",
+        "log_prob": -15.82,
+        "rhr": 44.0,
+        "hrv": 168.1,
+        "recovery": 14.0,
+        "strain": 9.0
+      }
+    ]
+  }
+}

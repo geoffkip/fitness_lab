@@ -1,0 +1,1 @@
+{"error": "No HR points found for 2026-12-07"}

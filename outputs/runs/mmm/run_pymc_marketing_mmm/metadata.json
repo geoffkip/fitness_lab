@@ -1,0 +1,18 @@
+{
+  "analysis_id": "mmm.run_pymc_marketing_mmm",
+  "domain": "mmm",
+  "name": "run_pymc_marketing_mmm",
+  "module": "fitness_health.mmm.run_pymc_marketing_mmm",
+  "title": "PyMC-Marketing Full NUTS MCMC MMM",
+  "description": "Full Bayesian MCMC Marketing Mix Model via PyMC-Marketing.",
+  "tier": "optional_dep",
+  "status": "skipped",
+  "ran_at": "2026-12-23T05:18:26.346865+00:00",
+  "duration_sec": 0.0,
+  "exit_code": 0,
+  "figures": [],
+  "highlights": [],
+  "stdout_path": "outputs/runs/mmm/run_pymc_marketing_mmm/stdout.txt",
+  "stderr_tail": "Missing optional packages: pymc_marketing, arviz",
+  "extra_artifacts": []
+}

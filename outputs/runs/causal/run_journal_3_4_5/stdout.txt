@@ -1,0 +1,154 @@
+
+================================================================================
+PART 3: 2-DAY LAGGED ('HANGOVER') EFFECTS (Day t+1 vs Day t+2)
+================================================================================
+
+Top Significant Day +2 ('Hangover' / Delayed) Effects (p < 0.05, HC3 OLS):
+                             question   outcome_label  yes_days       beta       se            p
+     Dimmed your lights after sunset? WHOOP RHR (bpm)       163  -1.591178 0.228092 3.036087e-12
+      Spent time on work video calls? WHOOP RHR (bpm)       479   1.085831 0.162039 2.069367e-11
+                  Experienced stress? WHOOP RHR (bpm)       320   1.093996 0.174195 3.379438e-10
+Had a cat in the room while sleeping? WHOOP RHR (bpm)       763   1.216084 0.212280 1.012153e-08
+      Slept in the same bed as usual?  WHOOP HRV (ms)       787  -5.773839 1.030676 2.119032e-08
+Had a cat in the room while sleeping?  WHOOP HRV (ms)       763  -4.904710 0.900820 5.188834e-08
+                    Commuted to work? WHOOP RHR (bpm)        96   1.094243 0.213685 3.042113e-07
+  Saw direct sunlight upon waking up? WHOOP RHR (bpm)       354  -0.889729 0.179718 7.394480e-07
+                   Used social media?  Pixel HRV (ms)       142 -14.044886 2.873248 1.017849e-06
+                 Spend time outdoors? WHOOP RHR (bpm)       625  -0.913073 0.188298 1.240263e-06
+             Avoided processed foods?  WHOOP HRV (ms)       556  -3.212136 0.670570 1.666492e-06
+Connected with family and/or friends? WHOOP RHR (bpm)       177  -0.906223 0.195070 3.390583e-06
+      Slept in the same bed as usual? WHOOP RHR (bpm)       787   1.065456 0.232235 4.478640e-06
+           Ate food close to bedtime? WHOOP RHR (bpm)        30  -1.964468 0.438483 7.459217e-06
+       Viewed a screen device in bed? WHOOP RHR (bpm)       603   0.786071 0.189152 3.242074e-05
+      Listened to noise while asleep?  Pixel HRV (ms)       145 -11.694084 2.814970 3.263592e-05
+                 Took a vacation day?  WHOOP HRV (ms)       126   3.894896 0.950379 4.162774e-05
+      Listened to noise while asleep?    Recovery (%)       726  -8.531233 2.092336 4.554768e-05
+             Avoided processed foods?    Recovery (%)       556  -3.998105 1.003613 6.784762e-05
+      Listened to noise while asleep?  WHOOP HRV (ms)       726  -6.146904 1.589622 1.102294e-04
+        Took a hot shower before bed? WHOOP RHR (bpm)        89  -0.941263 0.245714 1.277655e-04
+      Spent time on work video calls?    Recovery (%)       479  -3.618448 0.990715 2.598412e-04
+                   Used social media? WHOOP RHR (bpm)       184   2.037243 0.572231 3.706021e-04
+      Spent time on work video calls?  WHOOP HRV (ms)       479  -2.392415 0.675271 3.957631e-04
+                  Ate before workout? WHOOP RHR (bpm)        49  -1.162416 0.331700 4.576101e-04
+
+Day +1 vs Day +2 Comparison for Key Behaviors (Recovery % & HRV ms & RHR bpm):
+                           question  yes  rec_b1  rec_p1  rec_b2  rec_p2  hrv_b1  hrv_b2  rhr_b1  rhr_b2
+         Ate food close to bedtime?   30   3.962   0.042   4.485   0.046   3.836   4.904  -1.557  -1.964
+              Consumed added sugar?  605   0.415   0.693   0.578   0.578   0.438   1.085   0.176   0.025
+                 Did Zone 2 cardio?  305   1.943   0.072   1.803   0.090   1.815   1.292  -0.299  -0.314
+               Experienced jet lag?   32   4.971   0.055   2.752   0.248   1.593   1.644  -0.866  -1.141
+                Experienced stress?  320  -3.629   0.001  -2.257   0.047  -1.996  -1.251   0.611   1.094
+               Feeling sick or ill?   66  -4.592   0.036  -4.064   0.075  -2.262  -1.953   0.857   0.578
+         Have any alcoholic drinks?  234   1.039   0.379   1.734   0.133   2.536   2.409  -0.382  -0.471
+          Received massage therapy?   66   1.424   0.393   1.242   0.505   0.237   0.376  -0.090  -0.403
+Saw direct sunlight upon waking up?  355   1.651   0.107   2.089   0.044   0.641   0.868  -0.640  -0.890
+               Took a vacation day?  126   2.581   0.082   3.004   0.043   2.536   3.895  -0.391  -0.646
+               Traveled on a plane?   31   4.895   0.051   4.215   0.157   1.694   3.250  -1.055  -1.110
+     Viewed a screen device in bed?  604   0.361   0.734   0.822   0.455  -0.712  -1.316   0.712   0.786
+                       Worked late?   99  -2.369   0.140  -1.881   0.278  -2.288  -1.174   0.725   0.626
+
+================================================================================
+PART 4: HABIT BUNDLES & BEHAVIORAL ARCHETYPE CLUSTERING
+================================================================================
+Clustering on 26 habits across 910 active journal days.
+
+Top 10 Positive Habit Co-Occurrences:
+                              habit_1                             habit_2        r
+Had a cat in the room while sleeping?     Slept in the same bed as usual? 0.813993
+      Spent time on work video calls?                   Worked from home? 0.706653
+     Dimmed your lights after sunset? Saw direct sunlight upon waking up? 0.651469
+Connected with family and/or friends?            Felt socially fulfilled? 0.614501
+      Listened to noise while asleep?     Slept in the same bed as usual? 0.526825
+Had a cat in the room while sleeping?     Listened to noise while asleep? 0.481835
+Connected with family and/or friends?                Took a vacation day? 0.358981
+                    Worked from home?                        Worked late? 0.339265
+                   Did Zone 2 cardio?              Spent time stretching? 0.336564
+             Felt socially fulfilled?                Spend time outdoors? 0.335071
+
+Top 8 Negative Habit Trade-Offs:
+                              habit_1                         habit_2         r
+Connected with family and/or friends? Slept in the same bed as usual? -0.376408
+             Felt socially fulfilled?               Worked from home? -0.382679
+     Dimmed your lights after sunset?  Viewed a screen device in bed? -0.393593
+Connected with family and/or friends? Spent time on work video calls? -0.407595
+                 Spend time outdoors?               Worked from home? -0.420466
+      Spent time on work video calls?            Took a vacation day? -0.433271
+Had a cat in the room while sleeping?            Took a vacation day? -0.451803
+      Slept in the same bed as usual?            Took a vacation day? -0.546317
+
+Silhouette scores by k: {3: 0.0906, 4: 0.0855, 5: 0.0998, 6: 0.1022} -> choosing k=6
+
+Behavioral Archetype Signatures (top distinguishing habits vs overall mean):
+  Cluster 0 (n=174 days):
+    + Over-indexed: [('Dimmed your lights after sunset', np.float64(80.0), np.float64(56.7)), ('Saw direct sunlight upon waking up', np.float64(85.4), np.float64(45.8)), ('Snacked in between meals', np.float64(83.4), np.float64(31.0)), ('Spent time on work video calls', np.float64(72.6), np.float64(18.6))]
+    - Under-indexed: [('Felt socially fulfilled', np.float64(15.6), np.float64(-14.6)), ('Viewed a screen device in bed', np.float64(27.4), np.float64(-40.6))]
+  Cluster 1 (n=259 days):
+    + Over-indexed: [('Spent time stretching', np.float64(39.9), np.float64(19.0)), ('Have any alcoholic drinks', np.float64(44.9), np.float64(18.4)), ('Felt socially fulfilled', np.float64(46.3), np.float64(16.1)), ('Spend time outdoors', np.float64(85.5), np.float64(16.0))]
+    - Under-indexed: [('Worked from home', np.float64(14.2), np.float64(-32.3)), ('Spent time on work video calls', np.float64(20.2), np.float64(-33.8))]
+  Cluster 2 (n=116 days):
+    + Over-indexed: [('Engaged in spiritual practice', np.float64(76.7), np.float64(64.6)), ('Saw direct sunlight upon waking up', np.float64(69.0), np.float64(29.3)), ('Spent time on work video calls', np.float64(71.6), np.float64(17.6)), ('Had a cat in the room while sleeping', np.float64(98.3), np.float64(13.9))]
+    - Under-indexed: [('Have any alcoholic drinks', np.float64(11.3), np.float64(-15.2)), ('Hydrated sufficiently', np.float64(38.6), np.float64(-41.0))]
+  Cluster 3 (n=96 days):
+    + Over-indexed: [('Took a vacation day', np.float64(74.3), np.float64(59.3)), ('Felt socially fulfilled', np.float64(79.1), np.float64(48.9)), ('Connected with family and/or friends', np.float64(67.9), np.float64(48.1)), ('Spend time outdoors', np.float64(94.2), np.float64(24.6))]
+    - Under-indexed: [('Had a cat in the room while sleeping', np.float64(1.0), np.float64(-83.4)), ('Slept in the same bed as usual', np.float64(3.9), np.float64(-84.4))]
+  Cluster 4 (n=71 days):
+    + Over-indexed: [('Did Zone 2 cardio', np.float64(56.9), np.float64(19.6)), ('Avoided processed foods', np.float64(69.0), np.float64(7.3)), ('Spent time on work video calls', np.float64(59.9), np.float64(5.9)), ('Had a cat in the room while sleeping', np.float64(85.9), np.float64(1.5))]
+    - Under-indexed: [('Snacked in between meals', np.float64(17.6), np.float64(-34.8)), ('Consumed dairy', np.float64(0.0), np.float64(-89.8))]
+  Cluster 5 (n=194 days):
+    + Over-indexed: [('Worked from home', np.float64(93.4), np.float64(46.9)), ('Spent time on work video calls', np.float64(94.6), np.float64(40.6)), ('Worked late', np.float64(31.6), np.float64(20.5)), ('Viewed a screen device in bed', np.float64(85.4), np.float64(17.4))]
+    - Under-indexed: [('Saw direct sunlight upon waking up', np.float64(15.8), np.float64(-23.9)), ('Spend time outdoors', np.float64(36.1), np.float64(-33.4))]
+
+Next-Day (t+1) Physiological Outcomes by Behavioral Archetype:
+         recovery_score_t1  hrv_rmssd_ms_t1  rhr_bpm_t1  deep_min_t1  rem_min_t1  sleep_efficiency_pct_t1  pixel_hrv_ms_t1  n_days
+cluster                                                                                                                           
+0                    71.44           141.27       38.53       106.74      140.76                    95.78           130.37     174
+1                    74.41           142.51       40.86        96.51      145.20                    91.98           132.41     259
+2                    69.39           137.98       40.16       102.80      136.46                    94.38           120.74     116
+3                    74.50           144.92       39.26        97.66      128.44                    92.35           134.50      96
+4                    70.52           140.69       40.97        93.68      146.82                    92.44           132.30      71
+5                    68.66           138.57       41.51        95.30      149.30                    91.39           137.14     194
+
+Across-Cluster Statistical Tests (Kruskal-Wallis):
+  recovery_score_t1         : H=26.70, p=6.525e-05
+  hrv_rmssd_ms_t1           : H=37.25, p=5.332e-07
+  rhr_bpm_t1                : H=129.60, p=2.899e-26
+  deep_min_t1               : H=48.66, p=2.61e-09
+  rem_min_t1                : H=30.89, p=9.83e-06
+  sleep_efficiency_pct_t1   : H=271.02, p=1.69e-56
+  pixel_hrv_ms_t1           : H=12.80, p=0.01229
+
+================================================================================
+PART 5: CROSS-VALIDATION AGAINST OBJECTIVE SENSORS & NUTRITION LOGS
+================================================================================
+
+Journal vs. Objective Sensor & Nutrition Validation Results:
+                journal_q         objective_metric  n_yes  n_no  mean_yes   mean_no     diff  p_mwu
+    Consumed added sugar?     Logged Sugar (g/day)     52    29   113.063    89.797   23.267  0.474
+    Consumed added sugar?     Logged Carbs (g/day)     52    29  1105.498  1101.703    3.795  0.980
+    Consumed added sugar?   Logged Calories (kcal)     52    29 10850.527 10716.431  134.096  0.585
+ Avoided processed foods?   Logged Sodium (mg/day)     45    34  4445.380  2785.441 1659.939  0.012
+ Avoided processed foods?     Logged Fiber (g/day)     45    34    40.153    24.951   15.201  0.014
+ Avoided processed foods?     Logged Sugar (g/day)     45    34   128.983    76.016   52.967  0.017
+Snacked in between meals? Logged Meals/Entries (#)     71     8    28.859    21.000    7.859  0.092
+      Experienced stress?        Garmin Stress Avg     46    27    19.826    20.852   -1.026  0.377
+      Experienced stress?   WHOOP Day Avg HR (bpm)    320   320    57.247    56.147    1.100  0.000
+      Experienced stress?   WHOOP Day Max HR (bpm)    320   320   153.584   149.528    4.056  0.070
+      Experienced stress?          Pixel RHR (bpm)    198   223    41.889    43.027   -1.138  0.000
+      Experienced stress?           Pixel HRV (ms)     20   106   134.086   131.903    2.183  0.713
+             Worked late?   WHOOP Day Avg HR (bpm)     99   793    56.333    55.511    0.823  0.149
+             Worked late?          Pixel RHR (bpm)     62   546    41.629    41.114    0.515  0.090
+        Work video calls?        Garmin Stress Avg     46    27    20.043    20.481   -0.438  0.814
+        Work video calls?   WHOOP Day Avg HR (bpm)    480   409    55.490    55.773   -0.283  0.266
+       Did Zone 2 cardio?         WHOOP Day Strain    305   513    10.787    10.972   -0.185  0.390
+       Did Zone 2 cardio?       Logged Workout Min    218   391   188.954   176.362   12.592  0.060
+       Did Zone 2 cardio?       Google/Pixel Steps    143   369  5722.692  6712.266 -989.573  0.003
+     Spend time outdoors?       Google/Pixel Steps    378   138  6492.180  5988.471  503.709  0.337
+     Feeling sick or ill?      Pixel Temp Dev (°C)     11   130    -0.159    -0.061   -0.098  0.043
+     Feeling sick or ill?     WHOOP Skin Temp (°C)     66   829    34.210    34.066    0.144  0.028
+     Feeling sick or ill?   WHOOP Resp Rate (brpm)     66   830    15.199    15.278   -0.079  0.173
+     Feeling sick or ill?          WHOOP RHR (bpm)     66   830    41.333    40.261    1.072  0.102
+     Feeling sick or ill?           WHOOP HRV (ms)     66   830   138.427   141.052   -2.624  0.596
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/causal/run_journal_3_4_5/figures/journal_lag2_and_bundles.png
+  /home/antigravity/health-analytics/outputs/runs/causal/run_journal_3_4_5/figures/journal_sensor_crossval.png

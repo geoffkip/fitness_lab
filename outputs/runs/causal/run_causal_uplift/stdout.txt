@@ -1,0 +1,90 @@
+{
+  "treatment": "T = 1 if next-night sleep_hrs >= 7.0h else 0",
+  "outcome": "Y = 1 if next-day recovery_score >= 67 (Green) else 0",
+  "n_total_days": 1502,
+  "n_train": 1051,
+  "n_test": 451,
+  "test_treated_pct": 76.5,
+  "test_naive_ate_pct_pts": 21.6,
+  "models": {
+    "T_Learner": {
+      "qini_coeff": 0.0795,
+      "qini_area_gain": 5.14,
+      "auuc": 0.124,
+      "auuc_gain": 0.016
+    },
+    "X_Learner": {
+      "qini_coeff": 0.1294,
+      "qini_area_gain": 8.36,
+      "auuc": 0.134,
+      "auuc_gain": 0.026
+    },
+    "R_Learner_DML": {
+      "qini_coeff": 0.0115,
+      "qini_area_gain": 0.75,
+      "auuc": 0.1112,
+      "auuc_gain": 0.0032
+    }
+  },
+  "best_model": "X_Learner",
+  "quintile_uplift_test": [
+    {
+      "quantile": "Q1",
+      "n_total": 91,
+      "n_treated": 68,
+      "n_control": 23,
+      "pred_uplift": 0.3944,
+      "emp_uplift": 0.3306,
+      "se": 0.1146
+    },
+    {
+      "quantile": "Q2",
+      "n_total": 90,
+      "n_treated": 66,
+      "n_control": 24,
+      "pred_uplift": 0.194,
+      "emp_uplift": 0.3068,
+      "se": 0.1142
+    },
+    {
+      "quantile": "Q3",
+      "n_total": 90,
+      "n_treated": 68,
+      "n_control": 22,
+      "pred_uplift": 0.0884,
+      "emp_uplift": 0.1283,
+      "se": 0.1147
+    },
+    {
+      "quantile": "Q4",
+      "n_total": 90,
+      "n_treated": 72,
+      "n_control": 18,
+      "pred_uplift": -0.0125,
+      "emp_uplift": 0.3194,
+      "se": 0.1204
+    },
+    {
+      "quantile": "Q5",
+      "n_total": 90,
+      "n_treated": 71,
+      "n_control": 19,
+      "pred_uplift": -0.1416,
+      "emp_uplift": 0.023,
+      "se": 0.1289
+    }
+  ],
+  "r_learner_heterogeneity_importance": {
+    "strain_7d_avg": 0.1267,
+    "hrv_14d_avg": 0.1192,
+    "day_strain": 0.1098,
+    "recovery_score": 0.1062,
+    "hrv_rmssd_ms": 0.0937,
+    "rhr_14d_avg": 0.0885,
+    "strain_3d_sum": 0.0868,
+    "strength_min_14d": 0.078,
+    "rhr_vs_med": 0.067,
+    "rhr_bpm": 0.0635,
+    "run_min_7d": 0.0608
+  }
+}

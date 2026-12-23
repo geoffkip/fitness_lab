@@ -1,0 +1,71 @@
+========================================================================================
+1. PERSONAL FOOD SPIKE LEADERBOARD (n=108 CGM-Paired Meals)
+========================================================================================
+TOP 8 BIGGEST SPIKERS (by Peak Delta BG):
+      date                                        label  carbs_g   bg0  peak_bg  delta_peak   iauc
+2026-01-17                           snack + snack (+2)     36.0 127.8    221.0        93.2 1516.6
+2026-01-21                           lunch + lunch (+2)    320.0 131.2    215.0        83.8 2591.7
+2026-01-18 Analysis of a meal featuring a stuffed yello    276.0 113.0    195.0        82.0 4319.4
+2026-01-11 A portion of Chicken Pancit Bihon (Filipino      55.0 127.0    207.0        80.0 5292.5
+2026-01-16                   breakfast + breakfast (+5)    488.0 118.5    194.0        75.5 4702.9
+2026-12-13                 Mandarin + Orange Juice (+1)    102.0 105.5    178.0        72.5 3940.3
+2026-01-15 A balanced meal featuring cubed cod served o    357.6 124.5    196.0        71.5 3428.7
+2026-01-22 A healthy homemade meal consisting of a bowl    180.0 120.5    188.0        67.5 3535.3
+
+TOP 8 FLATTEST / BEST-TOLERATED MEALS (>=25g Carbs):
+      date                                        label  carbs_g   bg0  peak_bg  delta_peak  iauc
+2026-01-12 Analysis of two slices of Detroit-style squa    476.0 207.8    182.0       -25.8   0.0
+2026-01-24 A small serving of trail mix containing roas     56.0 179.8    159.0       -20.8   0.0
+2026-01-12                           snack + snack (+4)    220.8 186.5    173.0       -13.5   0.0
+2026-01-22                           lunch + lunch (+4)     92.1 153.2    147.0        -6.2   0.0
+2026-01-20                   breakfast + breakfast (+1)     36.0 126.5    123.0        -3.5   0.0
+2026-01-24                           snack + snack (+2)     52.8 151.0    150.0        -1.0   0.0
+2026-01-16                          snack + snack (+19)    300.0 136.0    135.0        -1.0   0.0
+2026-01-20                  breakfast + breakfast (+31)   1045.5 161.0    160.0        -1.0   0.0
+
+========================================================================================
+5. POST-RUN INSULIN-SENSITIVITY 'HALF-LIFE' OPTIMIZER
+========================================================================================
+                 n_meals  mean_carbs  mean_delta  delta_per_g  iauc_per_g
+run_bin                                                                  
+0-4h Post-Run          5      203.00       24.85         0.15        4.11
+4-12h Post-Run         3      121.10       32.92         0.33       14.98
+12-24h Post-Run       12      115.11       28.77         0.45       20.28
+>24h / No Run         88      282.31       30.67         0.39       13.25
+
+========================================================================================
+2. EVENING GLUCOSE (20:00-23:00) -> OVERNIGHT SLEEP, HRV, RHR & NEXT-DAY RECOVERY
+========================================================================================
+Matched nights with evening CGM + next-day WHOOP: n=50
+  Evening Mean BG vs Next-Day WHOOP Recovery (%)  (n=50): r=-0.145 (p=0.316)
+  Evening Mean BG vs Next-Day WHOOP HRV (ms)      (n=50): r=-0.269 (p=0.0586)
+  Evening Mean BG vs Next-Day WHOOP RHR (bpm)     (n=50): r=+0.679 (p=5.84e-08)
+  Evening Mean BG vs Deep Sleep (min)             (n=50): r=+0.001 (p=0.996)
+  Evening Mean BG vs REM Sleep (min)              (n=50): r=+0.164 (p=0.255)
+  Evening Mean BG vs Sleep Efficiency (%)         (n=50): r=-0.054 (p=0.707)
+  Within-2025 Only (n=31): Eve BG vs HRV r=-0.100 (p=0.593) | vs Recovery r=-0.103 (p=0.582)
+
+========================================================================================
+3. UNLOGGED MEAL DETECTOR FROM 2-SECOND PIXEL WATCH HR (Dec 9-13, 2026)
+========================================================================================
+Daytime 15-min windows (Dec 9-13): Post-Meal n=225 vs Non-Meal/Fasting n=98
+  Delta-HR above overnight min : Post-Meal = +22.7 bpm vs Non-Meal = +19.9 bpm (p=0.00911)
+  2s RMSSD Micro-Jitter        : Post-Meal = 1.69 vs Non-Meal = 1.65 bpm (p=0.439)
+  Unlogged Meal Detector 5-Fold Blocked ROC-AUC (2s HR only): 0.431
+
+========================================================================================
+4. UPGRADED GlucoFM RELATIVE-DELTA (Delta-BG) MODEL & CROSS-ERA METABOLIC SCORES
+========================================================================================
+Cross-Era GlucoFM State (Baseline) vs. Event (Excursion) Phenotype:
+              days  slow_state_mean  fast_event_abs  fast_event_p95  tir_70_140
+era                                                                            
+Dec 2026         4            120.2             7.2            20.9        88.1
+Jan 2026        16            129.0             7.2            21.7        78.3
+May-Jun 2025    32             99.1             6.1            17.7        98.8
+
+Relative-Delta (Delta-BG) 2h Trajectory MAE across ALL Held-Out Days (n=1319):
+  Persistence (Delta=0)         : 13.24 mg/dL
+  Single-Stream Transformer     : 11.16 mg/dL
+  GlucoFM Dual-Stream           : 10.90 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_5_extra_analytics/figures/extra_5_analytics.png

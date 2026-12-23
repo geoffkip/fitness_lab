@@ -1,0 +1,70 @@
+====================================================================================
+1. CAUSAL ATEs ON DAILY MEAN & OVERNIGHT GLUCOSE (Era + Strain + Sleep Controlled)
+====================================================================================
+                      treatment            outcome  n  n_treated  ate_mgdl    se     p
+       High Sleep Debt (>= 60m) Next-Night Fasting 45         16    -5.646 2.724 0.038
+Good Sleep Consistency (>= 80%)      Same-Day Mean 49         21    -4.481 2.962 0.130
+     Ran Today (Garmin Run > 0) Next-Night Fasting 45         12     7.183 5.615 0.201
+       High Sleep Debt (>= 60m)      Same-Day Mean 49         17    -2.377 1.949 0.223
+             Did Zone 2 cardio?      Same-Day Mean 36         12    -2.399 2.127 0.259
+           Feeling sick or ill?      Same-Day Mean 36          7    -2.980 2.678 0.266
+      High WHOOP Strain (>= 12)      Same-Day Mean 49         19    -2.913 2.673 0.276
+     Have any alcoholic drinks?      Same-Day Mean 35          6    -2.246 2.402 0.350
+           Feeling sick or ill? Next-Night Fasting 34          7     4.539 6.549 0.488
+      High WHOOP Strain (>= 12) Next-Night Fasting 45         18    -1.879 3.663 0.608
+          Consumed added sugar?      Same-Day Mean 37         22    -0.820 1.952 0.674
+          Consumed added sugar? Next-Night Fasting 35         21    -1.252 4.060 0.758
+     Have any alcoholic drinks? Next-Night Fasting 33          6     0.963 3.421 0.778
+             Did Zone 2 cardio? Next-Night Fasting 34         11     0.694 3.322 0.835
+     Ran Today (Garmin Run > 0)      Same-Day Mean 49         12     0.743 4.084 0.856
+      High Steps (>= 8,000/day)      Same-Day Mean 49         17    -0.587 3.712 0.874
+      High Steps (>= 8,000/day) Next-Night Fasting 45         16    -0.525 5.683 0.926
+Good Sleep Consistency (>= 80%) Next-Night Fasting 45         21    -0.308 3.495 0.930
+
+====================================================================================
+2. STANDARDIZED DOSE-RESPONSE (+1 SD, Era-Controlled)
+====================================================================================
+                predictor  n  beta_per_1sd    se     p
+          WHOOP RHR (bpm) 49         5.479 1.734 0.002
+     WHOOP Skin Temp (°C) 49         3.818 1.512 0.012
+           WHOOP HRV (ms) 49        -2.870 1.193 0.016
+          REM Sleep (min) 49         2.690 1.292 0.037
+  Daily Carbs (g, Jan 26) 15         1.246 0.814 0.126
+  Daily Sugar (g, Jan 26) 15         2.009 1.318 0.127
+  Daily Fiber (g, Jan 26) 15         1.544 1.115 0.166
+         Deep Sleep (min) 49        -1.205 1.080 0.265
+         WHOOP Day Strain 49        -1.355 1.264 0.284
+Daily Protein (g, Jan 26) 15        -1.120 1.454 0.441
+     Sleep Duration (min) 49         0.628 1.163 0.589
+              Daily Steps 49        -0.477 1.211 0.694
+
+====================================================================================
+3. POSTPRANDIAL CAUSAL EVENT STUDY (t-2h to t+4h around Meals)
+====================================================================================
+Event Study Meals: High-Carb (>=45g, n=43) vs Low-Carb (<25g, n=37)
+  t=-120m: High-Carb Δ= -0.6 mg/dL | Low-Carb Δ= +0.9 mg/dL | DiD= -1.5 mg/dL
+  t= -90m: High-Carb Δ= -0.5 mg/dL | Low-Carb Δ= +3.0 mg/dL | DiD= -3.5 mg/dL
+  t= -60m: High-Carb Δ= +0.8 mg/dL | Low-Carb Δ= -5.3 mg/dL | DiD= +6.1 mg/dL
+  t= -30m: High-Carb Δ= -1.4 mg/dL | Low-Carb Δ= -2.4 mg/dL | DiD= +1.0 mg/dL
+  t=  +0m: High-Carb Δ= +1.1 mg/dL | Low-Carb Δ= +3.6 mg/dL | DiD= -2.5 mg/dL
+  t= +30m: High-Carb Δ=+28.6 mg/dL | Low-Carb Δ=+11.8 mg/dL | DiD=+16.7 mg/dL
+  t= +60m: High-Carb Δ=+17.6 mg/dL | Low-Carb Δ= +0.3 mg/dL | DiD=+17.2 mg/dL
+  t= +90m: High-Carb Δ=+10.6 mg/dL | Low-Carb Δ= -0.8 mg/dL | DiD=+11.4 mg/dL
+  t=+120m: High-Carb Δ=+11.5 mg/dL | Low-Carb Δ= -3.2 mg/dL | DiD=+14.6 mg/dL
+  t=+150m: High-Carb Δ= +6.2 mg/dL | Low-Carb Δ= -3.1 mg/dL | DiD= +9.3 mg/dL
+  t=+180m: High-Carb Δ= +4.1 mg/dL | Low-Carb Δ= -3.7 mg/dL | DiD= +7.9 mg/dL
+  t=+210m: High-Carb Δ= +3.1 mg/dL | Low-Carb Δ= -3.7 mg/dL | DiD= +6.8 mg/dL
+  t=+240m: High-Carb Δ= +0.9 mg/dL | Low-Carb Δ= -3.8 mg/dL | DiD= +4.6 mg/dL
+
+====================================================================================
+4. BIDIRECTIONAL TEMPORAL PRECEDENCE (Day t -> Day t+1, Era-Controlled)
+====================================================================================
+  Glucose(t) -> RHR(t+1)              : beta=+0.0698 (SE=0.0530, p=0.1879, n=45)
+  RHR(t) -> Glucose(t+1)              : beta=+0.7820 (SE=0.4528, p=0.0841, n=45)
+  Glucose(t) -> HRV(t+1)              : beta=-0.2245 (SE=0.1657, p=0.1755, n=45)
+  HRV(t) -> Glucose(t+1)              : beta=-0.0458 (SE=0.0747, p=0.5398, n=45)
+  SleepDur(t) -> OvernightGlu(t+1)    : beta=-0.0125 (SE=0.0182, p=0.4937, n=44)
+  Steps(t) -> OvernightGlu(t+1)       : beta=-0.0001 (SE=0.0003, p=0.6382, n=44)
+  Strain(t) -> OvernightGlu(t+1)      : beta=-0.2143 (SE=0.3352, p=0.5226, n=44)
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_glucose_causal/figures/glucose_causal_suite.png

@@ -1,0 +1,69 @@
+========================================================================================
+1. MIXED-EFFECTS (HIERARCHICAL LINEAR) MODEL (Random Intercept by Year-Quarter)
+========================================================================================
+  n=1526 days across 17 Year-Quarter random-effect blocks
+    Fixed effect hrv_rmssd_ms_z  : coef= +3.06 ms per +1 SD | p=6.03e-23
+    Fixed effect rhr_bpm_z       : coef= -0.48 ms per +1 SD | p=0.191
+    Fixed effect sleep_hrs_z     : coef= -0.04 ms per +1 SD | p=0.886
+    Fixed effect day_strain_z    : coef= -0.77 ms per +1 SD | p=0.0013
+    Fixed effect deep_min_z      : coef= -0.47 ms per +1 SD | p=0.0918
+    Fixed effect rem_min_z       : coef= +0.27 ms per +1 SD | p=0.358
+  Random-Intercept Variance=2.51 | Residual Variance=84.97 | ICC=0.029 (2.9% variance between quarters)
+
+========================================================================================
+2. REGULARIZATION & BOOSTING (LassoCV, ElasticNetCV, LightGBM, HistGBT)
+========================================================================================
+  LassoCV (L1)          : 5-Fold Time-Series CV MAE=7.34 ms | R2=+0.136
+  ElasticNetCV (L1+L2)  : 5-Fold Time-Series CV MAE=7.35 ms | R2=+0.133
+  LightGBM              : 5-Fold Time-Series CV MAE=7.62 ms | R2=+0.077
+  HistGradientBoosting  : 5-Fold Time-Series CV MAE=7.60 ms | R2=+0.076
+  LassoCV Selected (13/13, alpha=0.004): [('hrv_rmssd_ms', 4.92), ('recovery_score', -1.81), ('respiratory_rate', 1.66), ('rhr_bpm', -0.95), ('day_strain', -0.65), ('rem_min', 0.65), ('pixel_rhr', -0.56), ('deep_min', -0.47), ('steps', -0.37), ('sleep_efficiency_pct', -0.27), ('sleep_hrs', 0.2), ('strain_3d', 0.18), ('sleep_consistency_pct', -0.08)]
+  LassoCV Zeroed Out: []
+  LightGBM Top 5 Features (split count): [('hrv_rmssd_ms', np.int32(223)), ('respiratory_rate', np.int32(184)), ('day_strain', np.int32(156)), ('steps', np.int32(141)), ('sleep_consistency_pct', np.int32(136))]
+
+========================================================================================
+3. NONPARAMETRIC, PERMUTATION & STATISTICAL POWER TESTS
+========================================================================================
+  Day-of-Week Recovery Score: ANOVA F=8.93 (p=1.35e-09) | Kruskal-Wallis H=51.81 (p=2.03e-09)
+    Means: Mon=74.8%, Tue=75.7%, Wed=71.4%, Thu=69.9%, Fri=69.5%, Sat=67.3%, Sun=70.3%
+
+  Habit Permutation Tests (Next-Day HRV, 5,000 perms) & Days Needed for 80% Power:
+    Have any alcoholic drinks?        | n=234Y/859N | ΔHRV=+1.03 ms | perm p=0.1720 | d=0.10 | N/grp for 80% pwr=1560
+    Walked after a meal?              | n= 43Y/444N | ΔHRV=+0.73 ms | perm p=0.6441 | d=0.07 | N/grp for 80% pwr=2940
+    Viewed a screen device in bed?    | n=603Y/496N | ΔHRV=-1.60 ms | perm p=0.0104 | d=0.16 | N/grp for 80% pwr=650
+    Worked late?                      | n= 99Y/988N | ΔHRV=-3.82 ms | perm p=0.0006 | d=0.37 | N/grp for 80% pwr=115
+
+========================================================================================
+4. CLASSIC OUTLIER DETECTORS (Isolation Forest + Local Outlier Factor)
+========================================================================================
+  n=1527 days | IsoForest flagged 46 | LOF flagged 46 | Consensus (Both)=27
+  Top 6 Consensus Anomaly Days:
+    2023-09-18: Rec=11% | RHR=58 | HRV=104.0 | Strain=10.8 | Sleep=6.9h
+    2023-04-02: Rec=1% | RHR=45 | HRV=108.8 | Strain=11.4 | Sleep=2.2h
+    2025-02-22: Rec=16% | RHR=52 | HRV=85.1 | Strain=6.2 | Sleep=7.1h
+    2023-06-15: Rec=17% | RHR=49 | HRV=154.4 | Strain=6.0 | Sleep=2.7h
+    2023-11-12: Rec=32% | RHR=52 | HRV=122.5 | Strain=16.2 | Sleep=8.9h
+    2024-10-19: Rec=9% | RHR=45 | HRV=110.1 | Strain=13.9 | Sleep=2.6h
+
+========================================================================================
+5. SEMANTIC SEARCH / RAG OVER nutrition_logs, whoop_journal & life_events
+========================================================================================
+  Indexed 449 documents (219 meal-days, 228 journal notes, 2 life events)
+  Embedding Engine: TF-IDF + LSA (64-dim dense semantic vectors)
+
+  Query: "high carb rice pasta noodles dinner"
+    [0.772 | nutrition   ] [2026-03-02 meals] A meal consisting of pan-fried chicken d, A plate of creamy shrimp pasta (linguine, A nutri
+    [0.714 | nutrition   ] [2026-04-16 meals] Analysis of a dinner plate containing a , A breakfast bowl containing cereal flake, A balan
+    [0.692 | nutrition   ] [2026-01-23 meals] Comprehensive analysis of a restaurant-s, A balanced snack consisting of half a re, A homem
+
+  Query: "vaccine turkey trip sick stressed"
+    [0.827 | journal_note] [2023-09-17 journal] Feeling sick or ill? -> Tested positive for COVID-19 today
+    [0.827 | journal_note] [2023-09-18 journal] Feeling sick or ill? -> I tested positive for COVID-19 yesterday 
+    [0.585 | journal_note] [2025-07-28 journal] Feeling sick or ill? -> 36 degrees Celsius felt like 42 degrees Celsius. Still ran and mo
+
+  Query: "protein yogurt eggs avocado breakfast"
+    [0.746 | nutrition   ] [2026-06-26 meals] Turkey and Avocado Sandwich, Orange Juice, Potato Salad, Black coffee, Greek yogurt with st
+    [0.730 | nutrition   ] [2026-06-02 meals] Ground chicken with mushrooms over rice , Turkey and Avocado Sandwich, Soda, Avocado toast,
+    [0.730 | nutrition   ] [2026-06-18 meals] Veggie Frittata, Cheese, Avocado Toast, Jam, Greek yogurt, Coffee with milk | 950 kcal, 78g
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_stats_ml_and_rag/figures/classic_stats_ml_outliers.png

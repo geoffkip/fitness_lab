@@ -1,0 +1,2683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predictive ML, SHAP, RL, DL &amp; Graph AI — Fitness &amp; Health Analytics</title>
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="active">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <main class="container">
+    <section class="hero">
+      <h1>🧠 Predictive ML, SHAP, RL, DL &amp; Graph AI</h1>
+      <p>XGBoost + SHAP explainability, classic stats &amp; RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.</p>
+      <div class="meta-row">
+        <span class="pill ok">15/16 modules succeeded</span>
+        <span class="pill">41 charts generated</span>
+        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <a class="btn primary" href="ml_modeling.md">View Markdown Report</a>
+        <a class="btn" href="../notebooks/05_ml_shap_and_predictive_modeling.ipynb">Open Jupyter Notebook</a>
+      </div>
+    </section>
+    
+        <article class="analysis-card" id="run_5_extra_analytics">
+          <div class="analysis-header">
+            <div>
+              <h3>5 Extra Multi-Modal Analytics</h3>
+              <div class="code-tag">fitness_health.modeling.run_5_extra_analytics</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">91.9s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Extended cross-domain glycemic, recovery, and training load analytics.</p>
+          
+          <div class="highlights"><ul><li>TOP 8 BIGGEST SPIKERS (by Peak Delta BG):</li><li>date label carbs_g bg0 peak_bg delta_peak iauc</li><li>2026-01-17 snack + snack (+2) 36.0 127.8 221.0 93.2 1516.6</li><li>2026-01-21 lunch + lunch (+2) 320.0 131.2 215.0 83.8 2591.7</li><li>2026-01-18 Analysis of a meal featuring a stuffed yello 276.0 113.0 195.0 82.0 4319.4</li><li>2026-01-11 A portion of Chicken Pancit Bihon (Filipino 55.0 127.0 207.0 80.0 5292.5</li><li>2026-01-16 breakfast + breakfast (+5) 488.0 118.5 194.0 75.5 4702.9</li><li>2026-12-13 Mandarin + Orange Juice (+1) 102.0 105.5 178.0 72.5 3940.3</li><li>2026-01-15 A balanced meal featuring cubed cod served o 357.6 124.5 196.0 71.5 3428.7</li><li>2026-01-22 A healthy homemade meal consisting of a bowl 180.0 120.5 188.0 67.5 3535.3</li><li>TOP 8 FLATTEST / BEST-TOLERATED MEALS (&gt;=25g Carbs):</li><li>2026-01-12 Analysis of two slices of Detroit-style squa 476.0 207.8 182.0 -25.8 0.0</li><li>2026-01-24 A small serving of trail mix containing roas 56.0 179.8 159.0 -20.8 0.0</li><li>2026-01-12 snack + snack (+4) 220.8 186.5 173.0 -13.5 0.0</li><li>2026-01-22 lunch + lunch (+4) 92.1 153.2 147.0 -6.2 0.0</li><li>2026-01-20 breakfast + breakfast (+1) 36.0 126.5 123.0 -3.5 0.0</li><li>2026-01-24 snack + snack (+2) 52.8 151.0 150.0 -1.0 0.0</li><li>2026-01-16 snack + snack (+19) 300.0 136.0 135.0 -1.0 0.0</li><li>2026-01-20 breakfast + breakfast (+31) 1045.5 161.0 160.0 -1.0 0.0</li><li>n_meals mean_carbs mean_delta delta_per_g iauc_per_g</li><li>0-4h Post-Run 5 203.00 24.85 0.15 4.11</li><li>4-12h Post-Run 3 121.10 32.92 0.33 14.98</li><li>12-24h Post-Run 12 115.11 28.77 0.45 20.28</li><li>&gt;24h / No Run 88 282.31 30.67 0.39 13.25</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_5_extra_analytics__extra_5_analytics.png" target="_blank"><img src="figures/modeling/run_5_extra_analytics__extra_5_analytics.png" loading="lazy" alt="extra 5 analytics"></a><div class="fig-caption">extra 5 analytics</div></div></div>
+          <details><summary>Full analysis stdout (71 lines)</summary><pre class="log">========================================================================================
+1. PERSONAL FOOD SPIKE LEADERBOARD (n=108 CGM-Paired Meals)
+========================================================================================
+TOP 8 BIGGEST SPIKERS (by Peak Delta BG):
+      date                                        label  carbs_g   bg0  peak_bg  delta_peak   iauc
+2026-01-17                           snack + snack (+2)     36.0 127.8    221.0        93.2 1516.6
+2026-01-21                           lunch + lunch (+2)    320.0 131.2    215.0        83.8 2591.7
+2026-01-18 Analysis of a meal featuring a stuffed yello    276.0 113.0    195.0        82.0 4319.4
+2026-01-11 A portion of Chicken Pancit Bihon (Filipino      55.0 127.0    207.0        80.0 5292.5
+2026-01-16                   breakfast + breakfast (+5)    488.0 118.5    194.0        75.5 4702.9
+2026-12-13                 Mandarin + Orange Juice (+1)    102.0 105.5    178.0        72.5 3940.3
+2026-01-15 A balanced meal featuring cubed cod served o    357.6 124.5    196.0        71.5 3428.7
+2026-01-22 A healthy homemade meal consisting of a bowl    180.0 120.5    188.0        67.5 3535.3
+
+TOP 8 FLATTEST / BEST-TOLERATED MEALS (&gt;=25g Carbs):
+      date                                        label  carbs_g   bg0  peak_bg  delta_peak  iauc
+2026-01-12 Analysis of two slices of Detroit-style squa    476.0 207.8    182.0       -25.8   0.0
+2026-01-24 A small serving of trail mix containing roas     56.0 179.8    159.0       -20.8   0.0
+2026-01-12                           snack + snack (+4)    220.8 186.5    173.0       -13.5   0.0
+2026-01-22                           lunch + lunch (+4)     92.1 153.2    147.0        -6.2   0.0
+2026-01-20                   breakfast + breakfast (+1)     36.0 126.5    123.0        -3.5   0.0
+2026-01-24                           snack + snack (+2)     52.8 151.0    150.0        -1.0   0.0
+2026-01-16                          snack + snack (+19)    300.0 136.0    135.0        -1.0   0.0
+2026-01-20                  breakfast + breakfast (+31)   1045.5 161.0    160.0        -1.0   0.0
+
+========================================================================================
+5. POST-RUN INSULIN-SENSITIVITY &#x27;HALF-LIFE&#x27; OPTIMIZER
+========================================================================================
+                 n_meals  mean_carbs  mean_delta  delta_per_g  iauc_per_g
+run_bin                                                                  
+0-4h Post-Run          5      203.00       24.85         0.15        4.11
+4-12h Post-Run         3      121.10       32.92         0.33       14.98
+12-24h Post-Run       12      115.11       28.77         0.45       20.28
+&gt;24h / No Run         88      282.31       30.67         0.39       13.25
+
+========================================================================================
+2. EVENING GLUCOSE (20:00-23:00) -&gt; OVERNIGHT SLEEP, HRV, RHR &amp; NEXT-DAY RECOVERY
+========================================================================================
+Matched nights with evening CGM + next-day WHOOP: n=50
+  Evening Mean BG vs Next-Day WHOOP Recovery (%)  (n=50): r=-0.145 (p=0.316)
+  Evening Mean BG vs Next-Day WHOOP HRV (ms)      (n=50): r=-0.269 (p=0.0586)
+  Evening Mean BG vs Next-Day WHOOP RHR (bpm)     (n=50): r=+0.679 (p=5.84e-08)
+  Evening Mean BG vs Deep Sleep (min)             (n=50): r=+0.001 (p=0.996)
+  Evening Mean BG vs REM Sleep (min)              (n=50): r=+0.164 (p=0.255)
+  Evening Mean BG vs Sleep Efficiency (%)         (n=50): r=-0.054 (p=0.707)
+  Within-2025 Only (n=31): Eve BG vs HRV r=-0.100 (p=0.593) | vs Recovery r=-0.103 (p=0.582)
+
+========================================================================================
+3. UNLOGGED MEAL DETECTOR FROM 2-SECOND PIXEL WATCH HR (Dec 9-13, 2026)
+========================================================================================
+Daytime 15-min windows (Dec 9-13): Post-Meal n=225 vs Non-Meal/Fasting n=98
+  Delta-HR above overnight min : Post-Meal = +22.7 bpm vs Non-Meal = +19.9 bpm (p=0.00911)
+  2s RMSSD Micro-Jitter        : Post-Meal = 1.69 vs Non-Meal = 1.65 bpm (p=0.439)
+  Unlogged Meal Detector 5-Fold Blocked ROC-AUC (2s HR only): 0.431
+
+========================================================================================
+4. UPGRADED GlucoFM RELATIVE-DELTA (Delta-BG) MODEL &amp; CROSS-ERA METABOLIC SCORES
+========================================================================================
+Cross-Era GlucoFM State (Baseline) vs. Event (Excursion) Phenotype:
+              days  slow_state_mean  fast_event_abs  fast_event_p95  tir_70_140
+era                                                                            
+Dec 2026         4            120.2             7.2            20.9        88.1
+Jan 2026        16            129.0             7.2            21.7        78.3
+May-Jun 2025    32             99.1             6.1            17.7        98.8
+
+Relative-Delta (Delta-BG) 2h Trajectory MAE across ALL Held-Out Days (n=1319):
+  Persistence (Delta=0)         : 13.24 mg/dL
+  Single-Stream Transformer     : 11.16 mg/dL
+  GlucoFM Dual-Stream           : 10.90 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_5_extra_analytics/figures/extra_5_analytics.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_7_frontier_ds">
+          <div class="analysis-header">
+            <div>
+              <h3>7 Frontier Data Science Techniques</h3>
+              <div class="code-tag">fitness_health.modeling.run_7_frontier_ds</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">49.3s</span>
+              <span class="pill">3 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Conformal prediction, optimal transport, topological/spectral, and causal discovery.</p>
+          
+          <div class="highlights"><ul><li>1_TDA_Mapper: n_days=1512, mapper_nodes=18, mapper_edges=48, mapper_components=1, h0_max_persistence=3.38, h1_cycle_rank_at_8pct_rad=4552</li><li>2_Neural_ODE: n_7d_windows=1506, test_windows=302</li><li>2_Neural_ODE · test_6d_continuous_mae: recovery_score=11.8, rhr_bpm=1.73, hrv_rmssd_ms=7.5</li><li>3_Wavelet_Entropy_RQA: intraday_5min_points=779, dominant_wavelet_period_min=1.44e+03, ultradian_le_120m_power_pct=3.8, sample_entropy_rhr_60d=1.49, sample_entropy_rhr_365d=1.98, sample_entropy_hrv_60d=0, sample_entropy_</li><li>4_NOTEARS_Causal_DAG: n_days=1512, n_discovered_edges=5</li><li>4_NOTEARS_Causal_DAG · top_edges [#1]: from=hrv_rmssd_ms, to=recovery_score, weight=0.692</li><li>4_NOTEARS_Causal_DAG · top_edges [#2]: from=hrv_rmssd_ms, to=rhr_bpm, weight=-0.466</li><li>4_NOTEARS_Causal_DAG · top_edges [#3]: from=sleep_hrs, to=deep_min, weight=0.309</li><li>4_NOTEARS_Causal_DAG · top_edges [#4]: from=recovery_score, to=sleep_hrs, weight=0.23</li><li>4_NOTEARS_Causal_DAG · top_edges [#5]: from=recovery_score, to=respiratory_rate, weight=-0.17</li><li>5_Inverse_RL: n_decision_days=1501, policy_accuracy_pct=41.4</li><li>5_Inverse_RL · action_counts: Rest (&lt;8)=487, Moderate (8-14)=606, Hard (&gt;=14)=408</li><li>5_Inverse_RL · implicit_reward_mod_vs_rest: recovery_score=-0.017, rhr_vs_med=-0.114, hrv_rmssd_ms=-0.153, sleep_hrs=0.067, prev_strain_3d=-0.169</li><li>5_Inverse_RL · implicit_reward_hard_vs_rest: recovery_score=0.065, rhr_vs_med=-0.012, hrv_rmssd_ms=-0.141, sleep_hrs=0.206, prev_strain_3d=-0.256</li><li>6_7_FPCA_and_CP_Tensor: fpca_n_days=3, tensor_rank2_var_explained_pct=-0.6</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_7_frontier_ds__frontier_fpca_tensor.png" target="_blank"><img src="figures/modeling/run_7_frontier_ds__frontier_fpca_tensor.png" loading="lazy" alt="frontier fpca tensor"></a><div class="fig-caption">frontier fpca tensor</div></div><div class="fig-box"><a href="figures/modeling/run_7_frontier_ds__frontier_notears_irl.png" target="_blank"><img src="figures/modeling/run_7_frontier_ds__frontier_notears_irl.png" loading="lazy" alt="frontier notears irl"></a><div class="fig-caption">frontier notears irl</div></div><div class="fig-box"><a href="figures/modeling/run_7_frontier_ds__frontier_tda_node_wavelet.png" target="_blank"><img src="figures/modeling/run_7_frontier_ds__frontier_tda_node_wavelet.png" loading="lazy" alt="frontier tda node wavelet"></a><div class="fig-caption">frontier tda node wavelet</div></div></div>
+          <details><summary>Full analysis stdout (149 lines)</summary><pre class="log">{
+  &quot;1_TDA_Mapper&quot;: {
+    &quot;n_days&quot;: 1512,
+    &quot;mapper_nodes&quot;: 18,
+    &quot;mapper_edges&quot;: 48,
+    &quot;mapper_components&quot;: 1,
+    &quot;h0_max_persistence&quot;: 3.384,
+    &quot;h1_cycle_rank_at_8pct_rad&quot;: 4552,
+    &quot;top_excursion_flares&quot;: []
+  },
+  &quot;2_Neural_ODE&quot;: {
+    &quot;n_7d_windows&quot;: 1506,
+    &quot;test_windows&quot;: 302,
+    &quot;test_6d_continuous_mae&quot;: {
+      &quot;recovery_score&quot;: 11.76,
+      &quot;rhr_bpm&quot;: 1.73,
+      &quot;hrv_rmssd_ms&quot;: 7.5
+    },
+    &quot;last_7d_dates&quot;: [
+      &quot;2026-11-30&quot;,
+      &quot;2026-12-01&quot;,
+      &quot;2026-12-02&quot;,
+      &quot;2026-12-03&quot;,
+      &quot;2026-12-04&quot;,
+      &quot;2026-12-05&quot;,
+      &quot;2026-12-06&quot;
+    ],
+    &quot;last_7d_true_rec&quot;: [
+      66.0,
+      64.0,
+      70.0,
+      92.0,
+      89.0,
+      80.0,
+      54.0
+    ],
+    &quot;last_7d_node_pred_rec&quot;: [
+      66.0,
+      73.2,
+      64.8,
+      72.2,
+      73.7,
+      71.5,
+      66.3
+    ]
+  },
+  &quot;3_Wavelet_Entropy_RQA&quot;: {
+    &quot;intraday_5min_points&quot;: 779,
+    &quot;dominant_wavelet_period_min&quot;: 1440.0,
+    &quot;ultradian_le_120m_power_pct&quot;: 3.8,
+    &quot;sample_entropy_rhr_60d&quot;: 1.491,
+    &quot;sample_entropy_rhr_365d&quot;: 1.981,
+    &quot;sample_entropy_hrv_60d&quot;: 0.0,
+    &quot;sample_entropy_hrv_365d&quot;: 2.192,
+    &quot;rqa_rhr_recurrence_rate&quot;: 0.081,
+    &quot;rqa_rhr_determinism&quot;: 0.549,
+    &quot;rqa_hrv_recurrence_rate&quot;: 0.064,
+    &quot;rqa_hrv_determinism&quot;: 0.417
+  },
+  &quot;4_NOTEARS_Causal_DAG&quot;: {
+    &quot;n_days&quot;: 1512,
+    &quot;cols&quot;: [
+      &quot;day_strain&quot;,
+      &quot;sleep_hrs&quot;,
+      &quot;deep_min&quot;,
+      &quot;rhr_bpm&quot;,
+      &quot;hrv_rmssd_ms&quot;,
+      &quot;respiratory_rate&quot;,
+      &quot;recovery_score&quot;
+    ],
+    &quot;n_discovered_edges&quot;: 5,
+    &quot;top_edges&quot;: [
+      {
+        &quot;from&quot;: &quot;hrv_rmssd_ms&quot;,
+        &quot;to&quot;: &quot;recovery_score&quot;,
+        &quot;weight&quot;: 0.692
+      },
+      {
+        &quot;from&quot;: &quot;hrv_rmssd_ms&quot;,
+        &quot;to&quot;: &quot;rhr_bpm&quot;,
+        &quot;weight&quot;: -0.466
+      },
+      {
+        &quot;from&quot;: &quot;sleep_hrs&quot;,
+        &quot;to&quot;: &quot;deep_min&quot;,
+        &quot;weight&quot;: 0.309
+      },
+      {
+        &quot;from&quot;: &quot;recovery_score&quot;,
+        &quot;to&quot;: &quot;sleep_hrs&quot;,
+        &quot;weight&quot;: 0.23
+      },
+      {
+        &quot;from&quot;: &quot;recovery_score&quot;,
+        &quot;to&quot;: &quot;respiratory_rate&quot;,
+        &quot;weight&quot;: -0.17
+      }
+    ]
+  },
+  &quot;5_Inverse_RL&quot;: {
+    &quot;n_decision_days&quot;: 1501,
+    &quot;action_counts&quot;: {
+      &quot;Rest (&lt;8)&quot;: 487,
+      &quot;Moderate (8-14)&quot;: 606,
+      &quot;Hard (&gt;=14)&quot;: 408
+    },
+    &quot;policy_accuracy_pct&quot;: 41.4,
+    &quot;state_cols&quot;: [
+      &quot;recovery_score&quot;,
+      &quot;rhr_vs_med&quot;,
+      &quot;hrv_rmssd_ms&quot;,
+      &quot;sleep_hrs&quot;,
+      &quot;prev_strain_3d&quot;
+    ],
+    &quot;implicit_reward_mod_vs_rest&quot;: {
+      &quot;recovery_score&quot;: -0.017,
+      &quot;rhr_vs_med&quot;: -0.114,
+      &quot;hrv_rmssd_ms&quot;: -0.153,
+      &quot;sleep_hrs&quot;: 0.067,
+      &quot;prev_strain_3d&quot;: -0.169
+    },
+    &quot;implicit_reward_hard_vs_rest&quot;: {
+      &quot;recovery_score&quot;: 0.065,
+      &quot;rhr_vs_med&quot;: -0.012,
+      &quot;hrv_rmssd_ms&quot;: -0.141,
+      &quot;sleep_hrs&quot;: 0.206,
+      &quot;prev_strain_3d&quot;: -0.256
+    }
+  },
+  &quot;6_7_FPCA_and_CP_Tensor&quot;: {
+    &quot;fpca_n_days&quot;: 3,
+    &quot;fpca_dates&quot;: [
+      &quot;2026-12-20&quot;,
+      &quot;2026-12-21&quot;,
+      &quot;2026-12-22&quot;
+    ],
+    &quot;fpca_explained_var_pct&quot;: [
+      85.7,
+      14.3,
+      0.0
+    ],
+    &quot;tensor_shape&quot;: [
+      3,
+      24,
+      2
+    ],
+    &quot;tensor_rank2_var_explained_pct&quot;: -0.6
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_9_models">
+          <div class="analysis-header">
+            <div>
+              <h3>6 Advanced ML/AI Models + 3 GNNs</h3>
+              <div class="code-tag">fitness_health.modeling.run_9_models</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">16.4s</span>
+              <span class="pill">3 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">End-to-end benchmark of deep tabular and Graph Neural Network architectures.</p>
+          
+          <div class="highlights"><ul><li>1_LSTM_Sequence: n_sequences=1036, test_r2=-3.56, test_mae=3.34, baseline_mae=2.2</li><li>2_Conformal_VO2: n_total=2819, q90_halfwidth=1.12, test_coverage_target_90=87.9, test_mae=0.674</li><li>3_Inverse_RL: n=1499, high_strain_rate=0.49</li><li>3_Inverse_RL · inferred_policy_weights: recovery_score=-0.066, rhr_vs_med=-0.302, hrv_rmssd_ms=-0.005, sleep_hrs=0.136, strain_3d_sum=1.12, run_min_7d=0.132</li><li>4_CausalImpact: intervention=2026-10-01 Indoor Cycling Pivot, post_days=30, actual_post_rhr_mean=39, counterfactual_rhr_mean=38.9, avg_causal_effect_bpm=0.14, ci_95_halfwidth=1.73, pre_std=1.82</li><li>5_Mini_RAG · clean_protein_meal_matches [2026-09-04]: date=2026-09-04, pro=36.5, sod=805, sim=0.913, meal=[dinner] Balanced meal consisting of seasoned chic</li><li>5_Mini_RAG · clean_protein_meal_matches [2026-03-17]: date=2026-03-17, pro=49, sod=800, sim=0.908, meal=[lunch] Homemade dinner consisting of a pasta dish</li><li>5_Mini_RAG · clean_protein_meal_matches [2026-04-06]: date=2026-04-06, pro=41, sod=595, sim=0.895, meal=[dinner] A balanced meal consisting of a grilled c</li><li>5_Mini_RAG · twin_runs_to_today [2026-10-25]: date=2026-10-25, mi=5, pace=9.08, avg_hr=162, avg_power_w=360, avg_cadence_spm=163, sim=0.983</li><li>5_Mini_RAG · twin_runs_to_today [2026-11-28]: date=2026-11-28, mi=5.19, pace=8.86, avg_hr=164, avg_power_w=369, avg_cadence_spm=163, sim=0.949</li><li>5_Mini_RAG · twin_runs_to_today [2023-07-08]: date=2023-07-08, mi=5, pace=9.29, avg_hr=157, avg_power_w=361, avg_cadence_spm=162, sim=0.928</li><li>6_MultiTask_NN: n=1051</li><li>6_MultiTask_NN · test_metrics · next_rhr: r2=0.348, mae=1.53</li><li>6_MultiTask_NN · test_metrics · next_hrv: r2=0.025, mae=7.49</li><li>6_MultiTask_NN · test_metrics · next_rec: r2=0.03, mae=11.9</li><li>6_MultiTask_NN · test_metrics · next_rest_pct: r2=-0.116, mae=5.73</li><li>7_GNN1_GAT_TwinDay: n_nodes=1509, n_edges=10532, test_r2=-9.74, test_mae=5.03, last_day=2026-12-05</li><li>8_GNN2_Bipartite_Meal_GCN: n_meal_nodes=780, n_token_nodes=80, test_r2_sodium=0.538, test_mae_sodium_mg=247</li><li>9_GNN3_Subsystem_Graph · rhr_shock_hop1: run_min=-0.248, strength_min=-0.019, day_strain=-0.069, steps=-0.238, sleep_hrs=-0.368, deep_min=-0.586, hrv_rmssd_ms=-0.274</li><li>9_GNN3_Subsystem_Graph · rhr_shock_hop2: run_min=-0.12, strength_min=-0.046, day_strain=0.003, steps=-0.164, sleep_hrs=-0.256, deep_min=-0.404, hrv_rmssd_ms=-0.24</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_9_models__adv9_causal_impact.png" target="_blank"><img src="figures/modeling/run_9_models__adv9_causal_impact.png" loading="lazy" alt="adv9 causal impact"></a><div class="fig-caption">adv9 causal impact</div></div><div class="fig-box"><a href="figures/modeling/run_9_models__adv9_lstm_conformal.png" target="_blank"><img src="figures/modeling/run_9_models__adv9_lstm_conformal.png" loading="lazy" alt="adv9 lstm conformal"></a><div class="fig-caption">adv9 lstm conformal</div></div><div class="fig-box"><a href="figures/modeling/run_9_models__adv9_subsystem_graph.png" target="_blank"><img src="figures/modeling/run_9_models__adv9_subsystem_graph.png" loading="lazy" alt="adv9 subsystem graph"></a><div class="fig-caption">adv9 subsystem graph</div></div></div>
+          <details><summary>Full analysis stdout (181 lines)</summary><pre class="log">{
+  &quot;1_LSTM_Sequence&quot;: {
+    &quot;n_sequences&quot;: 1036,
+    &quot;test_r2&quot;: -3.56,
+    &quot;test_mae&quot;: 3.34,
+    &quot;baseline_mae&quot;: 2.198,
+    &quot;dates_test&quot;: [
+      &quot;2026-05-06&quot;,
+      &quot;2026-11-29&quot;
+    ]
+  },
+  &quot;2_Conformal_VO2&quot;: {
+    &quot;n_total&quot;: 2819,
+    &quot;q90_halfwidth&quot;: 1.125,
+    &quot;test_coverage_target_90&quot;: 87.9,
+    &quot;test_mae&quot;: 0.674
+  },
+  &quot;3_Inverse_RL&quot;: {
+    &quot;n&quot;: 1499,
+    &quot;high_strain_rate&quot;: 0.49,
+    &quot;inferred_policy_weights&quot;: {
+      &quot;recovery_score&quot;: -0.066,
+      &quot;rhr_vs_med&quot;: -0.302,
+      &quot;hrv_rmssd_ms&quot;: -0.005,
+      &quot;sleep_hrs&quot;: 0.136,
+      &quot;strain_3d_sum&quot;: 1.121,
+      &quot;run_min_7d&quot;: 0.132
+    }
+  },
+  &quot;4_CausalImpact&quot;: {
+    &quot;intervention&quot;: &quot;2026-10-01 Indoor Cycling Pivot&quot;,
+    &quot;post_days&quot;: 30,
+    &quot;actual_post_rhr_mean&quot;: 39.0,
+    &quot;counterfactual_rhr_mean&quot;: 38.86,
+    &quot;avg_causal_effect_bpm&quot;: 0.14,
+    &quot;ci_95_halfwidth&quot;: 1.73,
+    &quot;pre_std&quot;: 1.82
+  },
+  &quot;5_Mini_RAG&quot;: {
+    &quot;clean_protein_meal_matches&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-09-04&quot;,
+        &quot;pro&quot;: 36.5,
+        &quot;sod&quot;: 805.0,
+        &quot;sim&quot;: 0.913,
+        &quot;meal&quot;: &quot;[dinner] Balanced meal consisting of seasoned chicken breast, yellow rice, steamed green b&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-03-17&quot;,
+        &quot;pro&quot;: 49.0,
+        &quot;sod&quot;: 800.0,
+        &quot;sim&quot;: 0.908,
+        &quot;meal&quot;: &quot;[lunch] Homemade dinner consisting of a pasta dish with diced chicken and greens, served w&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2026-04-06&quot;,
+        &quot;pro&quot;: 41.0,
+        &quot;sod&quot;: 595.0,
+        &quot;sim&quot;: 0.895,
+        &quot;meal&quot;: &quot;[dinner] A balanced meal consisting of a grilled chicken breast seasoned with scallions, a&quot;
+      }
+    ],
+    &quot;twin_runs_to_today&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-10-25&quot;,
+        &quot;mi&quot;: 5.0,
+        &quot;pace&quot;: 9.08,
+        &quot;avg_hr&quot;: 162.0,
+        &quot;avg_power_w&quot;: 360.0,
+        &quot;avg_cadence_spm&quot;: 162.766,
+        &quot;sim&quot;: 0.983
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-28&quot;,
+        &quot;mi&quot;: 5.19,
+        &quot;pace&quot;: 8.86,
+        &quot;avg_hr&quot;: 164.0,
+        &quot;avg_power_w&quot;: 369.0,
+        &quot;avg_cadence_spm&quot;: 162.922,
+        &quot;sim&quot;: 0.949
+      },
+      {
+        &quot;date&quot;: &quot;2023-07-08&quot;,
+        &quot;mi&quot;: 5.0,
+        &quot;pace&quot;: 9.29,
+        &quot;avg_hr&quot;: 157.0,
+        &quot;avg_power_w&quot;: 361.0,
+        &quot;avg_cadence_spm&quot;: 162.266,
+        &quot;sim&quot;: 0.928
+      }
+    ]
+  },
+  &quot;6_MultiTask_NN&quot;: {
+    &quot;n&quot;: 1051,
+    &quot;test_metrics&quot;: {
+      &quot;next_rhr&quot;: {
+        &quot;r2&quot;: 0.348,
+        &quot;mae&quot;: 1.53
+      },
+      &quot;next_hrv&quot;: {
+        &quot;r2&quot;: 0.025,
+        &quot;mae&quot;: 7.49
+      },
+      &quot;next_rec&quot;: {
+        &quot;r2&quot;: 0.03,
+        &quot;mae&quot;: 11.93
+      },
+      &quot;next_rest_pct&quot;: {
+        &quot;r2&quot;: -0.116,
+        &quot;mae&quot;: 5.73
+      }
+    }
+  },
+  &quot;7_GNN1_GAT_TwinDay&quot;: {
+    &quot;n_nodes&quot;: 1509,
+    &quot;n_edges&quot;: 10532,
+    &quot;test_r2&quot;: -9.738,
+    &quot;test_mae&quot;: 5.028,
+    &quot;last_day&quot;: &quot;2026-12-05&quot;,
+    &quot;top5_twin_days_for_last&quot;: [
+      [
+        &quot;2026-03-14&quot;,
+        0.96,
+        38.0,
+        39.0
+      ],
+      [
+        &quot;2026-07-24&quot;,
+        0.948,
+        39.0,
+        39.0
+      ],
+      [
+        &quot;2024-05-27&quot;,
+        0.94,
+        39.0,
+        40.0
+      ],
+      [
+        &quot;2024-05-25&quot;,
+        0.938,
+        40.0,
+        40.0
+      ],
+      [
+        &quot;2026-02-14&quot;,
+        0.933,
+        41.0,
+        46.0
+      ]
+    ]
+  },
+  &quot;8_GNN2_Bipartite_Meal_GCN&quot;: {
+    &quot;n_meal_nodes&quot;: 780,
+    &quot;n_token_nodes&quot;: 80,
+    &quot;test_r2_sodium&quot;: 0.538,
+    &quot;test_mae_sodium_mg&quot;: 246.9
+  },
+  &quot;9_GNN3_Subsystem_Graph&quot;: {
+    &quot;rhr_shock_hop1&quot;: {
+      &quot;run_min&quot;: -0.248,
+      &quot;strength_min&quot;: -0.019,
+      &quot;day_strain&quot;: -0.069,
+      &quot;steps&quot;: -0.238,
+      &quot;sleep_hrs&quot;: -0.368,
+      &quot;deep_min&quot;: -0.586,
+      &quot;hrv_rmssd_ms&quot;: -0.274,
+      &quot;rhr_bpm&quot;: 1.352
+    },
+    &quot;rhr_shock_hop2&quot;: {
+      &quot;run_min&quot;: -0.12,
+      &quot;strength_min&quot;: -0.046,
+      &quot;day_strain&quot;: 0.003,
+      &quot;steps&quot;: -0.164,
+      &quot;sleep_hrs&quot;: -0.256,
+      &quot;deep_min&quot;: -0.404,
+      &quot;hrv_rmssd_ms&quot;: -0.24,
+      &quot;rhr_bpm&quot;: 0.889
+    }
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_abm_simulation">
+          <div class="analysis-header">
+            <div>
+              <h3>90-Day Digital-Twin Agent-Based Simulation</h3>
+              <div class="code-tag">fitness_health.modeling.run_abm_simulation</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">3.4s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Simulates 200 digital-twin agents across 4 habit strategies calibrated to health.db.</p>
+          
+          <div class="highlights"><ul><li>A_Alternating_Pro: final_vo2_mean=48.9, final_vo2_sd=0.07, final_wt_mean=170, final_rhr_mean=41.6, green_days_pct=59.7, avg_red_days_in_90d=0</li><li>B_BackToBack_Sod: final_vo2_mean=49, final_vo2_sd=0, final_wt_mean=187, final_rhr_mean=40.4, green_days_pct=39.1, avg_red_days_in_90d=0.14</li><li>C_Bike_Strength: final_vo2_mean=48.3, final_vo2_sd=0, final_wt_mean=177, final_rhr_mean=40.8, green_days_pct=69.9, avg_red_days_in_90d=0.02</li><li>D_Current_Baseline: final_vo2_mean=48.9, final_vo2_sd=0, final_wt_mean=184, final_rhr_mean=42.3, green_days_pct=52.1, avg_red_days_in_90d=0.04</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_abm_simulation__abm_90d_outcomes.png" target="_blank"><img src="figures/modeling/run_abm_simulation__abm_90d_outcomes.png" loading="lazy" alt="abm 90d outcomes"></a><div class="fig-caption">abm 90d outcomes</div></div><div class="fig-box"><a href="figures/modeling/run_abm_simulation__abm_90d_trajectories.png" target="_blank"><img src="figures/modeling/run_abm_simulation__abm_90d_trajectories.png" loading="lazy" alt="abm 90d trajectories"></a><div class="fig-caption">abm 90d trajectories</div></div></div>
+          <details><summary>Full analysis stdout (34 lines)</summary><pre class="log">{
+  &quot;A_Alternating_Pro&quot;: {
+    &quot;final_vo2_mean&quot;: 48.94,
+    &quot;final_vo2_sd&quot;: 0.07,
+    &quot;final_wt_mean&quot;: 169.78,
+    &quot;final_rhr_mean&quot;: 41.65,
+    &quot;green_days_pct&quot;: 59.7,
+    &quot;avg_red_days_in_90d&quot;: 0.0
+  },
+  &quot;B_BackToBack_Sod&quot;: {
+    &quot;final_vo2_mean&quot;: 48.97,
+    &quot;final_vo2_sd&quot;: 0.0,
+    &quot;final_wt_mean&quot;: 187.25,
+    &quot;final_rhr_mean&quot;: 40.39,
+    &quot;green_days_pct&quot;: 39.1,
+    &quot;avg_red_days_in_90d&quot;: 0.14
+  },
+  &quot;C_Bike_Strength&quot;: {
+    &quot;final_vo2_mean&quot;: 48.26,
+    &quot;final_vo2_sd&quot;: 0.0,
+    &quot;final_wt_mean&quot;: 176.95,
+    &quot;final_rhr_mean&quot;: 40.84,
+    &quot;green_days_pct&quot;: 69.9,
+    &quot;avg_red_days_in_90d&quot;: 0.02
+  },
+  &quot;D_Current_Baseline&quot;: {
+    &quot;final_vo2_mean&quot;: 48.85,
+    &quot;final_vo2_sd&quot;: 0.0,
+    &quot;final_wt_mean&quot;: 184.1,
+    &quot;final_rhr_mean&quot;: 42.32,
+    &quot;green_days_pct&quot;: 52.1,
+    &quot;avg_red_days_in_90d&quot;: 0.04
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_classic_9_ds_cs_suite">
+          <div class="analysis-header">
+            <div>
+              <h3>9-Algorithm Classic DS, CS &amp; Signal Suite</h3>
+              <div class="code-tag">fitness_health.modeling.run_classic_9_ds_cs_suite</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">22.3s</span>
+              <span class="pill">3 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">FFT spectral analysis, Kalman filter, changepoint detection, PCA/SVD, and graph algorithms.</p>
+          
+          <div class="highlights"><ul><li>n=1527 days | PCA explained variance: PC1=28.5%, PC2=19.4%, PC3=15.6% (Total=63.4%)</li><li>PC1 top drivers: [(&#x27;recovery_score&#x27;, 0.55), (&#x27;hrv_rmssd_ms&#x27;, 0.52), (&#x27;rhr_bpm&#x27;, -0.46), (&#x27;sleep_hrs&#x27;, 0.31)]</li><li>PC2 top drivers: [(&#x27;sleep_hrs&#x27;, 0.54), (&#x27;rem_min&#x27;, 0.5), (&#x27;deep_min&#x27;, 0.46), (&#x27;hrv_rmssd_ms&#x27;, -0.3)]</li><li>Peak Sep-Oct 2026 (n=40): PC1=+0.80, PC2=-0.10 | Rec=72.5%, RHR=37.0, HRV=146.5</li><li>Dec 2026 (n=22): PC1=-0.26, PC2=+0.89 | Rec=71.9%, RHR=40.8, HRV=135.2</li><li>Stressed Jan-Feb 2026 (n=46): PC1=-0.20, PC2=+0.25 | Rec=68.8%, RHR=40.9, HRV=135.9</li><li>DBSCAN (eps=1.8, min_samples=12): 1 dense core cluster(s), 197 outlier days (12.9%)</li><li>2026-12-20: Rec=66% | RHR=41 | HRV=130.3 | Strain=5.1 | Sleep=5.5h</li><li>2026-11-24: Rec=36% | RHR=47 | HRV=109.9 | Strain=4.5 | Sleep=6.8h</li><li>2026-11-14: Rec=45% | RHR=46 | HRV=120.8 | Strain=8.2 | Sleep=7.9h</li><li>2026-11-01: Rec=45% | RHR=47 | HRV=119.5 | Strain=12.3 | Sleep=9.2h</li><li>2026-10-24: Rec=22% | RHR=40 | HRV=128.8 | Strain=13.6 | Sleep=2.9h</li><li>Agglomerative (Ward) best k=3 (silhouette=0.113):</li><li>Cluster 0 (n=828): Rec=63.9% | RHR=41.2 | HRV=135.7 | Strain=10.3 | Sleep=6.9h</li><li>Cluster 1 (n=677): Rec=81.8% | RHR=38.6 | HRV=147.4 | Strain=11.2 | Sleep=7.3h</li><li>Cluster 2 (n= 22): Rec=27.6% | RHR=43.1 | HRV=130.0 | Strain=9.5 | Sleep=3.7h</li><li>3. ASSOCIATION RULE MINING (Apriori on 95,263 WHOOP Journal rows)</li><li>Matched 1122 journal-days x 61 habits | Base Yellow/Red rate=36.5%, Green rate=63.5%</li><li>Top 6 Apriori Rules -&gt; YELLOW/RED Recovery (&lt;67%):</li><li>[1.41x lift | 52% conf | n= 66] Avoided processed foods + Commuted to work</li><li>[1.33x lift | 49% conf | n=335] Avoided processed foods + Spent time on work video calls</li><li>[1.33x lift | 48% conf | n= 66] Feeling sick or ill</li><li>[1.33x lift | 48% conf | n= 66] fruits and/or vegetables + Feeling sick or ill</li><li>[1.32x lift | 48% conf | n= 62] Experienced stress + Worked late</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_classic_9_ds_cs_suite__classic_1_manifold_cluster_graph.png" target="_blank"><img src="figures/modeling/run_classic_9_ds_cs_suite__classic_1_manifold_cluster_graph.png" loading="lazy" alt="classic 1 manifold cluster graph"></a><div class="fig-caption">classic 1 manifold cluster graph</div></div><div class="fig-box"><a href="figures/modeling/run_classic_9_ds_cs_suite__classic_2_apriori_knn_stl_fft.png" target="_blank"><img src="figures/modeling/run_classic_9_ds_cs_suite__classic_2_apriori_knn_stl_fft.png" loading="lazy" alt="classic 2 apriori knn stl fft"></a><div class="fig-caption">classic 2 apriori knn stl fft</div></div><div class="fig-box"><a href="figures/modeling/run_classic_9_ds_cs_suite__classic_3_kalman_and_dsp.png" target="_blank"><img src="figures/modeling/run_classic_9_ds_cs_suite__classic_3_kalman_and_dsp.png" loading="lazy" alt="classic 3 kalman and dsp"></a><div class="fig-caption">classic 3 kalman and dsp</div></div></div>
+          <details><summary>Full analysis stdout (105 lines)</summary><pre class="log">========================================================================================
+1. MANIFOLD LEARNING (PCA, t-SNE, Isomap) ON DAILY PHYSIOLOGY
+========================================================================================
+  n=1527 days | PCA explained variance: PC1=28.5%, PC2=19.4%, PC3=15.6% (Total=63.4%)
+  PC1 top drivers: [(&#x27;recovery_score&#x27;, 0.55), (&#x27;hrv_rmssd_ms&#x27;, 0.52), (&#x27;rhr_bpm&#x27;, -0.46), (&#x27;sleep_hrs&#x27;, 0.31)]
+  PC2 top drivers: [(&#x27;sleep_hrs&#x27;, 0.54), (&#x27;rem_min&#x27;, 0.5), (&#x27;deep_min&#x27;, 0.46), (&#x27;hrv_rmssd_ms&#x27;, -0.3)]
+  Peak Sep-Oct 2026      (n=40): PC1=+0.80, PC2=-0.10 | Rec=72.5%, RHR=37.0, HRV=146.5
+  Dec 2026               (n=22): PC1=-0.26, PC2=+0.89 | Rec=71.9%, RHR=40.8, HRV=135.2
+  Stressed Jan-Feb 2026  (n=46): PC1=-0.20, PC2=+0.25 | Rec=68.8%, RHR=40.9, HRV=135.9
+
+========================================================================================
+2. DENSITY &amp; HIERARCHICAL CLUSTERING (DBSCAN + Agglomerative Ward)
+========================================================================================
+  DBSCAN (eps=1.8, min_samples=12): 1 dense core cluster(s), 197 outlier days (12.9%)
+  Most recent DBSCAN physiological outlier days:
+    2026-12-20: Rec=66% | RHR=41 | HRV=130.3 | Strain=5.1 | Sleep=5.5h
+    2026-11-24: Rec=36% | RHR=47 | HRV=109.9 | Strain=4.5 | Sleep=6.8h
+    2026-11-14: Rec=45% | RHR=46 | HRV=120.8 | Strain=8.2 | Sleep=7.9h
+    2026-11-01: Rec=45% | RHR=47 | HRV=119.5 | Strain=12.3 | Sleep=9.2h
+    2026-10-24: Rec=22% | RHR=40 | HRV=128.8 | Strain=13.6 | Sleep=2.9h
+  Agglomerative (Ward) best k=3 (silhouette=0.113):
+    Cluster 0 (n=828): Rec=63.9% | RHR=41.2 | HRV=135.7 | Strain=10.3 | Sleep=6.9h
+    Cluster 1 (n=677): Rec=81.8% | RHR=38.6 | HRV=147.4 | Strain=11.2 | Sleep=7.3h
+    Cluster 2 (n= 22): Rec=27.6% | RHR=43.1 | HRV=130.0 | Strain=9.5 | Sleep=3.7h
+
+========================================================================================
+3. ASSOCIATION RULE MINING (Apriori on 95,263 WHOOP Journal rows)
+========================================================================================
+  Matched 1122 journal-days x 61 habits | Base Yellow/Red rate=36.5%, Green rate=63.5%
+  Top 6 Apriori Rules -&gt; YELLOW/RED Recovery (&lt;67%):
+    [1.41x lift | 52% conf | n= 66] Avoided processed foods + Commuted to work
+    [1.33x lift | 49% conf | n=335] Avoided processed foods + Spent time on work video calls
+    [1.33x lift | 48% conf | n= 66] Feeling sick or ill
+    [1.33x lift | 48% conf | n= 66] fruits and/or vegetables + Feeling sick or ill
+    [1.32x lift | 48% conf | n= 62] Experienced stress + Worked late
+    [1.32x lift | 48% conf | n= 79] Spent time on work video calls + Spent time stretching
+  Top 6 Apriori Rules -&gt; GREEN Recovery (&gt;=67%):
+    [1.30x lift | 82% conf | n= 57] Connected with family and/or f + Did Zone 2 cardio
+    [1.28x lift | 81% conf | n= 58] Connected with family and/or f + Saw direct sunlight upon wakin
+    [1.27x lift | 80% conf | n= 66] Have any alcoholic drinks + Saw direct sunlight upon wakin
+    [1.24x lift | 78% conf | n= 74] Saw direct sunlight upon wakin + Took a hot shower before bed
+    [1.23x lift | 78% conf | n= 78] caffeine + Took a hot shower before bed
+    [1.23x lift | 78% conf | n= 81] Felt socially fulfilled + Saw direct sunlight upon wakin
+
+========================================================================================
+4. CLASSICAL STATE ESTIMATION (Kalman Filter w/ Outlier Gating on Stelo CGM)
+========================================================================================
+  Processed n=965 Stelo readings (Dec 13-16) | Raw SD=19.22 -&gt; Kalman SD=17.98 mg/dL
+  Gated 0 sudden compression-like drops:
+
+========================================================================================
+5. CLASSICAL FORECASTING (STL Decomposition + SARIMAX on Daily WHOOP HRV)
+========================================================================================
+  STL (365 days, period=7d): Trend=28.7%, Weekly Seasonality=25.4%, Residual=56.9% of HRV variance
+  Weekly HRV Seasonality (ms): Mon=-2.0, Tue=+3.4, Wed=+2.4, Thu=-1.3, Fri=+0.4, Sat=-0.8, Sun=-2.4
+  14-Day Holdout Forecast MAE: SARIMAX(1,0,1)(1,0,1,7)=7.52 ms vs 7d-Mean Baseline=6.61 ms
+
+========================================================================================
+6. FREQUENCY ANALYSIS (Lomb-Scargle Periodogram on HRV &amp; RHR)
+========================================================================================
+  HRV dominant cycles (period days, normalized power): [(364.5, 0.033), (268.7, 0.027), (149.4, 0.021), (130.3, 0.016)]
+  RHR dominant cycles (period days, normalized power): [(373.4, 0.135), (277.7, 0.034), (71.9, 0.022), (202.8, 0.016)]
+
+========================================================================================
+7. CLASSIC SUPERVISED BASELINES (k-NN Similar-Day Finder, SVM/SVR, Naive Bayes)
+========================================================================================
+  [Zone Classifier] k-NN (k=15)           : Acc=80.3% | Macro-F1=0.590
+  [Zone Classifier] RBF SVM (SVC)         : Acc=81.8% | Macro-F1=0.750
+  [Zone Classifier] Gaussian Naive Bayes  : Acc=79.4% | Macro-F1=0.645
+  [Next-Day HRV]    k-NN Reg (k=15)       : MAE=7.39 ms
+  [Next-Day HRV]    RBF SVR               : MAE=7.39 ms
+  k-NN 5 Most Similar Historical Days to 2026-12-18 (Rec=83%, RHR=38, HRV=140.9):
+    2025-05-09 (d=0.39): Rec=68% | RHR=38 | HRV=140.9 | Next HRV=143.4 ms
+    2025-12-28 (d=0.53): Rec=72% | RHR=38 | HRV=144.1 | Next HRV=149.1 ms
+    2026-09-23 (d=0.54): Rec=77% | RHR=37 | HRV=144.1 | Next HRV=141.3 ms
+    2025-05-01 (d=0.54): Rec=73% | RHR=38 | HRV=140.2 | Next HRV=130.6 ms
+    2024-05-04 (d=0.56): Rec=62% | RHR=39 | HRV=137.9 | Next HRV=146.8 ms
+
+========================================================================================
+8. CLASSIC CS GRAPH ALGORITHMS (PageRank + Louvain Community Detection)
+========================================================================================
+  Top 5 Most Central Metrics (Weighted PageRank):
+    rhr_bpm               : 0.1428
+    recovery_score        : 0.1295
+    hrv_rmssd_ms          : 0.1219
+    pixel_rhr             : 0.1106
+    sleep_hrs             : 0.0939
+  Louvain Detected 4 Tightly Coupled Communities:
+    Community 0: [&#x27;hrv_rmssd_ms&#x27;, &#x27;pixel_hrv_ms&#x27;, &#x27;pixel_rhr&#x27;, &#x27;recovery_score&#x27;, &#x27;respiratory_rate&#x27;, &#x27;rhr_bpm&#x27;]
+    Community 1: [&#x27;spo2_pct&#x27;]
+    Community 2: [&#x27;deep_min&#x27;, &#x27;rem_min&#x27;, &#x27;sleep_efficiency_pct&#x27;, &#x27;sleep_hrs&#x27;]
+    Community 3: [&#x27;day_strain&#x27;, &#x27;steps&#x27;]
+
+========================================================================================
+9. SIGNAL PROCESSING (Butterworth, Savitzky-Golay, Hilbert Envelope, Welch PSD)
+========================================================================================
+  Uniform 10s grid for Sat Dec 19: n=8640 samples (fs=0.1 Hz)
+  Raw SD=24.73 | Butterworth LP SD=24.39 | Savitzky-Golay SD=24.38 bpm
+  Peak Hilbert Autonomic Envelope: 66.0 bpm (during 13:13 run) | Overnight mean: 3.56 bpm
+  Welch PSD Band Power: VLF(&gt;16m)=49.8 | LF(1.6-16m)=15.7 | HF(20s-1.6m)=4.9 bpm^2
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_9_ds_cs_suite/figures/classic_1_manifold_cluster_graph.png
+  /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_9_ds_cs_suite/figures/classic_2_apriori_knn_stl_fft.png
+  /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_9_ds_cs_suite/figures/classic_3_kalman_and_dsp.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_classic_stats_ml_and_rag">
+          <div class="analysis-header">
+            <div>
+              <h3>Classic Stats, ML, Outlier &amp; Semantic RAG</h3>
+              <div class="code-tag">fitness_health.modeling.run_classic_stats_ml_and_rag</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.4s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">MixedLM, LassoCV, ElasticNetCV, LightGBM, permutation tests, IsoForest/LOF, and TF-IDF+LSA RAG.</p>
+          
+          <div class="highlights"><ul><li>1. MIXED-EFFECTS (HIERARCHICAL LINEAR) MODEL (Random Intercept by Year-Quarter)</li><li>n=1526 days across 17 Year-Quarter random-effect blocks</li><li>Fixed effect hrv_rmssd_ms_z : coef= +3.06 ms per +1 SD | p=6.03e-23</li><li>Fixed effect rhr_bpm_z : coef= -0.48 ms per +1 SD | p=0.191</li><li>Fixed effect sleep_hrs_z : coef= -0.04 ms per +1 SD | p=0.886</li><li>Fixed effect day_strain_z : coef= -0.77 ms per +1 SD | p=0.0013</li><li>Fixed effect deep_min_z : coef= -0.47 ms per +1 SD | p=0.0918</li><li>Fixed effect rem_min_z : coef= +0.27 ms per +1 SD | p=0.358</li><li>Random-Intercept Variance=2.51 | Residual Variance=84.97 | ICC=0.029 (2.9% variance between quarters)</li><li>2. REGULARIZATION &amp; BOOSTING (LassoCV, ElasticNetCV, LightGBM, HistGBT)</li><li>LassoCV (L1) : 5-Fold Time-Series CV MAE=7.34 ms | R2=+0.136</li><li>ElasticNetCV (L1+L2) : 5-Fold Time-Series CV MAE=7.35 ms | R2=+0.133</li><li>LightGBM : 5-Fold Time-Series CV MAE=7.62 ms | R2=+0.077</li><li>HistGradientBoosting : 5-Fold Time-Series CV MAE=7.60 ms | R2=+0.076</li><li>LassoCV Selected (13/13, alpha=0.004): [(&#x27;hrv_rmssd_ms&#x27;, 4.92), (&#x27;recovery_score&#x27;, -1.81), (&#x27;respiratory_rate&#x27;, 1.66), (&#x27;rhr_bpm&#x27;, -0.95), (&#x27;day_strain&#x27;, -0.65), (&#x27;rem_min&#x27;, 0.65), (&#x27;pixel_rhr&#x27;, -0.56), (&#x27;deep_min&#x27;, -0.4</li><li>LassoCV Zeroed Out: []</li><li>LightGBM Top 5 Features (split count): [(&#x27;hrv_rmssd_ms&#x27;, np.int32(223)), (&#x27;respiratory_rate&#x27;, np.int32(184)), (&#x27;day_strain&#x27;, np.int32(156)), (&#x27;steps&#x27;, np.int32(141)), (&#x27;sleep_consistency_pct&#x27;, np.int32(136))]</li><li>Day-of-Week Recovery Score: ANOVA F=8.93 (p=1.35e-09) | Kruskal-Wallis H=51.81 (p=2.03e-09)</li><li>Means: Mon=74.8%, Tue=75.7%, Wed=71.4%, Thu=69.9%, Fri=69.5%, Sat=67.3%, Sun=70.3%</li><li>Habit Permutation Tests (Next-Day HRV, 5,000 perms) &amp; Days Needed for 80% Power:</li><li>Have any alcoholic drinks? | n=234Y/859N | ΔHRV=+1.03 ms | perm p=0.1720 | d=0.10 | N/grp for 80% pwr=1560</li><li>Walked after a meal? | n= 43Y/444N | ΔHRV=+0.73 ms | perm p=0.6441 | d=0.07 | N/grp for 80% pwr=2940</li><li>Viewed a screen device in bed? | n=603Y/496N | ΔHRV=-1.60 ms | perm p=0.0104 | d=0.16 | N/grp for 80% pwr=650</li><li>Worked late? | n= 99Y/988N | ΔHRV=-3.82 ms | perm p=0.0006 | d=0.37 | N/grp for 80% pwr=115</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_classic_stats_ml_and_rag__classic_stats_ml_outliers.png" target="_blank"><img src="figures/modeling/run_classic_stats_ml_and_rag__classic_stats_ml_outliers.png" loading="lazy" alt="classic stats ml outliers"></a><div class="fig-caption">classic stats ml outliers</div></div></div>
+          <details><summary>Full analysis stdout (69 lines)</summary><pre class="log">========================================================================================
+1. MIXED-EFFECTS (HIERARCHICAL LINEAR) MODEL (Random Intercept by Year-Quarter)
+========================================================================================
+  n=1526 days across 17 Year-Quarter random-effect blocks
+    Fixed effect hrv_rmssd_ms_z  : coef= +3.06 ms per +1 SD | p=6.03e-23
+    Fixed effect rhr_bpm_z       : coef= -0.48 ms per +1 SD | p=0.191
+    Fixed effect sleep_hrs_z     : coef= -0.04 ms per +1 SD | p=0.886
+    Fixed effect day_strain_z    : coef= -0.77 ms per +1 SD | p=0.0013
+    Fixed effect deep_min_z      : coef= -0.47 ms per +1 SD | p=0.0918
+    Fixed effect rem_min_z       : coef= +0.27 ms per +1 SD | p=0.358
+  Random-Intercept Variance=2.51 | Residual Variance=84.97 | ICC=0.029 (2.9% variance between quarters)
+
+========================================================================================
+2. REGULARIZATION &amp; BOOSTING (LassoCV, ElasticNetCV, LightGBM, HistGBT)
+========================================================================================
+  LassoCV (L1)          : 5-Fold Time-Series CV MAE=7.34 ms | R2=+0.136
+  ElasticNetCV (L1+L2)  : 5-Fold Time-Series CV MAE=7.35 ms | R2=+0.133
+  LightGBM              : 5-Fold Time-Series CV MAE=7.62 ms | R2=+0.077
+  HistGradientBoosting  : 5-Fold Time-Series CV MAE=7.60 ms | R2=+0.076
+  LassoCV Selected (13/13, alpha=0.004): [(&#x27;hrv_rmssd_ms&#x27;, 4.92), (&#x27;recovery_score&#x27;, -1.81), (&#x27;respiratory_rate&#x27;, 1.66), (&#x27;rhr_bpm&#x27;, -0.95), (&#x27;day_strain&#x27;, -0.65), (&#x27;rem_min&#x27;, 0.65), (&#x27;pixel_rhr&#x27;, -0.56), (&#x27;deep_min&#x27;, -0.47), (&#x27;steps&#x27;, -0.37), (&#x27;sleep_efficiency_pct&#x27;, -0.27), (&#x27;sleep_hrs&#x27;, 0.2), (&#x27;strain_3d&#x27;, 0.18), (&#x27;sleep_consistency_pct&#x27;, -0.08)]
+  LassoCV Zeroed Out: []
+  LightGBM Top 5 Features (split count): [(&#x27;hrv_rmssd_ms&#x27;, np.int32(223)), (&#x27;respiratory_rate&#x27;, np.int32(184)), (&#x27;day_strain&#x27;, np.int32(156)), (&#x27;steps&#x27;, np.int32(141)), (&#x27;sleep_consistency_pct&#x27;, np.int32(136))]
+
+========================================================================================
+3. NONPARAMETRIC, PERMUTATION &amp; STATISTICAL POWER TESTS
+========================================================================================
+  Day-of-Week Recovery Score: ANOVA F=8.93 (p=1.35e-09) | Kruskal-Wallis H=51.81 (p=2.03e-09)
+    Means: Mon=74.8%, Tue=75.7%, Wed=71.4%, Thu=69.9%, Fri=69.5%, Sat=67.3%, Sun=70.3%
+
+  Habit Permutation Tests (Next-Day HRV, 5,000 perms) &amp; Days Needed for 80% Power:
+    Have any alcoholic drinks?        | n=234Y/859N | ΔHRV=+1.03 ms | perm p=0.1720 | d=0.10 | N/grp for 80% pwr=1560
+    Walked after a meal?              | n= 43Y/444N | ΔHRV=+0.73 ms | perm p=0.6441 | d=0.07 | N/grp for 80% pwr=2940
+    Viewed a screen device in bed?    | n=603Y/496N | ΔHRV=-1.60 ms | perm p=0.0104 | d=0.16 | N/grp for 80% pwr=650
+    Worked late?                      | n= 99Y/988N | ΔHRV=-3.82 ms | perm p=0.0006 | d=0.37 | N/grp for 80% pwr=115
+
+========================================================================================
+4. CLASSIC OUTLIER DETECTORS (Isolation Forest + Local Outlier Factor)
+========================================================================================
+  n=1527 days | IsoForest flagged 46 | LOF flagged 46 | Consensus (Both)=27
+  Top 6 Consensus Anomaly Days:
+    2023-09-18: Rec=11% | RHR=58 | HRV=104.0 | Strain=10.8 | Sleep=6.9h
+    2023-04-02: Rec=1% | RHR=45 | HRV=108.8 | Strain=11.4 | Sleep=2.2h
+    2025-02-22: Rec=16% | RHR=52 | HRV=85.1 | Strain=6.2 | Sleep=7.1h
+    2023-06-15: Rec=17% | RHR=49 | HRV=154.4 | Strain=6.0 | Sleep=2.7h
+    2023-11-12: Rec=32% | RHR=52 | HRV=122.5 | Strain=16.2 | Sleep=8.9h
+    2024-10-19: Rec=9% | RHR=45 | HRV=110.1 | Strain=13.9 | Sleep=2.6h
+
+========================================================================================
+5. SEMANTIC SEARCH / RAG OVER nutrition_logs, whoop_journal &amp; life_events
+========================================================================================
+  Indexed 449 documents (219 meal-days, 228 journal notes, 2 life events)
+  Embedding Engine: TF-IDF + LSA (64-dim dense semantic vectors)
+
+  Query: &quot;high carb rice pasta noodles dinner&quot;
+    [0.772 | nutrition   ] [2026-03-02 meals] A meal consisting of pan-fried chicken d, A plate of creamy shrimp pasta (linguine, A nutri
+    [0.714 | nutrition   ] [2026-04-16 meals] Analysis of a dinner plate containing a , A breakfast bowl containing cereal flake, A balan
+    [0.692 | nutrition   ] [2026-01-23 meals] Comprehensive analysis of a restaurant-s, A balanced snack consisting of half a re, A homem
+
+  Query: &quot;vaccine turkey trip sick stressed&quot;
+    [0.827 | journal_note] [2023-09-17 journal] Feeling sick or ill? -&gt; Tested positive for COVID-19 today
+    [0.827 | journal_note] [2023-09-18 journal] Feeling sick or ill? -&gt; I tested positive for COVID-19 yesterday 
+    [0.585 | journal_note] [2025-07-28 journal] Feeling sick or ill? -&gt; 36 degrees Celsius felt like 42 degrees Celsius. Still ran and mo
+
+  Query: &quot;protein yogurt eggs avocado breakfast&quot;
+    [0.746 | nutrition   ] [2026-06-26 meals] Turkey and Avocado Sandwich, Orange Juice, Potato Salad, Black coffee, Greek yogurt with st
+    [0.730 | nutrition   ] [2026-06-02 meals] Ground chicken with mushrooms over rice , Turkey and Avocado Sandwich, Soda, Avocado toast,
+    [0.730 | nutrition   ] [2026-06-18 meals] Veggie Frittata, Cheese, Avocado Toast, Jam, Greek yogurt, Coffee with milk | 950 kcal, 78g
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_stats_ml_and_rag/figures/classic_stats_ml_outliers.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_deep_analytics_4">
+          <div class="analysis-header">
+            <div>
+              <h3>4 Deep Analytics Suites</h3>
+              <div class="code-tag">fitness_health.modeling.run_deep_analytics_4</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">27.7s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Cross-wearable deep physiological analytics across health.db and Google Health streams.</p>
+          
+          <div class="highlights"><ul><li>1_Intraday_Stress_HRV: hr_samples_pulled=64944, hr_date_range=2026-12-21 to 2026-12-23, daytime_nonworkout_mean_bpm=59.3, spike_threshold_bpm=75.2, n_nonworkout_spikes_detected=10, median_vagal_cooldown_half_life_min=4.5</li><li>2_Macroscope_Nutrition_Timing: n_macroscope_days_matched=136, after_8pm_days=94, before_8pm_days=42</li><li>2_Macroscope_Nutrition_Timing · controlled_1sd_effects · next_rhr_bpm: last_meal_hr=-0.186, dinner_sodium=0.406, dinner_protein=0.115, total_kcal=0.455</li><li>2_Macroscope_Nutrition_Timing · controlled_1sd_effects · next_hrv_rmssd_ms: last_meal_hr=0.452, dinner_sodium=-1.41, dinner_protein=-0.222, total_kcal=-1.06</li><li>2_Macroscope_Nutrition_Timing · controlled_1sd_effects · next_respiratory_rate: last_meal_hr=-0.13, dinner_sodium=-0.007, dinner_protein=0.004, total_kcal=0.056</li><li>2_Macroscope_Nutrition_Timing · controlled_1sd_effects · next_recovery_score: last_meal_hr=1.64, dinner_sodium=-3.06, dinner_protein=1.21, total_kcal=-0.206</li><li>3_Running_Economy_2019_2026: total_garmin_runs=753</li><li>3_Running_Economy_2019_2026 · ef_by_year [#1]: year=2020, n_runs=131, mean_ef=1.13, pace_at_155bpm=9.27, mean_pace=9.52</li><li>3_Running_Economy_2019_2026 · ef_by_year [#2]: year=2021, n_runs=147, mean_ef=1.1, pace_at_155bpm=9.43, mean_pace=9.43</li><li>3_Running_Economy_2019_2026 · ef_by_year [#3]: year=2022, n_runs=175, mean_ef=1.11, pace_at_155bpm=9.35, mean_pace=9.6</li><li>3_Running_Economy_2019_2026 · ef_by_year [#4]: year=2023, n_runs=109, mean_ef=1.1, pace_at_155bpm=9.45, mean_pace=9.59</li><li>3_Running_Economy_2019_2026 · ef_by_year [#5]: year=2024, n_runs=65, mean_ef=1.03, pace_at_155bpm=10.1, mean_pace=10.1</li><li>3_Running_Economy_2019_2026 · ef_by_year [#6]: year=2025, n_runs=111, mean_ef=1.06, pace_at_155bpm=9.83, mean_pace=9.88</li><li>3_Running_Economy_2019_2026 · ef_by_year [#7]: year=2026, n_runs=15, mean_ef=1.11, pace_at_155bpm=9.32, mean_pace=9.03</li><li>3_Running_Economy_2019_2026 · recent_seasonal_ef [#1]: season=Fall, n=50, mean_ef=1.07, pace_at_155bpm=9.72</li><li>3_Running_Economy_2019_2026 · recent_seasonal_ef [#2]: season=Spring, n=48, mean_ef=1.05, pace_at_155bpm=9.88</li><li>3_Running_Economy_2019_2026 · recent_seasonal_ef [#3]: season=Summer, n=56, mean_ef=1.03, pace_at_155bpm=10.1</li><li>3_Running_Economy_2019_2026 · recent_seasonal_ef [#4]: season=Winter, n=37, mean_ef=1.06, pace_at_155bpm=9.84</li><li>3_Running_Economy_2019_2026 · estimated_race_readiness_2025_26: p75_ef=1.13, est_5k_min=25.3, est_10k_min=52.6, est_hm_min=117</li><li>4_Sensor_Fusion_SpO2: overlap_days_whoop_pixel=441, run_ef_prediction_n=27, corr_whoop_recovery_vs_ef=-0.122, test_ef_mae_whoop_only=0.0336, test_ef_mae_blended_3sensor=0.0445, spo2_nights_audited=65, spo2_overall_mean_p</li><li>4_Sensor_Fusion_SpO2 · corr_whoop_vs_pixel: rhr=0.644, hrv=0.144, resp_rate=0.535</li><li>4_Sensor_Fusion_SpO2 · mean_bias_pixel_minus_whoop: rhr_bpm=4.49, hrv_ms=-10.4</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_deep_analytics_4__deep4_running_fusion_spo2.png" target="_blank"><img src="figures/modeling/run_deep_analytics_4__deep4_running_fusion_spo2.png" loading="lazy" alt="deep4 running fusion spo2"></a><div class="fig-caption">deep4 running fusion spo2</div></div><div class="fig-box"><a href="figures/modeling/run_deep_analytics_4__deep4_stress_nutrition.png" target="_blank"><img src="figures/modeling/run_deep_analytics_4__deep4_stress_nutrition.png" loading="lazy" alt="deep4 stress nutrition"></a><div class="fig-caption">deep4 stress nutrition</div></div></div>
+          <details><summary>Full analysis stdout (173 lines)</summary><pre class="log">{
+  &quot;1_Intraday_Stress_HRV&quot;: {
+    &quot;hr_samples_pulled&quot;: 64944,
+    &quot;hr_date_range&quot;: &quot;2026-12-21 to 2026-12-23&quot;,
+    &quot;daytime_nonworkout_mean_bpm&quot;: 59.3,
+    &quot;spike_threshold_bpm&quot;: 75.2,
+    &quot;n_nonworkout_spikes_detected&quot;: 10,
+    &quot;median_vagal_cooldown_half_life_min&quot;: 4.5,
+    &quot;sleep_hrv_nights_analyzed&quot;: 46,
+    &quot;sleep_hrv_1st_half_mean_ms&quot;: 120.8,
+    &quot;sleep_hrv_2nd_half_mean_ms&quot;: 137.1,
+    &quot;corr_1st_half_hrv_vs_recovery&quot;: 0.824,
+    &quot;corr_2nd_half_hrv_vs_recovery&quot;: 0.576,
+    &quot;corr_lf_hf_vs_recovery&quot;: -0.362
+  },
+  &quot;2_Macroscope_Nutrition_Timing&quot;: {
+    &quot;n_macroscope_days_matched&quot;: 136,
+    &quot;after_8pm_days&quot;: 94,
+    &quot;before_8pm_days&quot;: 42,
+    &quot;after_8pm_vs_before_8pm&quot;: {
+      &quot;next_rhr_bpm&quot;: [
+        39.52,
+        38.79
+      ],
+      &quot;next_hrv_ms&quot;: [
+        139.6,
+        141.9
+      ],
+      &quot;next_resp_rpm&quot;: [
+        15.35,
+        15.45
+      ],
+      &quot;next_recovery_pct&quot;: [
+        73.3,
+        73.1
+      ]
+    },
+    &quot;controlled_1sd_effects&quot;: {
+      &quot;next_rhr_bpm&quot;: {
+        &quot;last_meal_hr&quot;: -0.186,
+        &quot;dinner_sodium&quot;: 0.406,
+        &quot;dinner_protein&quot;: 0.115,
+        &quot;total_kcal&quot;: 0.455
+      },
+      &quot;next_hrv_rmssd_ms&quot;: {
+        &quot;last_meal_hr&quot;: 0.452,
+        &quot;dinner_sodium&quot;: -1.413,
+        &quot;dinner_protein&quot;: -0.222,
+        &quot;total_kcal&quot;: -1.062
+      },
+      &quot;next_respiratory_rate&quot;: {
+        &quot;last_meal_hr&quot;: -0.13,
+        &quot;dinner_sodium&quot;: -0.007,
+        &quot;dinner_protein&quot;: 0.004,
+        &quot;total_kcal&quot;: 0.056
+      },
+      &quot;next_recovery_score&quot;: {
+        &quot;last_meal_hr&quot;: 1.636,
+        &quot;dinner_sodium&quot;: -3.061,
+        &quot;dinner_protein&quot;: 1.213,
+        &quot;total_kcal&quot;: -0.206
+      }
+    }
+  },
+  &quot;3_Running_Economy_2019_2026&quot;: {
+    &quot;total_garmin_runs&quot;: 753,
+    &quot;ef_by_year&quot;: [
+      {
+        &quot;year&quot;: 2020,
+        &quot;n_runs&quot;: 131,
+        &quot;mean_ef&quot;: 1.129,
+        &quot;pace_at_155bpm&quot;: 9.27,
+        &quot;mean_pace&quot;: 9.52
+      },
+      {
+        &quot;year&quot;: 2021,
+        &quot;n_runs&quot;: 147,
+        &quot;mean_ef&quot;: 1.105,
+        &quot;pace_at_155bpm&quot;: 9.43,
+        &quot;mean_pace&quot;: 9.43
+      },
+      {
+        &quot;year&quot;: 2022,
+        &quot;n_runs&quot;: 175,
+        &quot;mean_ef&quot;: 1.113,
+        &quot;pace_at_155bpm&quot;: 9.35,
+        &quot;mean_pace&quot;: 9.6
+      },
+      {
+        &quot;year&quot;: 2023,
+        &quot;n_runs&quot;: 109,
+        &quot;mean_ef&quot;: 1.105,
+        &quot;pace_at_155bpm&quot;: 9.45,
+        &quot;mean_pace&quot;: 9.59
+      },
+      {
+        &quot;year&quot;: 2024,
+        &quot;n_runs&quot;: 65,
+        &quot;mean_ef&quot;: 1.026,
+        &quot;pace_at_155bpm&quot;: 10.13,
+        &quot;mean_pace&quot;: 10.14
+      },
+      {
+        &quot;year&quot;: 2025,
+        &quot;n_runs&quot;: 111,
+        &quot;mean_ef&quot;: 1.062,
+        &quot;pace_at_155bpm&quot;: 9.83,
+        &quot;mean_pace&quot;: 9.88
+      },
+      {
+        &quot;year&quot;: 2026,
+        &quot;n_runs&quot;: 15,
+        &quot;mean_ef&quot;: 1.115,
+        &quot;pace_at_155bpm&quot;: 9.32,
+        &quot;mean_pace&quot;: 9.03
+      }
+    ],
+    &quot;recent_seasonal_ef&quot;: [
+      {
+        &quot;season&quot;: &quot;Fall&quot;,
+        &quot;n&quot;: 50,
+        &quot;mean_ef&quot;: 1.073,
+        &quot;pace_at_155bpm&quot;: 9.72
+      },
+      {
+        &quot;season&quot;: &quot;Spring&quot;,
+        &quot;n&quot;: 48,
+        &quot;mean_ef&quot;: 1.055,
+        &quot;pace_at_155bpm&quot;: 9.88
+      },
+      {
+        &quot;season&quot;: &quot;Summer&quot;,
+        &quot;n&quot;: 56,
+        &quot;mean_ef&quot;: 1.034,
+        &quot;pace_at_155bpm&quot;: 10.1
+      },
+      {
+        &quot;season&quot;: &quot;Winter&quot;,
+        &quot;n&quot;: 37,
+        &quot;mean_ef&quot;: 1.059,
+        &quot;pace_at_155bpm&quot;: 9.84
+      }
+    ],
+    &quot;estimated_race_readiness_2025_26&quot;: {
+      &quot;p75_ef&quot;: 1.129,
+      &quot;est_5k_min&quot;: 25.3,
+      &quot;est_10k_min&quot;: 52.6,
+      &quot;est_hm_min&quot;: 116.9
+    }
+  },
+  &quot;4_Sensor_Fusion_SpO2&quot;: {
+    &quot;overlap_days_whoop_pixel&quot;: 441,
+    &quot;corr_whoop_vs_pixel&quot;: {
+      &quot;rhr&quot;: 0.644,
+      &quot;hrv&quot;: 0.144,
+      &quot;resp_rate&quot;: 0.535
+    },
+    &quot;mean_bias_pixel_minus_whoop&quot;: {
+      &quot;rhr_bpm&quot;: 4.49,
+      &quot;hrv_ms&quot;: -10.45
+    },
+    &quot;run_ef_prediction_n&quot;: 27,
+    &quot;corr_whoop_recovery_vs_ef&quot;: -0.122,
+    &quot;test_ef_mae_whoop_only&quot;: 0.0336,
+    &quot;test_ef_mae_blended_3sensor&quot;: 0.0445,
+    &quot;spo2_nights_audited&quot;: 65,
+    &quot;spo2_overall_mean_pct&quot;: 94.79,
+    &quot;spo2_mean_nightly_min_pct&quot;: 90.33,
+    &quot;spo2_pct_readings_below_92&quot;: 3.67,
+    &quot;corr_spo2_min_vs_awake_min&quot;: 0.083,
+    &quot;corr_spo2_mean_vs_recovery&quot;: -0.05
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_final_models">
+          <div class="analysis-header">
+            <div>
+              <h3>Gaussian Process, 4-State HMM &amp; Symbolic/PINN</h3>
+              <div class="code-tag">fitness_health.modeling.run_final_models</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">18.9s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">GP regression for Weight &amp; VO2 Max, Gaussian HMM latent health states, and physics-informed models.</p>
+          
+          <div class="highlights"><ul><li>1_Gaussian_Processes: weight_gp_n=85, weight_kernel=3.83**2 * RBF(length_scale=32.7) + WhiteKernel(noi, weight_14d_fwd_mean=186, vo2_gp_n=115, vo2_kernel=1.43**2 * RBF(length_scale=16.8) + WhiteKernel(noi, vo2_14d_fwd_me</li><li>2_Gaussian_HMM: n_days=1511, today_dec6_state=2: High-Load / Yellow</li><li>2_Gaussian_HMM · state_profiles · 0: Peak Fitness: n=310, rhr_bpm=38.5, hrv_rmssd_ms=148, recovery_score=82.5, sleep_hrs=7.11, day_strain=5.53</li><li>2_Gaussian_HMM · state_profiles · 1: Solid Base: n=504, rhr_bpm=38.9, hrv_rmssd_ms=147, recovery_score=81.7, sleep_hrs=7.25, day_strain=13.8</li><li>2_Gaussian_HMM · state_profiles · 2: High-Load / Yellow: n=575, rhr_bpm=41.1, hrv_rmssd_ms=135, recovery_score=61.5, sleep_hrs=7.02, day_strain=10.9</li><li>2_Gaussian_HMM · state_profiles · 3: Strain / Immune Dip: n=122, rhr_bpm=44, hrv_rmssd_ms=125, recovery_score=45.9, sleep_hrs=6.13, day_strain=10.4</li><li>3_Symbolic_and_PINN: symbolic_pace_n=67, symbolic_pace_r2=0.756, symbolic_pace_mae=0.377, symbolic_intercept=9.67, pinn_banister_r2=0.019, pinn_banister_mae=2.24, pinn_tau1_fitness_days=25</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_final_models__final_gp_curves.png" target="_blank"><img src="figures/modeling/run_final_models__final_gp_curves.png" loading="lazy" alt="final gp curves"></a><div class="fig-caption">final gp curves</div></div><div class="fig-box"><a href="figures/modeling/run_final_models__final_hmm_transitions.png" target="_blank"><img src="figures/modeling/run_final_models__final_hmm_transitions.png" loading="lazy" alt="final hmm transitions"></a><div class="fig-caption">final hmm transitions</div></div></div>
+          <details><summary>Full analysis stdout (124 lines)</summary><pre class="log">{
+  &quot;1_Gaussian_Processes&quot;: {
+    &quot;weight_gp_n&quot;: 85,
+    &quot;weight_kernel&quot;: &quot;3.83**2 * RBF(length_scale=32.7) + WhiteKernel(noise_level=3.19)&quot;,
+    &quot;weight_14d_fwd_mean&quot;: 185.97,
+    &quot;weight_14d_fwd_95ci&quot;: [
+      180.52,
+      191.41
+    ],
+    &quot;vo2_gp_n&quot;: 115,
+    &quot;vo2_kernel&quot;: &quot;1.43**2 * RBF(length_scale=16.8) + WhiteKernel(noise_level=0.0168)&quot;,
+    &quot;vo2_14d_fwd_mean&quot;: 47.7,
+    &quot;vo2_14d_fwd_95ci&quot;: [
+      46.19,
+      49.21
+    ]
+  },
+  &quot;2_Gaussian_HMM&quot;: {
+    &quot;n_days&quot;: 1511,
+    &quot;state_profiles&quot;: {
+      &quot;0: Peak Fitness&quot;: {
+        &quot;n&quot;: 310,
+        &quot;rhr_bpm&quot;: 38.54,
+        &quot;hrv_rmssd_ms&quot;: 148.34,
+        &quot;recovery_score&quot;: 82.5,
+        &quot;sleep_hrs&quot;: 7.11,
+        &quot;day_strain&quot;: 5.53
+      },
+      &quot;1: Solid Base&quot;: {
+        &quot;n&quot;: 504,
+        &quot;rhr_bpm&quot;: 38.89,
+        &quot;hrv_rmssd_ms&quot;: 147.26,
+        &quot;recovery_score&quot;: 81.71,
+        &quot;sleep_hrs&quot;: 7.25,
+        &quot;day_strain&quot;: 13.77
+      },
+      &quot;2: High-Load / Yellow&quot;: {
+        &quot;n&quot;: 575,
+        &quot;rhr_bpm&quot;: 41.14,
+        &quot;hrv_rmssd_ms&quot;: 134.54,
+        &quot;recovery_score&quot;: 61.5,
+        &quot;sleep_hrs&quot;: 7.02,
+        &quot;day_strain&quot;: 10.93
+      },
+      &quot;3: Strain / Immune Dip&quot;: {
+        &quot;n&quot;: 122,
+        &quot;rhr_bpm&quot;: 43.97,
+        &quot;hrv_rmssd_ms&quot;: 125.3,
+        &quot;recovery_score&quot;: 45.91,
+        &quot;sleep_hrs&quot;: 6.13,
+        &quot;day_strain&quot;: 10.43
+      }
+    },
+    &quot;transition_matrix_pct&quot;: [
+      [
+        24.6,
+        52.1,
+        18.9,
+        4.4
+      ],
+      [
+        24.5,
+        33.2,
+        37.3,
+        5.0
+      ],
+      [
+        16.8,
+        27.1,
+        47.4,
+        8.7
+      ],
+      [
+        10.6,
+        19.2,
+        35.4,
+        34.8
+      ]
+    ],
+    &quot;today_dec6_state&quot;: &quot;2: High-Load / Yellow&quot;
+  },
+  &quot;3_Symbolic_and_PINN&quot;: {
+    &quot;symbolic_pace_n&quot;: 67,
+    &quot;symbolic_pace_r2&quot;: 0.756,
+    &quot;symbolic_pace_mae&quot;: 0.377,
+    &quot;symbolic_intercept&quot;: 9.668,
+    &quot;symbolic_active_terms_std&quot;: [
+      [
+        &quot;cad&quot;,
+        -0.6579
+      ],
+      [
+        &quot;hr dist&quot;,
+        0.1005
+      ],
+      [
+        &quot;dist^2&quot;,
+        0.079
+      ],
+      [
+        &quot;cad dist&quot;,
+        0.0657
+      ],
+      [
+        &quot;hr&quot;,
+        -0.0532
+      ],
+      [
+        &quot;hr^2&quot;,
+        -0.0313
+      ],
+      [
+        &quot;hr weight_ffill&quot;,
+        -0.0205
+      ]
+    ],
+    &quot;pinn_banister_r2&quot;: 0.019,
+    &quot;pinn_banister_mae&quot;: 2.243,
+    &quot;pinn_tau1_fitness_days&quot;: 25.0,
+    &quot;pinn_tau2_fatigue_days&quot;: 6.3,
+    &quot;pinn_k1_fitness&quot;: -0.0139,
+    &quot;pinn_k2_fatigue&quot;: 0.0518
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_genai_5">
+          <div class="analysis-header">
+            <div>
+              <h3>5 Generative AI &amp; GAN-Family Health Models</h3>
+              <div class="code-tag">fitness_health.modeling.run_genai_5</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">90.2s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">WGAN-GP, Conditional Diffusion, Tabular VAE, Counterfactual Generator, and Synthetic Twin.</p>
+          
+          <div class="highlights"><ul><li>1_TimeGAN: n_real_14d_seqs=1499, n_syn_14d_seqs=500, cross_corr_frob_err=0.684, discriminative_score=0.5</li><li>1_TimeGAN · lag1_acf_real: day_strain=-0.082, sleep_hrs=0.101, deep_min=0.16, hrv_rmssd_ms=0.366, rhr_bpm=0.623, recovery_score=0.193</li><li>1_TimeGAN · lag1_acf_syn: day_strain=0.982, sleep_hrs=0.985, deep_min=0.989, hrv_rmssd_ms=0.981, rhr_bpm=0.989, recovery_score=0.974</li><li>2_Conditional_Diffusion: n_windows=1501, test_windows=301</li><li>2_Conditional_Diffusion · metrics_5d · recovery_score: median_mae=12.3, p10_p90_cov_pct=71.7, crps=8.39</li><li>2_Conditional_Diffusion · metrics_5d · rhr_bpm: median_mae=1.63, p10_p90_cov_pct=75.7, crps=1.14</li><li>2_Conditional_Diffusion · metrics_5d · hrv_rmssd_ms: median_mae=7.75, p10_p90_cov_pct=74.7, crps=5.47</li><li>3_Counterfactual_VAE_GAN: n_days=1512, dec6_actual_recovery=54, dec6_pred_recovery=54.2, counterfactual_pred_recovery=84.2</li><li>3_Counterfactual_VAE_GAN · original_dec6: day_strain=15.6, sleep_hrs=5.95, deep_min=98.1, hrv_rmssd_ms=130, rhr_bpm=45, restorative_sleep_pct=66.9</li><li>3_Counterfactual_VAE_GAN · counterfactual_green: day_strain=18, sleep_hrs=5.5, deep_min=83.4, hrv_rmssd_ms=114, rhr_bpm=49.6, restorative_sleep_pct=64.7</li><li>3_Counterfactual_VAE_GAN · minimal_deltas: day_strain=2.4, sleep_hrs=-0.45, deep_min=-14.7, hrv_rmssd_ms=-15.9, rhr_bpm=4.56, restorative_sleep_pct=-2.23</li><li>4_WGAN_GP: n_real_runs=122, n_syn_runs=500, mean_std_wasserstein_dist=0.267, ks_pass_count=3/8</li><li>4_WGAN_GP · top_5_anomalous_runs [2025-01-19]: date=2025-01-19, pace=11.4, dist_mi=4, avg_hr=155, recovery=50, critic_score=-2.6</li><li>4_WGAN_GP · top_5_anomalous_runs [2026-11-28]: date=2026-11-28, pace=8.86, dist_mi=5.19, avg_hr=164, recovery=54, critic_score=-2.53</li><li>4_WGAN_GP · top_5_anomalous_runs [2025-07-06]: date=2025-07-06, pace=9.87, dist_mi=4.65, avg_hr=154, recovery=51, critic_score=-2.5</li><li>4_WGAN_GP · top_5_anomalous_runs [2025-08-26]: date=2025-08-26, pace=8.6, dist_mi=4.88, avg_hr=156, recovery=55, critic_score=-2.43</li><li>4_WGAN_GP · top_5_anomalous_runs [2025-09-21]: date=2025-09-21, pace=8.44, dist_mi=3.96, avg_hr=159, recovery=69, critic_score=-2.34</li><li>5_RealNVP_Flow: n_days=1512, test_nll_nats_per_dim=1.2, dec6_log_prob=-7.96, dec6_density_percentile=23.4</li><li>5_RealNVP_Flow · top_5_anomalous_days [2023-09-18]: date=2023-09-18, log_prob=-21.7, rhr=58, hrv=104, recovery=11, strain=10.8</li><li>5_RealNVP_Flow · top_5_anomalous_days [2023-06-15]: date=2023-06-15, log_prob=-20.7, rhr=49, hrv=154, recovery=17, strain=6</li><li>5_RealNVP_Flow · top_5_anomalous_days [2023-11-12]: date=2023-11-12, log_prob=-16.3, rhr=52, hrv=122, recovery=32, strain=16.2</li><li>5_RealNVP_Flow · top_5_anomalous_days [2025-04-25]: date=2025-04-25, log_prob=-15.9, rhr=42, hrv=118, recovery=71, strain=6.9</li><li>5_RealNVP_Flow · top_5_anomalous_days [2024-01-02]: date=2024-01-02, log_prob=-15.8, rhr=44, hrv=168, recovery=14, strain=9</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_genai_5__genai_cf_wgan_flow.png" target="_blank"><img src="figures/modeling/run_genai_5__genai_cf_wgan_flow.png" loading="lazy" alt="genai cf wgan flow"></a><div class="fig-caption">genai cf wgan flow</div></div><div class="fig-box"><a href="figures/modeling/run_genai_5__genai_timegan_diffusion.png" target="_blank"><img src="figures/modeling/run_genai_5__genai_timegan_diffusion.png" loading="lazy" alt="genai timegan diffusion"></a><div class="fig-caption">genai timegan diffusion</div></div></div>
+          <details><summary>Full analysis stdout (193 lines)</summary><pre class="log">{
+  &quot;1_TimeGAN&quot;: {
+    &quot;n_real_14d_seqs&quot;: 1499,
+    &quot;n_syn_14d_seqs&quot;: 500,
+    &quot;cols&quot;: [
+      &quot;day_strain&quot;,
+      &quot;sleep_hrs&quot;,
+      &quot;deep_min&quot;,
+      &quot;hrv_rmssd_ms&quot;,
+      &quot;rhr_bpm&quot;,
+      &quot;recovery_score&quot;
+    ],
+    &quot;lag1_acf_real&quot;: {
+      &quot;day_strain&quot;: -0.082,
+      &quot;sleep_hrs&quot;: 0.101,
+      &quot;deep_min&quot;: 0.16,
+      &quot;hrv_rmssd_ms&quot;: 0.366,
+      &quot;rhr_bpm&quot;: 0.623,
+      &quot;recovery_score&quot;: 0.193
+    },
+    &quot;lag1_acf_syn&quot;: {
+      &quot;day_strain&quot;: 0.982,
+      &quot;sleep_hrs&quot;: 0.985,
+      &quot;deep_min&quot;: 0.989,
+      &quot;hrv_rmssd_ms&quot;: 0.981,
+      &quot;rhr_bpm&quot;: 0.989,
+      &quot;recovery_score&quot;: 0.974
+    },
+    &quot;cross_corr_frob_err&quot;: 0.684,
+    &quot;discriminative_score&quot;: 0.5
+  },
+  &quot;2_Conditional_Diffusion&quot;: {
+    &quot;n_windows&quot;: 1501,
+    &quot;test_windows&quot;: 301,
+    &quot;metrics_5d&quot;: {
+      &quot;recovery_score&quot;: {
+        &quot;median_mae&quot;: 12.34,
+        &quot;p10_p90_cov_pct&quot;: 71.7,
+        &quot;crps&quot;: 8.39
+      },
+      &quot;rhr_bpm&quot;: {
+        &quot;median_mae&quot;: 1.63,
+        &quot;p10_p90_cov_pct&quot;: 75.7,
+        &quot;crps&quot;: 1.14
+      },
+      &quot;hrv_rmssd_ms&quot;: {
+        &quot;median_mae&quot;: 7.75,
+        &quot;p10_p90_cov_pct&quot;: 74.7,
+        &quot;crps&quot;: 5.47
+      }
+    },
+    &quot;dec6_mod10_day1_to_5_median_rec&quot;: [
+      79.2,
+      72.2,
+      74.4,
+      79.7,
+      79.9
+    ],
+    &quot;dec6_hvy17_day1_to_5_median_rec&quot;: [
+      77.0,
+      68.1,
+      73.9,
+      83.8,
+      84.0
+    ]
+  },
+  &quot;3_Counterfactual_VAE_GAN&quot;: {
+    &quot;n_days&quot;: 1512,
+    &quot;dec6_actual_recovery&quot;: 54.0,
+    &quot;dec6_pred_recovery&quot;: 54.2,
+    &quot;counterfactual_pred_recovery&quot;: 84.2,
+    &quot;original_dec6&quot;: {
+      &quot;day_strain&quot;: 15.61,
+      &quot;sleep_hrs&quot;: 5.95,
+      &quot;deep_min&quot;: 98.1,
+      &quot;hrv_rmssd_ms&quot;: 129.53,
+      &quot;rhr_bpm&quot;: 45.0,
+      &quot;restorative_sleep_pct&quot;: 66.9
+    },
+    &quot;counterfactual_green&quot;: {
+      &quot;day_strain&quot;: 18.01,
+      &quot;sleep_hrs&quot;: 5.5,
+      &quot;deep_min&quot;: 83.39,
+      &quot;hrv_rmssd_ms&quot;: 113.63,
+      &quot;rhr_bpm&quot;: 49.56,
+      &quot;restorative_sleep_pct&quot;: 64.67
+    },
+    &quot;minimal_deltas&quot;: {
+      &quot;day_strain&quot;: 2.4,
+      &quot;sleep_hrs&quot;: -0.45,
+      &quot;deep_min&quot;: -14.71,
+      &quot;hrv_rmssd_ms&quot;: -15.9,
+      &quot;rhr_bpm&quot;: 4.56,
+      &quot;restorative_sleep_pct&quot;: -2.23
+    }
+  },
+  &quot;4_WGAN_GP&quot;: {
+    &quot;n_real_runs&quot;: 122,
+    &quot;n_syn_runs&quot;: 500,
+    &quot;mean_std_wasserstein_dist&quot;: 0.267,
+    &quot;ks_pass_count&quot;: &quot;3/8&quot;,
+    &quot;top_5_anomalous_runs&quot;: [
+      {
+        &quot;date&quot;: &quot;2025-01-19&quot;,
+        &quot;pace&quot;: 11.42,
+        &quot;dist_mi&quot;: 4.0,
+        &quot;avg_hr&quot;: 155,
+        &quot;recovery&quot;: 50.0,
+        &quot;critic_score&quot;: -2.6
+      },
+      {
+        &quot;date&quot;: &quot;2026-11-28&quot;,
+        &quot;pace&quot;: 8.86,
+        &quot;dist_mi&quot;: 5.19,
+        &quot;avg_hr&quot;: 164,
+        &quot;recovery&quot;: 54.0,
+        &quot;critic_score&quot;: -2.53
+      },
+      {
+        &quot;date&quot;: &quot;2025-07-06&quot;,
+        &quot;pace&quot;: 9.87,
+        &quot;dist_mi&quot;: 4.65,
+        &quot;avg_hr&quot;: 154,
+        &quot;recovery&quot;: 51.0,
+        &quot;critic_score&quot;: -2.5
+      },
+      {
+        &quot;date&quot;: &quot;2025-08-26&quot;,
+        &quot;pace&quot;: 8.6,
+        &quot;dist_mi&quot;: 4.88,
+        &quot;avg_hr&quot;: 156,
+        &quot;recovery&quot;: 55.0,
+        &quot;critic_score&quot;: -2.43
+      },
+      {
+        &quot;date&quot;: &quot;2025-09-21&quot;,
+        &quot;pace&quot;: 8.44,
+        &quot;dist_mi&quot;: 3.96,
+        &quot;avg_hr&quot;: 159,
+        &quot;recovery&quot;: 69.0,
+        &quot;critic_score&quot;: -2.34
+      }
+    ]
+  },
+  &quot;5_RealNVP_Flow&quot;: {
+    &quot;n_days&quot;: 1512,
+    &quot;test_nll_nats_per_dim&quot;: 1.204,
+    &quot;dec6_log_prob&quot;: -7.96,
+    &quot;dec6_density_percentile&quot;: 23.4,
+    &quot;top_5_anomalous_days&quot;: [
+      {
+        &quot;date&quot;: &quot;2023-09-18&quot;,
+        &quot;log_prob&quot;: -21.68,
+        &quot;rhr&quot;: 58.0,
+        &quot;hrv&quot;: 104.0,
+        &quot;recovery&quot;: 11.0,
+        &quot;strain&quot;: 10.8
+      },
+      {
+        &quot;date&quot;: &quot;2023-06-15&quot;,
+        &quot;log_prob&quot;: -20.68,
+        &quot;rhr&quot;: 49.0,
+        &quot;hrv&quot;: 154.4,
+        &quot;recovery&quot;: 17.0,
+        &quot;strain&quot;: 6.0
+      },
+      {
+        &quot;date&quot;: &quot;2023-11-12&quot;,
+        &quot;log_prob&quot;: -16.26,
+        &quot;rhr&quot;: 52.0,
+        &quot;hrv&quot;: 122.5,
+        &quot;recovery&quot;: 32.0,
+        &quot;strain&quot;: 16.2
+      },
+      {
+        &quot;date&quot;: &quot;2025-04-25&quot;,
+        &quot;log_prob&quot;: -15.87,
+        &quot;rhr&quot;: 42.0,
+        &quot;hrv&quot;: 117.8,
+        &quot;recovery&quot;: 71.0,
+        &quot;strain&quot;: 6.9
+      },
+      {
+        &quot;date&quot;: &quot;2024-01-02&quot;,
+        &quot;log_prob&quot;: -15.82,
+        &quot;rhr&quot;: 44.0,
+        &quot;hrv&quot;: 168.1,
+        &quot;recovery&quot;: 14.0,
+        &quot;strain&quot;: 9.0
+      }
+    ]
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_graph_suite">
+          <div class="analysis-header">
+            <div>
+              <h3>Dynamic Health Graphs, Graphical Lasso &amp; Node2Vec</h3>
+              <div class="code-tag">fitness_health.modeling.run_graph_suite</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">20.1s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Era correlation networks, Graphical Lasso MST, Node2Vec embeddings, and Meal Graph Transformer.</p>
+          
+          <div class="highlights"><ul><li>Winter_2026 (Jan-Feb) (n=59) | Fiedler λ₂=0.717 | Density(|r|&gt;=0.25)=0.22 (8/36) | Avg Strength=1.59</li><li>Top edges: Rec↔HRV (+0.84), Strain↔Steps (+0.67), RHR↔HRV (-0.65), Rec↔RHR (-0.62)</li><li>Peak_2026 (Aug-Sep) (n=61) | Fiedler λ₂=0.417 | Density(|r|&gt;=0.25)=0.22 (8/36) | Avg Strength=1.71</li><li>Top edges: Rec↔HRV (+0.92), Rec↔RHR (-0.75), RHR↔HRV (-0.71), RHR↔Resp (+0.61)</li><li>Recent_2026 (Nov-Dec) (n=52) | Fiedler λ₂=0.750 | Density(|r|&gt;=0.25)=0.31 (11/36) | Avg Strength=1.78</li><li>Top edges: Rec↔HRV (+0.95), Rec↔RHR (-0.67), RHR↔HRV (-0.64), Sleep↔REM (+0.46)</li><li>Winter_2026 (Jan-Feb) vs Peak_2026 (Aug-Sep): mean |Δr| = 0.151 | biggest shift: REM↔Steps (+0.17 → -0.24)</li><li>Winter_2026 (Jan-Feb) vs Recent_2026 (Nov-Dec): mean |Δr| = 0.135 | biggest shift: Strain↔Steps (+0.67 → +0.24)</li><li>Peak_2026 (Aug-Sep) vs Recent_2026 (Nov-Dec): mean |Δr| = 0.131 | biggest shift: Rec↔Strain (-0.13 → +0.26)</li><li>2. GRAPHICAL LASSO (DIRECT PARTIAL CORRELATIONS) + MST &amp; BETWEENNESS</li><li>n=1527 complete days | optimal alpha=0.0127 | active edges=26/28 (sparsity=7.1% zeroed)</li><li>Top 8 direct partial-correlation edges:</li><li>Rec ↔ HRV : partial r = +0.723</li><li>Sleep ↔ REM : partial r = +0.457</li><li>RHR ↔ HRV : partial r = -0.370</li><li>Sleep ↔ Deep : partial r = +0.324</li><li>Rec ↔ Sleep : partial r = +0.276</li><li>RHR ↔ REM : partial r = +0.248</li><li>RHR ↔ Deep : partial r = -0.238</li><li>Rec ↔ Resp : partial r = -0.181</li><li>Rec — HRV (|partial r|=0.723, signed=+0.723)</li><li>Sleep — REM (|partial r|=0.457, signed=+0.457)</li><li>RHR — HRV (|partial r|=0.370, signed=-0.370)</li><li>Sleep — Deep (|partial r|=0.324, signed=+0.324)</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_graph_suite__advanced_graph_suite.png" target="_blank"><img src="figures/modeling/run_graph_suite__advanced_graph_suite.png" loading="lazy" alt="advanced graph suite"></a><div class="fig-caption">advanced graph suite</div></div></div>
+          <details><summary>Full analysis stdout (73 lines)</summary><pre class="log">============================================================================================
+1. DYNAMIC GRAPH TOPOLOGY (2026 ERA COMPARISON — |Spearman r|)
+============================================================================================
+  Winter_2026 (Jan-Feb)  (n=59) | Fiedler λ₂=0.717 | Density(|r|&gt;=0.25)=0.22 (8/36) | Avg Strength=1.59
+    Top edges: Rec↔HRV (+0.84), Strain↔Steps (+0.67), RHR↔HRV (-0.65), Rec↔RHR (-0.62)
+  Peak_2026 (Aug-Sep)    (n=61) | Fiedler λ₂=0.417 | Density(|r|&gt;=0.25)=0.22 (8/36) | Avg Strength=1.71
+    Top edges: Rec↔HRV (+0.92), Rec↔RHR (-0.75), RHR↔HRV (-0.71), RHR↔Resp (+0.61)
+  Recent_2026 (Nov-Dec)  (n=52) | Fiedler λ₂=0.750 | Density(|r|&gt;=0.25)=0.31 (11/36) | Avg Strength=1.78
+    Top edges: Rec↔HRV (+0.95), Rec↔RHR (-0.67), RHR↔HRV (-0.64), Sleep↔REM (+0.46)
+
+  Pairwise Edge Rewiring (mean |Δr| across all 36 metric pairs):
+    Winter_2026 (Jan-Feb) vs Peak_2026 (Aug-Sep): mean |Δr| = 0.151 | biggest shift: REM↔Steps (+0.17 → -0.24)
+    Winter_2026 (Jan-Feb) vs Recent_2026 (Nov-Dec): mean |Δr| = 0.135 | biggest shift: Strain↔Steps (+0.67 → +0.24)
+    Peak_2026 (Aug-Sep) vs Recent_2026 (Nov-Dec): mean |Δr| = 0.131 | biggest shift: Rec↔Strain (-0.13 → +0.26)
+
+============================================================================================
+2. GRAPHICAL LASSO (DIRECT PARTIAL CORRELATIONS) + MST &amp; BETWEENNESS
+============================================================================================
+  n=1527 complete days | optimal alpha=0.0127 | active edges=26/28 (sparsity=7.1% zeroed)
+  Top 8 direct partial-correlation edges:
+    Rec    ↔ HRV    : partial r = +0.723
+    Sleep  ↔ REM    : partial r = +0.457
+    RHR    ↔ HRV    : partial r = -0.370
+    Sleep  ↔ Deep   : partial r = +0.324
+    Rec    ↔ Sleep  : partial r = +0.276
+    RHR    ↔ REM    : partial r = +0.248
+    RHR    ↔ Deep   : partial r = -0.238
+    Rec    ↔ Resp   : partial r = -0.181
+
+  MST Backbone Edges (most direct physiological skeleton):
+    Rec    — HRV    (|partial r|=0.723, signed=+0.723)
+    Sleep  — REM    (|partial r|=0.457, signed=+0.457)
+    RHR    — HRV    (|partial r|=0.370, signed=-0.370)
+    Sleep  — Deep   (|partial r|=0.324, signed=+0.324)
+    Rec    — Sleep  (|partial r|=0.276, signed=+0.276)
+    Rec    — Resp   (|partial r|=0.181, signed=-0.181)
+    Resp   — Strain (|partial r|=0.072, signed=-0.072)
+  MST Betweenness Centrality (bridges): Rec: 0.76, Sleep: 0.52, HRV: 0.29, Resp: 0.29
+
+============================================================================================
+3. NODE2VEC-STYLE RANDOM-WALK EMBEDDINGS (INGREDIENT CO-OCCURRENCE GRAPH)
+============================================================================================
+  Ingredient Graph: 120 nodes, 4449 edges | 1920 biased walks (p=1.0, q=0.5, len=12)
+    chicken   → yellow (0.83), sauce (0.78), meat (0.75), vegetable (0.72)
+    rice      → seasoned (0.88), yellow (0.80), beef (0.74), savory (0.72)
+    eggs      → tablespoon (0.78), butter (0.77), scrambled (0.75), toast (0.71)
+    yogurt    → greek (0.99), coffee (0.93), blueberries (0.92), muffin (0.91)
+    pasta     → home (0.78), sauce (0.75), carrots (0.74), creamy (0.73)
+    salmon    → pan (0.88), potatoes (0.75), mashed (0.66), broccoli (0.63)
+    avocado   → wheat (0.87), toast (0.86), grain (0.85), spread (0.82)
+
+============================================================================================
+4. LIGHTWEIGHT MEAL–INGREDIENT GRAPH TRANSFORMER (vs RIDGE TF-IDF BASELINE)
+============================================================================================
+  Usable meals: 1539 (train=1231, test=308 chronological) | vocab=300 tokens | max_len=12
+
+  Chronological Test Set Performance (20% future meals):
+    Target      | GraphTrans MAE      R² |  Ridge MAE      R²
+    calories    |       90.6 kcal  +0.390 |   91.4 kcal  +0.394
+    protein_g   |        4.7 g     +0.551 |    4.8 g     +0.578
+    sodium_mg   |      118.7 mg    -0.038 |  142.1 mg    -0.003
+
+  Top Learned Ingredient Synergy Pairs (avg self-attention, n&gt;=6):
+    coffee       ↔ milk         | avg attn=0.335 (n=22)
+    chip         ↔ chocolate    | avg attn=0.321 (n=6)
+    blueberries  ↔ yogurt       | avg attn=0.315 (n=6)
+    chips        ↔ tortilla     | avg attn=0.314 (n=6)
+    greek        ↔ yogurt       | avg attn=0.310 (n=14)
+    eggs         ↔ scrambled    | avg attn=0.298 (n=12)
+    sandwich     ↔ turkey       | avg attn=0.295 (n=6)
+    rice         ↔ yellow       | avg attn=0.290 (n=8)
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_graph_suite/figures/advanced_graph_suite.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_ml_suite">
+          <div class="analysis-header">
+            <div>
+              <h3>Offline RL (FQI), Diet NLP &amp; Banister Fitness-Fatigue</h3>
+              <div class="code-tag">fitness_health.modeling.run_ml_suite</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">7.2s</span>
+              <span class="pill">4 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Fitted Q-Iteration, TF-IDF+NMF meal topics, Banister impulse-response, and anomaly detection.</p>
+          
+          <div class="highlights"><ul><li>rl_fqi: n_transitions=1499, mean_observed_q=1.96, mean_rl_policy_q=2.27</li><li>rl_fqi · zone_q_comparison · Red (&lt;34%): obs_q=3.53, rl_q=4.3</li><li>rl_fqi · zone_q_comparison · Yellow (34-66%): obs_q=2.42, rl_q=2.81</li><li>rl_fqi · zone_q_comparison · Green (67%+): obs_q=1.65, rl_q=1.91</li><li>rl_fqi · recommended_action_mix · Red (&lt;34%): 1: Mod/Lift (8-12)=0.824, 3: Hard (14.5+)=0.118, 0: Rest (&lt;8)=0.059</li><li>rl_fqi · recommended_action_mix · Yellow (34-66%): 1: Mod/Lift (8-12)=0.366, 3: Hard (14.5+)=0.309, 2: Aerobic (12-14.5)=0.239, 0: Rest (&lt;8)=0.086</li><li>rl_fqi · recommended_action_mix · Green (67%+): 1: Mod/Lift (8-12)=0.497, 3: Hard (14.5+)=0.218, 2: Aerobic (12-14.5)=0.179, 0: Rest (&lt;8)=0.105</li><li>nlp_macroscope: n_meals=780</li><li>nlp_macroscope · topics · Topic_0: n=110, avg_kcal=124, avg_protein=4.7, avg_sodium=17, after_8pm_pct=24.5</li><li>nlp_macroscope · topics · Topic_1: n=230, avg_kcal=684, avg_protein=34.2, avg_sodium=1.05e+03, after_8pm_pct=13.5</li><li>nlp_macroscope · topics · Topic_2: n=254, avg_kcal=291, avg_protein=9.5, avg_sodium=289, after_8pm_pct=43.7</li><li>nlp_macroscope · topics · Topic_3: n=162, avg_kcal=438, avg_protein=19.5, avg_sodium=448, after_8pm_pct=6.2</li><li>nlp_macroscope · topics · Topic_4: n=24, avg_kcal=111, avg_protein=6.6, avg_sodium=89, after_8pm_pct=33.3</li><li>banister_seasonal · banister: r2=0.062, tau1_fitness_days=55, tau2_fatigue_days=4</li><li>banister_seasonal · seasonal_rhr_by_month: 1=41.1, 2=41.8, 3=41.2, 4=40.2, 5=39.1, 6=39.3, 7=39.1</li><li>banister_seasonal · seasonal_weight_by_month: 1=184, 2=185, 3=186, 4=186, 5=190, 6=191, 7=189</li><li>anomaly_changepoints: n_days_scored=1499, total_anomalies=45</li><li>anomaly_changepoints · dec_6_vaccine_score [2026-12-06]: date=2026-12-06, anom_score=-0.057, anom_flag=1, rhr_bpm=45, rhr_vs_med=4, recovery_score=54</li><li>anomaly_changepoints · top_anomalies [2023-09-18]: date=2023-09-18, anom_score=0.13, rhr_bpm=58, rhr_vs_med=16.5, hrv_rmssd_ms=104, recovery_score=11</li><li>anomaly_changepoints · top_anomalies [2024-10-19]: date=2024-10-19, anom_score=0.12, rhr_bpm=45, rhr_vs_med=4, hrv_rmssd_ms=110, recovery_score=9</li><li>anomaly_changepoints · top_anomalies [2023-06-15]: date=2023-06-15, anom_score=0.12, rhr_bpm=49, rhr_vs_med=8, hrv_rmssd_ms=154, recovery_score=17</li><li>anomaly_changepoints · top_anomalies [2025-02-22]: date=2025-02-22, anom_score=0.11, rhr_bpm=52, rhr_vs_med=10.5, hrv_rmssd_ms=85.1, recovery_score=16</li><li>anomaly_changepoints · top_anomalies [2024-04-25]: date=2024-04-25, anom_score=0.11, rhr_bpm=46, rhr_vs_med=6, hrv_rmssd_ms=115, recovery_score=32</li><li>anomaly_changepoints · top_anomalies [2023-11-12]: date=2023-11-12, anom_score=0.09, rhr_bpm=52, rhr_vs_med=10, hrv_rmssd_ms=123, recovery_score=32</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_ml_suite__ml_anomaly_changepoints.png" target="_blank"><img src="figures/modeling/run_ml_suite__ml_anomaly_changepoints.png" loading="lazy" alt="ml anomaly changepoints"></a><div class="fig-caption">ml anomaly changepoints</div></div><div class="fig-box"><a href="figures/modeling/run_ml_suite__ml_banister_seasonal.png" target="_blank"><img src="figures/modeling/run_ml_suite__ml_banister_seasonal.png" loading="lazy" alt="ml banister seasonal"></a><div class="fig-caption">ml banister seasonal</div></div><div class="fig-box"><a href="figures/modeling/run_ml_suite__ml_nlp_meals.png" target="_blank"><img src="figures/modeling/run_ml_suite__ml_nlp_meals.png" loading="lazy" alt="ml nlp meals"></a><div class="fig-caption">ml nlp meals</div></div><div class="fig-box"><a href="figures/modeling/run_ml_suite__ml_rl_policy.png" target="_blank"><img src="figures/modeling/run_ml_suite__ml_rl_policy.png" loading="lazy" alt="ml rl policy"></a><div class="fig-caption">ml rl policy</div></div></div>
+          <details><summary>Full analysis stdout (335 lines)</summary><pre class="log">{
+  &quot;rl_fqi&quot;: {
+    &quot;n_transitions&quot;: 1499,
+    &quot;mean_observed_q&quot;: 1.961,
+    &quot;mean_rl_policy_q&quot;: 2.274,
+    &quot;zone_q_comparison&quot;: {
+      &quot;Red (&lt;34%)&quot;: {
+        &quot;obs_q&quot;: 3.5299999713897705,
+        &quot;rl_q&quot;: 4.300000190734863
+      },
+      &quot;Yellow (34-66%)&quot;: {
+        &quot;obs_q&quot;: 2.421999931335449,
+        &quot;rl_q&quot;: 2.812000036239624
+      },
+      &quot;Green (67%+)&quot;: {
+        &quot;obs_q&quot;: 1.652999997138977,
+        &quot;rl_q&quot;: 1.9119999408721924
+      }
+    },
+    &quot;recommended_action_mix&quot;: {
+      &quot;Red (&lt;34%)&quot;: {
+        &quot;1: Mod/Lift (8-12)&quot;: 0.824,
+        &quot;3: Hard (14.5+)&quot;: 0.118,
+        &quot;0: Rest (&lt;8)&quot;: 0.059
+      },
+      &quot;Yellow (34-66%)&quot;: {
+        &quot;1: Mod/Lift (8-12)&quot;: 0.366,
+        &quot;3: Hard (14.5+)&quot;: 0.309,
+        &quot;2: Aerobic (12-14.5)&quot;: 0.239,
+        &quot;0: Rest (&lt;8)&quot;: 0.086
+      },
+      &quot;Green (67%+)&quot;: {
+        &quot;1: Mod/Lift (8-12)&quot;: 0.497,
+        &quot;3: Hard (14.5+)&quot;: 0.218,
+        &quot;2: Aerobic (12-14.5)&quot;: 0.179,
+        &quot;0: Rest (&lt;8)&quot;: 0.105
+      }
+    }
+  },
+  &quot;nlp_macroscope&quot;: {
+    &quot;n_meals&quot;: 780,
+    &quot;topics&quot;: {
+      &quot;Topic_0&quot;: {
+        &quot;n&quot;: 110,
+        &quot;keywords&quot;: [
+          &quot;1x&quot;,
+          &quot;1x serving&quot;,
+          &quot;serving&quot;,
+          &quot;mixed&quot;,
+          &quot;nuts&quot;,
+          &quot;peanut&quot;
+        ],
+        &quot;avg_kcal&quot;: 124.0,
+        &quot;avg_protein&quot;: 4.7,
+        &quot;avg_sodium&quot;: 17.0,
+        &quot;after_8pm_pct&quot;: 24.5
+      },
+      &quot;Topic_1&quot;: {
+        &quot;n&quot;: 230,
+        &quot;keywords&quot;: [
+          &quot;meal&quot;,
+          &quot;salad&quot;,
+          &quot;rice&quot;,
+          &quot;meal consisting&quot;,
+          &quot;chicken&quot;,
+          &quot;consisting&quot;
+        ],
+        &quot;avg_kcal&quot;: 684.0,
+        &quot;avg_protein&quot;: 34.2,
+        &quot;avg_sodium&quot;: 1054.0,
+        &quot;after_8pm_pct&quot;: 13.5
+      },
+      &quot;Topic_2&quot;: {
+        &quot;n&quot;: 254,
+        &quot;keywords&quot;: [
+          &quot;based&quot;,
+          &quot;standard&quot;,
+          &quot;chocolate&quot;,
+          &quot;based standard&quot;,
+          &quot;estimated&quot;,
+          &quot;analysis&quot;
+        ],
+        &quot;avg_kcal&quot;: 291.0,
+        &quot;avg_protein&quot;: 9.5,
+        &quot;avg_sodium&quot;: 289.0,
+        &quot;after_8pm_pct&quot;: 43.7
+      },
+      &quot;Topic_3&quot;: {
+        &quot;n&quot;: 162,
+        &quot;keywords&quot;: [
+          &quot;breakfast&quot;,
+          &quot;peanut&quot;,
+          &quot;peanut butter&quot;,
+          &quot;coffee&quot;,
+          &quot;butter&quot;,
+          &quot;yogurt&quot;
+        ],
+        &quot;avg_kcal&quot;: 438.0,
+        &quot;avg_protein&quot;: 19.5,
+        &quot;avg_sodium&quot;: 448.0,
+        &quot;after_8pm_pct&quot;: 6.2
+      },
+      &quot;Topic_4&quot;: {
+        &quot;n&quot;: 24,
+        &quot;keywords&quot;: [
+          &quot;nutrition&quot;,
+          &quot;calculated&quot;,
+          &quot;yogurt&quot;,
+          &quot;fat&quot;,
+          &quot;approximately&quot;,
+          &quot;cup&quot;
+        ],
+        &quot;avg_kcal&quot;: 111.0,
+        &quot;avg_protein&quot;: 6.6,
+        &quot;avg_sodium&quot;: 89.0,
+        &quot;after_8pm_pct&quot;: 33.3
+      }
+    },
+    &quot;top_protein_tokens&quot;: [
+      [
+        &quot;chicken&quot;,
+        31.3
+      ],
+      [
+        &quot;protein&quot;,
+        17.2
+      ],
+      [
+        &quot;glass&quot;,
+        15.3
+      ],
+      [
+        &quot;portions&quot;,
+        14.5
+      ],
+      [
+        &quot;cheese&quot;,
+        13.8
+      ],
+      [
+        &quot;beef&quot;,
+        13.0
+      ],
+      [
+        &quot;meal&quot;,
+        12.3
+      ],
+      [
+        &quot;restaurant&quot;,
+        11.3
+      ]
+    ],
+    &quot;top_sodium_tokens&quot;: [
+      [
+        &quot;cheese&quot;,
+        770.0
+      ],
+      [
+        &quot;restaurant&quot;,
+        757.0
+      ],
+      [
+        &quot;portions&quot;,
+        665.0
+      ],
+      [
+        &quot;salad&quot;,
+        627.0
+      ],
+      [
+        &quot;typical&quot;,
+        623.0
+      ],
+      [
+        &quot;rice&quot;,
+        613.0
+      ],
+      [
+        &quot;sodium&quot;,
+        551.0
+      ],
+      [
+        &quot;meal&quot;,
+        540.0
+      ]
+    ]
+  },
+  &quot;banister_seasonal&quot;: {
+    &quot;banister&quot;: {
+      &quot;r2&quot;: 0.062,
+      &quot;tau1_fitness_days&quot;: 55,
+      &quot;tau2_fatigue_days&quot;: 4,
+      &quot;beta&quot;: [
+        35.3436,
+        -0.0014,
+        0.1147
+      ]
+    },
+    &quot;seasonal_rhr_by_month&quot;: {
+      &quot;1&quot;: 41.08,
+      &quot;2&quot;: 41.79,
+      &quot;3&quot;: 41.18,
+      &quot;4&quot;: 40.17,
+      &quot;5&quot;: 39.13,
+      &quot;6&quot;: 39.28,
+      &quot;7&quot;: 39.09,
+      &quot;8&quot;: 38.13,
+      &quot;9&quot;: 39.17,
+      &quot;10&quot;: 39.68,
+      &quot;11&quot;: 41.1,
+      &quot;12&quot;: 41.12
+    },
+    &quot;seasonal_weight_by_month&quot;: {
+      &quot;1&quot;: 184.08,
+      &quot;2&quot;: 184.94,
+      &quot;3&quot;: 185.76,
+      &quot;4&quot;: 186.46,
+      &quot;5&quot;: 190.07,
+      &quot;6&quot;: 191.29,
+      &quot;7&quot;: 189.36,
+      &quot;8&quot;: 189.99,
+      &quot;9&quot;: 188.31,
+      &quot;10&quot;: 188.06,
+      &quot;11&quot;: 187.49,
+      &quot;12&quot;: 186.3
+    }
+  },
+  &quot;anomaly_changepoints&quot;: {
+    &quot;n_days_scored&quot;: 1499,
+    &quot;total_anomalies&quot;: 45,
+    &quot;dec_6_vaccine_score&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-12-06&quot;,
+        &quot;anom_score&quot;: -0.057,
+        &quot;anom_flag&quot;: 1,
+        &quot;rhr_bpm&quot;: 45.0,
+        &quot;rhr_vs_med&quot;: 4.0,
+        &quot;recovery_score&quot;: 54.0
+      }
+    ],
+    &quot;top_anomalies&quot;: [
+      {
+        &quot;date&quot;: &quot;2023-09-18&quot;,
+        &quot;anom_score&quot;: 0.13,
+        &quot;rhr_bpm&quot;: 58.0,
+        &quot;rhr_vs_med&quot;: 16.5,
+        &quot;hrv_rmssd_ms&quot;: 103.97,
+        &quot;recovery_score&quot;: 11.0
+      },
+      {
+        &quot;date&quot;: &quot;2024-10-19&quot;,
+        &quot;anom_score&quot;: 0.12,
+        &quot;rhr_bpm&quot;: 45.0,
+        &quot;rhr_vs_med&quot;: 4.0,
+        &quot;hrv_rmssd_ms&quot;: 110.08,
+        &quot;recovery_score&quot;: 9.0
+      },
+      {
+        &quot;date&quot;: &quot;2023-06-15&quot;,
+        &quot;anom_score&quot;: 0.12,
+        &quot;rhr_bpm&quot;: 49.0,
+        &quot;rhr_vs_med&quot;: 8.0,
+        &quot;hrv_rmssd_ms&quot;: 154.45,
+        &quot;recovery_score&quot;: 17.0
+      },
+      {
+        &quot;date&quot;: &quot;2025-02-22&quot;,
+        &quot;anom_score&quot;: 0.11,
+        &quot;rhr_bpm&quot;: 52.0,
+        &quot;rhr_vs_med&quot;: 10.5,
+        &quot;hrv_rmssd_ms&quot;: 85.11,
+        &quot;recovery_score&quot;: 16.0
+      },
+      {
+        &quot;date&quot;: &quot;2024-04-25&quot;,
+        &quot;anom_score&quot;: 0.11,
+        &quot;rhr_bpm&quot;: 46.0,
+        &quot;rhr_vs_med&quot;: 6.0,
+        &quot;hrv_rmssd_ms&quot;: 114.86,
+        &quot;recovery_score&quot;: 32.0
+      },
+      {
+        &quot;date&quot;: &quot;2023-11-12&quot;,
+        &quot;anom_score&quot;: 0.09,
+        &quot;rhr_bpm&quot;: 52.0,
+        &quot;rhr_vs_med&quot;: 10.0,
+        &quot;hrv_rmssd_ms&quot;: 122.51,
+        &quot;recovery_score&quot;: 32.0
+      },
+      {
+        &quot;date&quot;: &quot;2025-04-23&quot;,
+        &quot;anom_score&quot;: 0.07,
+        &quot;rhr_bpm&quot;: 48.0,
+        &quot;rhr_vs_med&quot;: 8.0,
+        &quot;hrv_rmssd_ms&quot;: 110.39,
+        &quot;recovery_score&quot;: 57.0
+      },
+      {
+        &quot;date&quot;: &quot;2023-02-12&quot;,
+        &quot;anom_score&quot;: 0.06,
+        &quot;rhr_bpm&quot;: 38.0,
+        &quot;rhr_vs_med&quot;: -3.5,
+        &quot;hrv_rmssd_ms&quot;: 169.2,
+        &quot;recovery_score&quot;: 93.0
+      }
+    ],
+    &quot;top_weight_shifts&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-03-04&quot;,
+        &quot;weight_lbs&quot;: 182.6,
+        &quot;roll60&quot;: 184.1
+      },
+      {
+        &quot;date&quot;: &quot;2026-03-19&quot;,
+        &quot;weight_lbs&quot;: 185.1,
+        &quot;roll60&quot;: 184.0
+      },
+      {
+        &quot;date&quot;: &quot;2026-02-18&quot;,
+        &quot;weight_lbs&quot;: 181.9,
+        &quot;roll60&quot;: 184.2
+      },
+      {
+        &quot;date&quot;: &quot;2026-02-11&quot;,
+        &quot;weight_lbs&quot;: 181.4,
+        &quot;roll60&quot;: 184.3
+      },
+      {
+        &quot;date&quot;: &quot;2026-02-07&quot;,
+        &quot;weight_lbs&quot;: 181.3,
+        &quot;roll60&quot;: 184.5
+      }
+    ]
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_remaining_5">
+          <div class="analysis-header">
+            <div>
+              <h3>VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW &amp; Quantile XGB</h3>
+              <div class="code-tag">fitness_health.modeling.run_remaining_5</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.6s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Vector autoregression, temporal CNNs, variational autoencoders, DTW clustering, and quantiles.</p>
+          
+          <div class="highlights"><ul><li>1_VAR_IRF: n_days=1510</li><li>2_TCN_1DCNN: n_sequences=1488</li><li>2_TCN_1DCNN · tcn_roc_auc: NextDay_YellowRed=0.577, NextDay_RHR_Spike_2bpm=0.7</li><li>3_VAE_Manifold: n_days=1511</li><li>3_VAE_Manifold · dec6_latent_coords [#1]: z1=0.08, z2=-2.04, recovery_score=54, rhr_bpm=45</li><li>4_DTW_Clustering: n_shock_curves=65</li><li>4_DTW_Clustering · shapes · Shape_0: n=63</li><li>4_DTW_Clustering · shapes · Shape_1: n=1</li><li>4_DTW_Clustering · shapes · Shape_2: n=1</li><li>5_Quantile_XGBoost: n_runs=126, test_runs=32, median_mae_min_per_mi=0.519, p10_p90_coverage_pct=37.5, avg_band_width_min_per_mi=1.11</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_remaining_5__rem5_vae_quantile.png" target="_blank"><img src="figures/modeling/run_remaining_5__rem5_vae_quantile.png" loading="lazy" alt="rem5 vae quantile"></a><div class="fig-caption">rem5 vae quantile</div></div><div class="fig-box"><a href="figures/modeling/run_remaining_5__rem5_var_dtw.png" target="_blank"><img src="figures/modeling/run_remaining_5__rem5_var_dtw.png" loading="lazy" alt="rem5 var dtw"></a><div class="fig-caption">rem5 var dtw</div></div></div>
+          <details><summary>Full analysis stdout (117 lines)</summary><pre class="log">{
+  &quot;1_VAR_IRF&quot;: {
+    &quot;n_days&quot;: 1510,
+    &quot;cols&quot;: [
+      &quot;day_strain&quot;,
+      &quot;sleep_hrs&quot;,
+      &quot;deep_min&quot;,
+      &quot;hrv_rmssd_ms&quot;,
+      &quot;rhr_bpm&quot;
+    ],
+    &quot;irf_plus1sd_strain_days0_to_5&quot;: {
+      &quot;day_strain&quot;: [
+        0.981,
+        -0.094,
+        -0.091,
+        0.03,
+        0.024,
+        0.002
+      ],
+      &quot;sleep_hrs&quot;: [
+        0.08,
+        0.042,
+        -0.069,
+        -0.014,
+        -0.012,
+        -0.012
+      ],
+      &quot;deep_min&quot;: [
+        0.059,
+        -0.097,
+        -0.092,
+        -0.033,
+        -0.026,
+        -0.025
+      ],
+      &quot;hrv_rmssd_ms&quot;: [
+        -0.016,
+        -0.068,
+        0.063,
+        0.001,
+        -0.009,
+        -0.007
+      ],
+      &quot;rhr_bpm&quot;: [
+        0.045,
+        0.243,
+        0.023,
+        0.062,
+        0.058,
+        0.049
+      ]
+    }
+  },
+  &quot;2_TCN_1DCNN&quot;: {
+    &quot;n_sequences&quot;: 1488,
+    &quot;tcn_roc_auc&quot;: {
+      &quot;NextDay_YellowRed&quot;: 0.577,
+      &quot;NextDay_RHR_Spike_2bpm&quot;: 0.7
+    }
+  },
+  &quot;3_VAE_Manifold&quot;: {
+    &quot;n_days&quot;: 1511,
+    &quot;dec6_latent_coords&quot;: [
+      {
+        &quot;z1&quot;: 0.07999999821186066,
+        &quot;z2&quot;: -2.0399999618530273,
+        &quot;recovery_score&quot;: 54.0,
+        &quot;rhr_bpm&quot;: 45.0
+      }
+    ]
+  },
+  &quot;4_DTW_Clustering&quot;: {
+    &quot;n_shock_curves&quot;: 65,
+    &quot;shapes&quot;: {
+      &quot;Shape_0&quot;: {
+        &quot;n&quot;: 63,
+        &quot;mean_traj_rhr_delta&quot;: [
+          4.85,
+          1.56,
+          0.84,
+          0.39,
+          0.18,
+          0.44
+        ]
+      },
+      &quot;Shape_1&quot;: {
+        &quot;n&quot;: 1,
+        &quot;mean_traj_rhr_delta&quot;: [
+          7.0,
+          7.0,
+          5.0,
+          5.0,
+          8.0,
+          8.0
+        ]
+      },
+      &quot;Shape_2&quot;: {
+        &quot;n&quot;: 1,
+        &quot;mean_traj_rhr_delta&quot;: [
+          4.0,
+          1.0,
+          -2.0,
+          2.0,
+          10.0,
+          16.5
+        ]
+      }
+    }
+  },
+  &quot;5_Quantile_XGBoost&quot;: {
+    &quot;n_runs&quot;: 126,
+    &quot;test_runs&quot;: 32,
+    &quot;median_mae_min_per_mi&quot;: 0.519,
+    &quot;p10_p90_coverage_pct&quot;: 37.5,
+    &quot;avg_band_width_min_per_mi&quot;: 1.108
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_rl_suite">
+          <div class="analysis-header">
+            <div>
+              <h3>5 Offline Reinforcement Learning Algorithms</h3>
+              <div class="code-tag">fitness_health.modeling.run_rl_suite</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">8.7s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">CQL, Constrained Safe RL (CMDP), 7-Day Model-Based MPC, Thompson Sampling, and Bandit policy.</p>
+          
+          <div class="highlights"><ul><li>1_CQL · policy_by_zone · Green: top_action=1: Mod/Lift (8-12)</li><li>1_CQL · policy_by_zone · Green · mix: 0: Rest (&lt;8)=0.132, 1: Mod/Lift (8-12)=0.442, 2: Aerobic (12-14.5)=0.23, 3: Hard (14.5+)=0.196</li><li>1_CQL · policy_by_zone · Yellow: top_action=1: Mod/Lift (8-12)</li><li>1_CQL · policy_by_zone · Yellow · mix: 0: Rest (&lt;8)=0.097, 1: Mod/Lift (8-12)=0.341, 2: Aerobic (12-14.5)=0.259, 3: Hard (14.5+)=0.303</li><li>1_CQL · policy_by_zone · Red: top_action=1: Mod/Lift (8-12)</li><li>1_CQL · policy_by_zone · Red · mix: 1: Mod/Lift (8-12)=0.941, 3: Hard (14.5+)=0.059</li><li>2_CMDP_Safe_RL: optimal_lambda=1</li><li>2_CMDP_Safe_RL · policy_by_zone · Green: top_action=3: Hard (14.5+)</li><li>2_CMDP_Safe_RL · policy_by_zone · Green · mix: 1: Mod/Lift (8-12)=0.001, 2: Aerobic (12-14.5)=0.112, 3: Hard (14.5+)=0.886</li><li>2_CMDP_Safe_RL · policy_by_zone · Yellow: top_action=3: Hard (14.5+)</li><li>2_CMDP_Safe_RL · policy_by_zone · Yellow · mix: 1: Mod/Lift (8-12)=0.016, 2: Aerobic (12-14.5)=0.092, 3: Hard (14.5+)=0.892</li><li>2_CMDP_Safe_RL · policy_by_zone · Red: top_action=3: Hard (14.5+)</li><li>2_CMDP_Safe_RL · policy_by_zone · Red · mix: 3: Hard (14.5+)=1</li><li>3_Model_Based_MPC_Dec6 · Recovery_First: score=6.6</li><li>3_Model_Based_MPC_Dec6 · Polarized_Build: score=6.93</li><li>3_Model_Based_MPC_Dec6 · Push_Through: score=8.03</li><li>3_Model_Based_MPC_Dec6 · MPC_Optimal_Search: score=8.21</li><li>4_Thompson_Bandit · today_dec6_posteriors · 0: Rest (&lt;8): mean=1.15, sd=1.38, thompson_win_prob=0.191</li><li>4_Thompson_Bandit · today_dec6_posteriors · 1: Mod/Lift (8-12): mean=1.88, sd=1.31, thompson_win_prob=0.398</li><li>4_Thompson_Bandit · today_dec6_posteriors · 2: Aerobic (12-14.5): mean=1.34, sd=1.26, thompson_win_prob=0.204</li><li>4_Thompson_Bandit · today_dec6_posteriors · 3: Hard (14.5+): mean=1.19, sd=1.52, thompson_win_prob=0.207</li><li>4_Thompson_Bandit · policy_by_zone · Green: top_action=1: Mod/Lift (8-12)</li><li>4_Thompson_Bandit · policy_by_zone · Green · mix: 0: Rest (&lt;8)=0.297, 1: Mod/Lift (8-12)=0.692, 2: Aerobic (12-14.5)=0.011</li><li>4_Thompson_Bandit · policy_by_zone · Yellow: top_action=1: Mod/Lift (8-12)</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_rl_suite__rl5_mpc_7day_rollout.png" target="_blank"><img src="figures/modeling/run_rl_suite__rl5_mpc_7day_rollout.png" loading="lazy" alt="rl5 mpc 7day rollout"></a><div class="fig-caption">rl5 mpc 7day rollout</div></div><div class="fig-box"><a href="figures/modeling/run_rl_suite__rl5_policy_comparison.png" target="_blank"><img src="figures/modeling/run_rl_suite__rl5_policy_comparison.png" loading="lazy" alt="rl5 policy comparison"></a><div class="fig-caption">rl5 policy comparison</div></div></div>
+          <details><summary>Full analysis stdout (269 lines)</summary><pre class="log">{
+  &quot;n_transitions&quot;: 1499,
+  &quot;1_CQL&quot;: {
+    &quot;policy_by_zone&quot;: {
+      &quot;Green&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.132,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.442,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.23,
+          &quot;3: Hard (14.5+)&quot;: 0.196
+        }
+      },
+      &quot;Yellow&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.097,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.341,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.259,
+          &quot;3: Hard (14.5+)&quot;: 0.303
+        }
+      },
+      &quot;Red&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;1: Mod/Lift (8-12)&quot;: 0.941,
+          &quot;3: Hard (14.5+)&quot;: 0.059
+        }
+      }
+    }
+  },
+  &quot;2_CMDP_Safe_RL&quot;: {
+    &quot;optimal_lambda&quot;: 1.0,
+    &quot;policy_by_zone&quot;: {
+      &quot;Green&quot;: {
+        &quot;top_action&quot;: &quot;3: Hard (14.5+)&quot;,
+        &quot;mix&quot;: {
+          &quot;1: Mod/Lift (8-12)&quot;: 0.001,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.112,
+          &quot;3: Hard (14.5+)&quot;: 0.886
+        }
+      },
+      &quot;Yellow&quot;: {
+        &quot;top_action&quot;: &quot;3: Hard (14.5+)&quot;,
+        &quot;mix&quot;: {
+          &quot;1: Mod/Lift (8-12)&quot;: 0.016,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.092,
+          &quot;3: Hard (14.5+)&quot;: 0.892
+        }
+      },
+      &quot;Red&quot;: {
+        &quot;top_action&quot;: &quot;3: Hard (14.5+)&quot;,
+        &quot;mix&quot;: {
+          &quot;3: Hard (14.5+)&quot;: 1.0
+        }
+      }
+    }
+  },
+  &quot;3_Model_Based_MPC_Dec6&quot;: {
+    &quot;Recovery_First&quot;: {
+      &quot;score&quot;: 6.6,
+      &quot;sched&quot;: [
+        &quot;0: Rest (&lt;8)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;2: Aerobic (12-14.5)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;2: Aerobic (12-14.5)&quot;,
+        &quot;0: Rest (&lt;8)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;
+      ],
+      &quot;rec_traj&quot;: [
+        54.0,
+        65.6,
+        69.4,
+        69.6,
+        74.4,
+        70.9,
+        73.3,
+        74.8
+      ],
+      &quot;rhr_delta_traj&quot;: [
+        5.0,
+        2.79,
+        0.69,
+        0.79,
+        -0.57,
+        0.16,
+        -0.79,
+        -0.83
+      ]
+    },
+    &quot;Polarized_Build&quot;: {
+      &quot;score&quot;: 6.93,
+      &quot;sched&quot;: [
+        &quot;0: Rest (&lt;8)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;2: Aerobic (12-14.5)&quot;
+      ],
+      &quot;rec_traj&quot;: [
+        54.0,
+        65.6,
+        69.4,
+        69.6,
+        74.4,
+        70.9,
+        73.5,
+        70.6
+      ],
+      &quot;rhr_delta_traj&quot;: [
+        5.0,
+        2.79,
+        0.69,
+        0.97,
+        -0.57,
+        0.49,
+        -0.57,
+        0.14
+      ]
+    },
+    &quot;Push_Through&quot;: {
+      &quot;score&quot;: 8.03,
+      &quot;sched&quot;: [
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;2: Aerobic (12-14.5)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;0: Rest (&lt;8)&quot;
+      ],
+      &quot;rec_traj&quot;: [
+        54.0,
+        66.3,
+        70.2,
+        73.8,
+        70.2,
+        70.6,
+        70.6,
+        73.4
+      ],
+      &quot;rhr_delta_traj&quot;: [
+        5.0,
+        3.37,
+        1.41,
+        -0.24,
+        0.71,
+        0.56,
+        0.72,
+        -0.75
+      ]
+    },
+    &quot;MPC_Optimal_Search&quot;: {
+      &quot;score&quot;: 8.21,
+      &quot;sched&quot;: [
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;3: Hard (14.5+)&quot;,
+        &quot;2: Aerobic (12-14.5)&quot;,
+        &quot;1: Mod/Lift (8-12)&quot;
+      ],
+      &quot;rec_traj&quot;: [
+        54.0,
+        66.3,
+        70.2,
+        70.3,
+        75.5,
+        70.2,
+        70.8,
+        73.7
+      ],
+      &quot;rhr_delta_traj&quot;: [
+        5.0,
+        3.37,
+        1.41,
+        1.15,
+        -0.3,
+        0.69,
+        0.53,
+        -0.53
+      ]
+    }
+  },
+  &quot;4_Thompson_Bandit&quot;: {
+    &quot;today_dec6_posteriors&quot;: {
+      &quot;0: Rest (&lt;8)&quot;: {
+        &quot;mean&quot;: 1.149,
+        &quot;sd&quot;: 1.382,
+        &quot;thompson_win_prob&quot;: 0.191
+      },
+      &quot;1: Mod/Lift (8-12)&quot;: {
+        &quot;mean&quot;: 1.88,
+        &quot;sd&quot;: 1.312,
+        &quot;thompson_win_prob&quot;: 0.398
+      },
+      &quot;2: Aerobic (12-14.5)&quot;: {
+        &quot;mean&quot;: 1.339,
+        &quot;sd&quot;: 1.261,
+        &quot;thompson_win_prob&quot;: 0.204
+      },
+      &quot;3: Hard (14.5+)&quot;: {
+        &quot;mean&quot;: 1.193,
+        &quot;sd&quot;: 1.52,
+        &quot;thompson_win_prob&quot;: 0.207
+      }
+    },
+    &quot;policy_by_zone&quot;: {
+      &quot;Green&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.297,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.692,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.011
+        }
+      },
+      &quot;Yellow&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.059,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.907,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.016,
+          &quot;3: Hard (14.5+)&quot;: 0.018
+        }
+      },
+      &quot;Red&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;1: Mod/Lift (8-12)&quot;: 0.941,
+          &quot;3: Hard (14.5+)&quot;: 0.059
+        }
+      }
+    }
+  },
+  &quot;5_AWR&quot;: {
+    &quot;policy_by_zone&quot;: {
+      &quot;Green&quot;: {
+        &quot;top_action&quot;: &quot;2: Aerobic (12-14.5)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.415,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.006,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.544,
+          &quot;3: Hard (14.5+)&quot;: 0.035
+        }
+      },
+      &quot;Yellow&quot;: {
+        &quot;top_action&quot;: &quot;0: Rest (&lt;8)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.37,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.14,
+          &quot;2: Aerobic (12-14.5)&quot;: 0.357,
+          &quot;3: Hard (14.5+)&quot;: 0.133
+        }
+      },
+      &quot;Red&quot;: {
+        &quot;top_action&quot;: &quot;1: Mod/Lift (8-12)&quot;,
+        &quot;mix&quot;: {
+          &quot;0: Rest (&lt;8)&quot;: 0.353,
+          &quot;1: Mod/Lift (8-12)&quot;: 0.529,
+          &quot;3: Hard (14.5+)&quot;: 0.118
+        }
+      }
+    }
+  }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_rnn_suite">
+          <div class="analysis-header">
+            <div>
+              <h3>RNN, GRU, Delta-LSTM &amp; LSTM Autoencoder</h3>
+              <div class="code-tag">fitness_health.modeling.run_rnn_suite</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">15.8s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Sequence forecasting on stationary 14d deltas and 7d anomaly autoencoding.</p>
+          
+          <div class="highlights"><ul><li>classifiers · TaskA_YellowRed_NextDay · RNN: roc_auc=0.589, pr_auc=0.477, acc=0.584</li><li>classifiers · TaskA_YellowRed_NextDay · GRU: roc_auc=0.659, pr_auc=0.528, acc=0.617</li><li>classifiers · TaskA_YellowRed_NextDay · LSTM: roc_auc=0.56, pr_auc=0.446, acc=0.604</li><li>classifiers · TaskB_RHR_Spike_2bpm · RNN: roc_auc=0.807, pr_auc=0.561, acc=0.705</li><li>classifiers · TaskB_RHR_Spike_2bpm · GRU: roc_auc=0.801, pr_auc=0.58, acc=0.742</li><li>classifiers · TaskB_RHR_Spike_2bpm · LSTM: roc_auc=0.78, pr_auc=0.563, acc=0.721</li><li>lstm_autoencoder_top5 [2025-03-31]: date=2025-03-31, recon_mse=3.81</li><li>lstm_autoencoder_top5 [2025-04-03]: date=2025-04-03, recon_mse=3.68</li><li>lstm_autoencoder_top5 [2025-03-30]: date=2025-03-30, recon_mse=3.65</li><li>lstm_autoencoder_top5 [2025-04-01]: date=2025-04-01, recon_mse=3.52</li><li>lstm_autoencoder_top5 [2025-04-02]: date=2025-04-02, recon_mse=3.49</li><li>lstm_autoencoder_dec4_6 [2026-12-04]: date=2026-12-04, recon_mse=0.785</li><li>lstm_autoencoder_dec4_6 [2026-12-05]: date=2026-12-05, recon_mse=0.658</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_rnn_suite__rnn_lstm_benchmark.png" target="_blank"><img src="figures/modeling/run_rnn_suite__rnn_lstm_benchmark.png" loading="lazy" alt="rnn lstm benchmark"></a><div class="fig-caption">rnn lstm benchmark</div></div></div>
+          <details><summary>Full analysis stdout (73 lines)</summary><pre class="log">{
+  &quot;n_sequences&quot;: 1488,
+  &quot;pos_rate_yr_test&quot;: 0.389,
+  &quot;pos_rate_spike_test&quot;: 0.245,
+  &quot;classifiers&quot;: {
+    &quot;TaskA_YellowRed_NextDay&quot;: {
+      &quot;RNN&quot;: {
+        &quot;roc_auc&quot;: 0.589,
+        &quot;pr_auc&quot;: 0.477,
+        &quot;acc&quot;: 0.584
+      },
+      &quot;GRU&quot;: {
+        &quot;roc_auc&quot;: 0.659,
+        &quot;pr_auc&quot;: 0.528,
+        &quot;acc&quot;: 0.617
+      },
+      &quot;LSTM&quot;: {
+        &quot;roc_auc&quot;: 0.56,
+        &quot;pr_auc&quot;: 0.446,
+        &quot;acc&quot;: 0.604
+      }
+    },
+    &quot;TaskB_RHR_Spike_2bpm&quot;: {
+      &quot;RNN&quot;: {
+        &quot;roc_auc&quot;: 0.807,
+        &quot;pr_auc&quot;: 0.561,
+        &quot;acc&quot;: 0.705
+      },
+      &quot;GRU&quot;: {
+        &quot;roc_auc&quot;: 0.801,
+        &quot;pr_auc&quot;: 0.58,
+        &quot;acc&quot;: 0.742
+      },
+      &quot;LSTM&quot;: {
+        &quot;roc_auc&quot;: 0.78,
+        &quot;pr_auc&quot;: 0.563,
+        &quot;acc&quot;: 0.721
+      }
+    }
+  },
+  &quot;lstm_autoencoder_top5&quot;: [
+    {
+      &quot;date&quot;: &quot;2025-03-31&quot;,
+      &quot;recon_mse&quot;: 3.809999942779541
+    },
+    {
+      &quot;date&quot;: &quot;2025-04-03&quot;,
+      &quot;recon_mse&quot;: 3.677999973297119
+    },
+    {
+      &quot;date&quot;: &quot;2025-03-30&quot;,
+      &quot;recon_mse&quot;: 3.6489999294281006
+    },
+    {
+      &quot;date&quot;: &quot;2025-04-01&quot;,
+      &quot;recon_mse&quot;: 3.5179998874664307
+    },
+    {
+      &quot;date&quot;: &quot;2025-04-02&quot;,
+      &quot;recon_mse&quot;: 3.494999885559082
+    }
+  ],
+  &quot;lstm_autoencoder_dec4_6&quot;: [
+    {
+      &quot;date&quot;: &quot;2026-12-04&quot;,
+      &quot;recon_mse&quot;: 0.7850000262260437
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-05&quot;,
+      &quot;recon_mse&quot;: 0.6579999923706055
+    }
+  ]
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_sota_suite">
+          <div class="analysis-header">
+            <div>
+              <h3>SOTA Foundation Models (TabPFN, Chronos, EconML)</h3>
+              <div class="code-tag">fitness_health.modeling.run_sota_suite</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill skip">SKIPPED</span>
+              <span class="pill">0.0s</span>
+              <span class="pill">0 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Zero-shot forecasting and foundation tabular models (requires optional [frontier] extra).</p>
+          <p style="color:var(--amber);font-size:0.84rem;">Note: Missing optional packages: tabpfn, chronos, econml, sentence_transformers</p>
+          
+          
+          
+        </article>
+        
+        <article class="analysis-card" id="train_shap_models">
+          <div class="analysis-header">
+            <div>
+              <h3>6 XGBoost Predictive Models + SHAP</h3>
+              <div class="code-tag">fitness_health.modeling.train_shap_models</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">17.5s</span>
+              <span class="pill">12 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Trains 6 time-series-split XGBoost models (Recovery, HRV, RHR, VO2, Sleep, Strain) with SHAP.</p>
+          
+          <div class="highlights"><ul><li>1_PreRun_Pace: n=126, cv_eval_n=105, target_mean=9.78, target_std=0.85, cv_r2=0.337, cv_mae=0.544, cv_rmse=0.705</li><li>2_NextDay_Recovery: n=1511, cv_eval_n=1255, target_mean=71.3, target_std=15.1, cv_r2=-0.051, cv_mae=12.6, cv_rmse=15.5</li><li>3_VO2_14d_Forecast: n=2819, cv_eval_n=2345, target_mean=48.5, target_std=2.48, cv_r2=0.702, cv_mae=1.02, cv_rmse=1.42</li><li>4_Sleep_Restorative_Pct: n=1511, cv_eval_n=1255, target_mean=57.1, target_std=7.65, cv_r2=-0.13, cv_mae=6.11, cv_rmse=7.81</li><li>5_Latent_Peak_Regime: n=1511, cv_eval_n=1255, pos_rate=0.351, cv_roc_auc=0.576, cv_pr_auc=0.421, cv_accuracy=0.638, cv_f1=0.324</li><li>5_Latent_Peak_Regime · cluster_means · 0: rhr_bpm=38.8, hrv_rmssd_ms=146, recovery_score=79</li><li>5_Latent_Peak_Regime · cluster_means · 1: rhr_bpm=42.1, hrv_rmssd_ms=132, recovery_score=59.5</li><li>5_Latent_Peak_Regime · cluster_means · 2: rhr_bpm=38.7, hrv_rmssd_ms=147, recovery_score=81</li><li>5_Latent_Peak_Regime · cluster_means · 3: rhr_bpm=42.1, hrv_rmssd_ms=134, recovery_score=49.8</li><li>6_Weight_Delta_7d: n=556, cv_eval_n=460, target_mean=-0.19, target_std=1.94, cv_r2=-0.153, cv_mae=1.52, cv_rmse=2.11</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m1_pace_beeswarm.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m1_pace_beeswarm.png" loading="lazy" alt="shap m1 pace beeswarm"></a><div class="fig-caption">shap m1 pace beeswarm</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m1_pace_scatter.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m1_pace_scatter.png" loading="lazy" alt="shap m1 pace scatter"></a><div class="fig-caption">shap m1 pace scatter</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m2_recovery_beeswarm.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m2_recovery_beeswarm.png" loading="lazy" alt="shap m2 recovery beeswarm"></a><div class="fig-caption">shap m2 recovery beeswarm</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m2_recovery_scatter.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m2_recovery_scatter.png" loading="lazy" alt="shap m2 recovery scatter"></a><div class="fig-caption">shap m2 recovery scatter</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m3_vo2_beeswarm.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m3_vo2_beeswarm.png" loading="lazy" alt="shap m3 vo2 beeswarm"></a><div class="fig-caption">shap m3 vo2 beeswarm</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m3_vo2_scatter.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m3_vo2_scatter.png" loading="lazy" alt="shap m3 vo2 scatter"></a><div class="fig-caption">shap m3 vo2 scatter</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m4_sleep_beeswarm.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m4_sleep_beeswarm.png" loading="lazy" alt="shap m4 sleep beeswarm"></a><div class="fig-caption">shap m4 sleep beeswarm</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m4_sleep_scatter.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m4_sleep_scatter.png" loading="lazy" alt="shap m4 sleep scatter"></a><div class="fig-caption">shap m4 sleep scatter</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m5_regime_beeswarm.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m5_regime_beeswarm.png" loading="lazy" alt="shap m5 regime beeswarm"></a><div class="fig-caption">shap m5 regime beeswarm</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m5_regime_scatter.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m5_regime_scatter.png" loading="lazy" alt="shap m5 regime scatter"></a><div class="fig-caption">shap m5 regime scatter</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m6_weight_beeswarm.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m6_weight_beeswarm.png" loading="lazy" alt="shap m6 weight beeswarm"></a><div class="fig-caption">shap m6 weight beeswarm</div></div><div class="fig-box"><a href="figures/modeling/train_shap_models__shap_m6_weight_scatter.png" target="_blank"><img src="figures/modeling/train_shap_models__shap_m6_weight_scatter.png" loading="lazy" alt="shap m6 weight scatter"></a><div class="fig-caption">shap m6 weight scatter</div></div></div>
+          <details><summary>Full analysis stdout (240 lines)</summary><pre class="log">{
+  &quot;1_PreRun_Pace&quot;: {
+    &quot;n&quot;: 126,
+    &quot;cv_eval_n&quot;: 105,
+    &quot;target_mean&quot;: 9.78,
+    &quot;target_std&quot;: 0.85,
+    &quot;cv_r2&quot;: 0.337,
+    &quot;cv_mae&quot;: 0.544,
+    &quot;cv_rmse&quot;: 0.705,
+    &quot;baseline_mae&quot;: 0.721,
+    &quot;top_shap&quot;: [
+      [
+        &quot;cadence_spm&quot;,
+        0.415
+      ],
+      [
+        &quot;distance_mi&quot;,
+        0.114
+      ],
+      [
+        &quot;rhr_bpm&quot;,
+        0.0946
+      ],
+      [
+        &quot;weight_ffill&quot;,
+        0.0563
+      ],
+      [
+        &quot;hrv_rmssd_ms&quot;,
+        0.0454
+      ],
+      [
+        &quot;sleep_hrs&quot;,
+        0.0332
+      ]
+    ]
+  },
+  &quot;2_NextDay_Recovery&quot;: {
+    &quot;n&quot;: 1511,
+    &quot;cv_eval_n&quot;: 1255,
+    &quot;target_mean&quot;: 71.29,
+    &quot;target_std&quot;: 15.13,
+    &quot;cv_r2&quot;: -0.051,
+    &quot;cv_mae&quot;: 12.588,
+    &quot;cv_rmse&quot;: 15.535,
+    &quot;baseline_mae&quot;: 12.451,
+    &quot;top_shap&quot;: [
+      [
+        &quot;day_strain&quot;,
+        1.1781
+      ],
+      [
+        &quot;hrv_rmssd_ms&quot;,
+        1.1778
+      ],
+      [
+        &quot;respiratory_rate&quot;,
+        1.124
+      ],
+      [
+        &quot;steps&quot;,
+        0.7338
+      ],
+      [
+        &quot;spo2_pct&quot;,
+        0.729
+      ],
+      [
+        &quot;rhr_vs_med&quot;,
+        0.6826
+      ]
+    ]
+  },
+  &quot;3_VO2_14d_Forecast&quot;: {
+    &quot;n&quot;: 2819,
+    &quot;cv_eval_n&quot;: 2345,
+    &quot;target_mean&quot;: 48.53,
+    &quot;target_std&quot;: 2.48,
+    &quot;cv_r2&quot;: 0.702,
+    &quot;cv_mae&quot;: 1.025,
+    &quot;cv_rmse&quot;: 1.417,
+    &quot;baseline_mae&quot;: 2.361,
+    &quot;top_shap&quot;: [
+      [
+        &quot;vo2_combined&quot;,
+        1.8457
+      ],
+      [
+        &quot;run_min_28d&quot;,
+        0.1703
+      ],
+      [
+        &quot;weight_ffill&quot;,
+        0.1081
+      ],
+      [
+        &quot;rhr_14d_avg&quot;,
+        0.0734
+      ],
+      [
+        &quot;strain_14d_avg&quot;,
+        0.072
+      ],
+      [
+        &quot;run_min_14d&quot;,
+        0.0515
+      ]
+    ]
+  },
+  &quot;4_Sleep_Restorative_Pct&quot;: {
+    &quot;n&quot;: 1511,
+    &quot;cv_eval_n&quot;: 1255,
+    &quot;target_mean&quot;: 57.08,
+    &quot;target_std&quot;: 7.65,
+    &quot;cv_r2&quot;: -0.13,
+    &quot;cv_mae&quot;: 6.113,
+    &quot;cv_rmse&quot;: 7.807,
+    &quot;baseline_mae&quot;: 5.718,
+    &quot;top_shap&quot;: [
+      [
+        &quot;day_strain&quot;,
+        0.6214
+      ],
+      [
+        &quot;sleep_hrs&quot;,
+        0.6124
+      ],
+      [
+        &quot;hrv_rmssd_ms&quot;,
+        0.571
+      ],
+      [
+        &quot;rhr_bpm&quot;,
+        0.5182
+      ],
+      [
+        &quot;steps&quot;,
+        0.4848
+      ],
+      [
+        &quot;energy_kcal&quot;,
+        0.2902
+      ]
+    ]
+  },
+  &quot;5_Latent_Peak_Regime&quot;: {
+    &quot;n&quot;: 1511,
+    &quot;cv_eval_n&quot;: 1255,
+    &quot;pos_rate&quot;: 0.351,
+    &quot;cv_roc_auc&quot;: 0.576,
+    &quot;cv_pr_auc&quot;: 0.421,
+    &quot;cv_accuracy&quot;: 0.638,
+    &quot;cv_f1&quot;: 0.324,
+    &quot;top_shap&quot;: [
+      [
+        &quot;day_strain&quot;,
+        0.2488
+      ],
+      [
+        &quot;rhr_bpm&quot;,
+        0.1175
+      ],
+      [
+        &quot;hrv_rmssd_ms&quot;,
+        0.1031
+      ],
+      [
+        &quot;strain_7d_avg&quot;,
+        0.1008
+      ],
+      [
+        &quot;recovery_score&quot;,
+        0.0876
+      ],
+      [
+        &quot;sleep_hrs&quot;,
+        0.0837
+      ]
+    ],
+    &quot;cluster_means&quot;: {
+      &quot;0&quot;: {
+        &quot;rhr_bpm&quot;: 38.8,
+        &quot;hrv_rmssd_ms&quot;: 146.1,
+        &quot;recovery_score&quot;: 79.0
+      },
+      &quot;1&quot;: {
+        &quot;rhr_bpm&quot;: 42.1,
+        &quot;hrv_rmssd_ms&quot;: 132.0,
+        &quot;recovery_score&quot;: 59.5
+      },
+      &quot;2&quot;: {
+        &quot;rhr_bpm&quot;: 38.7,
+        &quot;hrv_rmssd_ms&quot;: 147.0,
+        &quot;recovery_score&quot;: 81.0
+      },
+      &quot;3&quot;: {
+        &quot;rhr_bpm&quot;: 42.1,
+        &quot;hrv_rmssd_ms&quot;: 133.8,
+        &quot;recovery_score&quot;: 49.8
+      }
+    },
+    &quot;peak_cluster&quot;: 2
+  },
+  &quot;6_Weight_Delta_7d&quot;: {
+    &quot;n&quot;: 556,
+    &quot;cv_eval_n&quot;: 460,
+    &quot;target_mean&quot;: -0.19,
+    &quot;target_std&quot;: 1.94,
+    &quot;cv_r2&quot;: -0.153,
+    &quot;cv_mae&quot;: 1.523,
+    &quot;cv_rmse&quot;: 2.109,
+    &quot;baseline_mae&quot;: 1.167,
+    &quot;top_shap&quot;: [
+      [
+        &quot;weight_ffill&quot;,
+        0.7122
+      ],
+      [
+        &quot;steps&quot;,
+        0.3321
+      ],
+      [
+        &quot;day_strain&quot;,
+        0.104
+      ],
+      [
+        &quot;energy_kcal&quot;,
+        0.0658
+      ],
+      [
+        &quot;sodium_mg&quot;,
+        0.0399
+      ],
+      [
+        &quot;kcal&quot;,
+        0.0333
+      ]
+    ]
+  }
+}
+</pre></details>
+        </article>
+        
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+"""Tests for HTML/Markdown report generation and JSON-aware highlight extraction."""
+
+import json
+import sqlite3
+
+from fitness_health.config import Settings
+from fitness_health.output_store import OutputStore, RunRecord, extract_highlights
+from fitness_health.reporting.report_generator import generate_all_reports
+
+
+def test_extract_highlights_parses_json_stdout():
+    payload = json.dumps({
+        "Running_Day_RHR": {"post_mean": 1.45, "p_gt_0": 99.8, "n": 1200},
+        "Sleep_HRV": {"post_mean": 3.12, "p_gt_0": 96.4},
+    })
+    hl = extract_highlights(payload)
+    assert len(hl) == 2
+    assert any("Running_Day_RHR" in x and "post_mean=1.45" in x for x in hl)
+    assert any("Sleep_HRV" in x and "post_mean=3.12" in x for x in hl)
+
+
+def test_generate_all_reports_end_to_end(tmp_path):
+    db = tmp_path / "health.db"
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            "CREATE TABLE daily_whoop (date TEXT PRIMARY KEY, recovery_score REAL, recovery_zone TEXT, "
+            "rhr_bpm REAL, hrv_rmssd_ms REAL, sleep_duration_min REAL, day_strain REAL)"
+        )
+        conn.execute("INSERT INTO daily_whoop VALUES ('2026-12-20', 78.0, 'green', 40.0, 140.0, 420.0, 12.5)")
+        conn.execute("CREATE TABLE daily_garmin (date TEXT PRIMARY KEY, vo2_max REAL)")
+        conn.execute("INSERT INTO daily_garmin VALUES ('2026-12-20', 49.0)")
+        conn.execute("CREATE TABLE activities (id TEXT PRIMARY KEY, activity_type TEXT)")
+        conn.execute("INSERT INTO activities VALUES ('1', 'running')")
+        conn.execute("CREATE TABLE google_data_points (id TEXT PRIMARY KEY, data_type TEXT, date TEXT, value_num REAL)")
+        conn.execute("INSERT INTO google_data_points VALUES ('1', 'blood-glucose', '2026-12-20', 105.0)")
+        conn.execute(
+            "CREATE TABLE nutrition_logs (id TEXT PRIMARY KEY, source TEXT, date TEXT, calories REAL, "
+            "protein_g REAL, carbs_g REAL, fiber_g REAL)"
+        )
+        conn.execute("INSERT INTO nutrition_logs VALUES ('1', 'macroscope', '2026-12-20', 2200.0, 110.0, 220.0, 28.0)")
+        conn.execute("CREATE TABLE whoop_journal (date TEXT, question TEXT, answered_yes INTEGER)")
+        conn.execute("INSERT INTO whoop_journal VALUES ('2026-12-20', 'Hydrated?', 1)")
+        conn.execute("CREATE TABLE sync_state (source TEXT PRIMARY KEY, last_sync_at TEXT, status TEXT, notes TEXT)")
+
+    settings = Settings(
+        repo_root=tmp_path,
+        db_path=db,
+        token_dir=tmp_path / "tokens",
+        output_dir=tmp_path / "outputs",
+        reports_dir=tmp_path / "reports",
+        notebooks_dir=tmp_path / "notebooks",
+        timezone="America/New_York",
+    )
+    store = OutputStore(settings)
+    fig = settings.run_dir("causal", "demo_causal") / "figures" / "demo.png"
+    fig.write_bytes(b"\x89PNG\r\n\x1a\n")
+    rec = RunRecord(
+        analysis_id="causal.demo_causal",
+        domain="causal",
+        name="demo_causal",
+        module="fitness_health.causal.demo_causal",
+        title="Demo Causal",
+        description="Unit test causal run",
+        tier="core",
+        status="success",
+        ran_at="2026-12-23T00:00:00Z",
+        duration_sec=0.5,
+        exit_code=0,
+        figures=["outputs/runs/causal/demo_causal/figures/demo.png"],
+        highlights=["ATE = +2.5% recovery (p = 0.004)"],
+    )
+    store.save_run(rec, stdout="ATE = +2.5% recovery (p = 0.004)\n")
+
+    written = generate_all_reports(settings)
+    assert any(p.endswith("index.html") for p in written)
+    assert any(p.endswith("SUMMARY.md") for p in written)
+    assert any(p.endswith("causal_inference.html") for p in written)
+    assert any(p.endswith("causal_inference.md") for p in written)
+    assert (tmp_path / "reports" / "figures" / "causal" / "demo_causal__demo.png").exists()
+    summary_text = (tmp_path / "reports" / "SUMMARY.md").read_text()
+    assert "2200.0 kcal" in summary_text
+    assert "ATE = +2.5%" in summary_text

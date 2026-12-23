@@ -1,0 +1,42 @@
+[Daily ET] Typical Monday (RHR=38)        -> Daily Mean=109.0 mg/dL | Overnight=96.9 mg/dL
+[Daily ET] Active/Clean Monday (RHR=38)   -> Daily Mean=109.0 mg/dL | Overnight=98.0 mg/dL
+[Daily ET] Typical Monday (RHR=45)        -> Daily Mean=124.9 mg/dL | Overnight=112.7 mg/dL
+
+========================================================================================
+TOMORROW (MONDAY 2026-12-14) GLUCOSE FORECAST — DAY & HOURLY BREAKDOWN (EST)
+========================================================================================
+Typical Monday (Rest + 21:13 Snack):
+  24h Mean=114.0 | Overnight(00-06h)=93.0 (Nadir 91.0 @ 04:00) | Awake(07-22h)=123.1 | Peak=139.7 @ 12:00 | TIR(70-140)=100%
+Active/Clean Monday (Run + No Late Snack):
+  24h Mean=111.0 | Overnight(00-06h)=93.4 (Nadir 91.4 @ 05:00) | Awake(07-22h)=119.3 | Peak=138.8 @ 12:00 | TIR(70-140)=100%
+Direct Uncalibrated (RHR=45):
+  24h Mean=128.8 | Overnight(00-06h)=113.7 (Nadir 106.5 @ 06:00) | Awake(07-22h)=135.8 | Peak=149.3 @ 12:00 | TIR(70-140)=79%
+
+Hour-by-Hour Table:
+ hour  typical_mon  active_clean_mon  rhr45_upper
+00:00         97.9              98.0        121.5
+01:00         94.3              94.7        116.1
+02:00         92.0              92.5        113.8
+03:00         91.6              92.1        112.1
+04:00         91.0              91.5        110.1
+05:00         91.1              91.4        108.5
+06:00         91.2              91.5        106.5
+07:00         98.3              97.3        109.8
+08:00        133.0             134.3        145.1
+09:00        127.1             128.5        137.0
+10:00        120.6             120.7        133.2
+11:00        118.6             118.2        129.7
+12:00        139.7             138.8        149.3
+13:00        129.4             126.3        139.8
+14:00        122.0             119.5        135.5
+15:00        127.9             124.8        142.2
+16:00        121.2             120.3        134.1
+17:00        117.0             113.1        129.1
+18:00        114.5             108.6        127.2
+19:00        130.7             123.8        148.3
+20:00        121.0             116.8        134.6
+21:00        128.3             111.2        143.9
+22:00        120.4             106.3        133.6
+23:00        116.9             104.1        129.1
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/predict_tomorrow_glucose/figures/tomorrow_2026_12_14_glucose_pred.png

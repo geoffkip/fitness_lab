@@ -1,0 +1,335 @@
+{
+  "rl_fqi": {
+    "n_transitions": 1499,
+    "mean_observed_q": 1.961,
+    "mean_rl_policy_q": 2.274,
+    "zone_q_comparison": {
+      "Red (<34%)": {
+        "obs_q": 3.5299999713897705,
+        "rl_q": 4.300000190734863
+      },
+      "Yellow (34-66%)": {
+        "obs_q": 2.421999931335449,
+        "rl_q": 2.812000036239624
+      },
+      "Green (67%+)": {
+        "obs_q": 1.652999997138977,
+        "rl_q": 1.9119999408721924
+      }
+    },
+    "recommended_action_mix": {
+      "Red (<34%)": {
+        "1: Mod/Lift (8-12)": 0.824,
+        "3: Hard (14.5+)": 0.118,
+        "0: Rest (<8)": 0.059
+      },
+      "Yellow (34-66%)": {
+        "1: Mod/Lift (8-12)": 0.366,
+        "3: Hard (14.5+)": 0.309,
+        "2: Aerobic (12-14.5)": 0.239,
+        "0: Rest (<8)": 0.086
+      },
+      "Green (67%+)": {
+        "1: Mod/Lift (8-12)": 0.497,
+        "3: Hard (14.5+)": 0.218,
+        "2: Aerobic (12-14.5)": 0.179,
+        "0: Rest (<8)": 0.105
+      }
+    }
+  },
+  "nlp_macroscope": {
+    "n_meals": 780,
+    "topics": {
+      "Topic_0": {
+        "n": 110,
+        "keywords": [
+          "1x",
+          "1x serving",
+          "serving",
+          "mixed",
+          "nuts",
+          "peanut"
+        ],
+        "avg_kcal": 124.0,
+        "avg_protein": 4.7,
+        "avg_sodium": 17.0,
+        "after_8pm_pct": 24.5
+      },
+      "Topic_1": {
+        "n": 230,
+        "keywords": [
+          "meal",
+          "salad",
+          "rice",
+          "meal consisting",
+          "chicken",
+          "consisting"
+        ],
+        "avg_kcal": 684.0,
+        "avg_protein": 34.2,
+        "avg_sodium": 1054.0,
+        "after_8pm_pct": 13.5
+      },
+      "Topic_2": {
+        "n": 254,
+        "keywords": [
+          "based",
+          "standard",
+          "chocolate",
+          "based standard",
+          "estimated",
+          "analysis"
+        ],
+        "avg_kcal": 291.0,
+        "avg_protein": 9.5,
+        "avg_sodium": 289.0,
+        "after_8pm_pct": 43.7
+      },
+      "Topic_3": {
+        "n": 162,
+        "keywords": [
+          "breakfast",
+          "peanut",
+          "peanut butter",
+          "coffee",
+          "butter",
+          "yogurt"
+        ],
+        "avg_kcal": 438.0,
+        "avg_protein": 19.5,
+        "avg_sodium": 448.0,
+        "after_8pm_pct": 6.2
+      },
+      "Topic_4": {
+        "n": 24,
+        "keywords": [
+          "nutrition",
+          "calculated",
+          "yogurt",
+          "fat",
+          "approximately",
+          "cup"
+        ],
+        "avg_kcal": 111.0,
+        "avg_protein": 6.6,
+        "avg_sodium": 89.0,
+        "after_8pm_pct": 33.3
+      }
+    },
+    "top_protein_tokens": [
+      [
+        "chicken",
+        31.3
+      ],
+      [
+        "protein",
+        17.2
+      ],
+      [
+        "glass",
+        15.3
+      ],
+      [
+        "portions",
+        14.5
+      ],
+      [
+        "cheese",
+        13.8
+      ],
+      [
+        "beef",
+        13.0
+      ],
+      [
+        "meal",
+        12.3
+      ],
+      [
+        "restaurant",
+        11.3
+      ]
+    ],
+    "top_sodium_tokens": [
+      [
+        "cheese",
+        770.0
+      ],
+      [
+        "restaurant",
+        757.0
+      ],
+      [
+        "portions",
+        665.0
+      ],
+      [
+        "salad",
+        627.0
+      ],
+      [
+        "typical",
+        623.0
+      ],
+      [
+        "rice",
+        613.0
+      ],
+      [
+        "sodium",
+        551.0
+      ],
+      [
+        "meal",
+        540.0
+      ]
+    ]
+  },
+  "banister_seasonal": {
+    "banister": {
+      "r2": 0.062,
+      "tau1_fitness_days": 55,
+      "tau2_fatigue_days": 4,
+      "beta": [
+        35.3436,
+        -0.0014,
+        0.1147
+      ]
+    },
+    "seasonal_rhr_by_month": {
+      "1": 41.08,
+      "2": 41.79,
+      "3": 41.18,
+      "4": 40.17,
+      "5": 39.13,
+      "6": 39.28,
+      "7": 39.09,
+      "8": 38.13,
+      "9": 39.17,
+      "10": 39.68,
+      "11": 41.1,
+      "12": 41.12
+    },
+    "seasonal_weight_by_month": {
+      "1": 184.08,
+      "2": 184.94,
+      "3": 185.76,
+      "4": 186.46,
+      "5": 190.07,
+      "6": 191.29,
+      "7": 189.36,
+      "8": 189.99,
+      "9": 188.31,
+      "10": 188.06,
+      "11": 187.49,
+      "12": 186.3
+    }
+  },
+  "anomaly_changepoints": {
+    "n_days_scored": 1499,
+    "total_anomalies": 45,
+    "dec_6_vaccine_score": [
+      {
+        "date": "2026-12-06",
+        "anom_score": -0.057,
+        "anom_flag": 1,
+        "rhr_bpm": 45.0,
+        "rhr_vs_med": 4.0,
+        "recovery_score": 54.0
+      }
+    ],
+    "top_anomalies": [
+      {
+        "date": "2023-09-18",
+        "anom_score": 0.13,
+        "rhr_bpm": 58.0,
+        "rhr_vs_med": 16.5,
+        "hrv_rmssd_ms": 103.97,
+        "recovery_score": 11.0
+      },
+      {
+        "date": "2024-10-19",
+        "anom_score": 0.12,
+        "rhr_bpm": 45.0,
+        "rhr_vs_med": 4.0,
+        "hrv_rmssd_ms": 110.08,
+        "recovery_score": 9.0
+      },
+      {
+        "date": "2023-06-15",
+        "anom_score": 0.12,
+        "rhr_bpm": 49.0,
+        "rhr_vs_med": 8.0,
+        "hrv_rmssd_ms": 154.45,
+        "recovery_score": 17.0
+      },
+      {
+        "date": "2025-02-22",
+        "anom_score": 0.11,
+        "rhr_bpm": 52.0,
+        "rhr_vs_med": 10.5,
+        "hrv_rmssd_ms": 85.11,
+        "recovery_score": 16.0
+      },
+      {
+        "date": "2024-04-25",
+        "anom_score": 0.11,
+        "rhr_bpm": 46.0,
+        "rhr_vs_med": 6.0,
+        "hrv_rmssd_ms": 114.86,
+        "recovery_score": 32.0
+      },
+      {
+        "date": "2023-11-12",
+        "anom_score": 0.09,
+        "rhr_bpm": 52.0,
+        "rhr_vs_med": 10.0,
+        "hrv_rmssd_ms": 122.51,
+        "recovery_score": 32.0
+      },
+      {
+        "date": "2025-04-23",
+        "anom_score": 0.07,
+        "rhr_bpm": 48.0,
+        "rhr_vs_med": 8.0,
+        "hrv_rmssd_ms": 110.39,
+        "recovery_score": 57.0
+      },
+      {
+        "date": "2023-02-12",
+        "anom_score": 0.06,
+        "rhr_bpm": 38.0,
+        "rhr_vs_med": -3.5,
+        "hrv_rmssd_ms": 169.2,
+        "recovery_score": 93.0
+      }
+    ],
+    "top_weight_shifts": [
+      {
+        "date": "2026-03-04",
+        "weight_lbs": 182.6,
+        "roll60": 184.1
+      },
+      {
+        "date": "2026-03-19",
+        "weight_lbs": 185.1,
+        "roll60": 184.0
+      },
+      {
+        "date": "2026-02-18",
+        "weight_lbs": 181.9,
+        "roll60": 184.2
+      },
+      {
+        "date": "2026-02-11",
+        "weight_lbs": 181.4,
+        "roll60": 184.3
+      },
+      {
+        "date": "2026-02-07",
+        "weight_lbs": 181.3,
+        "roll60": 184.5
+      }
+    ]
+  }
+}

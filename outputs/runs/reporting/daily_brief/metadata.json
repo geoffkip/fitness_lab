@@ -1,0 +1,24 @@
+{
+  "analysis_id": "reporting.daily_brief",
+  "domain": "reporting",
+  "name": "daily_brief",
+  "module": "fitness_health.reporting.daily_brief",
+  "title": "Daily Health Brief",
+  "description": "Chart-backed Markdown & HTML daily readiness, training load, and recovery brief.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:07:35.235098+00:00",
+  "duration_sec": 5.37,
+  "exit_code": 0,
+  "figures": [
+    "reports/figures/daily_brief/readiness_30d.png",
+    "reports/figures/daily_brief/sleep_14d.png",
+    "reports/figures/daily_brief/training_load_12w.png"
+  ],
+  "highlights": [
+    "Generated /home/antigravity/health-analytics/reports/daily_brief.md, /home/antigravity/health-analytics/reports/daily_brief.html, and 3 charts"
+  ],
+  "stdout_path": "outputs/runs/reporting/daily_brief/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

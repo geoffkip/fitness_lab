@@ -1,0 +1,31 @@
+{
+  "analysis_id": "glucose.run_glucofm_style_model",
+  "domain": "glucose",
+  "name": "run_glucofm_style_model",
+  "module": "fitness_health.glucose.run_glucofm_style_model",
+  "title": "GlucoFM-Style Dual-Stream CGM Foundation Model",
+  "description": "Dual-stream state + meal/exercise event transformer/GBDT architecture.",
+  "tier": "extended",
+  "status": "success",
+  "ran_at": "2026-12-23T05:18:26.350710+00:00",
+  "duration_sec": 125.64,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/run_glucofm_style_model/figures/glucofm_style_comparison.png"
+  ],
+  "highlights": [
+    "Built 3,513 2h->2h CGM forecast windows across 52 days.",
+    "1. Persistence Baseline (Last Value) : MAE = 13.24 mg/dL",
+    "2. Single-Stream Transformer (Raw CGM) : MAE = 13.83 mg/dL",
+    "3. ExtraTrees (Context + State/Event) : MAE = 13.36 mg/dL",
+    "4. GlucoFM-Style Dual-Stream Transformer : MAE = 14.25 mg/dL",
+    "Persistence=14.44 | Single-Stream=18.41 | ExtraTrees=17.69 | GlucoFM Dual-Stream=15.42 mg/dL",
+    "TASK B: TODAY (2026-12-13, n=965) 5-MIN BLOCKED CV COMPARISON",
+    "1. 2s Pixel HR Only : MAE = 15.32 mg/dL | R2 = -0.474",
+    "2. 2s Pixel HR + Nutrition + Circadian : MAE = 15.82 mg/dL | R2 = -0.164",
+    "3. GlucoFM State/Event HR + Nutrition + Circadian: MAE = 15.50 mg/dL | R2 = -0.110"
+  ],
+  "stdout_path": "outputs/runs/glucose/run_glucofm_style_model/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

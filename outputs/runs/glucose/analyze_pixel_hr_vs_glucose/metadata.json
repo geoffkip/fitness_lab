@@ -1,0 +1,33 @@
+{
+  "analysis_id": "glucose.analyze_pixel_hr_vs_glucose",
+  "domain": "glucose",
+  "name": "analyze_pixel_hr_vs_glucose",
+  "module": "fitness_health.glucose.analyze_pixel_hr_vs_glucose",
+  "title": "Pixel Watch HR vs. CGM Glucose Correlation",
+  "description": "Cross-correlation and lag structure between high-resolution Pixel HR and CGM.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-23T05:20:00.045469+00:00",
+  "duration_sec": 24.12,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/glucose/analyze_pixel_hr_vs_glucose/figures/pixel_hr_vs_glucose.png"
+  ],
+  "highlights": [
+    "Pixel RHR (bpm) vs 24h Mean Glucose (n=49): r=+0.886 (p=2.85e-17) | rho=+0.757 (p=3.04e-10)",
+    "Pixel RHR (bpm) vs Overnight Fasting Glucose (n=48): r=+0.838 (p=1.08e-13) | rho=+0.761 (p=3.52e-10)",
+    "Pixel HRV (ms) vs 24h Mean Glucose (n=26): r=+0.628 (p=0.000598) | rho=+0.500 (p=0.00927)",
+    "Pixel HRV (ms) vs Overnight Fasting Glucose (n=25): r=+0.480 (p=0.0152) | rho=+0.441 (p=0.0274)",
+    "Pixel Resp Rate vs 24h Mean Glucose (n=49): r=-0.494 (p=0.000309) | rho=-0.395 (p=0.00492)",
+    "Pixel Resp Rate vs Overnight Fasting Glucose (n=48): r=-0.515 (p=0.00018) | rho=-0.457 (p=0.00111)",
+    "Within-Era Pixel RHR vs 24h Mean Glucose:",
+    "2025 Era (n=30): r=+0.105 (p=0.583) | RHR range=34-41 bpm, Glu range=91.7-111.6",
+    "Jan-Feb 2026 Era (n=19): r=+0.130 (p=0.597) | RHR range=43-47 bpm, Glu range=110.0-138.8",
+    "Same-time 5-min HR vs Stelo BG (n=113): r=+0.444 (p=8.57e-07) | rho=+0.480 (p=7.51e-08)",
+    "15-min lagged HR vs Stelo BG (n=113): r=+0.498 (p=2.05e-08)",
+    "Lunch window HR (13:00-14:00): 73.7 bpm | Post-lunch steady HR (15:00-16:07): 53.6 bpm"
+  ],
+  "stdout_path": "outputs/runs/glucose/analyze_pixel_hr_vs_glucose/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

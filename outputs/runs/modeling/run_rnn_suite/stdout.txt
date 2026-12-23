@@ -1,0 +1,73 @@
+{
+  "n_sequences": 1488,
+  "pos_rate_yr_test": 0.389,
+  "pos_rate_spike_test": 0.245,
+  "classifiers": {
+    "TaskA_YellowRed_NextDay": {
+      "RNN": {
+        "roc_auc": 0.589,
+        "pr_auc": 0.477,
+        "acc": 0.584
+      },
+      "GRU": {
+        "roc_auc": 0.659,
+        "pr_auc": 0.528,
+        "acc": 0.617
+      },
+      "LSTM": {
+        "roc_auc": 0.56,
+        "pr_auc": 0.446,
+        "acc": 0.604
+      }
+    },
+    "TaskB_RHR_Spike_2bpm": {
+      "RNN": {
+        "roc_auc": 0.807,
+        "pr_auc": 0.561,
+        "acc": 0.705
+      },
+      "GRU": {
+        "roc_auc": 0.801,
+        "pr_auc": 0.58,
+        "acc": 0.742
+      },
+      "LSTM": {
+        "roc_auc": 0.78,
+        "pr_auc": 0.563,
+        "acc": 0.721
+      }
+    }
+  },
+  "lstm_autoencoder_top5": [
+    {
+      "date": "2025-03-31",
+      "recon_mse": 3.809999942779541
+    },
+    {
+      "date": "2025-04-03",
+      "recon_mse": 3.677999973297119
+    },
+    {
+      "date": "2025-03-30",
+      "recon_mse": 3.6489999294281006
+    },
+    {
+      "date": "2025-04-01",
+      "recon_mse": 3.5179998874664307
+    },
+    {
+      "date": "2025-04-02",
+      "recon_mse": 3.494999885559082
+    }
+  ],
+  "lstm_autoencoder_dec4_6": [
+    {
+      "date": "2026-12-04",
+      "recon_mse": 0.7850000262260437
+    },
+    {
+      "date": "2026-12-05",
+      "recon_mse": 0.6579999923706055
+    }
+  ]
+}

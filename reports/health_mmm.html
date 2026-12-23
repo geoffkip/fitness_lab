@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Marketing Mix Modeling (MMM) — Fitness &amp; Health Analytics</title>
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="active">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <main class="container">
+    <section class="hero">
+      <h1>📈 Health Marketing Mix Modeling (MMM)</h1>
+      <p>Geometric adstock carryover, Hill diminishing-returns saturation curves, Ridge vs. Bayesian HalfNormal MAP comparison, and SLSQP optimal weekly training-budget allocation.</p>
+      <div class="meta-row">
+        <span class="pill ok">2/3 modules succeeded</span>
+        <span class="pill">2 charts generated</span>
+        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <a class="btn primary" href="health_mmm.md">View Markdown Report</a>
+        <a class="btn" href="../notebooks/04_health_mmm_and_habit_optimization.ipynb">Open Jupyter Notebook</a>
+      </div>
+    </section>
+    
+        <article class="analysis-card" id="run_bayesian_mmm_comparison">
+          <div class="analysis-header">
+            <div>
+              <h3>Bayesian Non-Negative MMM vs. Ridge MMM</h3>
+              <div class="code-tag">fitness_health.mmm.run_bayesian_mmm_comparison</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">HalfNormal non-negative MAP estimation with bootstrap credible intervals.</p>
+          
+          <div class="highlights"><ul><li>WEEKLY VO2 MAX MMM COMPARISON: UNCONSTRAINED RIDGE vs. BAYESIAN NON-NEGATIVE (MERIDIAN/PYMC STYLE)</li><li>Ridge MMM (unconstrained) : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34</li><li>Bayesian MMM (HalfNormal&gt;=0): n=266 | R²=0.335 | MAE=1.814 pts | Baseline=43.84 | σ=2.22</li><li>Channel | Ridge β Ridge C | Bayes β 90% CI Bayes C | α (HL wks) Sat k</li><li>running | +3.756 +1.163 | +10.737 [ 3.27, 6.93] +3.406 | 0.92 ( 8.2w) 5.17h</li><li>cycling | -2.722 -0.978 | +0.000 [ 0.00, 0.40] +0.000 | 0.73 ( 2.2w) 1.00h</li><li>strength | -2.708 -0.841 | +0.000 [ 0.00, 0.23] +0.000 | 0.57 ( 1.3w) 1.20h</li><li>walking | +4.584 +0.686 | +6.472 [ 1.64, 4.41] +1.118 | 0.82 ( 3.6w) 1.91h</li><li>OPTIMAL 6.0 HR/WK TRAINING MIX: RIDGE vs. BAYESIAN NON-NEGATIVE vs. ACTUAL 2026</li><li>Channel | Actual 2026 | Ridge Opt | Bayes Opt | Bayes +0.5h ROI</li><li>running | 1.70 h | 2.51 h | 3.70 h | +0.597 pts</li><li>cycling | 0.41 h | 0.00 h | 0.00 h | +0.000 pts</li><li>strength | 1.62 h | 0.00 h | 0.00 h | +0.000 pts</li><li>walking | 1.35 h | 3.49 h | 2.30 h | +0.601 pts</li><li>Bayes optimal 6.0h/wk predicted VO2 lift above baseline: +7.90 pts</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/mmm/run_bayesian_mmm_comparison__bayesian_mmm_comparison.png" target="_blank"><img src="figures/mmm/run_bayesian_mmm_comparison__bayesian_mmm_comparison.png" loading="lazy" alt="bayesian mmm comparison"></a><div class="fig-caption">bayesian mmm comparison</div></div></div>
+          <details><summary>Full analysis stdout (23 lines)</summary><pre class="log">==================================================================================================
+WEEKLY VO2 MAX MMM COMPARISON: UNCONSTRAINED RIDGE vs. BAYESIAN NON-NEGATIVE (MERIDIAN/PYMC STYLE)
+==================================================================================================
+  Ridge MMM (unconstrained)   : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34
+  Bayesian MMM (HalfNormal&gt;=0): n=266 | R²=0.335 | MAE=1.814 pts | Baseline=43.84 | σ=2.22
+
+  Channel   |  Ridge β   Ridge C |  Bayes β           90% CI   Bayes C |  α (HL wks)  Sat k
+  running   |   +3.756   +1.163  |  +10.737 [ 3.27,  6.93]    +3.406  | 0.92 ( 8.2w)  5.17h
+  cycling   |   -2.722   -0.978  |   +0.000 [ 0.00,  0.40]    +0.000  | 0.73 ( 2.2w)  1.00h
+  strength  |   -2.708   -0.841  |   +0.000 [ 0.00,  0.23]    +0.000  | 0.57 ( 1.3w)  1.20h
+  walking   |   +4.584   +0.686  |   +6.472 [ 1.64,  4.41]    +1.118  | 0.82 ( 3.6w)  1.91h
+
+==================================================================================================
+OPTIMAL 6.0 HR/WK TRAINING MIX: RIDGE vs. BAYESIAN NON-NEGATIVE vs. ACTUAL 2026
+==================================================================================================
+  Channel   |  Actual 2026 |   Ridge Opt |   Bayes Opt |  Bayes +0.5h ROI
+  running   |      1.70 h  |     2.51 h  |     3.70 h  |      +0.597 pts
+  cycling   |      0.41 h  |     0.00 h  |     0.00 h  |      +0.000 pts
+  strength  |      1.62 h  |     0.00 h  |     0.00 h  |      +0.000 pts
+  walking   |      1.35 h  |     3.49 h  |     2.30 h  |      +0.601 pts
+  Bayes optimal 6.0h/wk predicted VO2 lift above baseline: +7.90 pts
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/mmm/run_bayesian_mmm_comparison/figures/bayesian_mmm_comparison.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_health_mmm">
+          <div class="analysis-header">
+            <div>
+              <h3>Health Marketing Mix Model (Ridge + Hill)</h3>
+              <div class="code-tag">fitness_health.mmm.run_health_mmm</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">19.1s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Geometric adstock carryover, Hill diminishing returns, and SLSQP training budget optimizer.</p>
+          
+          <div class="highlights"><ul><li>1. WEEKLY FITNESS MMM — KPI: GARMIN VO2 MAX (2020–2026)</li><li>Observed weeks: 266 | R² = 0.368 | MAE = 1.793 pts | Baseline = 48.34 pts</li><li>Channel | Adstock α | Half-Life | Sat k | Beta | Avg Contrib</li><li>running | 0.90 | 6.6 wes | 5.37h | +3.756 | +1.163 pts</li><li>cycling | 0.85 | 4.3 wes | 0.30h | -2.722 | -0.978 pts</li><li>strength | 0.80 | 3.1 wes | 0.67h | -2.708 | -0.841 pts</li><li>walking | 0.75 | 2.4 wes | 2.22h | +4.584 | +0.686 pts</li><li>season | — | — | — | — | +0.081 pts</li><li>2. DAILY RECOVERY MMM — KPI: WHOOP RECOVERY SCORE % (2022–2026)</li><li>Observed days: 1527 | R² = 0.082 | MAE = 12.008% | Baseline = 57.77%</li><li>running | 0.70 | 1.9 das | 0.40h | +3.442 | +1.402%</li><li>cycling | 0.65 | 1.6 das | 0.38h | -0.869 | -0.035%</li><li>strength | 0.47 | 0.9 das | 0.46h | +2.005 | +0.371%</li><li>walking | 0.55 | 1.2 das | 0.29h | +2.155 | +0.401%</li><li>sleep_ex | 0.05 | 0.2 das | 0.59h | +18.449 | +11.370%</li><li>season | — | — | — | — | +0.012%</li><li>3. TRAINING BUDGET OPTIMIZER (6.0 hrs/week for VO2 Max vs. Actual 2026 Mix)</li><li>Actual 2026 avg weekly total: 5.09 hrs/wk</li><li>Channel | Actual 2026 (h/wk) | MMM Optimal 6h/wk | Marginal ROI (+0.5h)</li><li>running | 1.70 h | 2.51 h | +0.204 VO2 pts</li><li>cycling | 0.41 h | 0.00 h | -0.534 VO2 pts</li><li>strength | 1.62 h | 0.00 h | -0.154 VO2 pts</li><li>walking | 1.35 h | 3.49 h | +0.414 VO2 pts</li><li>Optimal 6.0h/wk predicted VO2 lift above baseline: +3.98 pts</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/mmm/run_health_mmm__health_mmm_suite.png" target="_blank"><img src="figures/mmm/run_health_mmm__health_mmm_suite.png" loading="lazy" alt="health mmm suite"></a><div class="fig-caption">health mmm suite</div></div></div>
+          <details><summary>Full analysis stdout (37 lines)</summary><pre class="log">==============================================================================================
+1. WEEKLY FITNESS MMM — KPI: GARMIN VO2 MAX (2020–2026)
+==============================================================================================
+  Observed weeks: 266 | R² = 0.368 | MAE = 1.793 pts | Baseline = 48.34 pts
+
+  Channel    | Adstock α |   Half-Life |   Sat k |     Beta |  Avg Contrib
+  running    |      0.90 |    6.6 wes |   5.37h |   +3.756 |    +1.163 pts
+  cycling    |      0.85 |    4.3 wes |   0.30h |   -2.722 |    -0.978 pts
+  strength   |      0.80 |    3.1 wes |   0.67h |   -2.708 |    -0.841 pts
+  walking    |      0.75 |    2.4 wes |   2.22h |   +4.584 |    +0.686 pts
+  season     |         — |           — |       — |        — |    +0.081 pts
+==============================================================================================
+
+2. DAILY RECOVERY MMM — KPI: WHOOP RECOVERY SCORE % (2022–2026)
+==============================================================================================
+  Observed days: 1527 | R² = 0.082 | MAE = 12.008% | Baseline = 57.77%
+
+  Channel    | Adstock α |   Half-Life |   Sat k |     Beta |  Avg Contrib
+  running    |      0.70 |    1.9 das |   0.40h |   +3.442 |    +1.402%
+  cycling    |      0.65 |    1.6 das |   0.38h |   -0.869 |    -0.035%
+  strength   |      0.47 |    0.9 das |   0.46h |   +2.005 |    +0.371%
+  walking    |      0.55 |    1.2 das |   0.29h |   +2.155 |    +0.401%
+  sleep_ex   |      0.05 |    0.2 das |   0.59h |  +18.449 |   +11.370%
+  season     |         — |           — |       — |        — |    +0.012%
+
+==============================================================================================
+3. TRAINING BUDGET OPTIMIZER (6.0 hrs/week for VO2 Max vs. Actual 2026 Mix)
+==============================================================================================
+  Actual 2026 avg weekly total: 5.09 hrs/wk
+  Channel    | Actual 2026 (h/wk) | MMM Optimal 6h/wk | Marginal ROI (+0.5h)
+  running    |            1.70 h |           2.51 h |         +0.204 VO2 pts
+  cycling    |            0.41 h |           0.00 h |         -0.534 VO2 pts
+  strength   |            1.62 h |           0.00 h |         -0.154 VO2 pts
+  walking    |            1.35 h |           3.49 h |         +0.414 VO2 pts
+  Optimal 6.0h/wk predicted VO2 lift above baseline: +3.98 pts
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/mmm/run_health_mmm/figures/health_mmm_suite.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_pymc_marketing_mmm">
+          <div class="analysis-header">
+            <div>
+              <h3>PyMC-Marketing Full NUTS MCMC MMM</h3>
+              <div class="code-tag">fitness_health.mmm.run_pymc_marketing_mmm</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill skip">SKIPPED</span>
+              <span class="pill">0.0s</span>
+              <span class="pill">0 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Full Bayesian MCMC Marketing Mix Model via PyMC-Marketing.</p>
+          <p style="color:var(--amber);font-size:0.84rem;">Note: Missing optional packages: pymc_marketing, arviz</p>
+          
+          
+          
+        </article>
+        
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
+    </footer>
+  </main>
+</body>
+</html>

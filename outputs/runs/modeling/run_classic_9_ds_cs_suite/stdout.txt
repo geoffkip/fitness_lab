@@ -1,0 +1,105 @@
+========================================================================================
+1. MANIFOLD LEARNING (PCA, t-SNE, Isomap) ON DAILY PHYSIOLOGY
+========================================================================================
+  n=1527 days | PCA explained variance: PC1=28.5%, PC2=19.4%, PC3=15.6% (Total=63.4%)
+  PC1 top drivers: [('recovery_score', 0.55), ('hrv_rmssd_ms', 0.52), ('rhr_bpm', -0.46), ('sleep_hrs', 0.31)]
+  PC2 top drivers: [('sleep_hrs', 0.54), ('rem_min', 0.5), ('deep_min', 0.46), ('hrv_rmssd_ms', -0.3)]
+  Peak Sep-Oct 2026      (n=40): PC1=+0.80, PC2=-0.10 | Rec=72.5%, RHR=37.0, HRV=146.5
+  Dec 2026               (n=22): PC1=-0.26, PC2=+0.89 | Rec=71.9%, RHR=40.8, HRV=135.2
+  Stressed Jan-Feb 2026  (n=46): PC1=-0.20, PC2=+0.25 | Rec=68.8%, RHR=40.9, HRV=135.9
+
+========================================================================================
+2. DENSITY & HIERARCHICAL CLUSTERING (DBSCAN + Agglomerative Ward)
+========================================================================================
+  DBSCAN (eps=1.8, min_samples=12): 1 dense core cluster(s), 197 outlier days (12.9%)
+  Most recent DBSCAN physiological outlier days:
+    2026-12-20: Rec=66% | RHR=41 | HRV=130.3 | Strain=5.1 | Sleep=5.5h
+    2026-11-24: Rec=36% | RHR=47 | HRV=109.9 | Strain=4.5 | Sleep=6.8h
+    2026-11-14: Rec=45% | RHR=46 | HRV=120.8 | Strain=8.2 | Sleep=7.9h
+    2026-11-01: Rec=45% | RHR=47 | HRV=119.5 | Strain=12.3 | Sleep=9.2h
+    2026-10-24: Rec=22% | RHR=40 | HRV=128.8 | Strain=13.6 | Sleep=2.9h
+  Agglomerative (Ward) best k=3 (silhouette=0.113):
+    Cluster 0 (n=828): Rec=63.9% | RHR=41.2 | HRV=135.7 | Strain=10.3 | Sleep=6.9h
+    Cluster 1 (n=677): Rec=81.8% | RHR=38.6 | HRV=147.4 | Strain=11.2 | Sleep=7.3h
+    Cluster 2 (n= 22): Rec=27.6% | RHR=43.1 | HRV=130.0 | Strain=9.5 | Sleep=3.7h
+
+========================================================================================
+3. ASSOCIATION RULE MINING (Apriori on 95,263 WHOOP Journal rows)
+========================================================================================
+  Matched 1122 journal-days x 61 habits | Base Yellow/Red rate=36.5%, Green rate=63.5%
+  Top 6 Apriori Rules -> YELLOW/RED Recovery (<67%):
+    [1.41x lift | 52% conf | n= 66] Avoided processed foods + Commuted to work
+    [1.33x lift | 49% conf | n=335] Avoided processed foods + Spent time on work video calls
+    [1.33x lift | 48% conf | n= 66] Feeling sick or ill
+    [1.33x lift | 48% conf | n= 66] fruits and/or vegetables + Feeling sick or ill
+    [1.32x lift | 48% conf | n= 62] Experienced stress + Worked late
+    [1.32x lift | 48% conf | n= 79] Spent time on work video calls + Spent time stretching
+  Top 6 Apriori Rules -> GREEN Recovery (>=67%):
+    [1.30x lift | 82% conf | n= 57] Connected with family and/or f + Did Zone 2 cardio
+    [1.28x lift | 81% conf | n= 58] Connected with family and/or f + Saw direct sunlight upon wakin
+    [1.27x lift | 80% conf | n= 66] Have any alcoholic drinks + Saw direct sunlight upon wakin
+    [1.24x lift | 78% conf | n= 74] Saw direct sunlight upon wakin + Took a hot shower before bed
+    [1.23x lift | 78% conf | n= 78] caffeine + Took a hot shower before bed
+    [1.23x lift | 78% conf | n= 81] Felt socially fulfilled + Saw direct sunlight upon wakin
+
+========================================================================================
+4. CLASSICAL STATE ESTIMATION (Kalman Filter w/ Outlier Gating on Stelo CGM)
+========================================================================================
+  Processed n=965 Stelo readings (Dec 13-16) | Raw SD=19.22 -> Kalman SD=17.98 mg/dL
+  Gated 0 sudden compression-like drops:
+
+========================================================================================
+5. CLASSICAL FORECASTING (STL Decomposition + SARIMAX on Daily WHOOP HRV)
+========================================================================================
+  STL (365 days, period=7d): Trend=28.7%, Weekly Seasonality=25.4%, Residual=56.9% of HRV variance
+  Weekly HRV Seasonality (ms): Mon=-2.0, Tue=+3.4, Wed=+2.4, Thu=-1.3, Fri=+0.4, Sat=-0.8, Sun=-2.4
+  14-Day Holdout Forecast MAE: SARIMAX(1,0,1)(1,0,1,7)=7.52 ms vs 7d-Mean Baseline=6.61 ms
+
+========================================================================================
+6. FREQUENCY ANALYSIS (Lomb-Scargle Periodogram on HRV & RHR)
+========================================================================================
+  HRV dominant cycles (period days, normalized power): [(364.5, 0.033), (268.7, 0.027), (149.4, 0.021), (130.3, 0.016)]
+  RHR dominant cycles (period days, normalized power): [(373.4, 0.135), (277.7, 0.034), (71.9, 0.022), (202.8, 0.016)]
+
+========================================================================================
+7. CLASSIC SUPERVISED BASELINES (k-NN Similar-Day Finder, SVM/SVR, Naive Bayes)
+========================================================================================
+  [Zone Classifier] k-NN (k=15)           : Acc=80.3% | Macro-F1=0.590
+  [Zone Classifier] RBF SVM (SVC)         : Acc=81.8% | Macro-F1=0.750
+  [Zone Classifier] Gaussian Naive Bayes  : Acc=79.4% | Macro-F1=0.645
+  [Next-Day HRV]    k-NN Reg (k=15)       : MAE=7.39 ms
+  [Next-Day HRV]    RBF SVR               : MAE=7.39 ms
+  k-NN 5 Most Similar Historical Days to 2026-12-18 (Rec=83%, RHR=38, HRV=140.9):
+    2025-05-09 (d=0.39): Rec=68% | RHR=38 | HRV=140.9 | Next HRV=143.4 ms
+    2025-12-28 (d=0.53): Rec=72% | RHR=38 | HRV=144.1 | Next HRV=149.1 ms
+    2026-09-23 (d=0.54): Rec=77% | RHR=37 | HRV=144.1 | Next HRV=141.3 ms
+    2025-05-01 (d=0.54): Rec=73% | RHR=38 | HRV=140.2 | Next HRV=130.6 ms
+    2024-05-04 (d=0.56): Rec=62% | RHR=39 | HRV=137.9 | Next HRV=146.8 ms
+
+========================================================================================
+8. CLASSIC CS GRAPH ALGORITHMS (PageRank + Louvain Community Detection)
+========================================================================================
+  Top 5 Most Central Metrics (Weighted PageRank):
+    rhr_bpm               : 0.1428
+    recovery_score        : 0.1295
+    hrv_rmssd_ms          : 0.1219
+    pixel_rhr             : 0.1106
+    sleep_hrs             : 0.0939
+  Louvain Detected 4 Tightly Coupled Communities:
+    Community 0: ['hrv_rmssd_ms', 'pixel_hrv_ms', 'pixel_rhr', 'recovery_score', 'respiratory_rate', 'rhr_bpm']
+    Community 1: ['spo2_pct']
+    Community 2: ['deep_min', 'rem_min', 'sleep_efficiency_pct', 'sleep_hrs']
+    Community 3: ['day_strain', 'steps']
+
+========================================================================================
+9. SIGNAL PROCESSING (Butterworth, Savitzky-Golay, Hilbert Envelope, Welch PSD)
+========================================================================================
+  Uniform 10s grid for Sat Dec 19: n=8640 samples (fs=0.1 Hz)
+  Raw SD=24.73 | Butterworth LP SD=24.39 | Savitzky-Golay SD=24.38 bpm
+  Peak Hilbert Autonomic Envelope: 66.0 bpm (during 13:13 run) | Overnight mean: 3.56 bpm
+  Welch PSD Band Power: VLF(>16m)=49.8 | LF(1.6-16m)=15.7 | HF(20s-1.6m)=4.9 bpm^2
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_9_ds_cs_suite/figures/classic_1_manifold_cluster_graph.png
+  /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_9_ds_cs_suite/figures/classic_2_apriori_knn_stl_fft.png
+  /home/antigravity/health-analytics/outputs/runs/modeling/run_classic_9_ds_cs_suite/figures/classic_3_kalman_and_dsp.png

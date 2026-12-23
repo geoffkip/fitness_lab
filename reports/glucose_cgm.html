@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dexcom Stelo CGM &amp; Glycemic AI — Fitness &amp; Health Analytics</title>
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">Fitness &amp; Health Analytics</div><nav class="nav"><a href="index.html" class="">Overview</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="active">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><a href="daily_brief_report.html" class="">📋 Daily</a></nav></header>
+  <main class="container">
+    <section class="hero">
+      <h1>🩸 Dexcom Stelo CGM &amp; Glycemic AI</h1>
+      <p>Continuous glucose monitoring analytics (TIR, GMI, postprandial spikes, meal glycemic sensitivity) and non-invasive blood glucose prediction from 2-second Pixel Watch HR &amp; diet.</p>
+      <div class="meta-row">
+        <span class="pill ok">24/24 modules succeeded</span>
+        <span class="pill">27 charts generated</span>
+        <span class="pill">Updated 2026-12-23 05:44 UTC</span>
+        <a class="btn primary" href="glucose_cgm.md">View Markdown Report</a>
+        <a class="btn" href="../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb">Open Jupyter Notebook</a>
+      </div>
+    </section>
+    
+        <article class="analysis-card" id="analyze_lunch_response">
+          <div class="analysis-header">
+            <div>
+              <h3>Postprandial Lunch CGM Response Snapshot</h3>
+              <div class="code-tag">fitness_health.glucose.analyze_lunch_response</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">2.0s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">5-minute Stelo CGM response curve following a logged lunch.</p>
+          
+          <div class="highlights"><ul><li>2026-12-13 POST-LUNCH STELO CGM RESPONSE (13:06 EST | 75g Carbs, 36.7g P, 23.7g F)</li><li>Pre-lunch (13:02 -&gt; 13:07 -&gt; 13:17) : 143.0 -&gt; 139.0 -&gt; 133.0 mg/dL</li><li>Peak : 178.0 mg/dL at 18:42 (+336 min)</li><li>Excursion from 13:07 / 13:17 trough : +39.0 / +45.0 mg/dL</li><li>Clearance (13:42 -&gt; 14:27, 45 min) : 178 -&gt; 106 mg/dL (1.60 mg/dL/min)</li><li>1h / 2h / 3h Post-Lunch : 131.0 / 98.0 / 110.0 mg/dL</li><li>Post-Lunch Nadir : 87.0 mg/dL at 15:17 (+131 min)</li><li>3h Post-Lunch Mean / SD / CV : 123.8 mg/dL | SD=18.2 | CV=14.7%</li><li>Readings &gt; 140 mg/dL post-lunch : 18/122 (14.8%, ~90 min)</li><li>iAUC above 105 mg/dL baseline : 12060 mg*min/dL</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/analyze_lunch_response__lunch_response_2026_12_13.png" target="_blank"><img src="figures/glucose/analyze_lunch_response__lunch_response_2026_12_13.png" loading="lazy" alt="lunch response 2026 12 13"></a><div class="fig-caption">lunch response 2026 12 13</div></div></div>
+          <details><summary>Full analysis stdout (13 lines)</summary><pre class="log">==============================================================================
+2026-12-13 POST-LUNCH STELO CGM RESPONSE (13:06 EST | 75g Carbs, 36.7g P, 23.7g F)
+==============================================================================
+Pre-lunch (13:02 -&gt; 13:07 -&gt; 13:17) : 143.0 -&gt; 139.0 -&gt; 133.0 mg/dL
+Peak                                : 178.0 mg/dL at 18:42 (+336 min)
+Excursion from 13:07 / 13:17 trough : +39.0 / +45.0 mg/dL
+Clearance (13:42 -&gt; 14:27, 45 min)  : 178 -&gt; 106 mg/dL (1.60 mg/dL/min)
+1h / 2h / 3h Post-Lunch             : 131.0 / 98.0 / 110.0 mg/dL
+Post-Lunch Nadir                    : 87.0 mg/dL at 15:17 (+131 min)
+3h Post-Lunch Mean / SD / CV        : 123.8 mg/dL | SD=18.2 | CV=14.7%
+Readings &gt; 140 mg/dL post-lunch     : 18/122 (14.8%, ~90 min)
+iAUC above 105 mg/dL baseline       : 12060 mg*min/dL
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/analyze_lunch_response/figures/lunch_response_2026_12_13.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="analyze_personal_diet_sensitivity">
+          <div class="analysis-header">
+            <div>
+              <h3>Personal Glycemic Diet Sensitivity</h3>
+              <div class="code-tag">fitness_health.glucose.analyze_personal_diet_sensitivity</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">9.4s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Personalized &#x27;Eat For Your Body&#x27; meal response rankings and glycemic sensitivity.</p>
+          
+          <div class="highlights"><ul><li>n_meals mean_carbs mean_delta excess_vs_expected delta_per_g mean_iauc</li><li>category</li><li>Rice &amp; Noodles / Pasta 16 308.64 52.75 18.20 0.28 2537.97</li><li>Protein / Meat / Eggs / Veg 41 252.39 43.36 9.91 0.30 2093.61</li><li>Liquid Sugar / Juice 16 308.35 43.72 8.81 0.24 2057.79</li><li>Bread / Toast / Pizza / Pita 29 249.58 37.43 6.26 0.31 1817.92</li><li>Ethiopian / Injera 4 112.80 39.00 3.84 0.36 2062.89</li><li>Fruit / Yogurt / Oats 41 204.27 36.03 3.75 0.42 1636.33</li><li>Sweets / Chocolate / Cookies 24 235.27 24.41 -5.97 0.16 969.30</li><li>Mixed / Other 36 268.69 18.60 -8.07 0.60 527.42</li><li>Macro Buffering Effects (per +10g, holding Carbs, Pre-Meal BG &amp; Time constant):</li><li>carbs_g : -0.04 mg/dL per +10g</li><li>sugar_g : +1.33 mg/dL per +10g</li><li>protein_g : +0.11 mg/dL per +10g</li><li>fat_g : -0.02 mg/dL per +10g</li><li>fiber_g : +13.83 mg/dL per +10g</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/analyze_personal_diet_sensitivity__personal_diet_sensitivity.png" target="_blank"><img src="figures/glucose/analyze_personal_diet_sensitivity__personal_diet_sensitivity.png" loading="lazy" alt="personal diet sensitivity"></a><div class="fig-caption">personal diet sensitivity</div></div></div>
+          <details><summary>Full analysis stdout (23 lines)</summary><pre class="log">============================================================================================
+PERSONAL GLYCEMIC SENSITIVITY BY FOOD TYPE (n=111 CGM-Paired Meals)
+Excess = Actual Peak Rise minus Expected Rise for same Carbs, Pre-Meal BG, Time &amp; Era
+============================================================================================
+                              n_meals  mean_carbs  mean_delta  excess_vs_expected  delta_per_g  mean_iauc
+category                                                                                                 
+Rice &amp; Noodles / Pasta             16      308.64       52.75               18.20         0.28    2537.97
+Protein / Meat / Eggs / Veg        41      252.39       43.36                9.91         0.30    2093.61
+Liquid Sugar / Juice               16      308.35       43.72                8.81         0.24    2057.79
+Bread / Toast / Pizza / Pita       29      249.58       37.43                6.26         0.31    1817.92
+Ethiopian / Injera                  4      112.80       39.00                3.84         0.36    2062.89
+Fruit / Yogurt / Oats              41      204.27       36.03                3.75         0.42    1636.33
+Sweets / Chocolate / Cookies       24      235.27       24.41               -5.97         0.16     969.30
+Mixed / Other                      36      268.69       18.60               -8.07         0.60     527.42
+
+Macro Buffering Effects (per +10g, holding Carbs, Pre-Meal BG &amp; Time constant):
+  carbs_g   : -0.04 mg/dL per +10g
+  sugar_g   : +1.33 mg/dL per +10g
+  protein_g : +0.11 mg/dL per +10g
+  fat_g     : -0.02 mg/dL per +10g
+  fiber_g   : +13.83 mg/dL per +10g
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/analyze_personal_diet_sensitivity/figures/personal_diet_sensitivity.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="analyze_pixel_hr_vs_glucose">
+          <div class="analysis-header">
+            <div>
+              <h3>Pixel Watch HR vs. CGM Glucose Correlation</h3>
+              <div class="code-tag">fitness_health.glucose.analyze_pixel_hr_vs_glucose</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">24.1s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Cross-correlation and lag structure between high-resolution Pixel HR and CGM.</p>
+          
+          <div class="highlights"><ul><li>Pixel RHR (bpm) vs 24h Mean Glucose (n=49): r=+0.886 (p=2.85e-17) | rho=+0.757 (p=3.04e-10)</li><li>Pixel RHR (bpm) vs Overnight Fasting Glucose (n=48): r=+0.838 (p=1.08e-13) | rho=+0.761 (p=3.52e-10)</li><li>Pixel HRV (ms) vs 24h Mean Glucose (n=26): r=+0.628 (p=0.000598) | rho=+0.500 (p=0.00927)</li><li>Pixel HRV (ms) vs Overnight Fasting Glucose (n=25): r=+0.480 (p=0.0152) | rho=+0.441 (p=0.0274)</li><li>Pixel Resp Rate vs 24h Mean Glucose (n=49): r=-0.494 (p=0.000309) | rho=-0.395 (p=0.00492)</li><li>Pixel Resp Rate vs Overnight Fasting Glucose (n=48): r=-0.515 (p=0.00018) | rho=-0.457 (p=0.00111)</li><li>Within-Era Pixel RHR vs 24h Mean Glucose:</li><li>2025 Era (n=30): r=+0.105 (p=0.583) | RHR range=34-41 bpm, Glu range=91.7-111.6</li><li>Jan-Feb 2026 Era (n=19): r=+0.130 (p=0.597) | RHR range=43-47 bpm, Glu range=110.0-138.8</li><li>Same-time 5-min HR vs Stelo BG (n=113): r=+0.444 (p=8.57e-07) | rho=+0.480 (p=7.51e-08)</li><li>15-min lagged HR vs Stelo BG (n=113): r=+0.498 (p=2.05e-08)</li><li>Lunch window HR (13:00-14:00): 73.7 bpm | Post-lunch steady HR (15:00-16:07): 53.6 bpm</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/analyze_pixel_hr_vs_glucose__pixel_hr_vs_glucose.png" target="_blank"><img src="figures/glucose/analyze_pixel_hr_vs_glucose__pixel_hr_vs_glucose.png" loading="lazy" alt="pixel hr vs glucose"></a><div class="fig-caption">pixel hr vs glucose</div></div></div>
+          <details><summary>Full analysis stdout (22 lines)</summary><pre class="log">================================================================================
+1. HISTORICAL DAILY PIXEL WATCH vs. CGM GLUCOSE (n=49 overlapping days)
+================================================================================
+Pixel RHR (bpm)    vs 24h Mean Glucose           (n=49): r=+0.886 (p=2.85e-17) | rho=+0.757 (p=3.04e-10)
+Pixel RHR (bpm)    vs Overnight Fasting Glucose  (n=48): r=+0.838 (p=1.08e-13) | rho=+0.761 (p=3.52e-10)
+Pixel HRV (ms)     vs 24h Mean Glucose           (n=26): r=+0.628 (p=0.000598) | rho=+0.500 (p=0.00927)
+Pixel HRV (ms)     vs Overnight Fasting Glucose  (n=25): r=+0.480 (p=0.0152) | rho=+0.441 (p=0.0274)
+Pixel Resp Rate    vs 24h Mean Glucose           (n=49): r=-0.494 (p=0.000309) | rho=-0.395 (p=0.00492)
+Pixel Resp Rate    vs Overnight Fasting Glucose  (n=48): r=-0.515 (p=0.00018) | rho=-0.457 (p=0.00111)
+
+Within-Era Pixel RHR vs 24h Mean Glucose:
+  2025 Era           (n=30): r=+0.105 (p=0.583) | RHR range=34-41 bpm, Glu range=91.7-111.6
+  Jan-Feb 2026 Era   (n=19): r=+0.130 (p=0.597) | RHR range=43-47 bpm, Glu range=110.0-138.8
+
+================================================================================
+2. TODAY (2026-12-13) INTRADAY 2-SEC PIXEL HR vs. 5-MIN STELO (12:00-17:00 EST)
+================================================================================
+Fetched 32154 2s Pixel HR samples.
+Same-time 5-min HR vs Stelo BG (n=113): r=+0.444 (p=8.57e-07) | rho=+0.480 (p=7.51e-08)
+15-min lagged HR vs Stelo BG  (n=113): r=+0.498 (p=2.05e-08)
+Lunch window HR (13:00-14:00): 73.7 bpm | Post-lunch steady HR (15:00-16:07): 53.6 bpm
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/analyze_pixel_hr_vs_glucose/figures/pixel_hr_vs_glucose.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="compare_today_pred_vs_stelo">
+          <div class="analysis-header">
+            <div>
+              <h3>Forecast vs. Actual Stelo CGM Evaluation</h3>
+              <div class="code-tag">fitness_health.glucose.compare_today_pred_vs_stelo</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.0s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Evaluates predicted hourly glucose trajectory against observed Stelo CGM.</p>
+          
+          <div class="highlights"><ul><li>Hour 13:00 | Stelo (from graph) ≈ 148.0 | Direct Pred (RHR=45) = 149.5 (err -1.5) | Healthy-Ref = 132.9 (err +15.1)</li><li>Hour 14:00 | Stelo (from graph) ≈ 123.0 | Direct Pred (RHR=45) = 142.7 (err -19.7) | Healthy-Ref = 129.2 (err -6.2)</li><li>Hour 15:00 | Stelo (from graph) ≈ 108.0 | Direct Pred (RHR=45) = 136.2 (err -28.2) | Healthy-Ref = 123.7 (err -15.7)</li><li>3-Hour Window MAE: Direct (RHR=45) = 16.5 mg/dL | Healthy-Ref = 12.3 mg/dL</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/compare_today_pred_vs_stelo__today_pred_vs_stelo_screenshot.png" target="_blank"><img src="figures/glucose/compare_today_pred_vs_stelo__today_pred_vs_stelo_screenshot.png" loading="lazy" alt="today pred vs stelo screenshot"></a><div class="fig-caption">today pred vs stelo screenshot</div></div></div>
+          <details><summary>Full analysis stdout (10 lines)</summary><pre class="log">==================================================================================
+2026-12-13 PIXEL + NUTRITION PREDICTION vs. STELO SCREENSHOT (13:00-15:50 EST)
+==================================================================================
+Hour 13:00 | Stelo (from graph) ≈ 148.0 | Direct Pred (RHR=45) = 149.5 (err  -1.5) | Healthy-Ref = 132.9 (err +15.1)
+Hour 14:00 | Stelo (from graph) ≈ 123.0 | Direct Pred (RHR=45) = 142.7 (err -19.7) | Healthy-Ref = 129.2 (err  -6.2)
+Hour 15:00 | Stelo (from graph) ≈ 108.0 | Direct Pred (RHR=45) = 136.2 (err -28.2) | Healthy-Ref = 123.7 (err -15.7)
+
+3-Hour Window MAE: Direct (RHR=45) = 16.5 mg/dL | Healthy-Ref = 12.3 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/compare_today_pred_vs_stelo/figures/today_pred_vs_stelo_screenshot.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="explain_single_day_glucose">
+          <div class="analysis-header">
+            <div>
+              <h3>Single-Day Out-of-Fold Glucose Deep-Dive</h3>
+              <div class="code-tag">fitness_health.glucose.explain_single_day_glucose</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">14.0s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Hour-by-hour out-of-fold SHAP explanation of predicted vs. actual CGM.</p>
+          
+          <div class="highlights"><ul><li>pixel_rhr : 45.0</li><li>rhr_bpm : 41.0</li><li>hrv_rmssd_ms : 137.6117</li><li>skin_temp_c : 34.507</li><li>recovery_score : 67.0</li><li>sleep_duration_min : 429.4</li><li>deep_min : 121.7</li><li>rem_min : 139.6</li><li>sleep_efficiency_pct : 94.28016</li><li>day_strain : 5.399345</li><li>steps : 5248.0</li><li>nut_calories : 2304.5</li><li>nut_carbs_g : 291.0</li><li>nut_sugar_g : 112.69999999999999</li><li>nut_fiber_g : 24.7</li><li>j_sick : 1.0</li><li>j_stress : 0.0</li><li>j_wfh : 0.0</li><li>j_video_calls : 0.0</li><li>Top 12 Features Driving the ExtraTrees Model:</li><li>hrs_since_meal 0.2328</li><li>pixel_rhr 0.2088</li><li>cos_hr 0.0752</li><li>j_total_yes 0.0682</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/explain_single_day_glucose__glucose_day_deepdive.png" target="_blank"><img src="figures/glucose/explain_single_day_glucose__glucose_day_deepdive.png" loading="lazy" alt="glucose day deepdive"></a><div class="fig-caption">glucose day deepdive</div></div></div>
+          <details><summary>Full analysis stdout (78 lines)</summary><pre class="log">========================================================================================
+OUT-OF-FOLD SINGLE-DAY GLUCOSE DEEP-DIVE: 2026-01-21
+========================================================================================
+Day Context Inputs Fed Into Model:
+  pixel_rhr             : 45.0
+  rhr_bpm               : 41.0
+  hrv_rmssd_ms          : 137.6117
+  skin_temp_c           : 34.507
+  recovery_score        : 67.0
+  sleep_duration_min    : 429.4
+  deep_min              : 121.7
+  rem_min               : 139.6
+  sleep_efficiency_pct  : 94.28016
+  day_strain            : 5.399345
+  steps                 : 5248.0
+  nut_calories          : 2304.5
+  nut_carbs_g           : 291.0
+  nut_sugar_g           : 112.69999999999999
+  nut_fiber_g           : 24.7
+  j_sick                : 1.0
+  j_stress              : 0.0
+  j_wfh                 : 0.0
+  j_video_calls         : 0.0
+
+Top 12 Features Driving the ExtraTrees Model:
+       feature  importance
+hrs_since_meal      0.2328
+     pixel_rhr      0.2088
+        cos_hr      0.0752
+   j_total_yes      0.0682
+ rhr_bpm_roll3      0.0506
+ meal_prot_180      0.0458
+ meal_carb_120      0.0399
+        sin_hr      0.0398
+       sin_hr2      0.0221
+       cos_hr2      0.0196
+  meal_carb_45      0.0189
+  rhr_bpm_lag1      0.0185
+
+Meals Logged on 2026-01-21 (Macroscope):
+          logged_at                                                                                                                                                                                                        meal_name  calories  carbs_g  sugar_g  fiber_g  protein_g  fat_g
+2026-01-21T09:01:00 [breakfast] Analysis of a breakfast bowl containing granola, plain Greek yogurt, banana slices, strawberry slices, and blueberries. Portion sizes were estimated visually based on the bowl and spoon for scale.     394.5     56.8     24.4      7.2       17.8   12.8
+2026-01-21T13:15:00                                   [lunch] A home-style meal consisting of a fried egg, pan-fried tofu, a side of mashed potatoes and broccoli, accompanied by a bowl of noodle soup and a glass of orange juice.     620.0     80.0     24.0      6.0       26.0   23.0
+2026-01-21T18:17:00                                               [dinner] A balanced meal consisting of rigatoni pasta with chunks of chicken breast in a tomato-based sauce, served with a side of steamed peas and diced carrots.     605.0     77.0     13.0      8.0       45.0   12.5
+2026-01-21T18:29:00                                                                                                                          [snack] Almond Butter + Puffed Quinoa Dark Chocolate Bar (0.16666666666666666x serving)      30.0      2.2      1.3      0.5        0.5    2.2
+2026-01-21T18:29:00                                                                                                                                                                             [snack] Unknown Product (1x serving)     110.0     28.0     23.0      0.0        1.0    0.0
+2026-01-21T18:30:00                                                                                                           [snack] Estimated nutritional content for 1 tablespoon of peanut butter, representing a small portion.      95.0      3.0      1.0      1.0        4.0    8.0
+2026-01-21T21:44:00                                                                                          [snack] Analysis of a single, thick bakery-style chocolate chip cookie based on its size relative to the dessert plate.     250.0     34.0     20.0      1.0        3.0   12.0
+2026-01-21T21:47:00                                                                               [snack] Analysis of a chocolate-colored smoothie or protein shake, approximately 10 fluid ounces based on the hand-to-glass scale.     200.0     10.0      6.0      1.0       25.0    4.0
+
+Hour-by-Hour Actual vs. Predicted (2026-01-21) | MAE = 4.55 mg/dL:
+ hour  hr_mean_glu  pred  diff  meal_carb_45  meal_carb_120  hrs_since_meal
+    0        121.4 130.2  -8.8           2.0           20.1             1.3
+    1        114.4 123.3  -8.9           0.5           12.2             2.3
+    2        115.4 118.7  -3.3           0.1            7.4             3.3
+    3        119.2 116.1   3.1           0.0            3.0             4.3
+    4        119.2 116.0   3.1           0.0            1.8             5.3
+    5        114.8 114.6   0.2           0.0            0.3             6.3
+    6        113.5 114.2  -0.7           0.0            0.2             7.3
+    7        114.7 115.1  -0.4           0.0            0.0             8.0
+    8        118.8 120.5  -1.7           0.0            0.0             8.0
+    9        136.3 143.7  -7.4          29.8           44.6             0.5
+   10        133.8 136.7  -2.9           7.9           27.1             1.5
+   11        127.8 131.6  -3.8           2.1           16.4             2.5
+   12        135.8 127.2   8.7           0.5           10.0             3.5
+   13        161.8 147.9  13.9          57.5           76.6             0.2
+   14        142.9 141.7   1.2          15.1           46.5             1.2
+   15        128.2 136.1  -8.0           4.0           28.2             2.2
+   16        120.4 127.2  -6.7           1.1           17.1             3.2
+   17        124.5 124.3   0.2           0.3            9.6             4.2
+   18        140.2 144.7  -4.6          90.3          107.8             0.0
+   19        142.7 147.8  -5.1          23.8           65.4             1.0
+   20        133.3 137.3  -4.0           6.3           39.7             2.0
+   21        125.7 128.8  -3.2           1.7           22.8             3.0
+   22        135.5 140.8  -5.3          16.5           44.0             0.7
+   23        131.4 135.6  -4.1           4.4           26.7             1.7
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/explain_single_day_glucose/figures/glucose_day_deepdive.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="plot_daily_pixel_vs_glucose">
+          <div class="analysis-header">
+            <div>
+              <h3>Daily Pixel Watch vs. Stelo CGM LOOCV</h3>
+              <div class="code-tag">fitness_health.glucose.plot_daily_pixel_vs_glucose</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">34.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Leave-one-day-out Pixel Watch glucose prediction vs. actual Stelo CGM.</p>
+          
+          <div class="highlights"><ul><li>PIXEL WATCH ONLY (LOOCV, 13 features, n=49 days)</li><li>R² = +0.873 | r = +0.935 | Within-Era r = +0.158 | MAE = 4.21 mg/dL | RMSE = 5.32 mg/dL</li><li>date mean_glu pred_glu err pixel_rhr steps</li><li>2025-05-22 98.9 99.2 -0.3 38.0 2469.0</li><li>2025-05-23 105.7 96.8 8.9 36.0 1534.0</li><li>2025-05-24 96.2 95.4 0.8 35.0 9251.0</li><li>2025-05-25 91.7 96.9 -5.2 36.0 1790.0</li><li>2025-05-26 95.2 98.2 -3.0 35.0 9073.0</li><li>2025-05-27 101.0 101.2 -0.2 37.0 1325.0</li><li>2025-05-28 99.5 97.1 2.4 34.0 8544.0</li><li>2025-05-29 101.2 98.5 2.7 37.0 5304.0</li><li>2025-05-30 92.7 100.1 -7.4 35.0 1786.0</li><li>2025-05-31 93.9 95.9 -1.9 38.0 13687.0</li><li>2025-06-01 93.4 97.3 -3.8 36.0 3445.0</li><li>2025-06-02 98.2 96.9 1.3 36.0 5486.0</li><li>2025-06-03 93.2 98.6 -5.5 37.0 8831.0</li><li>2025-06-04 96.3 99.4 -3.1 38.0 2037.0</li><li>2025-06-05 99.4 104.8 -5.4 41.0 1304.0</li><li>2025-06-16 111.6 101.2 10.4 37.0 5210.0</li><li>2025-06-17 105.2 98.7 6.5 37.0 8861.0</li><li>2025-06-18 103.9 100.4 3.5 38.0 5305.0</li><li>2025-06-19 92.4 98.6 -6.2 35.0 7205.0</li><li>2025-06-20 97.0 96.9 0.0 35.0 11172.0</li><li>2025-06-21 92.5 101.2 -8.8 37.0 14361.0</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/plot_daily_pixel_vs_glucose__pixel_only_daily_glucose.png" target="_blank"><img src="figures/glucose/plot_daily_pixel_vs_glucose__pixel_only_daily_glucose.png" loading="lazy" alt="pixel only daily glucose"></a><div class="fig-caption">pixel only daily glucose</div></div></div>
+          <details><summary>Full analysis stdout (56 lines)</summary><pre class="log">========================================================================================
+PIXEL WATCH ONLY (LOOCV, 13 features, n=49 days)
+R² = +0.873 | r = +0.935 | Within-Era r = +0.158 | MAE = 4.21 mg/dL | RMSE = 5.32 mg/dL
+========================================================================================
+      date  mean_glu  pred_glu   err  pixel_rhr   steps
+2025-05-22      98.9      99.2  -0.3       38.0  2469.0
+2025-05-23     105.7      96.8   8.9       36.0  1534.0
+2025-05-24      96.2      95.4   0.8       35.0  9251.0
+2025-05-25      91.7      96.9  -5.2       36.0  1790.0
+2025-05-26      95.2      98.2  -3.0       35.0  9073.0
+2025-05-27     101.0     101.2  -0.2       37.0  1325.0
+2025-05-28      99.5      97.1   2.4       34.0  8544.0
+2025-05-29     101.2      98.5   2.7       37.0  5304.0
+2025-05-30      92.7     100.1  -7.4       35.0  1786.0
+2025-05-31      93.9      95.9  -1.9       38.0 13687.0
+2025-06-01      93.4      97.3  -3.8       36.0  3445.0
+2025-06-02      98.2      96.9   1.3       36.0  5486.0
+2025-06-03      93.2      98.6  -5.5       37.0  8831.0
+2025-06-04      96.3      99.4  -3.1       38.0  2037.0
+2025-06-05      99.4     104.8  -5.4       41.0  1304.0
+2025-06-16     111.6     101.2  10.4       37.0  5210.0
+2025-06-17     105.2      98.7   6.5       37.0  8861.0
+2025-06-18     103.9     100.4   3.5       38.0  5305.0
+2025-06-19      92.4      98.6  -6.2       35.0  7205.0
+2025-06-20      97.0      96.9   0.0       35.0 11172.0
+2025-06-21      92.5     101.2  -8.8       37.0 14361.0
+2025-06-22      93.2      96.5  -3.3       39.0 18634.0
+2025-06-23     102.1      98.5   3.6       37.0  6060.0
+2025-06-24     102.6     106.2  -3.5       35.0  2129.0
+2025-06-25     100.1      97.1   3.0       34.0  5702.0
+2025-06-26      98.6      95.8   2.8       35.0  9164.0
+2025-06-27     102.8      99.5   3.3       37.0  1169.0
+2025-06-28     102.6     103.0  -0.4       37.0  9497.0
+2025-06-29     101.2      94.6   6.6       38.0 12052.0
+2025-06-30      98.3     105.2  -6.9       39.0  3781.0
+2026-01-11     127.0     128.7  -1.7       43.0  9035.0
+2026-01-12     130.6     127.4   3.2       43.0  3202.0
+2026-01-13     127.4     127.3   0.1       43.0  1114.0
+2026-01-14     125.4     126.6  -1.2       43.0  8772.0
+2026-01-15     121.5     129.2  -7.7       43.0  1080.0
+2026-01-16     130.6     128.9   1.7       43.0   945.0
+2026-01-17     129.3     131.6  -2.3       44.0   974.0
+2026-01-18     124.3     127.9  -3.7       45.0  1400.0
+2026-01-19     125.3     130.1  -4.8       43.0 13056.0
+2026-01-20     127.6     120.7   6.9       44.0  4961.0
+2026-01-21     128.0     128.5  -0.4       45.0  5248.0
+2026-01-22     131.4     129.3   2.1       45.0  5308.0
+2026-01-23     135.6     125.6  10.0       45.0  4798.0
+2026-01-24     134.7     131.7   3.0       47.0  2492.0
+2026-01-25     138.8     128.7  10.1       45.0  6039.0
+2026-12-13     124.0     125.5  -1.5       45.0 10943.0
+2026-12-14     127.1     125.4   1.6       46.0  6943.0
+2026-12-15     118.8     127.2  -8.4       45.0  3078.0
+2026-12-16     110.0     125.0 -15.0       45.0  8990.0
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/plot_daily_pixel_vs_glucose/figures/pixel_only_daily_glucose.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="plot_dec15_actual_vs_pred">
+          <div class="analysis-header">
+            <div>
+              <h3>Zero-Leakage Actual vs. Predicted (Dec 15)</h3>
+              <div class="code-tag">fitness_health.glucose.plot_dec15_actual_vs_pred</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">8.2s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Zero-leakage forward evaluation on Dec 15 Stelo readings.</p>
+          
+          <div class="highlights"><ul><li>[5-Min] 2s Pixel HR Only : MAE=14.18 | RMSE=21.57 | MAPE=13.2% | R2=-0.478 | r=+0.344 | +/-15: 71.7% | +/-20: 83.2%</li><li>[5-Min] 2s Pixel HR + Nutrition : MAE=12.62 | RMSE=18.75 | MAPE=11.4% | R2=-0.117 | r=+0.516 | +/-15: 69.6% | +/-20: 81.1%</li><li>[Hourly n=24] 2s Pixel HR Only : MAE=13.26 | RMSE=20.28 | MAPE=12.5% | R2=-0.463 | r=+0.375</li><li>[Hourly n=24] 2s Pixel HR + Nutrition: MAE=11.32 | RMSE=17.15 | MAPE=10.3% | R2=-0.046 | r=+0.568</li><li>0 12 42.7 124.9 116.1 115.8 -8.8 -9.2</li><li>1 12 40.3 106.8 114.4 112.4 7.6 5.6</li><li>2 12 41.7 107.7 111.6 107.4 3.9 -0.2</li><li>3 12 39.5 108.0 111.8 104.3 3.8 -3.7</li><li>4 12 43.6 103.7 113.4 103.0 9.8 -0.6</li><li>5 12 39.3 101.6 112.9 102.3 11.3 0.7</li><li>6 10 41.5 68.5 111.3 100.9 42.8 32.4</li><li>7 12 49.5 100.2 113.2 102.5 13.0 2.3</li><li>8 12 76.3 124.3 134.1 135.1 9.7 10.8</li><li>9 12 73.8 129.6 143.3 144.0 13.7 14.5</li><li>10 12 63.7 132.8 135.9 134.6 3.1 1.8</li><li>11 12 57.1 122.7 128.8 126.3 6.1 3.6</li><li>12 12 61.4 124.8 128.3 128.4 3.6 3.7</li><li>13 12 61.1 152.3 131.3 133.0 -21.0 -19.4</li><li>14 12 66.8 133.2 130.9 133.3 -2.2 0.1</li><li>15 12 62.4 137.8 134.7 130.7 -3.2 -7.1</li><li>16 12 55.4 110.8 126.3 126.6 15.4 15.8</li><li>17 12 86.1 120.3 132.4 143.0 12.0 22.7</li><li>18 12 128.2 108.1 179.6 166.7 71.6 58.6</li><li>19 12 64.1 116.8 148.5 140.1 31.6 23.3</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/plot_dec15_actual_vs_pred__today_dec15_actual_vs_pred.png" target="_blank"><img src="figures/glucose/plot_dec15_actual_vs_pred__today_dec15_actual_vs_pred.png" loading="lazy" alt="today dec15 actual vs pred"></a><div class="fig-caption">today dec15 actual vs pred</div></div></div>
+          <details><summary>Full analysis stdout (37 lines)</summary><pre class="log">======================================================================================
+TODAY (TUE DEC 15, n=286 | Train: Dec 13-14 n=403) ZERO-LEAKAGE EVALUATION
+======================================================================================
+  [5-Min] 2s Pixel HR Only        : MAE=14.18 | RMSE=21.57 | MAPE=13.2% | R2=-0.478 | r=+0.344 | +/-15: 71.7% | +/-20: 83.2%
+  [5-Min] 2s Pixel HR + Nutrition : MAE=12.62 | RMSE=18.75 | MAPE=11.4% | R2=-0.117 | r=+0.516 | +/-15: 69.6% | +/-20: 81.1%
+
+  [Hourly n=24] 2s Pixel HR Only      : MAE=13.26 | RMSE=20.28 | MAPE=12.5% | R2=-0.463 | r=+0.375
+  [Hourly n=24] 2s Pixel HR + Nutrition: MAE=11.32 | RMSE=17.15 | MAPE=10.3% | R2=-0.046 | r=+0.568
+
+Hour-by-Hour Actual vs. Predicted Table (Dec 15 EST):
+ hour  n  hr_bpm  actual_bg  pred_hr  pred_both  err_hr  err_both
+    0 12    42.7      124.9    116.1      115.8    -8.8      -9.2
+    1 12    40.3      106.8    114.4      112.4     7.6       5.6
+    2 12    41.7      107.7    111.6      107.4     3.9      -0.2
+    3 12    39.5      108.0    111.8      104.3     3.8      -3.7
+    4 12    43.6      103.7    113.4      103.0     9.8      -0.6
+    5 12    39.3      101.6    112.9      102.3    11.3       0.7
+    6 10    41.5       68.5    111.3      100.9    42.8      32.4
+    7 12    49.5      100.2    113.2      102.5    13.0       2.3
+    8 12    76.3      124.3    134.1      135.1     9.7      10.8
+    9 12    73.8      129.6    143.3      144.0    13.7      14.5
+   10 12    63.7      132.8    135.9      134.6     3.1       1.8
+   11 12    57.1      122.7    128.8      126.3     6.1       3.6
+   12 12    61.4      124.8    128.3      128.4     3.6       3.7
+   13 12    61.1      152.3    131.3      133.0   -21.0     -19.4
+   14 12    66.8      133.2    130.9      133.3    -2.2       0.1
+   15 12    62.4      137.8    134.7      130.7    -3.2      -7.1
+   16 12    55.4      110.8    126.3      126.6    15.4      15.8
+   17 12    86.1      120.3    132.4      143.0    12.0      22.7
+   18 12   128.2      108.1    179.6      166.7    71.6      58.6
+   19 12    64.1      116.8    148.5      140.1    31.6      23.3
+   20 12    66.5      140.4    136.1      134.9    -4.4      -5.5
+   21 12    58.7      117.8    129.3      127.6    11.5       9.8
+   22 12    59.3      132.6    129.2      140.5    -3.4       7.9
+   23 12    50.2      117.1    121.9      129.6     4.8      12.5
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/plot_dec15_actual_vs_pred/figures/today_dec15_actual_vs_pred.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="plot_pixel_hourly_good_vs_bad">
+          <div class="analysis-header">
+            <div>
+              <h3>Hourly Pixel Glucose: Best vs. Hardest Days</h3>
+              <div class="code-tag">fitness_health.glucose.plot_pixel_hourly_good_vs_bad</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">14.9s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Hour-by-hour error diagnostics comparing best and hardest prediction days.</p>
+          
+          <div class="highlights"><ul><li>Top 5 Best Days (Lowest Hourly MAE):</li><li>date n_hrs mae max_err mean_glu pixel_rhr steps</li><li>2025-05-28 24 4.08 11.12 99.64 34.0 8544.0</li><li>2025-05-26 24 5.14 15.92 95.24 35.0 9073.0</li><li>2025-05-29 24 5.31 12.98 100.76 37.0 5304.0</li><li>2026-01-21 24 5.87 24.18 127.99 45.0 5248.0</li><li>2025-06-01 24 5.94 14.57 93.46 36.0 3445.0</li><li>Top 5 Worst Days (Highest Hourly MAE):</li><li>2025-05-30 24 12.65 26.81 91.28 35.0 1786.0</li><li>2026-01-25 23 13.44 26.01 138.79 45.0 6039.0</li><li>2025-06-05 22 15.20 34.20 98.66 41.0 1304.0</li><li>2026-12-16 24 15.53 37.42 109.83 45.0 8990.0</li><li>2026-01-11 24 16.05 53.09 127.02 43.0 9035.0</li><li>=== GOOD DAY: 2025-05-28 (MAE = 4.08 mg/dL) ===</li><li>0 95.7 95.7 0.0</li><li>1 99.3 92.3 7.0</li><li>2 97.4 90.6 6.8</li><li>3 94.8 90.7 4.1</li><li>4 92.4 90.7 1.7</li><li>5 91.5 89.7 1.8</li><li>6 92.1 88.9 3.2</li><li>7 98.5 93.1 5.4</li><li>8 106.4 102.7 3.7</li><li>9 102.9 102.7 0.2</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/plot_pixel_hourly_good_vs_bad__pixel_hourly_good_vs_bad.png" target="_blank"><img src="figures/glucose/plot_pixel_hourly_good_vs_bad__pixel_hourly_good_vs_bad.png" loading="lazy" alt="pixel hourly good vs bad"></a><div class="fig-caption">pixel hourly good vs bad</div></div></div>
+          <details><summary>Full analysis stdout (71 lines)</summary><pre class="log">Top 5 Best Days (Lowest Hourly MAE):
+      date  n_hrs  mae  max_err  mean_glu  pixel_rhr  steps
+2025-05-28     24 4.08    11.12     99.64       34.0 8544.0
+2025-05-26     24 5.14    15.92     95.24       35.0 9073.0
+2025-05-29     24 5.31    12.98    100.76       37.0 5304.0
+2026-01-21     24 5.87    24.18    127.99       45.0 5248.0
+2025-06-01     24 5.94    14.57     93.46       36.0 3445.0
+
+Top 5 Worst Days (Highest Hourly MAE):
+      date  n_hrs   mae  max_err  mean_glu  pixel_rhr  steps
+2025-05-30     24 12.65    26.81     91.28       35.0 1786.0
+2026-01-25     23 13.44    26.01    138.79       45.0 6039.0
+2025-06-05     22 15.20    34.20     98.66       41.0 1304.0
+2026-12-16     24 15.53    37.42    109.83       45.0 8990.0
+2026-01-11     24 16.05    53.09    127.02       43.0 9035.0
+
+=== GOOD DAY: 2025-05-28 (MAE = 4.08 mg/dL) ===
+ hour  hr_mean_glu  pred_pix   err
+    0         95.7      95.7   0.0
+    1         99.3      92.3   7.0
+    2         97.4      90.6   6.8
+    3         94.8      90.7   4.1
+    4         92.4      90.7   1.7
+    5         91.5      89.7   1.8
+    6         92.1      88.9   3.2
+    7         98.5      93.1   5.4
+    8        106.4     102.7   3.7
+    9        102.9     102.7   0.2
+   10        100.1     103.2  -3.1
+   11        106.3     105.4   0.9
+   12        109.9     114.5  -4.6
+   13         96.8     107.3 -10.6
+   14        106.4      95.5  10.9
+   15        106.7      95.6  11.1
+   16         92.2      95.2  -3.0
+   17         93.6      94.9  -1.4
+   18         94.6      97.5  -2.9
+   19        101.2     102.2  -1.0
+   20        102.8     102.1   0.7
+   21        107.1      99.4   7.7
+   22        101.2      98.4   2.9
+   23        101.4      98.2   3.2
+
+=== BAD DAY: 2026-01-11 (MAE = 16.05 mg/dL) ===
+ hour  hr_mean_glu  pred_pix   err
+    0        108.8     122.8 -14.0
+    1        100.8     121.5 -20.8
+    2        104.5     122.9 -18.4
+    3        113.4     121.8  -8.4
+    4        101.9     120.3 -18.3
+    5        102.7     117.5 -14.8
+    6         97.2     118.3 -21.2
+    7        114.3     116.9  -2.5
+    8        109.7     122.7 -13.0
+    9        122.3     131.4  -9.1
+   10        143.6     131.8  11.8
+   11        131.0     135.7  -4.7
+   12        133.4     141.1  -7.7
+   13        127.9     137.1  -9.2
+   14        184.2     131.2  53.1
+   15        168.8     128.9  40.0
+   16        134.1     125.8   8.3
+   17        128.2     127.1   1.2
+   18        118.8     131.8 -13.0
+   19        141.8     130.7  11.1
+   20        173.0     126.7  46.3
+   21        143.7     119.1  24.5
+   22        117.0     115.2   1.8
+   23        127.4     115.2  12.2
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/plot_pixel_hourly_good_vs_bad/figures/pixel_hourly_good_vs_bad.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="plot_today_2s_hr_actual_vs_pred">
+          <div class="analysis-header">
+            <div>
+              <h3>2s HR Non-Invasive Evaluation (Dec 14)</h3>
+              <div class="code-tag">fitness_health.glucose.plot_today_2s_hr_actual_vs_pred</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">9.4s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">5-minute and hourly evaluation of 2-second HR glucose model.</p>
+          
+          <div class="highlights"><ul><li>5-Min Blocked CV (on Dec 14 pts) : MAE = 14.74 mg/dL</li><li>Strict Out-of-Day (Train Dec 13 -&gt; Test Dec 14) : Ridge MAE = 11.79 | ET MAE = 11.99 mg/dL</li><li>Top 2s-HR Feature Drivers (Standardized Ridge Weights):</li><li>hr_jitter_15m -3.60</li><li>hr_15m_mean 2.91</li><li>hr_30m_mean 2.71</li><li>hr_rmssd_5m -2.70</li><li>hr_5m_min 2.32</li><li>hr_60m_mean 1.64</li><li>hr_slope_30m -1.52</li><li>Hour-by-Hour MAE (Dec 14): Blocked CV = 12.64 mg/dL | Out-of-Day = 9.41 mg/dL</li><li>hour n hr_bpm actual_bg pred_bcv pred_ood err_bcv err_ood</li><li>0 9 42.9 128.1 113.4 122.2 -14.7 -6.0</li><li>1 12 45.8 106.2 109.7 118.1 3.5 11.8</li><li>2 12 44.0 118.1 109.9 116.1 -8.2 -2.0</li><li>3 12 45.2 110.8 110.7 119.7 -0.2 8.9</li><li>4 10 44.1 84.2 109.6 116.8 25.4 32.6</li><li>5 9 44.2 111.8 110.3 113.9 -1.5 2.1</li><li>6 12 47.6 104.4 109.2 115.5 4.8 11.1</li><li>7 12 49.9 114.4 108.4 112.1 -6.0 -2.3</li><li>8 12 80.5 137.3 121.9 135.8 -15.4 -1.5</li><li>9 12 64.5 144.3 128.8 138.5 -15.6 -5.9</li><li>10 12 60.4 130.8 119.9 126.7 -10.8 -4.0</li><li>11 12 66.0 136.6 120.9 134.0 -15.7 -2.6</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/plot_today_2s_hr_actual_vs_pred__today_dec14_2s_hr_actual_vs_pred.png" target="_blank"><img src="figures/glucose/plot_today_2s_hr_actual_vs_pred__today_dec14_2s_hr_actual_vs_pred.png" loading="lazy" alt="today dec14 2s hr actual vs pred"></a><div class="fig-caption">today dec14 2s hr actual vs pred</div></div></div>
+          <details><summary>Full analysis stdout (46 lines)</summary><pre class="log">====================================================================================
+TODAY (2026-12-14, n=280) NON-INVASIVE 2s PIXEL HR ONLY EVALUATION
+====================================================================================
+5-Min Blocked CV (on Dec 14 pts)                 : MAE = 14.74 mg/dL
+Strict Out-of-Day (Train Dec 13 -&gt; Test Dec 14)  : Ridge MAE = 11.79 | ET MAE = 11.99 mg/dL
+
+Top 2s-HR Feature Drivers (Standardized Ridge Weights):
+      feature  ridge_coef
+hr_jitter_15m       -3.60
+  hr_15m_mean        2.91
+  hr_30m_mean        2.71
+  hr_rmssd_5m       -2.70
+    hr_5m_min        2.32
+  hr_60m_mean        1.64
+ hr_slope_30m       -1.52
+
+Hour-by-Hour MAE (Dec 14): Blocked CV = 12.64 mg/dL | Out-of-Day = 9.41 mg/dL
+
+Hour-by-Hour Actual vs. Pixel 2s-HR Predicted (2026-12-14 EST):
+ hour  n  hr_bpm  actual_bg  pred_bcv  pred_ood  err_bcv  err_ood
+    0  9    42.9      128.1     113.4     122.2    -14.7     -6.0
+    1 12    45.8      106.2     109.7     118.1      3.5     11.8
+    2 12    44.0      118.1     109.9     116.1     -8.2     -2.0
+    3 12    45.2      110.8     110.7     119.7     -0.2      8.9
+    4 10    44.1       84.2     109.6     116.8     25.4     32.6
+    5  9    44.2      111.8     110.3     113.9     -1.5      2.1
+    6 12    47.6      104.4     109.2     115.5      4.8     11.1
+    7 12    49.9      114.4     108.4     112.1     -6.0     -2.3
+    8 12    80.5      137.3     121.9     135.8    -15.4     -1.5
+    9 12    64.5      144.3     128.8     138.5    -15.6     -5.9
+   10 12    60.4      130.8     119.9     126.7    -10.8     -4.0
+   11 12    66.0      136.6     120.9     134.0    -15.7     -2.6
+   12 12    70.1      136.4     125.3     136.4    -11.1     -0.0
+   13 12    66.4      141.0     123.1     130.2    -17.9    -10.8
+   14 12    58.1      135.2     120.2     127.8    -14.9     -7.4
+   15 12    59.9      132.5     116.6     123.9    -15.9     -8.6
+   16 12    60.4      133.5     118.1     125.5    -15.4     -8.0
+   17 12    83.7      128.1     128.7     145.4      0.6     17.4
+   18 12    50.3      127.8     125.3     126.6     -2.5     -1.2
+   19 12    49.3      132.8     113.0     115.3    -19.8    -17.4
+   20 12    61.0      151.5     119.1     130.8    -32.4    -20.7
+   21 12    51.5      135.8     115.1     121.2    -20.7    -14.6
+   22 12    46.9      137.3     113.3     115.8    -24.0    -21.5
+   23 12    50.1      120.2     113.8     112.8     -6.4     -7.3
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/plot_today_2s_hr_actual_vs_pred/figures/today_dec14_2s_hr_actual_vs_pred.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="predict_dec19_full_day">
+          <div class="analysis-header">
+            <div>
+              <h3>Full-Day Glucose Estimation (Dec 19)</h3>
+              <div class="code-tag">fitness_health.glucose.predict_dec19_full_day</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">13.4s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">All-meal + 2s Pixel HR + daily baseline full-day glycemic reconstruction.</p>
+          
+          <div class="highlights"><ul><li>FULL-DAY ESTIMATE: SATURDAY, DEC 19, 2026 (00:00–23:20 EST | n=271 5-min pts)</li><li>Full Logged Meals (19 items, 231g C): Mean=109.5 mg/dL | Overnight(00-06h)=99.9 | Awake(07-22h)=114.4 | Peak=130.3 | Min=87.1 | Est TIR(70-140)=100.0%</li><li>If 18:19 Dinner Was Dup (190g C) : Mean=109.6 mg/dL | Peak=130.3</li><li>0 12 49.5 109.4 97.9 117.5 109.4</li><li>1 12 44.9 99.3 94.3 106.0 99.3</li><li>2 12 42.1 98.9 96.2 101.7 98.9</li><li>3 12 40.9 98.1 96.3 99.7 98.1</li><li>4 12 42.6 97.4 95.0 99.8 97.4</li><li>5 12 39.9 96.3 92.7 99.2 96.3</li><li>6 12 40.0 91.6 89.6 93.9 91.6</li><li>7 12 43.6 92.3 87.1 98.5 92.3</li><li>8 12 42.0 98.9 97.3 101.7 98.9</li><li>9 12 47.0 102.6 95.1 110.7 102.6</li><li>10 12 47.6 106.0 100.1 111.8 106.0</li><li>11 12 63.7 116.3 101.3 123.9 116.3</li><li>12 12 78.6 127.5 125.1 128.6 127.5</li><li>13 12 137.8 115.4 111.5 127.3 115.4</li><li>14 8 88.6 117.8 110.9 123.6 117.8</li><li>15 12 57.2 113.8 108.1 119.5 113.8</li><li>16 12 65.1 116.7 110.5 126.7 116.7</li><li>17 12 73.1 128.9 127.3 130.3 128.9</li><li>18 12 65.4 126.2 121.1 128.7 127.2</li><li>19 12 55.8 120.1 117.8 127.9 121.1</li><li>20 12 56.1 117.2 114.7 119.7 117.3</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/predict_dec19_full_day__dec19_full_day_glucose_est.png" target="_blank"><img src="figures/glucose/predict_dec19_full_day__dec19_full_day_glucose_est.png" loading="lazy" alt="dec19 full day glucose est"></a><div class="fig-caption">dec19 full day glucose est</div></div></div>
+          <details><summary>Full analysis stdout (35 lines)</summary><pre class="log">====================================================================================
+FULL-DAY ESTIMATE: SATURDAY, DEC 19, 2026 (00:00–23:20 EST | n=271 5-min pts)
+====================================================================================
+Full Logged Meals (19 items, 231g C): Mean=109.5 mg/dL | Overnight(00-06h)=99.9 | Awake(07-22h)=114.4 | Peak=130.3 | Min=87.1 | Est TIR(70-140)=100.0%
+If 18:19 Dinner Was Dup (190g C)    : Mean=109.6 mg/dL | Peak=130.3
+
+Hour-by-Hour Table (EST):
+       n  hr_bpm  est_bg  min_bg  max_bg  est_dedup
+hour                                               
+0     12    49.5   109.4    97.9   117.5      109.4
+1     12    44.9    99.3    94.3   106.0       99.3
+2     12    42.1    98.9    96.2   101.7       98.9
+3     12    40.9    98.1    96.3    99.7       98.1
+4     12    42.6    97.4    95.0    99.8       97.4
+5     12    39.9    96.3    92.7    99.2       96.3
+6     12    40.0    91.6    89.6    93.9       91.6
+7     12    43.6    92.3    87.1    98.5       92.3
+8     12    42.0    98.9    97.3   101.7       98.9
+9     12    47.0   102.6    95.1   110.7      102.6
+10    12    47.6   106.0   100.1   111.8      106.0
+11    12    63.7   116.3   101.3   123.9      116.3
+12    12    78.6   127.5   125.1   128.6      127.5
+13    12   137.8   115.4   111.5   127.3      115.4
+14     8    88.6   117.8   110.9   123.6      117.8
+15    12    57.2   113.8   108.1   119.5      113.8
+16    12    65.1   116.7   110.5   126.7      116.7
+17    12    73.1   128.9   127.3   130.3      128.9
+18    12    65.4   126.2   121.1   128.7      127.2
+19    12    55.8   120.1   117.8   127.9      121.1
+20    12    56.1   117.2   114.7   119.7      117.3
+21    12    53.5   113.7   109.7   118.3      113.4
+22    10    58.7   118.2   114.8   120.6      118.3
+23     1    65.8   123.2   123.2   123.2      123.2
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/predict_dec19_full_day/figures/dec19_full_day_glucose_est.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="predict_today_glucose">
+          <div class="analysis-header">
+            <div>
+              <h3>Hourly Glucose Forecast Snapshot (Dec 13)</h3>
+              <div class="code-tag">fitness_health.glucose.predict_today_glucose</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">15.3s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Out-of-sample hourly glucose forecast using wearable and meal context.</p>
+          
+          <div class="highlights"><ul><li>Direct Model (actual pixel_rhr=45.0 bpm): Daily Mean = 126.4 mg/dL | Overnight Fasting = 121.8 mg/dL</li><li>Healthy-Baseline Ref (if RHR=38.0 bpm) : Daily Mean = 105.9 mg/dL | Overnight Fasting = 97.8 mg/dL</li><li>Hourly Mean: Direct = 130.0 mg/dL (peak 149.5) | Healthy-Ref = 112.4 mg/dL (peak 132.9)</li><li>hour pred_direct_rhr45 pred_healthy_ref meal_carb_45 hrs_since_meal</li><li>0 125.7 97.0 0.0 8.0</li><li>1 121.0 95.1 0.0 8.0</li><li>2 119.7 92.7 0.0 8.0</li><li>3 118.3 92.4 0.0 8.0</li><li>4 116.6 92.0 0.0 8.0</li><li>5 115.9 91.5 0.0 8.0</li><li>6 115.3 91.4 0.0 8.0</li><li>7 116.1 95.1 0.0 8.0</li><li>8 141.9 127.4 39.0 0.5</li><li>9 140.3 126.9 10.3 1.5</li><li>10 134.0 121.9 2.7 2.5</li><li>11 130.9 120.2 0.7 3.5</li><li>12 131.5 114.8 0.2 4.5</li><li>13 149.5 132.9 44.0 0.4</li><li>14 142.7 129.2 11.6 1.4</li><li>15 136.2 123.7 3.1 2.4</li><li>16 128.7 115.0 0.8 3.4</li><li>17 127.0 113.9 0.2 4.4</li><li>18 144.2 129.9 42.6 0.1</li><li>19 138.3 124.9 11.2 1.1</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/predict_today_glucose__today_2026_12_13_glucose_pred.png" target="_blank"><img src="figures/glucose/predict_today_glucose__today_2026_12_13_glucose_pred.png" loading="lazy" alt="today 2026 12 13 glucose pred"></a><div class="fig-caption">today 2026 12 13 glucose pred</div></div></div>
+          <details><summary>Full analysis stdout (35 lines)</summary><pre class="log">====================================================================================
+TODAY (2026-12-13) GLUCOSE PREDICTION — PIXEL WATCH + NUTRITION
+====================================================================================
+Direct Model (actual pixel_rhr=45.0 bpm): Daily Mean = 126.4 mg/dL | Overnight Fasting = 121.8 mg/dL
+Healthy-Baseline Ref (if RHR=38.0 bpm) : Daily Mean = 105.9 mg/dL | Overnight Fasting = 97.8 mg/dL
+Hourly Mean: Direct = 130.0 mg/dL (peak 149.5) | Healthy-Ref = 112.4 mg/dL (peak 132.9)
+
+Hour-by-Hour Forecast (EST):
+ hour  pred_direct_rhr45  pred_healthy_ref  meal_carb_45  hrs_since_meal
+    0              125.7              97.0           0.0             8.0
+    1              121.0              95.1           0.0             8.0
+    2              119.7              92.7           0.0             8.0
+    3              118.3              92.4           0.0             8.0
+    4              116.6              92.0           0.0             8.0
+    5              115.9              91.5           0.0             8.0
+    6              115.3              91.4           0.0             8.0
+    7              116.1              95.1           0.0             8.0
+    8              141.9             127.4          39.0             0.5
+    9              140.3             126.9          10.3             1.5
+   10              134.0             121.9           2.7             2.5
+   11              130.9             120.2           0.7             3.5
+   12              131.5             114.8           0.2             4.5
+   13              149.5             132.9          44.0             0.4
+   14              142.7             129.2          11.6             1.4
+   15              136.2             123.7           3.1             2.4
+   16              128.7             115.0           0.8             3.4
+   17              127.0             113.9           0.2             4.4
+   18              144.2             129.9          42.6             0.1
+   19              138.3             124.9          11.2             1.1
+   20              132.2             118.1           3.0             2.1
+   21              134.8             120.7           8.8             0.4
+   22              130.3             116.7           2.3             1.4
+   23              128.2             113.1           0.6             2.4
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/predict_today_glucose/figures/today_2026_12_13_glucose_pred.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="predict_tomorrow_glucose">
+          <div class="analysis-header">
+            <div>
+              <h3>Next-Day Hourly Glucose Forecast Snapshot</h3>
+              <div class="code-tag">fitness_health.glucose.predict_tomorrow_glucose</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">15.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Full-day forward glucose breakdown forecast.</p>
+          
+          <div class="highlights"><ul><li>[Daily ET] Typical Monday (RHR=38) -&gt; Daily Mean=109.0 mg/dL | Overnight=96.9 mg/dL</li><li>[Daily ET] Active/Clean Monday (RHR=38) -&gt; Daily Mean=109.0 mg/dL | Overnight=98.0 mg/dL</li><li>[Daily ET] Typical Monday (RHR=45) -&gt; Daily Mean=124.9 mg/dL | Overnight=112.7 mg/dL</li><li>24h Mean=114.0 | Overnight(00-06h)=93.0 (Nadir 91.0 @ 04:00) | Awake(07-22h)=123.1 | Peak=139.7 @ 12:00 | TIR(70-140)=100%</li><li>Active/Clean Monday (Run + No Late Snack):</li><li>24h Mean=111.0 | Overnight(00-06h)=93.4 (Nadir 91.4 @ 05:00) | Awake(07-22h)=119.3 | Peak=138.8 @ 12:00 | TIR(70-140)=100%</li><li>Direct Uncalibrated (RHR=45):</li><li>24h Mean=128.8 | Overnight(00-06h)=113.7 (Nadir 106.5 @ 06:00) | Awake(07-22h)=135.8 | Peak=149.3 @ 12:00 | TIR(70-140)=79%</li><li>hour typical_mon active_clean_mon rhr45_upper</li><li>00:00 97.9 98.0 121.5</li><li>01:00 94.3 94.7 116.1</li><li>02:00 92.0 92.5 113.8</li><li>03:00 91.6 92.1 112.1</li><li>04:00 91.0 91.5 110.1</li><li>05:00 91.1 91.4 108.5</li><li>06:00 91.2 91.5 106.5</li><li>07:00 98.3 97.3 109.8</li><li>08:00 133.0 134.3 145.1</li><li>09:00 127.1 128.5 137.0</li><li>10:00 120.6 120.7 133.2</li><li>11:00 118.6 118.2 129.7</li><li>12:00 139.7 138.8 149.3</li><li>13:00 129.4 126.3 139.8</li><li>14:00 122.0 119.5 135.5</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/predict_tomorrow_glucose__tomorrow_2026_12_14_glucose_pred.png" target="_blank"><img src="figures/glucose/predict_tomorrow_glucose__tomorrow_2026_12_14_glucose_pred.png" loading="lazy" alt="tomorrow 2026 12 14 glucose pred"></a><div class="fig-caption">tomorrow 2026 12 14 glucose pred</div></div></div>
+          <details><summary>Full analysis stdout (42 lines)</summary><pre class="log">[Daily ET] Typical Monday (RHR=38)        -&gt; Daily Mean=109.0 mg/dL | Overnight=96.9 mg/dL
+[Daily ET] Active/Clean Monday (RHR=38)   -&gt; Daily Mean=109.0 mg/dL | Overnight=98.0 mg/dL
+[Daily ET] Typical Monday (RHR=45)        -&gt; Daily Mean=124.9 mg/dL | Overnight=112.7 mg/dL
+
+========================================================================================
+TOMORROW (MONDAY 2026-12-14) GLUCOSE FORECAST — DAY &amp; HOURLY BREAKDOWN (EST)
+========================================================================================
+Typical Monday (Rest + 21:13 Snack):
+  24h Mean=114.0 | Overnight(00-06h)=93.0 (Nadir 91.0 @ 04:00) | Awake(07-22h)=123.1 | Peak=139.7 @ 12:00 | TIR(70-140)=100%
+Active/Clean Monday (Run + No Late Snack):
+  24h Mean=111.0 | Overnight(00-06h)=93.4 (Nadir 91.4 @ 05:00) | Awake(07-22h)=119.3 | Peak=138.8 @ 12:00 | TIR(70-140)=100%
+Direct Uncalibrated (RHR=45):
+  24h Mean=128.8 | Overnight(00-06h)=113.7 (Nadir 106.5 @ 06:00) | Awake(07-22h)=135.8 | Peak=149.3 @ 12:00 | TIR(70-140)=79%
+
+Hour-by-Hour Table:
+ hour  typical_mon  active_clean_mon  rhr45_upper
+00:00         97.9              98.0        121.5
+01:00         94.3              94.7        116.1
+02:00         92.0              92.5        113.8
+03:00         91.6              92.1        112.1
+04:00         91.0              91.5        110.1
+05:00         91.1              91.4        108.5
+06:00         91.2              91.5        106.5
+07:00         98.3              97.3        109.8
+08:00        133.0             134.3        145.1
+09:00        127.1             128.5        137.0
+10:00        120.6             120.7        133.2
+11:00        118.6             118.2        129.7
+12:00        139.7             138.8        149.3
+13:00        129.4             126.3        139.8
+14:00        122.0             119.5        135.5
+15:00        127.9             124.8        142.2
+16:00        121.2             120.3        134.1
+17:00        117.0             113.1        129.1
+18:00        114.5             108.6        127.2
+19:00        130.7             123.8        148.3
+20:00        121.0             116.8        134.6
+21:00        128.3             111.2        143.9
+22:00        120.4             106.3        133.6
+23:00        116.9             104.1        129.1
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/predict_tomorrow_glucose/figures/tomorrow_2026_12_14_glucose_pred.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_2s_hr_glucose_model">
+          <div class="analysis-header">
+            <div>
+              <h3>5-Minute Non-Invasive Glucose from 2s Pixel HR</h3>
+              <div class="code-tag">fitness_health.glucose.run_2s_hr_glucose_model</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">11.0s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">High-frequency autonomic HR features predicting 5-minute CGM readings.</p>
+          
+          <div class="highlights"><ul><li>date_est n_pts min_bpm avg_bpm</li><li>2026-12-09 20942 41.0 64.7</li><li>2026-12-10 36704 37.0 52.2</li><li>2026-12-11 33125 36.0 53.3</li><li>2026-12-12 34366 37.0 54.1</li><li>2026-12-13 32154 38.0 54.8</li><li>2026-12-14 36757 38.0 57.2</li><li>2026-12-15 35819 37.0 57.9</li><li>2026-12-16 37060 37.0 57.8</li><li>2026-12-17 34657 37.0 53.5</li><li>2026-12-18 31181 36.0 53.7</li><li>2026-12-19 35256 37.0 56.0</li><li>2026-12-20 26524 38.0 52.4</li><li>2026-12-21 35384 37.0 55.3</li><li>2026-12-22 33365 37.0 53.7</li><li>5-MINUTE GLUCOSE MODEL BENCHMARK (Contiguous 5-Fold Blocked CV, n=965 Stelo pts)</li><li>1. 2s Pixel HR Only (no food, no clock) : MAE = 15.32 mg/dL | R2 = -0.474</li><li>2. 2s Pixel HR + Circadian : MAE = 15.01 mg/dL | R2 = -0.183</li><li>3. 2s Pixel HR + Nutrition + Circadian : MAE = 15.82 mg/dL | R2 = -0.164</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_2s_hr_glucose_model__model_2s_hr_glucose.png" target="_blank"><img src="figures/glucose/run_2s_hr_glucose_model__model_2s_hr_glucose.png" loading="lazy" alt="model 2s hr glucose"></a><div class="fig-caption">model 2s hr glucose</div></div></div>
+          <details><summary>Full analysis stdout (27 lines)</summary><pre class="log">================================================================================
+CACHED 2-SECOND PIXEL WATCH HR IN health.db (pixel_hr_2s)
+================================================================================
+  date_est  n_pts  min_bpm  avg_bpm
+2026-12-09  20942     41.0     64.7
+2026-12-10  36704     37.0     52.2
+2026-12-11  33125     36.0     53.3
+2026-12-12  34366     37.0     54.1
+2026-12-13  32154     38.0     54.8
+2026-12-14  36757     38.0     57.2
+2026-12-15  35819     37.0     57.9
+2026-12-16  37060     37.0     57.8
+2026-12-17  34657     37.0     53.5
+2026-12-18  31181     36.0     53.7
+2026-12-19  35256     37.0     56.0
+2026-12-20  26524     38.0     52.4
+2026-12-21  35384     37.0     55.3
+2026-12-22  33365     37.0     53.7
+
+================================================================================
+5-MINUTE GLUCOSE MODEL BENCHMARK (Contiguous 5-Fold Blocked CV, n=965 Stelo pts)
+================================================================================
+1. 2s Pixel HR Only (no food, no clock) : MAE = 15.32 mg/dL | R2 = -0.474
+2. 2s Pixel HR + Circadian              : MAE = 15.01 mg/dL | R2 = -0.183
+3. 2s Pixel HR + Nutrition + Circadian  : MAE = 15.82 mg/dL | R2 = -0.164
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_2s_hr_glucose_model/figures/model_2s_hr_glucose.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_advanced_6_glucose_ai">
+          <div class="analysis-header">
+            <div>
+              <h3>Advanced 6-Model Glucose AI Suite</h3>
+              <div class="code-tag">fitness_health.glucose.run_advanced_6_glucose_ai</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">33.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Six specialized glycemic AI architectures benchmarked on out-of-fold CGM.</p>
+          
+          <div class="highlights"><ul><li>Jan 2026 (n=77 meals): S_I = 4.14e-4 | S_G = 0.0242/min | k_abs = 0.0080/min | ODE MAE = 15.25 mg/dL</li><li>Dec 2026 (n=12 meals): S_I = 1.48e-4 | S_G = 0.0020/min | k_abs = 0.0099/min | ODE MAE = 13.75 mg/dL</li><li>2. NLP FOOD-NAME EMBEDDINGS (meal_name -&gt; Personal Glycemic Index)</li><li>5-Fold CV Peak Delta-BG (n=108 meals):</li><li>Macros + Pre-Meal BG Only : MAE = 16.34 mg/dL | R2 = +0.297</li><li>Macros + Meal-Name NLP (TF-IDF): MAE = 16.85 mg/dL | R2 = +0.270</li><li>Top Higher-Than-Macro-Expected Food Tokens: [(&#x27;meal&#x27;, np.float64(0.25), 8), (&#x27;meal consisting&#x27;, np.float64(0.24), 5), (&#x27;consisting&#x27;, np.float64(0.2), 9), (&#x27;lunch&#x27;, np.float64(0.19), 12)]</li><li>Top Lower-Than-Macro-Expected Food Tokens : [(&#x27;breakfast breakfast&#x27;, np.float64(-0.12), 33), (&#x27;breakfast&#x27;, np.float64(-0.13), 40), (&#x27;snack&#x27;, np.float64(-0.17), 22), (&#x27;snack snack&#x27;, np.float64(-0.17), 13)]</li><li>Today 5-Min ACI (90% target, n=950): Empirical Coverage = 22.8% | Mean Band = +/-5.3 mg/dL</li><li>4. BAYESIAN SWITCHING STATE-SPACE MODEL (2-State Stress-Regime Early Warning)</li><li>2-State Physiological Switching Model (n=1527 days):</li><li>Healthy State Mean RHR = 40.1 bpm | Stress State Mean RHR = 40.8 bpm</li><li>CGM Validation (n=53 days): P(Stress State) -&gt; Elevated Glucose (&gt;115 mg/dL) ROC-AUC = 0.441</li><li>date rhr_blend hrv_blend p_stress</li><li>2026-12-08 47.0 134.25 0.002</li><li>2026-12-09 48.0 113.30 0.011</li><li>2026-12-10 46.0 126.65 0.003</li><li>2026-12-11 45.0 140.25 0.003</li><li>2026-12-12 45.0 133.20 0.003</li><li>2026-12-13 45.0 120.95 0.007</li><li>2026-12-14 46.0 109.00 0.070</li><li>2026-12-15 45.0 122.25 0.006</li><li>2026-12-16 45.0 133.40 0.003</li><li>2026-12-17 44.0 124.85 0.005</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_advanced_6_glucose_ai__advanced_6_glucose_ai.png" target="_blank"><img src="figures/glucose/run_advanced_6_glucose_ai__advanced_6_glucose_ai.png" loading="lazy" alt="advanced 6 glucose ai"></a><div class="fig-caption">advanced 6 glucose ai</div></div></div>
+          <details><summary>Full analysis stdout (59 lines)</summary><pre class="log">========================================================================================
+1. PHYSICS-INFORMED BERGMAN MINIMAL ODE (Insulin Sensitivity S_I, S_G, k_abs)
+========================================================================================
+  Jan 2026     (n=77 meals): S_I =  4.14e-4 | S_G = 0.0242/min | k_abs = 0.0080/min | ODE MAE = 15.25 mg/dL
+  Dec 2026     (n=12 meals): S_I =  1.48e-4 | S_G = 0.0020/min | k_abs = 0.0099/min | ODE MAE = 13.75 mg/dL
+
+========================================================================================
+2. NLP FOOD-NAME EMBEDDINGS (meal_name -&gt; Personal Glycemic Index)
+========================================================================================
+5-Fold CV Peak Delta-BG (n=108 meals):
+  Macros + Pre-Meal BG Only      : MAE = 16.34 mg/dL | R2 = +0.297
+  Macros + Meal-Name NLP (TF-IDF): MAE = 16.85 mg/dL | R2 = +0.270
+  Top Higher-Than-Macro-Expected Food Tokens: [(&#x27;meal&#x27;, np.float64(0.25), 8), (&#x27;meal consisting&#x27;, np.float64(0.24), 5), (&#x27;consisting&#x27;, np.float64(0.2), 9), (&#x27;lunch&#x27;, np.float64(0.19), 12)]
+  Top Lower-Than-Macro-Expected Food Tokens : [(&#x27;breakfast breakfast&#x27;, np.float64(-0.12), 33), (&#x27;breakfast&#x27;, np.float64(-0.13), 40), (&#x27;snack&#x27;, np.float64(-0.17), 22), (&#x27;snack snack&#x27;, np.float64(-0.17), 13)]
+
+========================================================================================
+3. ADAPTIVE CONFORMAL PREDICTION (Guaranteed 90% Uncertainty Bands)
+========================================================================================
+  Today 5-Min ACI (90% target, n=950): Empirical Coverage = 22.8% | Mean Band = +/-5.3 mg/dL
+
+========================================================================================
+4. BAYESIAN SWITCHING STATE-SPACE MODEL (2-State Stress-Regime Early Warning)
+========================================================================================
+  2-State Physiological Switching Model (n=1527 days):
+    Healthy State Mean RHR = 40.1 bpm | Stress State Mean RHR = 40.8 bpm
+    CGM Validation (n=53 days): P(Stress State) -&gt; Elevated Glucose (&gt;115 mg/dL) ROC-AUC = 0.441
+    Recent Days (Dec 8-13) Stress Probability:
+      date  rhr_blend  hrv_blend  p_stress
+2026-12-08       47.0     134.25     0.002
+2026-12-09       48.0     113.30     0.011
+2026-12-10       46.0     126.65     0.003
+2026-12-11       45.0     140.25     0.003
+2026-12-12       45.0     133.20     0.003
+2026-12-13       45.0     120.95     0.007
+2026-12-14       46.0     109.00     0.070
+2026-12-15       45.0     122.25     0.006
+2026-12-16       45.0     133.40     0.003
+2026-12-17       44.0     124.85     0.005
+2026-12-18       44.0     139.60     0.003
+2026-12-19       45.0     131.40     0.003
+2026-12-20       45.0     131.50     0.003
+2026-12-21       46.0     124.75     0.003
+2026-12-22       45.0     123.10     0.005
+
+========================================================================================
+5. COUNTERFACTUAL &#x27;WHAT-IF&#x27; SIMULATOR (Tonight&#x27;s Ethiopian Dinner, 17:41-19:12 EST)
+========================================================================================
+  Baseline (110g Carbs, Sedentary)   -&gt; Peak = 122.8 mg/dL | 2h iAUC = 1418 mg*min/dL
+  CF1: Skip OJ (-11g Sugar)          -&gt; Peak = 120.7 mg/dL | 2h iAUC = 1293 mg*min/dL
+  CF2: Skip OJ + Chocolate (-19g)    -&gt; Peak = 119.3 mg/dL | 2h iAUC = 1209 mg*min/dL
+  CF3: Full Meal + 15-Min Walk       -&gt; Peak = 120.8 mg/dL | 2h iAUC = 1190 mg*min/dL
+
+========================================================================================
+6. MULTIMODAL JEPA (2s Pixel HR &lt;-&gt; Glucose State/Event Latent Alignment, Dec 13)
+========================================================================================
+  2s Pixel HR &lt;-&gt; Glucose Latent Cosine Alignment (Blocked CV): +0.998
+  JEPA 2s-HR-Only Blocked CV MAE (n=965)                   : 48.79 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_advanced_6_glucose_ai/figures/advanced_6_glucose_ai.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_calibrated_today_glucose">
+          <div class="analysis-header">
+            <div>
+              <h3>Calibrated Glucose Forecast Snapshot</h3>
+              <div class="code-tag">fitness_health.glucose.run_calibrated_today_glucose</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">12.8s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Bias-calibrated hourly glucose prediction comparison.</p>
+          
+          <div class="highlights"><ul><li>CALIBRATED HEALTHY-BASELINE INFERENCE FOR TODAY (2026-12-13)</li><li>3-Hour Observed Window (13:00-15:00) MAE: 7.8 mg/dL (down from 20.1 mg/dL!)</li><li>Projected 24h Daily Mean : 109.3 mg/dL</li><li>Overnight Fasting (00-06h) : 93.4 mg/dL (nadir 91.5 @ 05:00)</li><li>Pre-Dinner Steady (16-18h) : 110.0 mg/dL</li><li>Evening (19-23h, pre-food) : 113.7 mg/dL</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_calibrated_today_glucose__today_calibrated_glucose_forecast.png" target="_blank"><img src="figures/glucose/run_calibrated_today_glucose__today_calibrated_glucose_forecast.png" loading="lazy" alt="today calibrated glucose forecast"></a><div class="fig-caption">today calibrated glucose forecast</div></div></div>
+          <details><summary>Full analysis stdout (9 lines)</summary><pre class="log">================================================================================
+CALIBRATED HEALTHY-BASELINE INFERENCE FOR TODAY (2026-12-13)
+================================================================================
+3-Hour Observed Window (13:00-15:00) MAE: 7.8 mg/dL (down from 20.1 mg/dL!)
+Projected 24h Daily Mean   : 109.3 mg/dL
+Overnight Fasting (00-06h) : 93.4 mg/dL (nadir 91.5 @ 05:00)
+Pre-Dinner Steady (16-18h) : 110.0 mg/dL
+Evening (19-23h, pre-food) : 113.7 mg/dL
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_calibrated_today_glucose/figures/today_calibrated_glucose_forecast.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_cgm_analysis">
+          <div class="analysis-header">
+            <div>
+              <h3>Dexcom Stelo CGM Comprehensive Analysis</h3>
+              <div class="code-tag">fitness_health.glucose.run_cgm_analysis</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">10.6s</span>
+              <span class="pill">2 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">TIR, GMI, glycemic variability, diurnal patterns, and multi-day CGM cross-analysis.</p>
+          
+          <div class="highlights"><ul><li>1. CIRCADIAN &amp; SENSOR-BLOCK GLYCEMIC PROFILE (n=13129 readings, 53 days)</li><li>start end days n mean sd p50 max tir_70_140 gt_140 cv_pct</li><li>1 2025-05-21 2025-06-05 16 3818 97.18 14.73 96.0 163.0 98.53 1.47 15.2</li><li>2 2025-06-15 2025-06-30 16 4017 100.36 14.61 98.0 163.0 98.90 1.10 14.6</li><li>3 2026-01-10 2026-01-25 16 4282 129.14 18.63 128.0 221.0 78.19 21.81 14.4</li><li>4 2026-05-10 2026-05-10 1 47 128.72 16.30 130.0 175.0 80.85 19.15 12.7</li><li>5 2026-12-13 2026-12-16 4 965 119.35 19.22 120.0 178.0 88.60 10.67 16.1</li><li>Circadian Summary by Time Window:</li><li>Overnight Fasting (00-06h) : mean=100.4, sd=17.5, &gt;140=1.7%, max=165</li><li>Morning (06-12h) : mean=109.7, sd=19.0, &gt;140=5.3%, max=180</li><li>Afternoon (12-18h) : mean=116.9, sd=22.8, &gt;140=13.8%, max=221</li><li>Evening (18-24h) : mean=113.7, sd=23.4, &gt;140=13.7%, max=219</li><li>calories vs mean_glu : r=+0.587 (p=0.126, n=8)</li><li>calories vs max_glu : r=+0.669 (p=0.070, n=8)</li><li>calories vs pct_gt140 : r=+0.732 (p=0.039, n=8)</li><li>carbs_g vs mean_glu : r=+0.551 (p=0.157, n=8)</li><li>carbs_g vs max_glu : r=+0.518 (p=0.188, n=8)</li><li>carbs_g vs pct_gt140 : r=+0.749 (p=0.033, n=8)</li><li>sugar_g vs mean_glu : r=+0.678 (p=0.064, n=8)</li><li>sugar_g vs cv_glu : r=-0.516 (p=0.190, n=8)</li><li>sugar_g vs pct_gt140 : r=+0.803 (p=0.016, n=8)</li><li>fiber_g vs max_glu : r=-0.547 (p=0.160, n=8)</li><li>protein_g vs mean_glu : r=+0.394 (p=0.335, n=8)</li><li>protein_g vs max_glu : r=+0.705 (p=0.051, n=8)</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_cgm_analysis__cgm_circadian_and_sleep.png" target="_blank"><img src="figures/glucose/run_cgm_analysis__cgm_circadian_and_sleep.png" loading="lazy" alt="cgm circadian and sleep"></a><div class="fig-caption">cgm circadian and sleep</div></div><div class="fig-box"><a href="figures/glucose/run_cgm_analysis__cgm_journal_and_runs.png" target="_blank"><img src="figures/glucose/run_cgm_analysis__cgm_journal_and_runs.png" loading="lazy" alt="cgm journal and runs"></a><div class="fig-caption">cgm journal and runs</div></div></div>
+          <details><summary>Full analysis stdout (132 lines)</summary><pre class="log">================================================================================
+1. CIRCADIAN &amp; SENSOR-BLOCK GLYCEMIC PROFILE (n=13129 readings, 53 days)
+================================================================================
+            start         end  days     n    mean     sd    p50    max  tir_70_140  gt_140  cv_pct
+block                                                                                             
+1      2025-05-21  2025-06-05    16  3818   97.18  14.73   96.0  163.0       98.53    1.47    15.2
+2      2025-06-15  2025-06-30    16  4017  100.36  14.61   98.0  163.0       98.90    1.10    14.6
+3      2026-01-10  2026-01-25    16  4282  129.14  18.63  128.0  221.0       78.19   21.81    14.4
+4      2026-05-10  2026-05-10     1    47  128.72  16.30  130.0  175.0       80.85   19.15    12.7
+5      2026-12-13  2026-12-16     4   965  119.35  19.22  120.0  178.0       88.60   10.67    16.1
+
+Circadian Summary by Time Window:
+  Overnight Fasting (00-06h)  : mean=100.4, sd=17.5, &gt;140=1.7%, max=165
+  Morning (06-12h)            : mean=109.7, sd=19.0, &gt;140=5.3%, max=180
+  Afternoon (12-18h)          : mean=116.9, sd=22.8, &gt;140=13.8%, max=221
+  Evening (18-24h)            : mean=113.7, sd=23.4, &gt;140=13.7%, max=219
+
+Clean CGM days (&gt;=100 readings): 49 / 53
+
+================================================================================
+2. CGM vs. NUTRITION LOGS
+================================================================================
+Overlapping clean CGM + Nutrition days: 8
+  calories     vs mean_glu  : r=+0.587 (p=0.126, n=8)
+  calories     vs max_glu   : r=+0.669 (p=0.070, n=8)
+  calories     vs pct_gt140 : r=+0.732 (p=0.039, n=8)
+  carbs_g      vs mean_glu  : r=+0.551 (p=0.157, n=8)
+  carbs_g      vs max_glu   : r=+0.518 (p=0.188, n=8)
+  carbs_g      vs pct_gt140 : r=+0.749 (p=0.033, n=8)
+  sugar_g      vs mean_glu  : r=+0.678 (p=0.064, n=8)
+  sugar_g      vs cv_glu    : r=-0.516 (p=0.190, n=8)
+  sugar_g      vs pct_gt140 : r=+0.803 (p=0.016, n=8)
+  fiber_g      vs max_glu   : r=-0.547 (p=0.160, n=8)
+  protein_g    vs mean_glu  : r=+0.394 (p=0.335, n=8)
+  protein_g    vs max_glu   : r=+0.705 (p=0.051, n=8)
+  protein_g    vs pct_gt140 : r=+0.468 (p=0.243, n=8)
+  fat_g        vs mean_glu  : r=+0.660 (p=0.075, n=8)
+  fat_g        vs max_glu   : r=+0.615 (p=0.105, n=8)
+  fat_g        vs pct_gt140 : r=+0.750 (p=0.032, n=8)
+  late_meals   vs max_glu   : r=+0.948 (p=0.000, n=8)
+  late_meals   vs cv_glu    : r=+0.535 (p=0.172, n=8)
+
+================================================================================
+3. GLUCOSE vs. SLEEP, HRV, RHR &amp; RECOVERY (n=49 days)
+================================================================================
+Matched CGM + Sleep/Recovery days: 49
+
+Significant / Notable Correlations (|r| &gt;= 0.20 or p &lt; 0.15):
+  overnight_mean   vs recovery_score        : r=-0.244 (p=0.0945, n=48)
+  overnight_mean   vs hrv_rmssd_ms          : r=-0.335 (p=0.0199, n=48)
+  overnight_mean   vs rhr_bpm               : r=+0.745 (p=0.0000, n=48)
+  overnight_mean   vs rem_min               : r=+0.269 (p=0.0648, n=48)
+  overnight_mean   vs pixel_hrv_ms          : r=+0.480 (p=0.0152, n=25)
+  overnight_mean   vs pixel_rhr             : r=+0.838 (p=0.0000, n=48)
+  overnight_sd     vs hrv_rmssd_ms          : r=-0.259 (p=0.0754, n=48)
+  overnight_sd     vs rhr_bpm               : r=+0.381 (p=0.0076, n=48)
+  overnight_sd     vs pixel_rhr             : r=+0.410 (p=0.0038, n=48)
+  overnight_max    vs recovery_score        : r=-0.233 (p=0.1112, n=48)
+  overnight_max    vs hrv_rmssd_ms          : r=-0.332 (p=0.0211, n=48)
+  overnight_max    vs rhr_bpm               : r=+0.729 (p=0.0000, n=48)
+  overnight_max    vs pixel_hrv_ms          : r=+0.567 (p=0.0031, n=25)
+  overnight_max    vs pixel_rhr             : r=+0.841 (p=0.0000, n=48)
+  prev_eve_mean    vs hrv_rmssd_ms          : r=-0.277 (p=0.0563, n=48)
+  prev_eve_mean    vs rhr_bpm               : r=+0.705 (p=0.0000, n=48)
+  prev_eve_mean    vs pixel_hrv_ms          : r=+0.656 (p=0.0004, n=25)
+  prev_eve_mean    vs pixel_rhr             : r=+0.878 (p=0.0000, n=48)
+  prev_eve_max     vs hrv_rmssd_ms          : r=-0.237 (p=0.1048, n=48)
+  prev_eve_max     vs rhr_bpm               : r=+0.621 (p=0.0000, n=48)
+  prev_eve_max     vs pixel_hrv_ms          : r=+0.585 (p=0.0022, n=25)
+  prev_eve_max     vs pixel_rhr             : r=+0.792 (p=0.0000, n=48)
+  mean_glu         vs hrv_rmssd_ms          : r=-0.322 (p=0.0239, n=49)
+  mean_glu         vs rhr_bpm               : r=+0.735 (p=0.0000, n=49)
+  mean_glu         vs rem_min               : r=+0.260 (p=0.0712, n=49)
+  mean_glu         vs pixel_hrv_ms          : r=+0.628 (p=0.0006, n=26)
+  mean_glu         vs pixel_rhr             : r=+0.886 (p=0.0000, n=49)
+  cv_glu           vs rem_min               : r=-0.253 (p=0.0799, n=49)
+  cv_glu           vs sleep_efficiency_pct  : r=+0.222 (p=0.1259, n=49)
+  cv_glu           vs sleep_duration_min    : r=-0.276 (p=0.0548, n=49)
+
+Overnight Glucose Median Split (threshold = 95.7 mg/dL):
+  recovery_score        : Low (&lt;96) = 74.75 vs High (&gt;=96) = 65.71
+  hrv_rmssd_ms          : Low (&lt;96) = 143.64 vs High (&gt;=96) = 137.77
+  rhr_bpm               : Low (&lt;96) = 36.50 vs High (&gt;=96) = 39.46
+  deep_min              : Low (&lt;96) = 111.05 vs High (&gt;=96) = 103.98
+  rem_min               : Low (&lt;96) = 127.57 vs High (&gt;=96) = 132.74
+  sleep_efficiency_pct  : Low (&lt;96) = 95.65 vs High (&gt;=96) = 95.57
+
+================================================================================
+4. CGM vs. WHOOP JOURNAL BEHAVIORS (n=40 overlapping active days)
+================================================================================
+Clean CGM + Active Journal days: 37
+                      question  n_yes  n_no  mean_yes  mean_no  diff_mean  p_mean  diff_cv  p_cv
+      Consumed dark chocolate?      5    10    134.24   126.66       7.59    0.00    -1.98  0.25
+          Feeling sick or ill?      7    29    128.80   105.60      23.20    0.00    -2.23  0.01
+        Hydrated sufficiently?     25    12    116.59    97.56      19.03    0.00    -0.49  0.62
+             Took a probiotic?      9    28     97.47   114.58     -17.11    0.02     0.49  0.51
+    Have any alcoholic drinks?      6    29     95.98   112.51     -16.52    0.02    -0.03  0.75
+      Avoided processed foods?     25    12    112.67   105.72       6.96    0.05    -0.15  0.81
+ Took a hot shower before bed?      7    30    124.18   107.21      16.97    0.05    -0.77  0.81
+Viewed a screen device in bed?     12    23    104.11   112.58      -8.46    0.05    -0.01  0.72
+             Drank herbal tea?      7     7    131.65   127.82       3.83    0.13    -4.23  0.00
+          Spend time outdoors?     25    11    107.30   116.14      -8.84    0.14     1.27  0.35
+            Did Zone 2 cardio?     12    24    102.67   113.28     -10.60    0.14     1.20  0.17
+     Consumed chicken/poultry?      9     5    130.21   128.88       1.33    0.30     2.16  0.52
+          Walked after a meal?      6    30    106.41   110.85      -4.44    0.33     1.13  0.42
+              Took a rest day?      8     7    128.14   130.38      -2.24    0.34    -1.06  0.61
+         Consumed added sugar?     22    15    111.82   108.37       3.45    0.59    -1.26  0.16
+
+================================================================================
+5. CGM AROUND &amp; DURING RUNS
+================================================================================
+Runs with full CGM window coverage: 13
+      date  dist_mi  pace  avg_hr  pre_30m_glu  intra_mean_glu  intra_peak_glu  post_60m_glu  delta_run
+2025-05-24     1.98 10.31   162.0       113.40           96.75           100.0         96.00       -7.0
+2025-05-24     3.14  8.20   158.0       129.17          111.75           134.0         97.56      -43.0
+2025-05-26     4.56  9.53   155.0       107.50          110.12           133.0        104.12      -33.0
+2025-05-28     4.64  9.71   152.0        92.80           94.38           112.0        102.00       10.0
+2025-05-31     2.02 11.17   156.0        89.60           80.20            88.0         93.92      -10.0
+2025-05-31     3.12  7.98   168.0       116.80           89.60            95.0         86.75      -11.0
+2025-06-03     3.75 10.51   150.0       106.20           84.67            91.0         89.90        1.0
+2025-06-17     4.28 11.39   154.0       130.83          120.10           143.0        113.83      -26.0
+2025-06-20     4.36 10.09   154.0       101.33          113.22           135.0        102.00      -11.0
+2025-06-21     4.64 10.36   156.0        98.33          102.60           120.0         95.09        4.0
+2025-06-26     4.19 11.44   148.0       104.83          111.56           122.0        115.17        3.0
+2025-06-28     4.19 11.15   157.0        94.33           93.86           104.0        113.67        3.0
+2025-06-29     4.27 10.40   155.0        90.83           87.89           100.0        106.75       10.0
+
+Mean across runs: Pre-run=105.8 mg/dL, Intra-run=99.7 mg/dL (peak 113.6), Post-60m=101.3 mg/dL, Start-&gt;End delta=-8.5 mg/dL
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_analysis/figures/cgm_circadian_and_sleep.png
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_analysis/figures/cgm_journal_and_runs.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_cgm_diet_corr">
+          <div class="analysis-header">
+            <div>
+              <h3>CGM vs. Macroscope Diet Correlation</h3>
+              <div class="code-tag">fitness_health.glucose.run_cgm_diet_corr</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">4.8s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Meal-level postprandial glucose spikes vs. carbs, fiber, protein, and timing.</p>
+          
+          <div class="highlights"><ul><li>1. DAILY DIET vs. GLUCOSE CORRELATIONS (n=15 full Jan 2026 days, Macroscope)</li><li>late_meals pct_gt140 -0.639 0.010 15</li><li>sugar_g cv_glu -0.600 0.018 15</li><li>sugar_g mean_glu 0.436 0.104 15</li><li>late_meals mean_glu -0.418 0.121 15</li><li>sugar_g next_overnight_glu 0.415 0.140 14</li><li>carb_fiber_ratio max_glu 0.381 0.162 15</li><li>late_meals max_glu 0.366 0.179 15</li><li>carb_fiber_ratio cv_glu 0.357 0.192 15</li><li>fiber_g mean_glu 0.335 0.222 15</li><li>sugar_g max_glu -0.333 0.225 15</li><li>fiber_g cv_glu -0.293 0.290 15</li><li>protein_g max_glu -0.285 0.303 15</li><li>fat_g pct_gt140 0.282 0.309 15</li><li>carbs_g mean_glu 0.270 0.330 15</li><li>protein_g mean_glu -0.243 0.383 15</li><li>fiber_g next_overnight_glu 0.253 0.383 14</li><li>net_carbs_g mean_glu 0.242 0.384 15</li><li>carbs_g next_overnight_glu 0.241 0.406 14</li><li>2. MEAL-LEVEL POSTPRANDIAL GLUCOSE SPIKES (-30m baseline -&gt; +120m peak)</li><li>Meal Macro Correlations with Post-Meal Glucose Excursion (delta_peak &amp; peak_glu):</li><li>kcal : delta_peak r=+0.312 (p=0.0020) | peak_glu r=+0.264 (p=0.0094) | delta_mean r=+0.305 (p=0.0025)</li><li>carbs_g : delta_peak r=+0.334 (p=0.0009) | peak_glu r=+0.270 (p=0.0079) | delta_mean r=+0.335 (p=0.0008)</li><li>sugar_g : delta_peak r=+0.041 (p=0.6941) | peak_glu r=-0.062 (p=0.5476) | delta_mean r=+0.133 (p=0.1948)</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_cgm_diet_corr__cgm_diet_correlations.png" target="_blank"><img src="figures/glucose/run_cgm_diet_corr__cgm_diet_correlations.png" loading="lazy" alt="cgm diet correlations"></a><div class="fig-caption">cgm diet correlations</div></div></div>
+          <details><summary>Full analysis stdout (70 lines)</summary><pre class="log">================================================================================
+1. DAILY DIET vs. GLUCOSE CORRELATIONS (n=15 full Jan 2026 days, Macroscope)
+================================================================================
+           macro     glucose_metric      r     p  n
+      late_meals          pct_gt140 -0.639 0.010 15
+         sugar_g             cv_glu -0.600 0.018 15
+         sugar_g           mean_glu  0.436 0.104 15
+      late_meals           mean_glu -0.418 0.121 15
+         sugar_g next_overnight_glu  0.415 0.140 14
+carb_fiber_ratio            max_glu  0.381 0.162 15
+      late_meals            max_glu  0.366 0.179 15
+carb_fiber_ratio             cv_glu  0.357 0.192 15
+         fiber_g           mean_glu  0.335 0.222 15
+         sugar_g            max_glu -0.333 0.225 15
+         fiber_g             cv_glu -0.293 0.290 15
+       protein_g            max_glu -0.285 0.303 15
+           fat_g          pct_gt140  0.282 0.309 15
+         carbs_g           mean_glu  0.270 0.330 15
+       protein_g           mean_glu -0.243 0.383 15
+         fiber_g next_overnight_glu  0.253 0.383 14
+     net_carbs_g           mean_glu  0.242 0.384 15
+         carbs_g next_overnight_glu  0.241 0.406 14
+
+================================================================================
+2. MEAL-LEVEL POSTPRANDIAL GLUCOSE SPIKES (-30m baseline -&gt; +120m peak)
+================================================================================
+Analyzed 96 individual timestamped meals.
+
+Meal Macro Correlations with Post-Meal Glucose Excursion (delta_peak &amp; peak_glu):
+  kcal      : delta_peak r=+0.312 (p=0.0020) | peak_glu r=+0.264 (p=0.0094) | delta_mean r=+0.305 (p=0.0025)
+  carbs_g   : delta_peak r=+0.334 (p=0.0009) | peak_glu r=+0.270 (p=0.0079) | delta_mean r=+0.335 (p=0.0008)
+  sugar_g   : delta_peak r=+0.041 (p=0.6941) | peak_glu r=-0.062 (p=0.5476) | delta_mean r=+0.133 (p=0.1948)
+  fiber_g   : delta_peak r=+0.309 (p=0.0022) | peak_glu r=+0.199 (p=0.0515) | delta_mean r=+0.309 (p=0.0022)
+  protein_g : delta_peak r=+0.336 (p=0.0008) | peak_glu r=+0.228 (p=0.0252) | delta_mean r=+0.358 (p=0.0003)
+  fat_g     : delta_peak r=+0.198 (p=0.0535) | peak_glu r=+0.201 (p=0.0494) | delta_mean r=+0.181 (p=0.0768)
+  hour      : delta_peak r=-0.226 (p=0.0271) | peak_glu r=-0.073 (p=0.4826) | delta_mean r=-0.204 (p=0.0465)
+
+High-Carb Meals (&gt;=45g, n=43) vs Low-Carb Meals (&lt;25g, n=37):
+  delta_peak: +45.7 vs +29.2 mg/dL (p=0.0006)
+  peak_glu  : 174.6 vs 164.0 mg/dL
+High-Sugar Meals (&gt;=20g, n=32) vs Low-Sugar (&lt;8g, n=44):
+  delta_peak: +38.5 vs +35.9 mg/dL (p=0.5988)
+
+Top 10 Highest Glucose-Spiking Meals (delta_peak):
+      date  time                                  meal_name  carbs_g  sugar_g  protein_g  pre_glu  peak_glu  delta_peak
+2026-01-17 14:27       [snack] Scanned from Nutrition Label      9.0      1.0        1.0    124.5     221.0        96.5
+2026-01-21 13:15 [lunch] A home-style meal consisting of a      80.0     24.0       26.0    133.3     215.0        81.7
+2026-01-18 14:57 [lunch] Analysis of a meal featuring a stu     69.0     14.0       34.0    114.3     195.0        80.7
+2026-01-11 13:44 [lunch] A portion of Chicken Pancit Bihon      55.0      3.0       28.0    126.8     207.0        80.2
+2026-01-16 19:28 [dinner] A balanced Mexican-style home mea    110.0     29.0       28.0    117.5     194.0        76.5
+2026-01-15 18:56 [breakfast] Mandarin, Seedless (1x serving     13.4      0.0        1.0    125.3     196.0        70.7
+2026-01-17 20:35 [dinner] A homemade meal consisting of a h     69.0     10.0       23.0    106.5     172.0        65.5
+2026-01-12 12:56 [lunch] A lunch plate consisting of half a     47.0      9.0       21.0    130.7     196.0        65.3
+2026-01-15 18:49 [lunch] A balanced meal featuring cubed co     76.0     20.0       29.0    131.8     196.0        64.2
+2026-01-14 12:14 [lunch] A balanced home-style meal featuri     50.0      5.0       37.0    141.7     205.0        63.3
+
+Top 10 Flattest / Lowest-Spike Meals (with &gt;=300 kcal):
+      date  time                                  meal_name  carbs_g  sugar_g  protein_g  pre_glu  peak_glu  delta_peak
+2026-01-15 21:48 [snack] Analysis of two thick, medium-larg     52.0     32.0        4.5    139.3     152.0        12.7
+2026-01-19 20:35 [snack] Analysis of a dessert bowl contain     50.0     37.0        7.0    137.8     154.0        16.2
+2026-01-14 18:32 [dinner] A breakfast meal consisting of a      73.0     29.0       19.0    142.3     160.0        17.7
+2026-01-17 17:45 [lunch] Analysis of a Mexican-style home-c    109.0      9.0       31.0    134.2     154.0        19.8
+2026-01-20 21:10 [snack] Analysis of two thick-style chocol     48.0     30.0        4.0    135.0     155.0        20.0
+2026-01-15 12:35 [dinner] A meal consisting of a deli-style     57.0     17.0       50.0    122.5     144.0        21.5
+2026-01-12 19:17 [dinner] Analysis of two slices of Detroit     92.0     12.0       32.0    176.0     198.0        22.0
+2026-01-12 19:18 [dinner] Restaurant appetizer featuring cr     27.0     10.5        5.5    176.0     198.0        22.0
+2026-01-18 21:01 [snack] Analysis of two thick, bakery-styl     58.0     36.0        4.0    122.3     145.0        22.7
+2026-01-13 13:03 [lunch] Analysis based on a toasted sandwi     57.0     11.0       34.0    136.5     160.0        23.5
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_diet_corr/figures/cgm_diet_correlations.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_cgm_performance_metrics">
+          <div class="analysis-header">
+            <div>
+              <h3>Glucose vs. Running &amp; Physiological Performance</h3>
+              <div class="code-tag">fitness_health.glucose.run_cgm_performance_metrics</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">10.1s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">How glycemic stability impacts running pace, HR efficiency, and next-day recovery.</p>
+          
+          <div class="highlights"><ul><li>date dist_mi pace avg_hr ef_m_per_beat cadence_spm gct_ms pre_30m_glu intra_mean_glu delta_run_glu on_mean</li><li>2025-05-24 3.14 8.20 158.0 1.24 160.41 271.2 129.17 111.75 -43.0 86.49</li><li>2025-05-24 1.98 10.31 162.0 0.96 152.38 289.5 113.40 96.75 -7.0 86.49</li><li>2025-05-26 4.56 9.53 155.0 1.09 157.62 287.5 107.50 110.12 -33.0 80.82</li><li>2025-05-28 4.64 9.71 152.0 1.09 154.64 292.3 92.80 94.38 10.0 95.30</li><li>2025-05-31 3.12 7.98 168.0 1.20 161.30 266.4 116.80 89.60 -11.0 86.95</li><li>2025-05-31 2.02 11.17 156.0 0.92 153.53 301.6 89.60 80.20 -10.0 86.95</li><li>2025-06-03 3.75 10.51 150.0 1.02 152.72 297.9 106.20 84.67 1.0 82.98</li><li>2025-06-17 4.28 11.39 154.0 0.92 147.36 302.3 130.83 120.10 -26.0 91.19</li><li>2025-06-20 4.36 10.09 154.0 1.04 155.53 294.5 101.33 113.22 -11.0 79.52</li><li>2025-06-21 4.64 10.36 156.0 1.00 152.78 291.4 98.33 102.60 4.0 82.17</li><li>2025-06-26 4.19 11.44 148.0 0.95 146.95 303.5 104.83 111.56 3.0 93.15</li><li>2025-06-28 4.19 11.15 157.0 0.92 151.38 305.3 94.33 93.86 3.0 94.84</li><li>2025-06-29 4.27 10.40 155.0 1.00 153.00 295.9 90.83 87.89 10.0 97.07</li><li>2026-12-13 5.20 8.69 163.0 1.14 166.95 267.3 NaN NaN NaN NaN</li><li>Correlations: Glucose -&gt; Running Performance &amp; Mechanics:</li><li>pre_30m_glu vs pace : r=-0.371 (p=0.213, n=13)</li><li>pre_30m_glu vs ef_m_per_beat : r=+0.388 (p=0.190, n=13)</li><li>pre_30m_glu vs power_w : r=+0.490 (p=0.089, n=13)</li><li>pre_30m_glu vs gct_ms : r=-0.478 (p=0.098, n=13)</li><li>pre_30m_glu vs vert_ratio : r=-0.603 (p=0.029, n=13)</li><li>delta_run_glu vs pace : r=+0.427 (p=0.145, n=13)</li><li>delta_run_glu vs ef_m_per_beat : r=-0.450 (p=0.122, n=13)</li><li>delta_run_glu vs power_w : r=-0.532 (p=0.061, n=13)</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_cgm_performance_metrics__cgm_runs_and_within_era_metrics.png" target="_blank"><img src="figures/glucose/run_cgm_performance_metrics__cgm_runs_and_within_era_metrics.png" loading="lazy" alt="cgm runs and within era metrics"></a><div class="fig-caption">cgm runs and within era metrics</div></div></div>
+          <details><summary>Full analysis stdout (75 lines)</summary><pre class="log">================================================================================
+1. GLUCOSE vs. RUNNING PERFORMANCE &amp; BIOMECHANICS (ALL CGM DATA)
+================================================================================
+Total Garmin runs with CGM data: 14 (intra-run CGM n=13)
+      date  dist_mi  pace  avg_hr  ef_m_per_beat  cadence_spm  gct_ms  pre_30m_glu  intra_mean_glu  delta_run_glu  on_mean
+2025-05-24     3.14  8.20   158.0           1.24       160.41   271.2       129.17          111.75          -43.0    86.49
+2025-05-24     1.98 10.31   162.0           0.96       152.38   289.5       113.40           96.75           -7.0    86.49
+2025-05-26     4.56  9.53   155.0           1.09       157.62   287.5       107.50          110.12          -33.0    80.82
+2025-05-28     4.64  9.71   152.0           1.09       154.64   292.3        92.80           94.38           10.0    95.30
+2025-05-31     3.12  7.98   168.0           1.20       161.30   266.4       116.80           89.60          -11.0    86.95
+2025-05-31     2.02 11.17   156.0           0.92       153.53   301.6        89.60           80.20          -10.0    86.95
+2025-06-03     3.75 10.51   150.0           1.02       152.72   297.9       106.20           84.67            1.0    82.98
+2025-06-17     4.28 11.39   154.0           0.92       147.36   302.3       130.83          120.10          -26.0    91.19
+2025-06-20     4.36 10.09   154.0           1.04       155.53   294.5       101.33          113.22          -11.0    79.52
+2025-06-21     4.64 10.36   156.0           1.00       152.78   291.4        98.33          102.60            4.0    82.17
+2025-06-26     4.19 11.44   148.0           0.95       146.95   303.5       104.83          111.56            3.0    93.15
+2025-06-28     4.19 11.15   157.0           0.92       151.38   305.3        94.33           93.86            3.0    94.84
+2025-06-29     4.27 10.40   155.0           1.00       153.00   295.9        90.83           87.89           10.0    97.07
+2026-12-13     5.20  8.69   163.0           1.14       166.95   267.3          NaN             NaN            NaN      NaN
+
+Correlations: Glucose -&gt; Running Performance &amp; Mechanics:
+  pre_30m_glu     vs pace          : r=-0.371 (p=0.213, n=13)
+  pre_30m_glu     vs ef_m_per_beat : r=+0.388 (p=0.190, n=13)
+  pre_30m_glu     vs power_w       : r=+0.490 (p=0.089, n=13)
+  pre_30m_glu     vs gct_ms        : r=-0.478 (p=0.098, n=13)
+  pre_30m_glu     vs vert_ratio    : r=-0.603 (p=0.029, n=13)
+  delta_run_glu   vs pace          : r=+0.427 (p=0.145, n=13)
+  delta_run_glu   vs ef_m_per_beat : r=-0.450 (p=0.122, n=13)
+  delta_run_glu   vs power_w       : r=-0.532 (p=0.061, n=13)
+  delta_run_glu   vs cadence_spm   : r=-0.428 (p=0.145, n=13)
+  delta_run_glu   vs gct_ms        : r=+0.466 (p=0.108, n=13)
+  delta_run_glu   vs vert_ratio    : r=+0.501 (p=0.081, n=13)
+  on_mean         vs cadence_spm   : r=-0.402 (p=0.173, n=13)
+  on_mean         vs gct_ms        : r=+0.311 (p=0.301, n=13)
+  prev_mean_glu   vs cadence_spm   : r=-0.464 (p=0.110, n=13)
+  prev_cv_glu     vs pace          : r=-0.369 (p=0.215, n=13)
+  prev_cv_glu     vs avg_hr        : r=+0.332 (p=0.268, n=13)
+  prev_cv_glu     vs ef_m_per_beat : r=+0.307 (p=0.308, n=13)
+  prev_cv_glu     vs power_w       : r=+0.421 (p=0.152, n=13)
+  prev_cv_glu     vs cadence_spm   : r=+0.338 (p=0.258, n=13)
+  prev_cv_glu     vs gct_ms        : r=-0.421 (p=0.152, n=13)
+  prev_cv_glu     vs vert_ratio    : r=-0.383 (p=0.197, n=13)
+
+================================================================================
+2. GLUCOSE vs. ALL OTHER METRICS (RAW &amp; WITHIN-SENSOR-ERA DEMEANED, n=45 days)
+================================================================================
+glucose_metric        physio_metric  n  r_raw  p_raw  r_within_era  p_within_era
+     pct_gt140     respiratory_rate 49 -0.372  0.009         0.471         0.001
+       on_mean              rhr_bpm 48  0.745  0.000         0.433         0.002
+       on_mean            pixel_rhr 48  0.838  0.000         0.407         0.004
+       on_mean         pixel_hrv_ms 25  0.480  0.015        -0.518         0.008
+      mean_glu         pixel_hrv_ms 26  0.628  0.001        -0.484         0.012
+        cv_glu              rem_min 49 -0.253  0.080        -0.322         0.024
+       on_mean       recovery_score 48 -0.244  0.094        -0.321         0.026
+      mean_glu              rhr_bpm 49  0.735  0.000         0.300         0.036
+        cv_glu         pixel_hrv_ms 26  0.162  0.430         0.411         0.037
+      mean_glu                steps 49 -0.239  0.098        -0.296         0.039
+       on_mean         hrv_rmssd_ms 48 -0.335  0.020        -0.280         0.053
+        cv_glu   sleep_duration_min 49 -0.276  0.055        -0.275         0.056
+      mean_glu           day_strain 49 -0.351  0.013        -0.236         0.103
+      mean_glu            pixel_rhr 49  0.886  0.000         0.232         0.108
+      mean_glu         hrv_rmssd_ms 49 -0.322  0.024        -0.230         0.111
+        cv_glu sleep_efficiency_pct 49  0.222  0.126         0.225         0.121
+       on_mean             spo2_pct 48 -0.295  0.042        -0.205         0.162
+      mean_glu     respiratory_rate 49 -0.460  0.001         0.198         0.173
+     pct_gt140            pixel_rhr 49  0.808  0.000         0.153         0.295
+       on_mean          skin_temp_c 48  0.496  0.000         0.134         0.364
+     pct_gt140              rhr_bpm 49  0.647  0.000         0.131         0.369
+       on_mean           day_strain 48 -0.340  0.018        -0.121         0.411
+     pct_gt140         pixel_hrv_ms 26  0.631  0.001        -0.141         0.491
+      mean_glu          skin_temp_c 49  0.511  0.000         0.042         0.773
+     pct_gt140          skin_temp_c 49  0.408  0.004        -0.011         0.940
+       on_mean     respiratory_rate 48 -0.503  0.000        -0.002         0.989
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_cgm_performance_metrics/figures/cgm_runs_and_within_era_metrics.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_glucofm_style_model">
+          <div class="analysis-header">
+            <div>
+              <h3>GlucoFM-Style Dual-Stream CGM Foundation Model</h3>
+              <div class="code-tag">fitness_health.glucose.run_glucofm_style_model</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">125.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Dual-stream state + meal/exercise event transformer/GBDT architecture.</p>
+          
+          <div class="highlights"><ul><li>Built 3,513 2h-&gt;2h CGM forecast windows across 52 days.</li><li>1. Persistence Baseline (Last Value) : MAE = 13.24 mg/dL</li><li>2. Single-Stream Transformer (Raw CGM) : MAE = 13.83 mg/dL</li><li>3. ExtraTrees (Context + State/Event) : MAE = 13.36 mg/dL</li><li>4. GlucoFM-Style Dual-Stream Transformer : MAE = 14.25 mg/dL</li><li>Persistence=14.44 | Single-Stream=18.41 | ExtraTrees=17.69 | GlucoFM Dual-Stream=15.42 mg/dL</li><li>TASK B: TODAY (2026-12-13, n=965) 5-MIN BLOCKED CV COMPARISON</li><li>1. 2s Pixel HR Only : MAE = 15.32 mg/dL | R2 = -0.474</li><li>2. 2s Pixel HR + Nutrition + Circadian : MAE = 15.82 mg/dL | R2 = -0.164</li><li>3. GlucoFM State/Event HR + Nutrition + Circadian: MAE = 15.50 mg/dL | R2 = -0.110</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_glucofm_style_model__glucofm_style_comparison.png" target="_blank"><img src="figures/glucose/run_glucofm_style_model__glucofm_style_comparison.png" loading="lazy" alt="glucofm style comparison"></a><div class="fig-caption">glucofm style comparison</div></div></div>
+          <details><summary>Full analysis stdout (23 lines)</summary><pre class="log">Loaded 13,129 CGM points across 53 days.
+Built 3,513 2h-&gt;2h CGM forecast windows across 52 days.
+Train windows: 2,194 | Held-out Test windows: 1,319 (incl. 2026-12-13)
+
+====================================================================================
+TASK A: HELD-OUT 2-HOUR (24-STEP) CGM TRAJECTORY FORECASTING
+====================================================================================
+1. Persistence Baseline (Last Value)       : MAE = 13.24 mg/dL
+2. Single-Stream Transformer (Raw CGM)     : MAE = 13.83 mg/dL
+3. ExtraTrees (Context + State/Event)      : MAE = 13.36 mg/dL
+4. GlucoFM-Style Dual-Stream Transformer   : MAE = 14.25 mg/dL
+
+On Today (2026-12-13, 30 2h-ahead windows):
+  Persistence=14.44 | Single-Stream=18.41 | ExtraTrees=17.69 | GlucoFM Dual-Stream=15.42 mg/dL
+
+====================================================================================
+TASK B: TODAY (2026-12-13, n=965) 5-MIN BLOCKED CV COMPARISON
+====================================================================================
+1. 2s Pixel HR Only                              : MAE = 15.32 mg/dL | R2 = -0.474
+2. 2s Pixel HR + Nutrition + Circadian           : MAE = 15.82 mg/dL | R2 = -0.164
+3. GlucoFM State/Event HR + Nutrition + Circadian: MAE = 15.50 mg/dL | R2 = -0.110
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_glucofm_style_model/figures/glucofm_style_comparison.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_glucose_ml_predictor">
+          <div class="analysis-header">
+            <div>
+              <h3>Non-Invasive Glucose ML Predictor</h3>
+              <div class="code-tag">fitness_health.glucose.run_glucose_ml_predictor</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">52.9s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Predicts blood glucose from multi-wearable physiology without invasive sensors.</p>
+          
+          <div class="highlights"><ul><li>--- Target 1: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days) ---</li><li>Ridge : R² = +0.733 | r = +0.856 | MAE = 6.00 mg/dL | RMSE = 7.56 mg/dL</li><li>RandomForest : R² = +0.699 | r = +0.836 | MAE = 6.12 mg/dL | RMSE = 8.02 mg/dL</li><li>GBR : R² = +0.647 | r = +0.805 | MAE = 6.88 mg/dL | RMSE = 8.69 mg/dL</li><li>-&gt; Best (Ridge) WITHIN-ERA day-to-day tracking: r_within = +0.330, demeaned MAE = 5.73 mg/dL</li><li>Top 6 Feature Importances:</li><li>pixel_rhr : 0.683</li><li>skin_temp_c : 0.073</li><li>rhr_bpm : 0.066</li><li>spo2_pct : 0.041</li><li>respiratory_rate : 0.027</li><li>sleep_efficiency_pct : 0.021</li><li>--- Target 2: Daily 24h Mean Glucose (LOOCV, n=49 days) ---</li><li>Ridge : R² = +0.756 | r = +0.870 | MAE = 5.92 mg/dL | RMSE = 7.35 mg/dL</li><li>RandomForest : R² = +0.879 | r = +0.937 | MAE = 3.74 mg/dL | RMSE = 5.19 mg/dL</li><li>GBR : R² = +0.835 | r = +0.914 | MAE = 4.39 mg/dL | RMSE = 6.05 mg/dL</li><li>-&gt; Best (RandomForest) WITHIN-ERA day-to-day tracking: r_within = +0.181, demeaned MAE = 3.58 mg/dL</li><li>pixel_rhr : 0.885</li><li>spo2_pct : 0.021</li><li>day_strain : 0.019</li><li>respiratory_rate : 0.017</li><li>sleep_efficiency_pct : 0.011</li><li>rem_min : 0.009</li><li>--- Target 3: Hourly Glucose Trajectory (5-Fold Date-Grouped CV, n=1157 hours) ---</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_glucose_ml_predictor__glucose_ml_predictor.png" target="_blank"><img src="figures/glucose/run_glucose_ml_predictor__glucose_ml_predictor.png" loading="lazy" alt="glucose ml predictor"></a><div class="fig-caption">glucose ml predictor</div></div></div>
+          <details><summary>Full analysis stdout (34 lines)</summary><pre class="log">================================================================================
+MULTI-DEVICE NON-INVASIVE GLUCOSE PREDICTION BENCHMARK (WHOOP + PIXEL + GARMIN)
+================================================================================
+
+--- Target 1: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days) ---
+  Ridge         : R² = +0.733 | r = +0.856 | MAE = 6.00 mg/dL | RMSE = 7.56 mg/dL
+  RandomForest  : R² = +0.699 | r = +0.836 | MAE = 6.12 mg/dL | RMSE = 8.02 mg/dL
+  GBR           : R² = +0.647 | r = +0.805 | MAE = 6.88 mg/dL | RMSE = 8.69 mg/dL
+  -&gt; Best (Ridge) WITHIN-ERA day-to-day tracking: r_within = +0.330, demeaned MAE = 5.73 mg/dL
+  Top 6 Feature Importances:
+    pixel_rhr             : 0.683
+    skin_temp_c           : 0.073
+    rhr_bpm               : 0.066
+    spo2_pct              : 0.041
+    respiratory_rate      : 0.027
+    sleep_efficiency_pct  : 0.021
+
+--- Target 2: Daily 24h Mean Glucose (LOOCV, n=49 days) ---
+  Ridge         : R² = +0.756 | r = +0.870 | MAE = 5.92 mg/dL | RMSE = 7.35 mg/dL
+  RandomForest  : R² = +0.879 | r = +0.937 | MAE = 3.74 mg/dL | RMSE = 5.19 mg/dL
+  GBR           : R² = +0.835 | r = +0.914 | MAE = 4.39 mg/dL | RMSE = 6.05 mg/dL
+  -&gt; Best (RandomForest) WITHIN-ERA day-to-day tracking: r_within = +0.181, demeaned MAE = 3.58 mg/dL
+  Top 6 Feature Importances:
+    pixel_rhr             : 0.885
+    spo2_pct              : 0.021
+    day_strain            : 0.019
+    respiratory_rate      : 0.017
+    sleep_efficiency_pct  : 0.011
+    rem_min               : 0.009
+
+--- Target 3: Hourly Glucose Trajectory (5-Fold Date-Grouped CV, n=1157 hours) ---
+  GBR (Circadian + Wearables): R² = +0.646 | r = +0.804 | MAE = 9.20 mg/dL | RMSE = 11.87 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_ml_predictor/figures/glucose_ml_predictor.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_glucose_shap">
+          <div class="analysis-header">
+            <div>
+              <h3>Glucose SHAP Explainability &amp; Interactions</h3>
+              <div class="code-tag">fitness_health.glucose.run_glucose_shap</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">58.6s</span>
+              <span class="pill">3 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">SHAP beeswarm, dependence scatters, and exact feature interaction values for glucose.</p>
+          
+          <div class="highlights"><ul><li>TOP SHAP INTERACTIONS — PIXEL WATCH ONLY (17 features)</li><li>sin_hr pixel_rhr 1.714</li><li>sin_hr cos_hr 1.206</li><li>pixel_rhr pixel_resp_rate 0.924</li><li>cos_hr pixel_rhr 0.760</li><li>pixel_rhr dow_sin 0.688</li><li>cos_hr pixel_resp_rate 0.492</li><li>steps pixel_rhr 0.486</li><li>pixel_rhr pixel_hrv_ms 0.470</li><li>cos_hr dow_sin 0.425</li><li>cos_hr sin_hr2 0.383</li><li>sin_hr steps 0.370</li><li>sin_hr sin_hr2 0.352</li><li>TOP SHAP INTERACTIONS — FULL ALL-FEATURE MODEL (90 features)</li><li>sin_hr cos_hr 0.526</li><li>hrs_since_meal pixel_rhr 0.473</li><li>meal_carb_120 pixel_rhr 0.417</li><li>cos_hr pixel_rhr 0.353</li><li>meal_prot_180 rhr_bpm_roll3 0.319</li><li>cos_hr day_strain 0.309</li><li>cos_hr sin_hr2 0.281</li><li>meal_carb_120 rhr_bpm_lag1 0.270</li><li>sin_hr sin_hr2 0.237</li><li>meal_carb_45 rhr_bpm_roll3 0.229</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_glucose_shap__shap_glucose_full_beeswarm.png" target="_blank"><img src="figures/glucose/run_glucose_shap__shap_glucose_full_beeswarm.png" loading="lazy" alt="shap glucose full beeswarm"></a><div class="fig-caption">shap glucose full beeswarm</div></div><div class="fig-box"><a href="figures/glucose/run_glucose_shap__shap_glucose_pixel_beeswarm.png" target="_blank"><img src="figures/glucose/run_glucose_shap__shap_glucose_pixel_beeswarm.png" loading="lazy" alt="shap glucose pixel beeswarm"></a><div class="fig-caption">shap glucose pixel beeswarm</div></div><div class="fig-box"><a href="figures/glucose/run_glucose_shap__shap_glucose_scatter_interactions.png" target="_blank"><img src="figures/glucose/run_glucose_shap__shap_glucose_scatter_interactions.png" loading="lazy" alt="shap glucose scatter interactions"></a><div class="fig-caption">shap glucose scatter interactions</div></div></div>
+          <details><summary>Full analysis stdout (41 lines)</summary><pre class="log">================================================================================
+TOP SHAP INTERACTIONS — PIXEL WATCH ONLY (17 features)
+================================================================================
+feature_1       feature_2  mean_abs_interaction_mgdl
+   sin_hr       pixel_rhr                      1.714
+   sin_hr          cos_hr                      1.206
+pixel_rhr pixel_resp_rate                      0.924
+   cos_hr       pixel_rhr                      0.760
+pixel_rhr         dow_sin                      0.688
+   cos_hr pixel_resp_rate                      0.492
+    steps       pixel_rhr                      0.486
+pixel_rhr    pixel_hrv_ms                      0.470
+   cos_hr         dow_sin                      0.425
+   cos_hr         sin_hr2                      0.383
+   sin_hr           steps                      0.370
+   sin_hr         sin_hr2                      0.352
+
+================================================================================
+TOP SHAP INTERACTIONS — FULL ALL-FEATURE MODEL (90 features)
+================================================================================
+     feature_1     feature_2  mean_abs_interaction_mgdl
+        sin_hr        cos_hr                      0.526
+hrs_since_meal     pixel_rhr                      0.473
+ meal_carb_120     pixel_rhr                      0.417
+        cos_hr     pixel_rhr                      0.353
+ meal_prot_180 rhr_bpm_roll3                      0.319
+        cos_hr    day_strain                      0.309
+        cos_hr       sin_hr2                      0.281
+ meal_carb_120  rhr_bpm_lag1                      0.270
+        sin_hr       sin_hr2                      0.237
+  meal_carb_45 rhr_bpm_roll3                      0.229
+       rhr_bpm     pixel_rhr                      0.225
+  meal_carb_45 meal_prot_180                      0.222
+ meal_carb_120        cos_hr                      0.217
+        sin_hr     pixel_rhr                      0.217
+ meal_prot_180   j_total_yes                      0.206
+
+Saved plots:
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_shap/figures/shap_glucose_pixel_beeswarm.png
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_shap/figures/shap_glucose_full_beeswarm.png
+  /home/antigravity/health-analytics/outputs/runs/glucose/run_glucose_shap/figures/shap_glucose_scatter_interactions.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_learning_curve_dec16">
+          <div class="analysis-header">
+            <div>
+              <h3>CGM Model Learning Curve (Dec 13-16)</h3>
+              <div class="code-tag">fitness_health.glucose.run_learning_curve_dec16</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">11.9s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Tracks prediction error reduction as paired 5-minute training points grow.</p>
+          
+          <div class="highlights"><ul><li>Train = 1 Day (Dec 13) (n=123) -&gt; Test Blind on Dec 16 (n=276):</li><li>HR Only (Ridge) : MAE = 19.23 mg/dL | R2 = -2.873 | r = +0.219</li><li>HR + Nut (Ridge) : MAE = 12.95 mg/dL | R2 = +0.170 | r = +0.617</li><li>HR + Nut (ExtraTrees) : MAE = 14.42 mg/dL | R2 = -0.003 | r = +0.446</li><li>Train = 2 Days (Dec 13-14) (n=403) -&gt; Test Blind on Dec 16 (n=276):</li><li>HR Only (Ridge) : MAE = 16.19 mg/dL | R2 = -0.181 | r = +0.676</li><li>HR + Nut (Ridge) : MAE = 14.65 mg/dL | R2 = -0.047 | r = +0.565</li><li>HR + Nut (ExtraTrees) : MAE = 15.12 mg/dL | R2 = -0.144 | r = +0.618</li><li>Train = 3 Days (Dec 13-15) (n=689) -&gt; Test Blind on Dec 16 (n=276):</li><li>HR Only (Ridge) : MAE = 17.97 mg/dL | R2 = -0.959 | r = +0.301</li><li>HR + Nut (Ridge) : MAE = 14.85 mg/dL | R2 = -0.094 | r = +0.532</li><li>HR + Nut (ExtraTrees) : MAE = 13.48 mg/dL | R2 = +0.116 | r = +0.693</li><li>Dec 16 Hourly MAE (3-Day Train, n=24 hrs): Ridge = 13.63 | ExtraTrees = 12.03 mg/dL</li><li>5-FOLD CONTIGUOUS BLOCKED CV ACROSS ALL 4 DAYS (n=965 pts)</li><li>HR Only (Ridge) : MAE = 15.33 mg/dL | R2 = -0.495</li><li>HR + Nut (Ridge) : MAE = 14.77 mg/dL | R2 = -0.083</li><li>HR + Nut (ExtraTrees) : MAE = 12.05 mg/dL | R2 = +0.352</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_learning_curve_dec16__learning_curve_dec16.png" target="_blank"><img src="figures/glucose/run_learning_curve_dec16__learning_curve_dec16.png" loading="lazy" alt="learning curve dec16"></a><div class="fig-caption">learning curve dec16</div></div></div>
+          <details><summary>Full analysis stdout (29 lines)</summary><pre class="log">======================================================================================
+LEARNING CURVE ON BLIND TEST DAY: TODAY (DEC 16, n=276 | Total Dataset n=965)
+======================================================================================
+
+Train = 1 Day (Dec 13) (n=123) -&gt; Test Blind on Dec 16 (n=276):
+  HR Only (Ridge)         : MAE = 19.23 mg/dL | R2 = -2.873 | r = +0.219
+  HR + Nut (Ridge)        : MAE = 12.95 mg/dL | R2 = +0.170 | r = +0.617
+  HR + Nut (ExtraTrees)   : MAE = 14.42 mg/dL | R2 = -0.003 | r = +0.446
+
+Train = 2 Days (Dec 13-14) (n=403) -&gt; Test Blind on Dec 16 (n=276):
+  HR Only (Ridge)         : MAE = 16.19 mg/dL | R2 = -0.181 | r = +0.676
+  HR + Nut (Ridge)        : MAE = 14.65 mg/dL | R2 = -0.047 | r = +0.565
+  HR + Nut (ExtraTrees)   : MAE = 15.12 mg/dL | R2 = -0.144 | r = +0.618
+
+Train = 3 Days (Dec 13-15) (n=689) -&gt; Test Blind on Dec 16 (n=276):
+  HR Only (Ridge)         : MAE = 17.97 mg/dL | R2 = -0.959 | r = +0.301
+  HR + Nut (Ridge)        : MAE = 14.85 mg/dL | R2 = -0.094 | r = +0.532
+  HR + Nut (ExtraTrees)   : MAE = 13.48 mg/dL | R2 = +0.116 | r = +0.693
+
+Dec 16 Hourly MAE (3-Day Train, n=24 hrs): Ridge = 13.63 | ExtraTrees = 12.03 mg/dL
+
+======================================================================================
+5-FOLD CONTIGUOUS BLOCKED CV ACROSS ALL 4 DAYS (n=965 pts)
+======================================================================================
+  HR Only (Ridge)         : MAE = 15.33 mg/dL | R2 = -0.495
+  HR + Nut (Ridge)        : MAE = 14.77 mg/dL | R2 = -0.083
+  HR + Nut (ExtraTrees)   : MAE = 12.05 mg/dL | R2 = +0.352
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_learning_curve_dec16/figures/learning_curve_dec16.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_multimodal_glucose_dl">
+          <div class="analysis-header">
+            <div>
+              <h3>Multi-Modal Glucose Deep Learning Benchmark</h3>
+              <div class="code-tag">fitness_health.glucose.run_multimodal_glucose_dl</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">385.5s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">End-to-end benchmark of tabular and neural models across wearable + diet streams.</p>
+          
+          <div class="highlights"><ul><li>--- TRACK A: HOURLY GLUCOSE (5-Fold Date-Grouped CV, n=1157 hours) ---</li><li>Model R2 r r_within_era MAE RMSE</li><li>ExtraTrees 0.692 0.832 0.622 8.472 11.077</li><li>XGBoost 0.666 0.816 0.599 8.739 11.533</li><li>LightGBM 0.658 0.811 0.584 8.912 11.670</li><li>Ridge 0.642 0.806 0.555 9.316 11.940</li><li>PyTorch Transformer 0.613 0.791 0.561 9.368 12.409</li><li>PyTorch ResNet 0.598 0.779 0.538 9.724 12.646</li><li>PyTorch Bi-GRU 0.582 0.770 0.516 9.790 12.902</li><li>--- TRACK B: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days, 79 features) ---</li><li>Model R2 r r_within_era MAE</li><li>XGBoost 0.791 0.897 0.468 5.483</li><li>ExtraTrees 0.777 0.883 0.387 5.018</li><li>Ridge 0.695 0.838 0.335 6.587</li><li>LightGBM 0.585 0.765 0.101 7.501</li><li>--- TRACK B: Daily 24h Mean Glucose (LOOCV, n=49 days, 79 features) ---</li><li>ExtraTrees 0.893 0.948 0.401 3.719</li><li>XGBoost 0.877 0.940 0.233 3.863</li><li>Ridge 0.812 0.904 0.256 5.238</li><li>LightGBM 0.735 0.866 0.008 5.893</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/run_multimodal_glucose_dl__multimodal_dl_glucose_benchmark.png" target="_blank"><img src="figures/glucose/run_multimodal_glucose_dl__multimodal_dl_glucose_benchmark.png" loading="lazy" alt="multimodal dl glucose benchmark"></a><div class="fig-caption">multimodal dl glucose benchmark</div></div></div>
+          <details><summary>Full analysis stdout (29 lines)</summary><pre class="log">====================================================================================
+ALL-FEATURE MULTI-MODAL BENCHMARK | Daily feats: 79 | Hourly feats: 92
+====================================================================================
+
+--- TRACK A: HOURLY GLUCOSE (5-Fold Date-Grouped CV, n=1157 hours) ---
+              Model    R2     r  r_within_era   MAE   RMSE
+         ExtraTrees 0.692 0.832         0.622 8.472 11.077
+            XGBoost 0.666 0.816         0.599 8.739 11.533
+           LightGBM 0.658 0.811         0.584 8.912 11.670
+              Ridge 0.642 0.806         0.555 9.316 11.940
+PyTorch Transformer 0.613 0.791         0.561 9.368 12.409
+     PyTorch ResNet 0.598 0.779         0.538 9.724 12.646
+     PyTorch Bi-GRU 0.582 0.770         0.516 9.790 12.902
+
+--- TRACK B: Overnight Fasting Glucose (00-06h) (LOOCV, n=48 days, 79 features) ---
+     Model    R2     r  r_within_era   MAE
+   XGBoost 0.791 0.897         0.468 5.483
+ExtraTrees 0.777 0.883         0.387 5.018
+     Ridge 0.695 0.838         0.335 6.587
+  LightGBM 0.585 0.765         0.101 7.501
+
+--- TRACK B: Daily 24h Mean Glucose (LOOCV, n=49 days, 79 features) ---
+     Model    R2     r  r_within_era   MAE
+ExtraTrees 0.893 0.948         0.401 3.719
+   XGBoost 0.877 0.940         0.233 3.863
+     Ridge 0.812 0.904         0.256 5.238
+  LightGBM 0.735 0.866         0.008 5.893
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_multimodal_glucose_dl/figures/multimodal_dl_glucose_benchmark.png
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="train_latest_glucose_models">
+          <div class="analysis-header">
+            <div>
+              <h3>Retrain Latest Glucose Models</h3>
+              <div class="code-tag">fitness_health.glucose.train_latest_glucose_models</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">102.8s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          <p style="color:var(--muted);margin:6px 0 10px;font-size:0.9rem;">Full retrain of non-invasive glucose ensemble on latest Stelo + 2s HR + nutrition data.</p>
+          
+          <div class="highlights"><ul><li>2s HR Only (Ridge) | LODO MAE=15.07 (R2=-0.229, r=+0.235) | BCV MAE=15.33 (R2=-0.495)</li><li>2s HR Only (ExtraTrees) | LODO MAE=12.46 (R2=+0.350, r=+0.602) | BCV MAE=12.27 (R2=+0.366)</li><li>2s HR + Nut (Ridge) | LODO MAE=14.83 (R2=+0.023, r=+0.380) | BCV MAE=14.77 (R2=-0.083)</li><li>2s HR + Nut (ExtraTrees) | LODO MAE=12.25 (R2=+0.348, r=+0.599) | BCV MAE=12.04 (R2=+0.353)</li><li>2s HR + Nut + Baseline (ET) | LODO MAE=11.81 (R2=+0.385, r=+0.621) | BCV MAE=11.79 (R2=+0.386)</li><li>&gt;&gt;&gt; BEST STRICT ZERO-LEAKAGE (LODO) MODEL: 2s HR + Nut + Baseline (ET) (MAE=11.81 mg/dL)</li><li>2026-12-13 (n=123): Actual=124.0 | Pred=126.8 | MAE=12.94 | r=+0.602</li><li>2026-12-14 (n=280): Actual=127.1 | Pred=118.5 | MAE=12.20 | r=+0.708</li><li>2026-12-15 (n=286): Actual=118.8 | Pred=117.6 | MAE=10.35 | r=+0.692</li><li>2026-12-16 (n=276): Actual=110.0 | Pred=118.9 | MAE=12.43 | r=+0.683</li><li>2. GlucoFM DUAL-STREAM (State+Event) DELTA-BG TRANSFORMER — ALL CGM ERAS</li><li>Loaded 13,129 deduplicated 5-min CGM pts across 52 days (3,513 2h-&gt;2h windows)</li><li>Held-out 2h Delta-BG MAE (n=1319 windows):</li><li>Persistence (Delta=0) : 13.24 mg/dL</li><li>Single-Stream Transformer : 11.16 mg/dL</li><li>GlucoFM Dual-Stream : 10.90 mg/dL</li><li>Specifically on Dec 13-16 Stelo (271 2h windows):</li><li>Persistence=13.87 | Single-Stream=11.53 | GlucoFM Dual-Stream=11.33 mg/dL</li><li>3. TODAY (DEC 19) NON-INVASIVE ESTIMATED GLUCOSE — USING RETRAINED 2s HR + Nut + Baseline (ET)</li><li>Today (00:00-15:45 EST) Estimated Mean=104.8 mg/dL | Overnight(00-06h)=99.8 mg/dL</li><li>0 49.5 109.4 98.1 117.3</li><li>1 44.9 99.1 94.0 105.6</li><li>2 42.1 98.9 96.2 101.6</li><li>3 40.9 98.1 96.2 99.6</li></ul></div>
+          <div class="fig-grid"><div class="fig-box"><a href="figures/glucose/train_latest_glucose_models__latest_retrained_glucose_models.png" target="_blank"><img src="figures/glucose/train_latest_glucose_models__latest_retrained_glucose_models.png" loading="lazy" alt="latest retrained glucose models"></a><div class="fig-caption">latest retrained glucose models</div></div></div>
+          <details><summary>Full analysis stdout (51 lines)</summary><pre class="log">============================================================================================
+1. NON-INVASIVE 5-MIN MODELS — ALL PAIRED DEC 13-16 DATA (n=965 Stelo pts, 4 full days)
+============================================================================================
+  2s HR Only (Ridge)           | LODO MAE=15.07 (R2=-0.229, r=+0.235) | BCV MAE=15.33 (R2=-0.495)
+  2s HR Only (ExtraTrees)      | LODO MAE=12.46 (R2=+0.350, r=+0.602) | BCV MAE=12.27 (R2=+0.366)
+  2s HR + Nut (Ridge)          | LODO MAE=14.83 (R2=+0.023, r=+0.380) | BCV MAE=14.77 (R2=-0.083)
+  2s HR + Nut (ExtraTrees)     | LODO MAE=12.25 (R2=+0.348, r=+0.599) | BCV MAE=12.04 (R2=+0.353)
+  2s HR + Nut + Baseline (ET)  | LODO MAE=11.81 (R2=+0.385, r=+0.621) | BCV MAE=11.79 (R2=+0.386)
+
+  &gt;&gt;&gt; BEST STRICT ZERO-LEAKAGE (LODO) MODEL: 2s HR + Nut + Baseline (ET) (MAE=11.81 mg/dL)
+  Per-Day Blind LODO Breakdown (2s HR + Nut + Baseline (ET)):
+    2026-12-13 (n=123): Actual=124.0 | Pred=126.8 | MAE=12.94 | r=+0.602
+    2026-12-14 (n=280): Actual=127.1 | Pred=118.5 | MAE=12.20 | r=+0.708
+    2026-12-15 (n=286): Actual=118.8 | Pred=117.6 | MAE=10.35 | r=+0.692
+    2026-12-16 (n=276): Actual=110.0 | Pred=118.9 | MAE=12.43 | r=+0.683
+
+============================================================================================
+2. GlucoFM DUAL-STREAM (State+Event) DELTA-BG TRANSFORMER — ALL CGM ERAS
+============================================================================================
+  Loaded 13,129 deduplicated 5-min CGM pts across 52 days (3,513 2h-&gt;2h windows)
+  Held-out 2h Delta-BG MAE (n=1319 windows):
+    Persistence (Delta=0)         : 13.24 mg/dL
+    Single-Stream Transformer     : 11.16 mg/dL
+    GlucoFM Dual-Stream           : 10.90 mg/dL
+  Specifically on Dec 13-16 Stelo (271 2h windows):
+    Persistence=13.87 | Single-Stream=11.53 | GlucoFM Dual-Stream=11.33 mg/dL
+
+============================================================================================
+3. TODAY (DEC 19) NON-INVASIVE ESTIMATED GLUCOSE — USING RETRAINED 2s HR + Nut + Baseline (ET)
+============================================================================================
+  Today (00:00-15:45 EST) Estimated Mean=104.8 mg/dL | Overnight(00-06h)=99.8 mg/dL
+      hr_bpm  est_bg  min_bg  max_bg
+hour                                
+0       49.5   109.4    98.1   117.3
+1       44.9    99.1    94.0   105.6
+2       42.1    98.9    96.2   101.6
+3       40.9    98.1    96.2    99.6
+4       42.6    97.2    95.0    99.5
+5       39.9    96.0    92.1    99.0
+6       40.0    91.7    89.6    93.9
+7       43.6    92.4    87.2    98.5
+8       42.0    99.1    97.4   102.0
+9       47.0   102.7    95.2   110.6
+10      47.6   105.9   100.1   111.7
+11      63.7   116.3   101.0   124.1
+12      78.6   127.6   125.4   128.6
+13     137.8   115.6   111.5   127.1
+14      88.6   117.9   111.2   123.7
+15      57.8   114.4   109.0   119.4
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/train_latest_glucose_models/figures/latest_retrained_glucose_models.png
+</pre></details>
+        </article>
+        
+    <footer class="footer">
+      Generated automatically by <code>fitness-health report</code> from structured outputs in <code>outputs/manifest.json</code>.
+    </footer>
+  </main>
+</body>
+</html>

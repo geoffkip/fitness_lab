@@ -1,0 +1,61 @@
+==============================================================================================
+REGRESSION DISCONTINUITY DESIGN (RDD) — LOCAL LINEAR, TRIANGULAR KERNEL, HC1 ROBUST SE
+==============================================================================================
+Dataset: 1527 days (2022-10-17 to 2026-12-22)
+
+--- WHOOP Green Flip -> Same-Day Strain (cutoff = 67) ---
+  [narrow bw=±8] n=266L/308R | τ =    -0.06 (SE 0.83) | 95% CI [-1.67, +1.56] | p = 0.9468
+  [MAIN   bw=±15] n=446L/523R | τ =    +0.20 (SE 0.58) | 95% CI [-0.94, +1.34] | p = 0.7270
+  [wide   bw=±22] n=541L/740R | τ =    +0.17 (SE 0.49) | 95% CI [-0.78, +1.13] | p = 0.7219
+
+--- WHOOP Green Flip -> Same-Day Steps (cutoff = 67) ---
+  [narrow bw=±8] n=189L/224R | τ = -1569.96 steps (SE 1004.07) | 95% CI [-3537.90, +397.98] | p = 0.1179
+  [MAIN   bw=±15] n=314L/354R | τ =  -475.95 steps (SE 676.16) | 95% CI [-1801.21, +849.30] | p = 0.4815
+  [wide   bw=±22] n=384L/505R | τ =  -497.47 steps (SE 561.44) | 95% CI [-1597.86, +602.93] | p = 0.3756
+
+--- Sleep >= 7.0h -> Same-Day Recovery (cutoff = 7) ---
+  [narrow bw=±0.5] n=391L/590R | τ =    -1.37% (SE 2.07) | 95% CI [-5.42, +2.68] | p = 0.5086
+  [MAIN   bw=±1] n=496L/846R | τ =    -1.93% (SE 1.55) | 95% CI [-4.97, +1.10] | p = 0.2116
+  [wide   bw=±1.5] n=553L/898R | τ =    -1.45% (SE 1.33) | 95% CI [-4.05, +1.15] | p = 0.2746
+
+--- Sleep >= 7.0h -> Same-Day HRV (cutoff = 7) ---
+  [narrow bw=±0.5] n=391L/590R | τ =    -0.62 ms (SE 1.47) | 95% CI [-3.49, +2.25] | p = 0.6715
+  [MAIN   bw=±1] n=496L/846R | τ =    -1.19 ms (SE 1.09) | 95% CI [-3.32, +0.94] | p = 0.2748
+  [wide   bw=±1.5] n=553L/898R | τ =    -0.78 ms (SE 0.93) | 95% CI [-2.60, +1.04] | p = 0.3992
+
+--- Strain >= 14.0 -> Next-Day Recovery (cutoff = 14) ---
+  [narrow bw=±2] n=375L/342R | τ =    -3.11% (SE 1.91) | 95% CI [-6.86, +0.64] | p = 0.1036
+  [MAIN   bw=±3.5] n=491L/394R | τ =    -2.77% (SE 1.57) | 95% CI [-5.86, +0.31] | p = 0.0782
+  [wide   bw=±5] n=567L/414R | τ =    -2.60% (SE 1.43) | 95% CI [-5.41, +0.20] | p = 0.0692
+
+--- Strain >= 14.0 -> Next-Day HRV (cutoff = 14) ---
+  [narrow bw=±2] n=375L/342R | τ =    -1.08 ms (SE 1.19) | 95% CI [-3.42, +1.26] | p = 0.3670
+  [MAIN   bw=±3.5] n=491L/394R | τ =    -1.19 ms (SE 0.98) | 95% CI [-3.11, +0.73] | p = 0.2245
+  [wide   bw=±5] n=567L/414R | τ =    -1.10 ms (SE 0.89) | 95% CI [-2.85, +0.65] | p = 0.2193
+
+--- Steps >= 10k -> Next-Day Recovery (cutoff = 10000) ---
+  [narrow bw=±1500] n=170L/ 80R | τ =    +3.76% (SE 4.45) | 95% CI [-4.96, +12.47] | p = 0.3983
+  [MAIN   bw=±3000] n=250L/122R | τ =    +0.43% (SE 3.21) | 95% CI [-5.86, +6.72] | p = 0.8935
+  [wide   bw=±4500] n=352L/145R | τ =    +1.54% (SE 2.61) | 95% CI [-3.58, +6.66] | p = 0.5561
+
+--- Steps >= 10k -> Next-Day HRV (cutoff = 10000) ---
+  [narrow bw=±1500] n=170L/ 80R | τ =    +5.03 ms (SE 2.91) | 95% CI [-0.67, +10.74] | p = 0.0837
+  [MAIN   bw=±3000] n=250L/122R | τ =    +2.30 ms (SE 2.07) | 95% CI [-1.75, +6.35] | p = 0.2661
+  [wide   bw=±4500] n=352L/145R | τ =    +3.31 ms (SE 1.67) | 95% CI [+0.04, +6.57] | p = 0.0472
+
+==============================================================================================
+DENSITY / BUNCHING CHECK AROUND CUTOFFS (Binomial Test, H0: 50/50 split)
+==============================================================================================
+  recovery_score  @      67 (±3): 102 below / 115 above | p=0.4154 [smooth]
+  sleep_hrs       @       7 (±0.25): 215 below / 293 above | p=0.0006 [BUNCHING/SKEW]
+  day_strain      @      14 (±1): 260 below / 247 above | p=0.5941 [smooth]
+  steps           @   10000 (±1000):  98 below /  61 above | p=0.0042 [BUNCHING/SKEW]
+
+==============================================================================================
+PLACEBO CUTOFF CHECK — WHOOP Recovery Score -> Same-Day Strain (bw=±12)
+==============================================================================================
+  [placebo    ] cutoff=  55: n=175L/410R | τ = +0.87 (SE 0.85) | p = 0.3056
+  [REAL CUTOFF] cutoff=  67: n=373L/435R | τ = +0.03 (SE 0.65) | p = 0.9611
+  [placebo    ] cutoff=  78: n=411L/384R | τ = -0.02 (SE 0.65) | p = 0.9793
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/causal/run_rdd_analysis/figures/rdd_analysis.png

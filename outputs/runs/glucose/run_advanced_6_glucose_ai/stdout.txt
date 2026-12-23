@@ -1,0 +1,59 @@
+========================================================================================
+1. PHYSICS-INFORMED BERGMAN MINIMAL ODE (Insulin Sensitivity S_I, S_G, k_abs)
+========================================================================================
+  Jan 2026     (n=77 meals): S_I =  4.14e-4 | S_G = 0.0242/min | k_abs = 0.0080/min | ODE MAE = 15.25 mg/dL
+  Dec 2026     (n=12 meals): S_I =  1.48e-4 | S_G = 0.0020/min | k_abs = 0.0099/min | ODE MAE = 13.75 mg/dL
+
+========================================================================================
+2. NLP FOOD-NAME EMBEDDINGS (meal_name -> Personal Glycemic Index)
+========================================================================================
+5-Fold CV Peak Delta-BG (n=108 meals):
+  Macros + Pre-Meal BG Only      : MAE = 16.34 mg/dL | R2 = +0.297
+  Macros + Meal-Name NLP (TF-IDF): MAE = 16.85 mg/dL | R2 = +0.270
+  Top Higher-Than-Macro-Expected Food Tokens: [('meal', np.float64(0.25), 8), ('meal consisting', np.float64(0.24), 5), ('consisting', np.float64(0.2), 9), ('lunch', np.float64(0.19), 12)]
+  Top Lower-Than-Macro-Expected Food Tokens : [('breakfast breakfast', np.float64(-0.12), 33), ('breakfast', np.float64(-0.13), 40), ('snack', np.float64(-0.17), 22), ('snack snack', np.float64(-0.17), 13)]
+
+========================================================================================
+3. ADAPTIVE CONFORMAL PREDICTION (Guaranteed 90% Uncertainty Bands)
+========================================================================================
+  Today 5-Min ACI (90% target, n=950): Empirical Coverage = 22.8% | Mean Band = +/-5.3 mg/dL
+
+========================================================================================
+4. BAYESIAN SWITCHING STATE-SPACE MODEL (2-State Stress-Regime Early Warning)
+========================================================================================
+  2-State Physiological Switching Model (n=1527 days):
+    Healthy State Mean RHR = 40.1 bpm | Stress State Mean RHR = 40.8 bpm
+    CGM Validation (n=53 days): P(Stress State) -> Elevated Glucose (>115 mg/dL) ROC-AUC = 0.441
+    Recent Days (Dec 8-13) Stress Probability:
+      date  rhr_blend  hrv_blend  p_stress
+2026-12-08       47.0     134.25     0.002
+2026-12-09       48.0     113.30     0.011
+2026-12-10       46.0     126.65     0.003
+2026-12-11       45.0     140.25     0.003
+2026-12-12       45.0     133.20     0.003
+2026-12-13       45.0     120.95     0.007
+2026-12-14       46.0     109.00     0.070
+2026-12-15       45.0     122.25     0.006
+2026-12-16       45.0     133.40     0.003
+2026-12-17       44.0     124.85     0.005
+2026-12-18       44.0     139.60     0.003
+2026-12-19       45.0     131.40     0.003
+2026-12-20       45.0     131.50     0.003
+2026-12-21       46.0     124.75     0.003
+2026-12-22       45.0     123.10     0.005
+
+========================================================================================
+5. COUNTERFACTUAL 'WHAT-IF' SIMULATOR (Tonight's Ethiopian Dinner, 17:41-19:12 EST)
+========================================================================================
+  Baseline (110g Carbs, Sedentary)   -> Peak = 122.8 mg/dL | 2h iAUC = 1418 mg*min/dL
+  CF1: Skip OJ (-11g Sugar)          -> Peak = 120.7 mg/dL | 2h iAUC = 1293 mg*min/dL
+  CF2: Skip OJ + Chocolate (-19g)    -> Peak = 119.3 mg/dL | 2h iAUC = 1209 mg*min/dL
+  CF3: Full Meal + 15-Min Walk       -> Peak = 120.8 mg/dL | 2h iAUC = 1190 mg*min/dL
+
+========================================================================================
+6. MULTIMODAL JEPA (2s Pixel HR <-> Glucose State/Event Latent Alignment, Dec 13)
+========================================================================================
+  2s Pixel HR <-> Glucose Latent Cosine Alignment (Blocked CV): +0.998
+  JEPA 2s-HR-Only Blocked CV MAE (n=965)                   : 48.79 mg/dL
+
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/run_advanced_6_glucose_ai/figures/advanced_6_glucose_ai.png

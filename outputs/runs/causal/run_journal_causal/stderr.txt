@@ -1,0 +1,2 @@
+/home/antigravity/health-analytics/src/fitness_health/causal/run_journal_causal.py:61: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  w["dow"] = pd.to_datetime(w["date"]).dt.dayofweek

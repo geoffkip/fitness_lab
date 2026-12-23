@@ -1,0 +1,13 @@
+==============================================================================
+2026-12-13 POST-LUNCH STELO CGM RESPONSE (13:06 EST | 75g Carbs, 36.7g P, 23.7g F)
+==============================================================================
+Pre-lunch (13:02 -> 13:07 -> 13:17) : 143.0 -> 139.0 -> 133.0 mg/dL
+Peak                                : 178.0 mg/dL at 18:42 (+336 min)
+Excursion from 13:07 / 13:17 trough : +39.0 / +45.0 mg/dL
+Clearance (13:42 -> 14:27, 45 min)  : 178 -> 106 mg/dL (1.60 mg/dL/min)
+1h / 2h / 3h Post-Lunch             : 131.0 / 98.0 / 110.0 mg/dL
+Post-Lunch Nadir                    : 87.0 mg/dL at 15:17 (+131 min)
+3h Post-Lunch Mean / SD / CV        : 123.8 mg/dL | SD=18.2 | CV=14.7%
+Readings > 140 mg/dL post-lunch     : 18/122 (14.8%, ~90 min)
+iAUC above 105 mg/dL baseline       : 12060 mg*min/dL
+Saved plot: /home/antigravity/health-analytics/outputs/runs/glucose/analyze_lunch_response/figures/lunch_response_2026_12_13.png

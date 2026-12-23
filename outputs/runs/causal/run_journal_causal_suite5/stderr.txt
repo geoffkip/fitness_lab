@@ -1,0 +1,4 @@
+/home/antigravity/health-analytics/src/fitness_health/causal/run_journal_causal_suite5.py:309: Pandas4Warning: Series.dt.dayofweek is deprecated and will be removed in a future version. Use Series.dt.day_of_week instead.
+  w["dow"] = pd.to_datetime(w["date"]).dt.dayofweek
+/home/antigravity/health-analytics/src/fitness_health/causal/run_journal_causal_suite5.py:227: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  hits = notes_m[notes_m["notes"].str.lower().str.contains(pat, regex=True, na=False)]

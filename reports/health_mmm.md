@@ -2,7 +2,7 @@
 
 > Geometric adstock carryover, Hill diminishing-returns saturation curves, Ridge vs. Bayesian HalfNormal MAP comparison, and SLSQP optimal weekly training-budget allocation.
 
-- **Updated:** `2026-12-23 14:45 UTC`
+- **Updated:** `2026-12-23 15:53 UTC`
 - **Modules Succeeded:** `3/3`
 - **Interactive HTML Version:** [`health_mmm.html`](health_mmm.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)

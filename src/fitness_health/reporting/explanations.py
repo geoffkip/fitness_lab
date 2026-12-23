@@ -675,6 +675,16 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "Across autonomic metrics, WHOOP reads −1.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear."
         ),
     ),
+    "run_workout_timing_optimizer": ModuleExplanation(
+        question="What time of day is best for me to run or exercise — both for in-run speed/efficiency and for next-morning recovery and sleep?",
+        data="984 qualifying Garmin runs (local America/New_York time) and 1,142 WHOOP workout days paired with next-morning recovery, RHR, HRV, Deep sleep, and REM sleep.",
+        method="Compares raw and summer-heat Aerobic Efficiency Factor (speed/HR) across 6 local time windows, then runs heteroskedasticity-robust (HC3) OLS controlling for distance, pace, HR, workout strain, duration, sport type, day-of-week fixed effects, season, and baseline readiness.",
+        interpretation=(
+            "Your in-run speed and efficiency are remarkably steady from 6 AM to 8 PM (controlled pace differs by only ±2–6 sec/mi, p > 0.30), with Morning (<12 PM) winning in summer heat (EF 1.122 vs 1.072 midday) and recent 2025–2026 runs (9:34/mi). "
+            "However, later workouts impose a clear, statistically significant overnight recovery tax across both weekdays and weekends: every +1 hour later raises next-morning RHR by +0.072 bpm (p = 0.0010; +0.097 bpm/hr on run days, p = 0.0014) and lowers HRV by −0.234 ms (p = 0.011). "
+            "Identical afternoon runs (3–6 PM) raise next-day RHR +1.24 bpm (p = 0.0005) and drop HRV −3.25 ms (p = 0.011) vs. morning runs, while 8 PM+ workouts hit everything at once (−5.40% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower pace, −10.5 min REM). Best window: Morning (6–12) or Midday (12–3); hard cutoff: 8 PM."
+        ),
+    ),
 
     # ==================== PREDICTIVE ML, RL, DL & GRAPH AI (17) ====================
     "train_shap_models": ModuleExplanation(

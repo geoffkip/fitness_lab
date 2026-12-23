@@ -746,14 +746,14 @@ EXECUTIVE_SYNTHESIS: list[dict[str, Any]] = [
         "action": "Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.",
     },
     {
-        "title": "5. Sensor Calibration, Race Potential & Sleep Architecture",
-        "tag": "3-Wearable Audit · 1,009 Runs · 1,527 Nights",
+        "title": "5. Sensor Calibration, Workout Timing, Race Potential & Sleep",
+        "tag": "3-Wearable Audit · 984 Runs · 1,142 Workout Days",
         "takeaway": (
             "On exact same-day overlaps (n = 17), Garmin & Pixel VO2 Max agree tightly (r = +0.808, MAE = 0.19) — the recent 52.6 vs 48.2 gap is purely timing (Oct 6 vs Dec 5). "
-            "Estimated Lactate Threshold pace is 8:44/mi, with Blended VO2 50.4 projecting 19:48 5K / 1:30:53 Half potential (18:58 5K / 3:01:31 Marathon at Peak 53.0). "
-            "Sleep averages 241.5 min restorative/night (100.0 Deep + 141.5 REM); ≥80% bedtime consistency causally adds +7.4 min total sleep and Running adds +3.53 min REM."
+            "Workout Timing analysis shows steady speed from 6 AM–8 PM, but later training imposes a clear overnight tax (+0.097 bpm RHR/hr on run days, p = 0.0014; 8 PM+ cuts recovery −5.4%, REM −10.5 min, and slows pace +16.5 sec/mi). "
+            "Estimated LT pace is 8:44/mi (19:48 5K / 1:30:53 Half VDOT potential), and ≥80% bedtime consistency causally adds +7.4 min total sleep."
         ),
-        "action": "Lock bedtime consistency ≥80% for free restorative sleep gains, and use Blended VO2 (accounting for device update timestamps) when tracking fitness.",
+        "action": "Schedule hard/long runs in the Morning (6–12) or Midday (12–3), keep a hard 8 PM workout cutoff, and lock bedtime consistency ≥80%.",
     },
     {
         "title": "6. Optimal Meal Playbook & Live Illness Early-Warning",

@@ -6,8 +6,8 @@
 
 [![Live Dashboard](https://img.shields.io/badge/Live_Site-GitHub_Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
 [![What-If Simulator](https://img.shields.io/badge/Interactive-What--If_Simulator-ec4899?style=for-the-badge&logo=html5&logoColor=white)](https://geoffkip.github.io/fitness_lab/simulator.html)
-[![Analyses Passing](https://img.shields.io/badge/Analyses-66%2F66%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
-[![Visual Charts](https://img.shields.io/badge/Charts-104%20Generated-38bdf8?style=for-the-badge&logo=plotly&logoColor=white)](reports/SUMMARY.md)
+[![Analyses Passing](https://img.shields.io/badge/Analyses-67%2F67%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
+[![Visual Charts](https://img.shields.io/badge/Charts-105%20Generated-38bdf8?style=for-the-badge&logo=plotly&logoColor=white)](reports/SUMMARY.md)
 [![Blended VO2 Max](https://img.shields.io/badge/VO2%20Max%20Blended-50.4%20%7C%20Peak%2053.0-8b5cf6?style=for-the-badge&logo=strava&logoColor=white)](#-vo2-max-spotlight-garmin--pixel-watch-blended)
 [![Database Rows](https://img.shields.io/badge/Multi--Wearable%20DB-668%2C513%20Rows-f59e0b?style=for-the-badge&logo=sqlite&logoColor=white)](#-personal-bests--multi-wearable-snapshot)
 [![CI](https://img.shields.io/github/actions/workflow/status/geoffkip/fitness_lab/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/geoffkip/fitness_lab/actions/workflows/ci.yml)
@@ -18,7 +18,7 @@
 ![Dexcom Stelo](https://img.shields.io/badge/Dexcom%20Stelo-37%2C444%20CGM%20Readings-059669?style=flat-square)
 ![Macroscope](https://img.shields.io/badge/Macroscope-4%2C550%20Meal%20Logs-ea580c?style=flat-square)
 
-**[🌐 Live Web Dashboard](https://geoffkip.github.io/fitness_lab/)** · **[🎛️ What-If Simulator](https://geoffkip.github.io/fitness_lab/simulator.html)** · **[📖 Plain-English Guide](https://geoffkip.github.io/fitness_lab/guide.html)** · **[📝 Master Summary](reports/SUMMARY.md)** · **[💡 Personal Insights](#-what-668513-records--66-models-revealed-about-me)** · **[🖼️ Visual Showcase](#-visual-showcase)** · **[⚡ Quickstart](#-quickstart)**
+**[🌐 Live Web Dashboard](https://geoffkip.github.io/fitness_lab/)** · **[🎛️ What-If Simulator](https://geoffkip.github.io/fitness_lab/simulator.html)** · **[📖 Plain-English Guide](https://geoffkip.github.io/fitness_lab/guide.html)** · **[📝 Master Summary](reports/SUMMARY.md)** · **[💡 Personal Insights](#-what-668513-records--67-models-revealed-about-me)** · **[🖼️ Visual Showcase](#-visual-showcase)** · **[⚡ Quickstart](#-quickstart)**
 
 </div>
 
@@ -56,7 +56,7 @@ Combining **Garmin Connect** (`716` readings, 2020–2026) and **Google Health /
 
 ---
 
-## 💡 What 668,513 Records & 66 Models Revealed About Me
+## 💡 What 668,513 Records & 67 Models Revealed About Me
 
 Every single finding below was tested across multiple causal, Bayesian, ML, and deep-learning methods — including honest caveats where naive correlations or small-sample detectors were weak:
 
@@ -68,11 +68,14 @@ Every single finding below was tested across multiple causal, Bayesian, ML, and 
 - **Illness Early-Warning System (`18` illness episodes across `1,528` days):** Same-day illness detection hits **Gradient Boosting ROC-AUC = `0.725`** (`LogReg = 0.716`), mapping a clear biomarker cascade: Healthy (`72.0%` rec) → Day −1 (`70.2%`) → Day 0 onset (`+0.47 bpm` RHR, `−2.36 ms` HRV, `67.2%` rec) → Day +1 (`+1.36 bpm` RHR, `−5.53 ms` HRV, `62.9%` rec). *Honest caveat:* 24h–48h pre-symptom onset AUC is modest (`0.569–0.581` on 7–16 episodes), so treat it as a same-day triage gauge rather than a crystal ball.
 - **Zero "app-badge bias" & 2-second stress spikes:** Regression Discontinuity around WHOOP's 67% Green cutoff shows no abrupt effort jump (`τ = −0.06, p = 0.947`). Masking workouts in 2-second Pixel HR pinpoints distinct non-exercise stress spikes (`+27 bpm` above sleep baseline) clustering into gradual arousal vs. sharp sympathetic surges.
 
-### 2. 🏃 Aerobic Fitness, Race-Time Potential, Training Budget & Cross-Training
+### 2. 🏃 Aerobic Fitness, Workout Timing, Race-Time Potential & Cross-Training
+- **Best Time of Day to Run & Exercise (`984` Garmin runs · `1,142` WHOOP workout days, local `America/New_York` time):**
+  - **In-run performance:** Speed and Aerobic Efficiency are steady from **6 AM – 8 PM** (`±2–6 sec/mi` controlled, `p > 0.30`), with **Morning (<12 PM)** winning in **summer heat** (`EF = 1.122` vs. `1.072` midday) and recent **2025–2026** runs (`9:34/mi`).
+  - **Overnight recovery tax of late training:** Controlling for distance, pace, HR, strain, sport, day of week, and baseline readiness, every **+1 hour later** raises next-morning RHR by **`+0.072 bpm/hr`** (`p = 0.0010`; **`+0.097 bpm/hr`** on run days, `p = 0.0014`) and lowers HRV by **`−0.234 ms/hr`** (`p = 0.011`) — holding on both weekdays and weekends. Identical **3–6 PM runs** raise next-morning RHR **`+1.24 bpm`** (`p = 0.0005`) and drop HRV **`−3.25 ms`** (`p = 0.011`) vs. morning runs.
+  - **Hard 8 PM cutoff:** Workouts at **8 PM+** hurt everything at once: **`−5.40%` recovery** (`p = 0.036`), **`+1.67 bpm` run RHR** (`p = 0.002`), **`+16.5 sec/mi` slower pace** (`p = 0.051`), and **`−10.5 min` REM sleep**. **Optimal window:** Morning (`6–12`) or Midday (`12–3`).
 - **Running Race-Time & Threshold Predictor (`1,009` qualifying Garmin runs, `5,106.5` mi):**
   - **Estimated Lactate Threshold Pace:** **`8:44/mi`**.
-  - **Daniels VDOT Potential (Blended VO2 `50.4`):** **5K `19:48`** (`6:22/mi`) · **10K `41:03`** · **Half `1:30:53`** · **Marathon `3:09:23`**.
-  - **At Peak VO2 (`53.0`):** **5K `18:58`** · **Half `1:27:01`** · **Marathon `3:01:31`**.
+  - **Daniels VDOT Potential (Blended VO2 `50.4`):** **5K `19:48`** (`6:22/mi`) · **10K `41:03`** · **Half `1:30:53`** · **Marathon `3:09:23`** (climbing to **5K `18:58` / Half `1:27:01` / Marathon `3:01:31`** at Peak VO2 `53.0`).
   - Comparing against observed training PRs (`24:01` 5K, `48:07` 10K, `1:46:52` Half, `4:41:50` Marathon) reveals substantial aerobic ceiling headroom if you ever run a dedicated race-pace speed block.
 - **Long aerobic memory (`8.2`-week half-life) & 6.0 hr/wk MMM optimum:** Bayesian Non-Negative MMM (`n = 266` weeks) finds **Running** has an `8.2`-week carryover half-life (`α = 0.92`) and **Walking** a `3.6`-week half-life (`α = 0.82`), allocating **`3.70h` Running + `2.30h` Walking** (`+0.60 VO2 pts` per `+0.5h` marginal ROI) for pure VO2 Max growth.
 - **Cycling is a proven cross-training multiplier:** Ramping cycling (4.9h → 16.2h) beat the CausalImpact no-cycling counterfactual by **`+3.4%` Running Efficiency** (`p = 0.038`), boosted running cadence by **`+1.69 spm`** (`p < 0.0001`, `n = 732` runs), and preserved return-to-run efficiency (**`+0.013`** vs. **`−0.019`** with zero cycling) across running breaks.
@@ -133,20 +136,30 @@ Every single finding below was tested across multiple causal, Bayesian, ML, and 
       <br><sub><b>Illness Early-Warning:</b> Biomarker Onset Cascade & Live Risk Gauge (Same-Day AUC 0.725)</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://geoffkip.github.io/fitness_lab/physiology_nutrition.html#run_workout_timing_optimizer"><img src="reports/figures/physiology/run_workout_timing_optimizer__workout_timing_optimizer.png" alt="Circadian Workout Timing Optimizer"></a>
+      <br><sub><b>Workout Timing Optimizer:</b> Morning vs. Afternoon/Night Efficiency & Overnight RHR Tax</sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://geoffkip.github.io/fitness_lab/physiology_nutrition.html#run_race_time_predictor"><img src="reports/figures/physiology/run_race_time_predictor__race_time_and_threshold.png" alt="Running Race-Time & Threshold Predictor"></a>
+      <br><sub><b>Race-Time Predictor:</b> Aerobic Efficiency, LT Pace (8:44/mi) & VDOT 5K–Marathon Potential</sub>
+    </td>
+  </tr>
 </table>
 
 ---
 
 ## 📊 Interactive Web Site, What-If Simulator, Guide & Executed Notebooks
 
-All **66 registered analysis modules** (**100% passing**, **104 visual charts**) are published live via GitHub Pages with **instant search/filtering**, **click-to-zoom chart lightboxes**, and structured 4-part plain-English guides (**Question · Data Used · How the Model Works · What the Results Mean**):
+All **67 registered analysis modules** (**100% passing**, **105 visual charts**) are published live via GitHub Pages with **instant search/filtering**, **click-to-zoom chart lightboxes**, and structured 4-part plain-English guides (**Question · Data Used · How the Model Works · What the Results Mean**):
 
 | Resource | Live Web | Repo Source | Description |
 | :--- | :---: | :---: | :--- |
-| **📊 Executive Dashboard** | [Open Live](https://geoffkip.github.io/fitness_lab/) | [`reports/index.html`](reports/index.html) | Live KPIs, 6-card Executive Protocol, domain hub, and searchable 66-module registry |
+| **📊 Executive Dashboard** | [Open Live](https://geoffkip.github.io/fitness_lab/) | [`reports/index.html`](reports/index.html) | Live KPIs, 6-card Executive Protocol, domain hub, and searchable 67-module registry |
 | **🎛️ Interactive What-If Simulator** | [Launch Simulator](https://geoffkip.github.io/fitness_lab/simulator.html) | [`reports/simulator.html`](reports/simulator.html) | Live browser sliders for Training Budget→VO2/Race Times, Tomorrow's Recovery/Safe RL/Illness Risk & Meal CGM Spike Curve |
 | **📖 Plain-English Guide** | [Open Live](https://geoffkip.github.io/fitness_lab/guide.html) | [`reports/GUIDE.md`](reports/GUIDE.md) | Jargon-free guide to every wearable source and all 19 causal, MMM, CGM, RL, and ML methods/metrics |
-| **📝 Master Findings Summary** | — | [`reports/SUMMARY.md`](reports/SUMMARY.md) | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 66 modules |
+| **📝 Master Findings Summary** | — | [`reports/SUMMARY.md`](reports/SUMMARY.md) | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 67 modules |
 | **📋 Latest Daily Health Brief** | [Open Live](https://geoffkip.github.io/fitness_lab/daily_brief.html) | [`reports/daily_brief.md`](reports/daily_brief.md) | Chart-backed readiness, recovery, sleep, and training-load brief (`2026-12-23`) |
 
 ### Domain Reports & Executed Jupyter Notebooks
@@ -156,7 +169,7 @@ All **66 registered analysis modules** (**100% passing**, **104 visual charts**)
 | ⚗️ **Causal Inference & Counterfactuals** | [`causal_inference.html`](https://geoffkip.github.io/fitness_lab/causal_inference.html) | [`causal_inference.md`](reports/causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](notebooks/02_causal_inference_and_recovery.ipynb) | 13 / 13 | 17 |
 | 📈 **Health Marketing Mix Modeling (MMM)** | [`health_mmm.html`](https://geoffkip.github.io/fitness_lab/health_mmm.html) | [`health_mmm.md`](reports/health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3 / 3 | 3 |
 | 🩸 **Dexcom Stelo CGM & Glycemic AI** | [`glucose_cgm.html`](https://geoffkip.github.io/fitness_lab/glucose_cgm.html) | [`glucose_cgm.md`](reports/glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24 / 24 | 27 |
-| ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](https://geoffkip.github.io/fitness_lab/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 8 / 8 | 10 |
+| ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](https://geoffkip.github.io/fitness_lab/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 9 / 9 | 11 |
 | 🧠 **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](https://geoffkip.github.io/fitness_lab/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17 / 17 | 44 |
 | 📋 **Daily Readiness Brief** | [`daily_brief_report.html`](https://geoffkip.github.io/fitness_lab/daily_brief_report.html) | [`daily_brief_report.md`](reports/daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 1 / 1 | 3 |
 
@@ -178,18 +191,18 @@ flowchart LR
         DB[("SQLite health.db\n668,513 rows · 10 tables\n(or synthetic demo-db)")]
     end
 
-    subgraph Core["src/fitness_health/ (66 Modules)"]
+    subgraph Core["src/fitness_health/ (67 Modules)"]
         C1["ingestion/ (10)\nSync · Pipeline · DemoDB"]
         C2["causal/ (13)\nDML · AIPW · Sleep · RDD"]
         C3["mmm/ (3)\nBayesian & Ridge MMM"]
         C4["glucose/ (24)\nCGM · 2s HR · GlucoFM"]
-        C5["physiology/ (8)\nMeals · Race · Calibration"]
+        C5["physiology/ (9)\nTiming · Meals · Race · Calib"]
         C6["modeling/ (17)\nIllness · RL · HMM · GenAI"]
     end
 
     subgraph Outputs["Reports, Simulator & CI/CD"]
         OS["outputs/manifest.json\nJSON-Aware Highlights"]
-        REP["reports/*.html & simulator.html\n104 Charts · Live GitHub Pages"]
+        REP["reports/*.html & simulator.html\n105 Charts · Live GitHub Pages"]
         NB["notebooks/01..05*.ipynb\nExecuted with Inline Charts"]
     end
 
@@ -206,7 +219,7 @@ flowchart LR
 fitness_lab/
 ├── .github/workflows/
 │   ├── ci.yml                       # GitHub Actions CI: ruff lint, pytest, and synthetic demo-db smoke test
-│   └── pages.yml                    # Auto-deploys reports/ (Dashboard, Simulator, Guide, 104 charts) to GitHub Pages
+│   └── pages.yml                    # Auto-deploys reports/ (Dashboard, Simulator, Guide, 105 charts) to GitHub Pages
 ├── pyproject.toml                   # PEP 621 package metadata, optional extras, CLI entrypoint, ruff & pytest config
 ├── Makefile                         # Repeatable targets: install, sync, pipeline, demo-db, run-core, run-all, report, notebooks, test, lint
 ├── README.md                        # Project showcase & documentation (this file)
@@ -220,9 +233,9 @@ fitness_lab/
 │       ├── causal/                  # RDD, DiD, Synthetic Control, CausalImpact, DML/AIPW, Uplift, Cox, Sleep Architecture Causal (13)
 │       ├── mmm/                     # Ridge + Hill MMM, Bayesian HalfNormal MAP MMM, PyMC-Marketing MCMC (3)
 │       ├── glucose/                 # Dexcom Stelo CGM, diet sensitivity, SHAP, GlucoFM & 2s HR glucose AI (24)
-│       ├── physiology/              # 2s Pixel HR, post-run HRR, 5-way nutrition, Optimal Meal Playbook, Race Predictor, Calibration Audit (8)
+│       ├── physiology/              # 2s Pixel HR, post-run HRR, 5-way nutrition, Meal Playbook, Race Predictor, Calibration, Workout Timing (9)
 │       ├── modeling/                # Illness Early-Warning, XGBoost/SHAP, Offline RL, RNN/LSTM, GNN/Graphs, ABM, HMM/GP, GenAI (17)
-│       └── reporting/               # explanations.py (66/66), simulator_builder.py, daily_brief.py, runner.py, report_generator.py, notebook_builder.py
+│       └── reporting/               # explanations.py (67/67), simulator_builder.py, daily_brief.py, runner.py, report_generator.py, notebook_builder.py
 ├── outputs/
 │   ├── manifest.json                # Master machine-readable registry of every analysis run
 │   ├── summary/kpis_and_findings.json
@@ -232,9 +245,9 @@ fitness_lab/
 │   ├── simulator.html               # Interactive HTML5+JS What-If Health Coach & Simulator
 │   ├── guide.html & GUIDE.md        # Searchable Plain-English Data, Methods & Metrics Guide
 │   ├── <domain>.html & <domain>.md  # Per-domain interactive HTML (filter + chart lightbox) & Markdown reports
-│   └── figures/<domain>/*.png       # 104 canonical generated charts
+│   └── figures/<domain>/*.png       # 105 canonical generated charts
 ├── notebooks/                       # 5 executed Jupyter notebooks with inline tables & embedded charts
-└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, simulator, 66/66 explanations, syntax & CLI)
+└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, simulator, 67/67 explanations, syntax & CLI)
 ```
 
 </details>

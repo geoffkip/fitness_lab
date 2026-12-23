@@ -2,8 +2,8 @@
 
 > 463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope & Google Health nutrition modeling.
 
-- **Updated:** `2026-12-23 14:45 UTC`
-- **Modules Succeeded:** `8/8`
+- **Updated:** `2026-12-23 15:53 UTC`
+- **Modules Succeeded:** `9/9`
 - **Interactive HTML Version:** [`physiology_nutrition.html`](physiology_nutrition.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb)
@@ -20,6 +20,7 @@
 | `run_pixel_2s_6models` | [Pixel Watch 2-Second HR 6-Model Suite](#run-pixel-2s-6models) | `success` | 36.2s | 2 |
 | `run_race_time_predictor` | [Running Race-Time & Aerobic Threshold Predictor](#run-race-time-predictor) | `success` | 2.3s | 1 |
 | `run_sensor_calibration_audit` | [3-Wearable Sensor Calibration & Agreement Audit](#run-sensor-calibration-audit) | `success` | 4.0s | 1 |
+| `run_workout_timing_optimizer` | [Circadian Workout Timing & Running Performance Optimizer](#run-workout-timing-optimizer) | `success` | 14.3s | 1 |
 
 ---
 
@@ -323,5 +324,45 @@
 - `device_agreement · HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154`
 - `device_agreement · VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808`
 - `device_agreement · Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924`
+
+</details>
+
+---
+
+## Circadian Workout Timing & Running Performance Optimizer
+
+**Module:** `fitness_health.physiology.run_workout_timing_optimizer` | **Status:** `success` | **Duration:** `14.3s`
+
+- **Question:** What time of day is best for me to run or exercise — both for in-run speed/efficiency and for next-morning recovery and sleep?
+- **Data Used:** 984 qualifying Garmin runs (local America/New_York time) and 1,142 WHOOP workout days paired with next-morning recovery, RHR, HRV, Deep sleep, and REM sleep.
+- **How the Model Works:** Compares raw and summer-heat Aerobic Efficiency Factor (speed/HR) across 6 local time windows, then runs heteroskedasticity-robust (HC3) OLS controlling for distance, pace, HR, workout strain, duration, sport type, day-of-week fixed effects, season, and baseline readiness.
+
+> **What the Results Mean:** Your in-run speed and efficiency are remarkably steady from 6 AM to 8 PM (controlled pace differs by only ±2–6 sec/mi, p > 0.30), with Morning (<12 PM) winning in summer heat (EF 1.122 vs 1.072 midday) and recent 2025–2026 runs (9:34/mi). However, later workouts impose a clear, statistically significant overnight recovery tax across both weekdays and weekends: every +1 hour later raises next-morning RHR by +0.072 bpm (p = 0.0010; +0.097 bpm/hr on run days, p = 0.0014) and lowers HRV by −0.234 ms (p = 0.011). Identical afternoon runs (3–6 PM) raise next-day RHR +1.24 bpm (p = 0.0005) and drop HRV −3.25 ms (p = 0.011) vs. morning runs, while 8 PM+ workouts hit everything at once (−5.40% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower pace, −10.5 min REM). Best window: Morning (6–12) or Midday (12–3); hard cutoff: 8 PM.
+
+### Generated Figures
+
+![workout timing optimizer](figures/physiology/run_workout_timing_optimizer__workout_timing_optimizer.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
+
+- `running_performance_by_tod · 1_Early Morning (<9am): n_runs=109, avg_dist_mi=5.06, avg_pace=9:33/mi, avg_pace_min=9.55, avg_hr=152, avg_ef=1.12, avg_cadence=163`
+- `running_performance_by_tod · 2_Late Morning (9am-12pm): n_runs=143, avg_dist_mi=7.17, avg_pace=9:39/mi, avg_pace_min=9.65, avg_hr=154, avg_ef=1.09, avg_cadence=164`
+- `running_performance_by_tod · 3_Midday (12-3pm): n_runs=117, avg_dist_mi=5.52, avg_pace=9:39/mi, avg_pace_min=9.66, avg_hr=154, avg_ef=1.09, avg_cadence=162`
+- `running_performance_by_tod · 4_Afternoon (3-6pm): n_runs=468, avg_dist_mi=4.69, avg_pace=9:39/mi, avg_pace_min=9.65, avg_hr=152, avg_ef=1.1, avg_cadence=162`
+- `running_performance_by_tod · 5_Evening (6-8pm): n_runs=105, avg_dist_mi=4.36, avg_pace=9:41/mi, avg_pace_min=9.69, avg_hr=151, avg_ef=1.11, avg_cadence=162`
+- `running_performance_by_tod · 6_Night (8pm+): n_runs=42, avg_dist_mi=4.11, avg_pace=10:01/mi, avg_pace_min=10, avg_hr=150, avg_ef=1.08, avg_cadence=160`
+- `summer_heat_efficiency · 1_Morning (<12pm): n=85, avg_pace=9:40/mi, avg_hr=149, avg_ef=1.12`
+- `summer_heat_efficiency · 2_Midday (12-3pm): n=26, avg_pace=9:55/mi, avg_hr=153, avg_ef=1.07`
+- `summer_heat_efficiency · 3_Afternoon (3-6pm): n=112, avg_pace=9:43/mi, avg_hr=152, avg_ef=1.1`
+- `summer_heat_efficiency · 4_Evening (6-8pm): n=35, avg_pace=9:36/mi, avg_hr=152, avg_ef=1.11`
+- `summer_heat_efficiency · 5_Night (8pm+): n=10, avg_pace=9:57/mi, avg_hr=147, avg_ef=1.1`
+- `controlled_run_performance_vs_late_morning · 1_Early Morning (<9am): pace_delta_sec_per_mi=-6.1, pace_p=0.375, ef_delta=0.0064, ef_p=0.607`
+- `controlled_run_performance_vs_late_morning · 3_Midday (12-3pm): pace_delta_sec_per_mi=-3.5, pace_p=0.56, ef_delta=0.0008, ef_p=0.936`
+- `controlled_run_performance_vs_late_morning · 4_Afternoon (3-6pm): pace_delta_sec_per_mi=-4.1, pace_p=0.467, ef_delta=0.0081, ef_p=0.375`
+- `controlled_run_performance_vs_late_morning · 5_Evening (6-8pm): pace_delta_sec_per_mi=-0.9, pace_p=0.896, ef_delta=0.0072, ef_p=0.532`
+- `controlled_run_performance_vs_late_morning · 6_Night (8pm+): pace_delta_sec_per_mi=16.5, pace_p=0.0514, ef_delta=-0.0247, ef_p=0.131`
+- `controlled_all_workouts_next_day_vs_morning · next_recovery_pct · 2_Midday (12-3pm): coef=-1.68, p=0.312`
+- `controlled_all_workouts_next_day_vs_morning · next_recovery_pct · 3_Afternoon (3-6pm): coef=-1.37, p=0.325`
 
 </details>

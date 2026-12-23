@@ -214,9 +214,9 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       <h1>❤️ Physiology, High-Res HR &amp; Nutrition</h1>
       <p>463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope &amp; Google Health nutrition modeling.</p>
       <div class="meta-row">
-        <span class="pill ok">8/8 modules succeeded</span>
-        <span class="pill">10 charts generated</span>
-        <span class="pill">Updated 2026-12-23 14:45 UTC</span>
+        <span class="pill ok">9/9 modules succeeded</span>
+        <span class="pill">11 charts generated</span>
+        <span class="pill">Updated 2026-12-23 15:53 UTC</span>
         <a class="btn primary" href="physiology_nutrition.md">View Markdown Report</a>
         <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
@@ -2370,6 +2370,415 @@ pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: au
       &quot;cal_intercept&quot;: -2045.47
     }
   }
+}
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_workout_timing_optimizer">
+          <div class="analysis-header">
+            <div>
+              <h3>Circadian Workout Timing &amp; Running Performance Optimizer</h3>
+              <div class="code-tag">fitness_health.physiology.run_workout_timing_optimizer</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">14.3s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>What time of day is best for me to run or exercise — both for in-run speed/efficiency and for next-morning recovery and sleep?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>984 qualifying Garmin runs (local America/New_York time) and 1,142 WHOOP workout days paired with next-morning recovery, RHR, HRV, Deep sleep, and REM sleep.</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Compares raw and summer-heat Aerobic Efficiency Factor (speed/HR) across 6 local time windows, then runs heteroskedasticity-robust (HC3) OLS controlling for distance, pace, HR, workout strain, duration, sport type, day-of-week fixed effects, season, and baseline readiness.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Your in-run speed and efficiency are remarkably steady from 6 AM to 8 PM (controlled pace differs by only ±2–6 sec/mi, p &gt; 0.30), with Morning (&lt;12 PM) winning in summer heat (EF 1.122 vs 1.072 midday) and recent 2025–2026 runs (9:34/mi). However, later workouts impose a clear, statistically significant overnight recovery tax across both weekdays and weekends: every +1 hour later raises next-morning RHR by +0.072 bpm (p = 0.0010; +0.097 bpm/hr on run days, p = 0.0014) and lowers HRV by −0.234 ms (p = 0.011). Identical afternoon runs (3–6 PM) raise next-day RHR +1.24 bpm (p = 0.0005) and drop HRV −3.25 ms (p = 0.011) vs. morning runs, while 8 PM+ workouts hit everything at once (−5.40% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower pace, −10.5 min REM). Best window: Morning (6–12) or Midday (12–3); hard cutoff: 8 PM.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/physiology/run_workout_timing_optimizer__workout_timing_optimizer.png" target="_blank"><img src="figures/physiology/run_workout_timing_optimizer__workout_timing_optimizer.png" loading="lazy" alt="workout timing optimizer"></a><div class="fig-caption">workout timing optimizer</div></div></div>
+          <details><summary>Supporting technical metrics (24 lines)</summary><div class="highlights"><ul><li>running_performance_by_tod · 1_Early Morning (&lt;9am): n_runs=109, avg_dist_mi=5.06, avg_pace=9:33/mi, avg_pace_min=9.55, avg_hr=152, avg_ef=1.12, avg_cadence=163</li><li>running_performance_by_tod · 2_Late Morning (9am-12pm): n_runs=143, avg_dist_mi=7.17, avg_pace=9:39/mi, avg_pace_min=9.65, avg_hr=154, avg_ef=1.09, avg_cadence=164</li><li>running_performance_by_tod · 3_Midday (12-3pm): n_runs=117, avg_dist_mi=5.52, avg_pace=9:39/mi, avg_pace_min=9.66, avg_hr=154, avg_ef=1.09, avg_cadence=162</li><li>running_performance_by_tod · 4_Afternoon (3-6pm): n_runs=468, avg_dist_mi=4.69, avg_pace=9:39/mi, avg_pace_min=9.65, avg_hr=152, avg_ef=1.1, avg_cadence=162</li><li>running_performance_by_tod · 5_Evening (6-8pm): n_runs=105, avg_dist_mi=4.36, avg_pace=9:41/mi, avg_pace_min=9.69, avg_hr=151, avg_ef=1.11, avg_cadence=162</li><li>running_performance_by_tod · 6_Night (8pm+): n_runs=42, avg_dist_mi=4.11, avg_pace=10:01/mi, avg_pace_min=10, avg_hr=150, avg_ef=1.08, avg_cadence=160</li><li>summer_heat_efficiency · 1_Morning (&lt;12pm): n=85, avg_pace=9:40/mi, avg_hr=149, avg_ef=1.12</li><li>summer_heat_efficiency · 2_Midday (12-3pm): n=26, avg_pace=9:55/mi, avg_hr=153, avg_ef=1.07</li><li>summer_heat_efficiency · 3_Afternoon (3-6pm): n=112, avg_pace=9:43/mi, avg_hr=152, avg_ef=1.1</li><li>summer_heat_efficiency · 4_Evening (6-8pm): n=35, avg_pace=9:36/mi, avg_hr=152, avg_ef=1.11</li><li>summer_heat_efficiency · 5_Night (8pm+): n=10, avg_pace=9:57/mi, avg_hr=147, avg_ef=1.1</li><li>controlled_run_performance_vs_late_morning · 1_Early Morning (&lt;9am): pace_delta_sec_per_mi=-6.1, pace_p=0.375, ef_delta=0.0064, ef_p=0.607</li><li>controlled_run_performance_vs_late_morning · 3_Midday (12-3pm): pace_delta_sec_per_mi=-3.5, pace_p=0.56, ef_delta=0.0008, ef_p=0.936</li><li>controlled_run_performance_vs_late_morning · 4_Afternoon (3-6pm): pace_delta_sec_per_mi=-4.1, pace_p=0.467, ef_delta=0.0081, ef_p=0.375</li><li>controlled_run_performance_vs_late_morning · 5_Evening (6-8pm): pace_delta_sec_per_mi=-0.9, pace_p=0.896, ef_delta=0.0072, ef_p=0.532</li><li>controlled_run_performance_vs_late_morning · 6_Night (8pm+): pace_delta_sec_per_mi=16.5, pace_p=0.0514, ef_delta=-0.0247, ef_p=0.131</li><li>controlled_all_workouts_next_day_vs_morning · next_recovery_pct · 2_Midday (12-3pm): coef=-1.68, p=0.312</li><li>controlled_all_workouts_next_day_vs_morning · next_recovery_pct · 3_Afternoon (3-6pm): coef=-1.37, p=0.325</li><li>controlled_all_workouts_next_day_vs_morning · next_recovery_pct · 4_Evening (6-8pm): coef=-1.72, p=0.301</li><li>controlled_all_workouts_next_day_vs_morning · next_recovery_pct · 5_Night (8pm+): coef=-5.4, p=0.036</li><li>controlled_all_workouts_next_day_vs_morning · next_rhr_bpm · 2_Midday (12-3pm): coef=0.161, p=0.486</li><li>controlled_all_workouts_next_day_vs_morning · next_rhr_bpm · 3_Afternoon (3-6pm): coef=0.419, p=0.0373</li><li>controlled_all_workouts_next_day_vs_morning · next_rhr_bpm · 4_Evening (6-8pm): coef=0.422, p=0.0838</li><li>controlled_all_workouts_next_day_vs_morning · next_rhr_bpm · 5_Night (8pm+): coef=0.882, p=0.0207</li></ul></div></details>
+          <details><summary>Full raw console output (383 lines)</summary><pre class="log">{
+  &quot;n_qualifying_garmin_runs&quot;: 984,
+  &quot;n_whoop_workout_days&quot;: 1142,
+  &quot;n_garmin_runs_with_whoop&quot;: 492,
+  &quot;best_overall_window&quot;: &quot;Morning (6:00 AM - 12:00 PM), with Midday (12:00 - 3:00 PM) #2 outside summer heat&quot;,
+  &quot;hard_cutoff&quot;: &quot;Finish workouts before 8:00 PM (-5.4% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower, -10.5 min REM)&quot;,
+  &quot;running_performance_by_tod&quot;: {
+    &quot;1_Early Morning (&lt;9am)&quot;: {
+      &quot;n_runs&quot;: 109,
+      &quot;avg_dist_mi&quot;: 5.06,
+      &quot;avg_pace&quot;: &quot;9:33/mi&quot;,
+      &quot;avg_pace_min&quot;: 9.554,
+      &quot;avg_hr&quot;: 152.0,
+      &quot;avg_ef&quot;: 1.117,
+      &quot;avg_cadence&quot;: 162.9,
+      &quot;raw_next_recovery_pct&quot;: 71.4,
+      &quot;raw_delta_recovery_pct&quot;: 3.41
+    },
+    &quot;2_Late Morning (9am-12pm)&quot;: {
+      &quot;n_runs&quot;: 143,
+      &quot;avg_dist_mi&quot;: 7.17,
+      &quot;avg_pace&quot;: &quot;9:39/mi&quot;,
+      &quot;avg_pace_min&quot;: 9.653,
+      &quot;avg_hr&quot;: 154.5,
+      &quot;avg_ef&quot;: 1.086,
+      &quot;avg_cadence&quot;: 164.3,
+      &quot;raw_next_recovery_pct&quot;: 72.9,
+      &quot;raw_delta_recovery_pct&quot;: 1.71
+    },
+    &quot;3_Midday (12-3pm)&quot;: {
+      &quot;n_runs&quot;: 117,
+      &quot;avg_dist_mi&quot;: 5.52,
+      &quot;avg_pace&quot;: &quot;9:39/mi&quot;,
+      &quot;avg_pace_min&quot;: 9.658,
+      &quot;avg_hr&quot;: 154.2,
+      &quot;avg_ef&quot;: 1.087,
+      &quot;avg_cadence&quot;: 162.0,
+      &quot;raw_next_recovery_pct&quot;: 76.1,
+      &quot;raw_delta_recovery_pct&quot;: 3.1
+    },
+    &quot;4_Afternoon (3-6pm)&quot;: {
+      &quot;n_runs&quot;: 468,
+      &quot;avg_dist_mi&quot;: 4.69,
+      &quot;avg_pace&quot;: &quot;9:39/mi&quot;,
+      &quot;avg_pace_min&quot;: 9.655,
+      &quot;avg_hr&quot;: 152.5,
+      &quot;avg_ef&quot;: 1.1,
+      &quot;avg_cadence&quot;: 161.7,
+      &quot;raw_next_recovery_pct&quot;: 67.1,
+      &quot;raw_delta_recovery_pct&quot;: -4.48
+    },
+    &quot;5_Evening (6-8pm)&quot;: {
+      &quot;n_runs&quot;: 105,
+      &quot;avg_dist_mi&quot;: 4.36,
+      &quot;avg_pace&quot;: &quot;9:41/mi&quot;,
+      &quot;avg_pace_min&quot;: 9.686,
+      &quot;avg_hr&quot;: 150.7,
+      &quot;avg_ef&quot;: 1.11,
+      &quot;avg_cadence&quot;: 161.7,
+      &quot;raw_next_recovery_pct&quot;: 68.3,
+      &quot;raw_delta_recovery_pct&quot;: -3.78
+    },
+    &quot;6_Night (8pm+)&quot;: {
+      &quot;n_runs&quot;: 42,
+      &quot;avg_dist_mi&quot;: 4.11,
+      &quot;avg_pace&quot;: &quot;10:01/mi&quot;,
+      &quot;avg_pace_min&quot;: 10.016,
+      &quot;avg_hr&quot;: 149.9,
+      &quot;avg_ef&quot;: 1.079,
+      &quot;avg_cadence&quot;: 160.4,
+      &quot;raw_next_recovery_pct&quot;: 67.1,
+      &quot;raw_delta_recovery_pct&quot;: -4.12
+    }
+  },
+  &quot;summer_heat_efficiency&quot;: {
+    &quot;1_Morning (&lt;12pm)&quot;: {
+      &quot;n&quot;: 85,
+      &quot;avg_pace&quot;: &quot;9:40/mi&quot;,
+      &quot;avg_hr&quot;: 149.4,
+      &quot;avg_ef&quot;: 1.122
+    },
+    &quot;2_Midday (12-3pm)&quot;: {
+      &quot;n&quot;: 26,
+      &quot;avg_pace&quot;: &quot;9:55/mi&quot;,
+      &quot;avg_hr&quot;: 152.7,
+      &quot;avg_ef&quot;: 1.072
+    },
+    &quot;3_Afternoon (3-6pm)&quot;: {
+      &quot;n&quot;: 112,
+      &quot;avg_pace&quot;: &quot;9:43/mi&quot;,
+      &quot;avg_hr&quot;: 151.7,
+      &quot;avg_ef&quot;: 1.097
+    },
+    &quot;4_Evening (6-8pm)&quot;: {
+      &quot;n&quot;: 35,
+      &quot;avg_pace&quot;: &quot;9:36/mi&quot;,
+      &quot;avg_hr&quot;: 151.5,
+      &quot;avg_ef&quot;: 1.115
+    },
+    &quot;5_Night (8pm+)&quot;: {
+      &quot;n&quot;: 10,
+      &quot;avg_pace&quot;: &quot;9:57/mi&quot;,
+      &quot;avg_hr&quot;: 147.1,
+      &quot;avg_ef&quot;: 1.103
+    }
+  },
+  &quot;controlled_run_performance_vs_late_morning&quot;: {
+    &quot;1_Early Morning (&lt;9am)&quot;: {
+      &quot;pace_delta_sec_per_mi&quot;: -6.1,
+      &quot;pace_p&quot;: 0.3752,
+      &quot;ef_delta&quot;: 0.0064,
+      &quot;ef_p&quot;: 0.6065
+    },
+    &quot;3_Midday (12-3pm)&quot;: {
+      &quot;pace_delta_sec_per_mi&quot;: -3.5,
+      &quot;pace_p&quot;: 0.5599,
+      &quot;ef_delta&quot;: 0.0008,
+      &quot;ef_p&quot;: 0.9365
+    },
+    &quot;4_Afternoon (3-6pm)&quot;: {
+      &quot;pace_delta_sec_per_mi&quot;: -4.1,
+      &quot;pace_p&quot;: 0.4669,
+      &quot;ef_delta&quot;: 0.0081,
+      &quot;ef_p&quot;: 0.3753
+    },
+    &quot;5_Evening (6-8pm)&quot;: {
+      &quot;pace_delta_sec_per_mi&quot;: -0.9,
+      &quot;pace_p&quot;: 0.8961,
+      &quot;ef_delta&quot;: 0.0072,
+      &quot;ef_p&quot;: 0.5317
+    },
+    &quot;6_Night (8pm+)&quot;: {
+      &quot;pace_delta_sec_per_mi&quot;: 16.5,
+      &quot;pace_p&quot;: 0.0514,
+      &quot;ef_delta&quot;: -0.0247,
+      &quot;ef_p&quot;: 0.1308
+    }
+  },
+  &quot;controlled_all_workouts_next_day_vs_morning&quot;: {
+    &quot;next_recovery_pct&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: -1.679,
+        &quot;p&quot;: 0.3125
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: -1.371,
+        &quot;p&quot;: 0.3254
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: -1.724,
+        &quot;p&quot;: 0.3009
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: -5.397,
+        &quot;p&quot;: 0.036
+      }
+    },
+    &quot;next_rhr_bpm&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: 0.161,
+        &quot;p&quot;: 0.4859
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: 0.419,
+        &quot;p&quot;: 0.0373
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: 0.422,
+        &quot;p&quot;: 0.0838
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: 0.882,
+        &quot;p&quot;: 0.0207
+      }
+    },
+    &quot;next_hrv_ms&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: -1.445,
+        &quot;p&quot;: 0.1641
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: -1.619,
+        &quot;p&quot;: 0.053
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: -1.63,
+        &quot;p&quot;: 0.112
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: -3.206,
+        &quot;p&quot;: 0.0305
+      }
+    },
+    &quot;next_sleep_min&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: -7.818,
+        &quot;p&quot;: 0.1122
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: 4.88,
+        &quot;p&quot;: 0.2723
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: 8.39,
+        &quot;p&quot;: 0.1005
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: -16.507,
+        &quot;p&quot;: 0.0923
+      }
+    },
+    &quot;next_deep_min&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: 0.338,
+        &quot;p&quot;: 0.8505
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: 4.015,
+        &quot;p&quot;: 0.0133
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: 4.493,
+        &quot;p&quot;: 0.024
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: 3.064,
+        &quot;p&quot;: 0.3341
+      }
+    },
+    &quot;next_rem_min&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: 2.183,
+        &quot;p&quot;: 0.5243
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: 5.041,
+        &quot;p&quot;: 0.093
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: 4.374,
+        &quot;p&quot;: 0.2233
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: -10.49,
+        &quot;p&quot;: 0.0523
+      }
+    }
+  },
+  &quot;controlled_garmin_runs_next_day_vs_morning&quot;: {
+    &quot;next_recovery_pct&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: 3.576,
+        &quot;p&quot;: 0.1121
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: -3.912,
+        &quot;p&quot;: 0.0924
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: -1.92,
+        &quot;p&quot;: 0.4793
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: -3.064,
+        &quot;p&quot;: 0.4028
+      }
+    },
+    &quot;next_rhr_bpm&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: 0.115,
+        &quot;p&quot;: 0.7278
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: 1.244,
+        &quot;p&quot;: 0.0005
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: 0.99,
+        &quot;p&quot;: 0.0222
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: 1.668,
+        &quot;p&quot;: 0.002
+      }
+    },
+    &quot;next_hrv_ms&quot;: {
+      &quot;2_Midday (12-3pm)&quot;: {
+        &quot;coef&quot;: 1.002,
+        &quot;p&quot;: 0.4621
+      },
+      &quot;3_Afternoon (3-6pm)&quot;: {
+        &quot;coef&quot;: -3.248,
+        &quot;p&quot;: 0.0107
+      },
+      &quot;4_Evening (6-8pm)&quot;: {
+        &quot;coef&quot;: -1.939,
+        &quot;p&quot;: 0.231
+      },
+      &quot;5_Night (8pm+)&quot;: {
+        &quot;coef&quot;: -1.896,
+        &quot;p&quot;: 0.3496
+      }
+    }
+  },
+  &quot;continuous_per_hour_later_slopes&quot;: {
+    &quot;all_workouts&quot;: {
+      &quot;n&quot;: 1142,
+      &quot;recovery_per_hr&quot;: {
+        &quot;slope&quot;: -0.3068,
+        &quot;p&quot;: 0.0437
+      },
+      &quot;rhr_per_hr&quot;: {
+        &quot;slope&quot;: 0.0716,
+        &quot;p&quot;: 0.001
+      },
+      &quot;hrv_per_hr&quot;: {
+        &quot;slope&quot;: -0.2344,
+        &quot;p&quot;: 0.0105
+      }
+    },
+    &quot;run_days&quot;: {
+      &quot;n&quot;: 599,
+      &quot;recovery_per_hr&quot;: {
+        &quot;slope&quot;: -0.407,
+        &quot;p&quot;: 0.0521
+      },
+      &quot;rhr_per_hr&quot;: {
+        &quot;slope&quot;: 0.0966,
+        &quot;p&quot;: 0.0014
+      },
+      &quot;hrv_per_hr&quot;: {
+        &quot;slope&quot;: -0.3337,
+        &quot;p&quot;: 0.0094
+      }
+    },
+    &quot;strength_only&quot;: {
+      &quot;n&quot;: 260,
+      &quot;recovery_per_hr&quot;: {
+        &quot;slope&quot;: -0.44,
+        &quot;p&quot;: 0.3667
+      },
+      &quot;rhr_per_hr&quot;: {
+        &quot;slope&quot;: 0.0789,
+        &quot;p&quot;: 0.1712
+      },
+      &quot;hrv_per_hr&quot;: {
+        &quot;slope&quot;: -0.518,
+        &quot;p&quot;: 0.0514
+      }
+    },
+    &quot;weekdays_only&quot;: {
+      &quot;n&quot;: 748,
+      &quot;recovery_per_hr&quot;: {
+        &quot;slope&quot;: -0.3674,
+        &quot;p&quot;: 0.0495
+      },
+      &quot;rhr_per_hr&quot;: {
+        &quot;slope&quot;: 0.0607,
+        &quot;p&quot;: 0.0289
+      },
+      &quot;hrv_per_hr&quot;: {
+        &quot;slope&quot;: -0.2362,
+        &quot;p&quot;: 0.0324
+      }
+    },
+    &quot;weekends_only&quot;: {
+      &quot;n&quot;: 394,
+      &quot;recovery_per_hr&quot;: {
+        &quot;slope&quot;: -0.3848,
+        &quot;p&quot;: 0.1746
+      },
+      &quot;rhr_per_hr&quot;: {
+        &quot;slope&quot;: 0.1086,
+        &quot;p&quot;: 0.0036
+      },
+      &quot;hrv_per_hr&quot;: {
+        &quot;slope&quot;: -0.3583,
+        &quot;p&quot;: 0.0506
+      }
+    }
+  },
+  &quot;figure&quot;: &quot;/home/antigravity/health-analytics/outputs/runs/physiology/run_workout_timing_optimizer/figures/workout_timing_optimizer.png&quot;
 }
 </pre></details>
         </article>

@@ -287,6 +287,11 @@ ANALYSIS_REGISTRY: list[AnalysisSpec] = [
         "Bland-Altman bias, correlation, and calibration across WHOOP, Garmin, and Pixel Watch (RHR, HRV, VO2 Max).",
         tier="core",
     ),
+    AnalysisSpec(
+        "physiology", "run_workout_timing_optimizer", "Circadian Workout Timing & Running Performance Optimizer",
+        "Analyzes running pace/efficiency and controlled overnight recovery/RHR/HRV/sleep across local workout start times.",
+        tier="core",
+    ),
     # --- Predictive ML, RL, DL, Graph & Frontier DS ---
     AnalysisSpec(
         "modeling", "run_illness_early_warning", "48-Hour Illness & Overtraining Early-Warning Detector",

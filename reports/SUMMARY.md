@@ -1,6 +1,6 @@
 # Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-23 14:45 UTC` | **Executed Analyses:** `66/66` | **Generated Charts:** `104` | **Database Rows:** `668,513`
+> **Generated:** `2026-12-23 15:53 UTC` | **Executed Analyses:** `67/67` | **Generated Charts:** `105` | **Database Rows:** `668,513`
 
 ## Executive Findings & Actionable Protocol
 
@@ -28,11 +28,11 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 
 > **Actionable Protocol:** Let morning HRV + RHR deviation gate daily intensity: Green → aerobic/hard intervals; Yellow → moderate lift/zone-2; Red → recovery walk/rest.
 
-### 5. Sensor Calibration, Race Potential & Sleep Architecture — _3-Wearable Audit · 1,009 Runs · 1,527 Nights_
+### 5. Sensor Calibration, Workout Timing, Race Potential & Sleep — _3-Wearable Audit · 984 Runs · 1,142 Workout Days_
 
-On exact same-day overlaps (n = 17), Garmin & Pixel VO2 Max agree tightly (r = +0.808, MAE = 0.19) — the recent 52.6 vs 48.2 gap is purely timing (Oct 6 vs Dec 5). Estimated Lactate Threshold pace is 8:44/mi, with Blended VO2 50.4 projecting 19:48 5K / 1:30:53 Half potential (18:58 5K / 3:01:31 Marathon at Peak 53.0). Sleep averages 241.5 min restorative/night (100.0 Deep + 141.5 REM); ≥80% bedtime consistency causally adds +7.4 min total sleep and Running adds +3.53 min REM.
+On exact same-day overlaps (n = 17), Garmin & Pixel VO2 Max agree tightly (r = +0.808, MAE = 0.19) — the recent 52.6 vs 48.2 gap is purely timing (Oct 6 vs Dec 5). Workout Timing analysis shows steady speed from 6 AM–8 PM, but later training imposes a clear overnight tax (+0.097 bpm RHR/hr on run days, p = 0.0014; 8 PM+ cuts recovery −5.4%, REM −10.5 min, and slows pace +16.5 sec/mi). Estimated LT pace is 8:44/mi (19:48 5K / 1:30:53 Half VDOT potential), and ≥80% bedtime consistency causally adds +7.4 min total sleep.
 
-> **Actionable Protocol:** Lock bedtime consistency ≥80% for free restorative sleep gains, and use Blended VO2 (accounting for device update timestamps) when tracking fitness.
+> **Actionable Protocol:** Schedule hard/long runs in the Morning (6–12) or Midday (12–3), keep a hard 8 PM workout cutoff, and lock bedtime consistency ≥80%.
 
 ### 6. Optimal Meal Playbook & Live Illness Early-Warning — _617 Scored Meals · 18 Illness Episodes_
 
@@ -52,7 +52,7 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 | ⚗️ Causal Inference & Counterfactuals | [`causal_inference.html`](causal_inference.html) | [`causal_inference.md`](causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb) | 13/13 | 17 |
 | 📈 Health Marketing Mix Modeling (MMM) | [`health_mmm.html`](health_mmm.html) | [`health_mmm.md`](health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3/3 | 3 |
 | 🩸 Dexcom Stelo CGM & Glycemic AI | [`glucose_cgm.html`](glucose_cgm.html) | [`glucose_cgm.md`](glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24/24 | 27 |
-| ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 8/8 | 10 |
+| ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 9/9 | 11 |
 | 🧠 Predictive ML, SHAP, RL, DL & Graph AI | [`ml_modeling.html`](ml_modeling.html) | [`ml_modeling.md`](ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17/17 | 44 |
 | 📋 Daily Readiness & Executive Brief | [`daily_brief_report.html`](daily_brief_report.html) | [`daily_brief_report.md`](daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 1/1 | 3 |
 
@@ -128,6 +128,7 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 - **Pixel Watch 2-Second HR 6-Model Suite** (`run_pixel_2s_6models`): Detected 22 non-workout daytime spikes clustering cleanly into two physiological signatures: gradual moderate arousal (+1.93 bpm/s rise, −1.02 bpm/min cooldown) vs. sharper sympathetic surges (+2.79 bpm/s rise, faster −1.49 bpm/min recovery).
 - **Running Race-Time & Aerobic Threshold Predictor** (`run_race_time_predictor`): Estimated Lactate Threshold pace is 8:44/mi. At your current Blended VO2 Max (50.4), Daniels VDOT aerobic potential is 19:48 5K (6:22/mi), 41:03 10K, 1:30:53 Half, and 3:09:23 Marathon (climbing to 18:58 5K / 1:27:01 Half / 3:01:31 Marathon at your Peak VO2 of 53.0). Comparing against observed training PRs (24:01 5K, 48:07 10K, 1:46:52 Half) confirms substantial aerobic ceiling headroom if you ever target a dedicated race-pace speed block.
 - **3-Wearable Sensor Calibration & Agreement Audit** (`run_sensor_calibration_audit`): Major discovery: On exact same-day overlaps (n = 17), Garmin and Pixel VO2 Max agree remarkably closely (r = +0.808, p = 8.6e-5, bias +0.05, MAE = 0.19)! The apparent gap between latest Pixel (52.6) and Garmin (48.2) is purely a timestamp artifact: Pixel last recorded VO2 on Oct 6 at peak late-summer fitness, while Garmin updated Dec 5 after lower late-autumn mileage. Across autonomic metrics, WHOOP reads −1.88 bpm lower RHR (r = 0.634) and +10.34 ms higher HRV than Pixel Watch, while Pixel logs +3,072 more daily steps than Garmin (r = 0.924) due to 24/7 wrist wear.
+- **Circadian Workout Timing & Running Performance Optimizer** (`run_workout_timing_optimizer`): Your in-run speed and efficiency are remarkably steady from 6 AM to 8 PM (controlled pace differs by only ±2–6 sec/mi, p > 0.30), with Morning (<12 PM) winning in summer heat (EF 1.122 vs 1.072 midday) and recent 2025–2026 runs (9:34/mi). However, later workouts impose a clear, statistically significant overnight recovery tax across both weekdays and weekends: every +1 hour later raises next-morning RHR by +0.072 bpm (p = 0.0010; +0.097 bpm/hr on run days, p = 0.0014) and lowers HRV by −0.234 ms (p = 0.011). Identical afternoon runs (3–6 PM) raise next-day RHR +1.24 bpm (p = 0.0005) and drop HRV −3.25 ms (p = 0.011) vs. morning runs, while 8 PM+ workouts hit everything at once (−5.40% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower pace, −10.5 min REM). Best window: Morning (6–12) or Midday (12–3); hard cutoff: 8 PM.
 
 ### 🧠 Predictive ML, SHAP, RL, DL & Graph AI
 

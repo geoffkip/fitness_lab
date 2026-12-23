@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 14:45 UTC",
+  "generated_at": "2026-12-23 15:53 UTC",
   "kpis": {
     "overview": {
       "exists": true,
@@ -270,9 +270,9 @@
     }
   },
   "stats": {
-    "total_runs": 66,
+    "total_runs": 67,
     "by_status": {
-      "success": 66
+      "success": 67
     },
     "by_domain": {
       "causal": {
@@ -304,11 +304,11 @@
         "figures": 44
       },
       "physiology": {
-        "total": 8,
-        "success": 8,
+        "total": 9,
+        "success": 9,
         "failed": 0,
         "skipped": 0,
-        "figures": 10
+        "figures": 11
       },
       "reporting": {
         "total": 1,
@@ -318,8 +318,8 @@
         "figures": 3
       }
     },
-    "total_figures": 104,
-    "total_duration_sec": 1916.2
+    "total_figures": 105,
+    "total_duration_sec": 1930.51
   },
   "domains": {
     "causal": [
@@ -1372,6 +1372,28 @@
           "device_agreement \u00b7 HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154",
           "device_agreement \u00b7 VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808",
           "device_agreement \u00b7 Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924"
+        ]
+      },
+      {
+        "name": "run_workout_timing_optimizer",
+        "title": "Circadian Workout Timing & Running Performance Optimizer",
+        "status": "success",
+        "duration_sec": 14.31,
+        "figures": [
+          "figures/physiology/run_workout_timing_optimizer__workout_timing_optimizer.png"
+        ],
+        "plain_english": "Your in-run speed and efficiency are remarkably steady from 6 AM to 8 PM (controlled pace differs by only \u00b12\u20136 sec/mi, p > 0.30), with Morning (<12 PM) winning in summer heat (EF 1.122 vs 1.072 midday) and recent 2025\u20132026 runs (9:34/mi). However, later workouts impose a clear, statistically significant overnight recovery tax across both weekdays and weekends: every +1 hour later raises next-morning RHR by +0.072 bpm (p = 0.0010; +0.097 bpm/hr on run days, p = 0.0014) and lowers HRV by \u22120.234 ms (p = 0.011). Identical afternoon runs (3\u20136 PM) raise next-day RHR +1.24 bpm (p = 0.0005) and drop HRV \u22123.25 ms (p = 0.011) vs. morning runs, while 8 PM+ workouts hit everything at once (\u22125.40% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower pace, \u221210.5 min REM). Best window: Morning (6\u201312) or Midday (12\u20133); hard cutoff: 8 PM.",
+        "highlights": [
+          "running_performance_by_tod \u00b7 1_Early Morning (<9am): n_runs=109, avg_dist_mi=5.06, avg_pace=9:33/mi, avg_pace_min=9.55, avg_hr=152, avg_ef=1.12, avg_cadence=163",
+          "running_performance_by_tod \u00b7 2_Late Morning (9am-12pm): n_runs=143, avg_dist_mi=7.17, avg_pace=9:39/mi, avg_pace_min=9.65, avg_hr=154, avg_ef=1.09, avg_cadence=164",
+          "running_performance_by_tod \u00b7 3_Midday (12-3pm): n_runs=117, avg_dist_mi=5.52, avg_pace=9:39/mi, avg_pace_min=9.66, avg_hr=154, avg_ef=1.09, avg_cadence=162",
+          "running_performance_by_tod \u00b7 4_Afternoon (3-6pm): n_runs=468, avg_dist_mi=4.69, avg_pace=9:39/mi, avg_pace_min=9.65, avg_hr=152, avg_ef=1.1, avg_cadence=162",
+          "running_performance_by_tod \u00b7 5_Evening (6-8pm): n_runs=105, avg_dist_mi=4.36, avg_pace=9:41/mi, avg_pace_min=9.69, avg_hr=151, avg_ef=1.11, avg_cadence=162",
+          "running_performance_by_tod \u00b7 6_Night (8pm+): n_runs=42, avg_dist_mi=4.11, avg_pace=10:01/mi, avg_pace_min=10, avg_hr=150, avg_ef=1.08, avg_cadence=160",
+          "summer_heat_efficiency \u00b7 1_Morning (<12pm): n=85, avg_pace=9:40/mi, avg_hr=149, avg_ef=1.12",
+          "summer_heat_efficiency \u00b7 2_Midday (12-3pm): n=26, avg_pace=9:55/mi, avg_hr=153, avg_ef=1.07",
+          "summer_heat_efficiency \u00b7 3_Afternoon (3-6pm): n=112, avg_pace=9:43/mi, avg_hr=152, avg_ef=1.1",
+          "summer_heat_efficiency \u00b7 4_Evening (6-8pm): n=35, avg_pace=9:36/mi, avg_hr=152, avg_ef=1.11"
         ]
       }
     ],

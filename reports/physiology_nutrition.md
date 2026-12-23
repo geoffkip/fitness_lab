@@ -2,7 +2,7 @@
 
 > 463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope & Google Health nutrition modeling.
 
-- **Updated:** `2026-12-23 13:53 UTC`
+- **Updated:** `2026-12-23 14:12 UTC`
 - **Modules Succeeded:** `5/5`
 - **Interactive HTML Version:** [`physiology_nutrition.html`](physiology_nutrition.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)

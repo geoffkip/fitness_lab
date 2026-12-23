@@ -1,6 +1,6 @@
 # Fitness & Health Analytics — Master Findings Summary
 
-> **Generated:** `2026-12-23 13:53 UTC` | **Executed Analyses:** `61/61` | **Generated Charts:** `99` | **Database Rows:** `653,848`
+> **Generated:** `2026-12-23 14:12 UTC` | **Executed Analyses:** `61/61` | **Generated Charts:** `99` | **Database Rows:** `653,848`
 
 ## Executive Findings & Actionable Protocol
 
@@ -49,7 +49,7 @@ Safe Constrained RL (CMDP, n = 1,499 transitions) favors Rest (<8 strain) or Mod
 | :--- | :---: | :--- |
 | WHOOP Recovery Score | **71.3%** | 30d avg: 69.6% · Green days: 61.7% (1,527 days) |
 | WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 134.9 ms · Sleep avg: 7.05 h |
-| Garmin VO2 Max | **48.2** | Peak: 53.0 · 6,295 activities (2714 runs, 320 rides, 930 strength) |
+| VO2 Max (Garmin + Pixel Blended) | **50.4** (all-time avg **49.0**) | 🏆 Highest Peak: **53.0** (Garmin peak **53.0** / latest 48.2 · Pixel peak **52.6** / avg 49.4) · 6,295 activities |
 | Dexcom Stelo CGM | **109.8 mg/dL** | TIR (70–140): 91.4% · GMI: 5.94% (37,444 readings across 53 days) |
 | Nutrition Logs | **4,547 meals** | 225 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
 | WHOOP Journal | **95,263 entries** | 1,123 days across 196 tracked habits |

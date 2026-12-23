@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 13:53 UTC",
+  "generated_at": "2026-12-23 14:12 UTC",
   "kpis": {
     "overview": {
       "exists": true,
@@ -243,6 +243,12 @@
       "garmin_vo2_peak": 53.0,
       "garmin_vo2_avg": 48.7,
       "garmin_vo2_latest": 48.2,
+      "pixel_vo2_peak": 52.6,
+      "pixel_vo2_avg": 49.4,
+      "pixel_vo2_latest": 52.6,
+      "blended_vo2_latest": 50.4,
+      "blended_vo2_avg": 49.0,
+      "vo2_highest_peak": 53.0,
       "activities_total": 6295,
       "activities_runs": 2714,
       "activities_rides": 320,

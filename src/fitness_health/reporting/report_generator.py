@@ -111,11 +111,16 @@ def compute_live_kpis(settings: Settings) -> dict[str, Any]:
                    AVG(sleep_duration_min)/60.0, AVG(day_strain)
             FROM daily_whoop WHERE date >= (SELECT date(MAX(date), '-30 days') FROM daily_whoop)
         """)
-        # Garmin VO2 max & activities
+        # Garmin & Pixel Watch VO2 max + activities
         vo2 = q1("""
             SELECT MAX(vo2_max), AVG(vo2_max),
                    (SELECT vo2_max FROM daily_garmin WHERE vo2_max IS NOT NULL ORDER BY date DESC LIMIT 1)
             FROM daily_garmin WHERE vo2_max IS NOT NULL
+        """)
+        p_vo2 = q1("""
+            SELECT MAX(vo2_max), AVG(vo2_max),
+                   (SELECT vo2_max FROM daily_google WHERE vo2_max IS NOT NULL ORDER BY date DESC LIMIT 1)
+            FROM daily_google WHERE vo2_max IS NOT NULL
         """)
         acts = q1("""
             SELECT COUNT(*),
@@ -149,6 +154,16 @@ def compute_live_kpis(settings: Settings) -> dict[str, Any]:
         mean_g = float(cgm[2]) if (cgm and cgm[2] is not None) else None
         gmi = round(3.31 + 0.02392 * mean_g, 2) if mean_g is not None else None
 
+        g_peak = r1(vo2[0]) if vo2 else None
+        g_avg = r1(vo2[1]) if vo2 else None
+        g_lat = r1(vo2[2]) if vo2 else None
+        p_peak = r1(p_vo2[0]) if p_vo2 else None
+        p_avg = r1(p_vo2[1]) if p_vo2 else None
+        p_lat = r1(p_vo2[2]) if p_vo2 else None
+        lat_vals = [v for v in (g_lat, p_lat) if v is not None]
+        avg_vals = [v for v in (g_avg, p_avg) if v is not None]
+        peak_vals = [v for v in (g_peak, p_peak) if v is not None]
+
         kpis["metrics"] = {
             "whoop_days": int(w_all[0]) if w_all else 0,
             "whoop_avg_recovery": r1(w_all[1]) if w_all else None,
@@ -161,9 +176,15 @@ def compute_live_kpis(settings: Settings) -> dict[str, Any]:
             "whoop_30d_hrv": r1(w_30[1]) if w_30 else None,
             "whoop_30d_rhr": r1(w_30[2]) if w_30 else None,
             "whoop_30d_sleep_hrs": r1(w_30[3], 2) if w_30 else None,
-            "garmin_vo2_peak": r1(vo2[0]) if vo2 else None,
-            "garmin_vo2_avg": r1(vo2[1]) if vo2 else None,
-            "garmin_vo2_latest": r1(vo2[2]) if vo2 else None,
+            "garmin_vo2_peak": g_peak,
+            "garmin_vo2_avg": g_avg,
+            "garmin_vo2_latest": g_lat,
+            "pixel_vo2_peak": p_peak,
+            "pixel_vo2_avg": p_avg,
+            "pixel_vo2_latest": p_lat,
+            "blended_vo2_latest": round(sum(lat_vals) / len(lat_vals), 1) if lat_vals else None,
+            "blended_vo2_avg": round(sum(avg_vals) / len(avg_vals), 1) if avg_vals else None,
+            "vo2_highest_peak": max(peak_vals) if peak_vals else None,
             "activities_total": int(acts[0]) if acts else 0,
             "activities_runs": int(acts[1] or 0) if acts else 0,
             "activities_rides": int(acts[2] or 0) if acts else 0,
@@ -664,7 +685,7 @@ def _render_index_html(
         ("Total DB Records", f"{ov.get('total_rows', 0):,}", f"{len(ov.get('tables', {}))} tables ({ov.get('size_mb', 0)} MB)"),
         ("WHOOP Avg Recovery", fmt(m.get("whoop_avg_recovery"), "%"), f"30d: {fmt(m.get('whoop_30d_recovery'), '%')} · Green {fmt(m.get('whoop_green_pct'), '%')}"),
         ("WHOOP HRV / RHR", f"{fmt(m.get('whoop_avg_hrv'))} ms", f"RHR {fmt(m.get('whoop_avg_rhr'))} bpm · Sleep {fmt(m.get('whoop_avg_sleep_hrs'))}h"),
-        ("Garmin VO2 Max", fmt(m.get("garmin_vo2_latest")), f"Peak {fmt(m.get('garmin_vo2_peak'))} · {m.get('activities_total', 0):,} activities"),
+        ("VO2 Max (Blended)", fmt(m.get("blended_vo2_latest")), f"Avg {fmt(m.get('blended_vo2_avg'))} · 🏆 Peak {fmt(m.get('vo2_highest_peak'))} (Garmin {fmt(m.get('garmin_vo2_peak'))} / Pixel {fmt(m.get('pixel_vo2_peak'))})"),
         ("Stelo CGM Mean", fmt(m.get("cgm_mean_mgdl"), " mg/dL"), f"TIR 70–140: {fmt(m.get('cgm_tir_70_140_pct'), '%')} · GMI {fmt(m.get('cgm_gmi'), '%')}"),
         ("Nutrition & Journal", f"{m.get('nutrition_entries', 0):,} meals", f"Avg {fmt(m.get('nutrition_avg_kcal'), ' kcal')} · {m.get('journal_rows', 0):,} journal rows"),
         ("Analytics Pipeline", f"{ok}/{len(runs)} Passed", f"{total_figs} charts · {skipped} skipped · {failed} failed"),
@@ -955,7 +976,7 @@ def _render_master_summary_md(
         "| :--- | :---: | :--- |",
         f"| WHOOP Recovery Score | **{m.get('whoop_avg_recovery', '—')}%** | 30d avg: {m.get('whoop_30d_recovery', '—')}% · Green days: {m.get('whoop_green_pct', '—')}% ({m.get('whoop_days', 0):,} days) |",
         f"| WHOOP HRV / RHR | **{m.get('whoop_avg_hrv', '—')} ms / {m.get('whoop_avg_rhr', '—')} bpm** | 30d HRV: {m.get('whoop_30d_hrv', '—')} ms · Sleep avg: {m.get('whoop_avg_sleep_hrs', '—')} h |",
-        f"| Garmin VO2 Max | **{m.get('garmin_vo2_latest', '—')}** | Peak: {m.get('garmin_vo2_peak', '—')} · {m.get('activities_total', 0):,} activities ({m.get('activities_runs', 0)} runs, {m.get('activities_rides', 0)} rides, {m.get('activities_strength', 0)} strength) |",
+        f"| VO2 Max (Garmin + Pixel Blended) | **{m.get('blended_vo2_latest', '—')}** (all-time avg **{m.get('blended_vo2_avg', '—')}**) | 🏆 Highest Peak: **{m.get('vo2_highest_peak', '—')}** (Garmin peak **{m.get('garmin_vo2_peak', '—')}** / latest {m.get('garmin_vo2_latest', '—')} · Pixel peak **{m.get('pixel_vo2_peak', '—')}** / avg {m.get('pixel_vo2_avg', '—')}) · {m.get('activities_total', 0):,} activities |",
         f"| Dexcom Stelo CGM | **{m.get('cgm_mean_mgdl', '—')} mg/dL** | TIR (70–140): {m.get('cgm_tir_70_140_pct', '—')}% · GMI: {m.get('cgm_gmi', '—')}% ({m.get('cgm_readings', 0):,} readings across {m.get('cgm_days', 0)} days) |",
         f"| Nutrition Logs | **{m.get('nutrition_entries', 0):,} meals** | {m.get('nutrition_days', 0)} days · Avg {m.get('nutrition_avg_kcal', '—')} kcal, {m.get('nutrition_avg_protein_g', '—')}g protein, {m.get('nutrition_avg_fiber_g', '—')}g fiber |",
         f"| WHOOP Journal | **{m.get('journal_rows', 0):,} entries** | {m.get('journal_days', 0):,} days across {m.get('journal_questions', 0)} tracked habits |",

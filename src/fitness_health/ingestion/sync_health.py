@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
 """Sync health data from Garmin, Whoop, and Google Health into health.db."""
-from fitness_health.config import get_artifact_dir, get_db_path, get_settings
-
 import argparse
 import base64
 import hashlib
@@ -14,6 +12,9 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
+from zoneinfo import ZoneInfo
+
+from fitness_health.config import get_db_path, get_settings
 
 DB_PATH = get_db_path()
 TOKEN_DIR = str(get_settings().token_dir)
@@ -28,6 +29,11 @@ GOOGLE_SCOPES = [
     "https://www.googleapis.com/auth/googlehealth.sleep.readonly",
     "https://www.googleapis.com/auth/googlehealth.nutrition.readonly",
 ]
+
+
+def get_local_tz() -> ZoneInfo:
+    """Resolve active sync timezone from HEALTH_SYNC_TZ (defaults to America/New_York)."""
+    return ZoneInfo(os.environ.get("HEALTH_SYNC_TZ", "America/New_York"))
 
 
 def utc_now_iso() -> str:
@@ -278,8 +284,7 @@ def sync_whoop(conn: sqlite3.Connection, days: int = 30, all_history: bool = Fal
     # Workouts (v2)
     workout_count = 0
     try:
-        from zoneinfo import ZoneInfo
-        local_tz = ZoneInfo(os.environ.get("HEALTH_SYNC_TZ", "America/New_York"))
+        local_tz = get_local_tz()
         workouts = _whoop_paginate(f"{WHOOP_BASE}/v2/activity/workout?start={start_dt}&limit=25", headers)
         for w in workouts:
             wid = str(w.get("id"))
@@ -791,7 +796,7 @@ def sync_google_health(conn: sqlite3.Connection, days: int = 30, all_history: bo
     # 3. Blood Glucose (Dexcom Stelo / Health Connect)
     bg_count = 0
     try:
-        est = timezone(timedelta(hours=-5))
+        local_tz = get_local_tz()
         bg_pts = fetch_points("blood-glucose", page_size=1000)
         bg_rows = []
         now_iso = datetime.now(timezone.utc).isoformat()
@@ -805,11 +810,11 @@ def sync_google_health(conn: sqlite3.Connection, days: int = 30, all_history: bo
                 dev = (ds_info.get("device") or {}).get("manufacturer", "")
                 plat = ds_info.get("platform", "")
                 pid = p.get("name", "").split("/")[-1] or phys
-                dt_est = datetime.fromisoformat(phys.replace("Z", "+00:00")).astimezone(est)
+                dt_local = datetime.fromisoformat(phys.replace("Z", "+00:00")).astimezone(local_tz)
                 bg_rows.append((
                     f"bg_{pid}",
                     "blood-glucose",
-                    dt_est.strftime("%Y-%m-%d"),
+                    dt_local.strftime("%Y-%m-%d"),
                     plat,
                     f"{dev} ({app})".strip(),
                     float(mgdl),
@@ -956,8 +961,8 @@ def sync_google_health(conn: sqlite3.Connection, days: int = 30, all_history: bo
             )
         """)
         conn.execute("CREATE INDEX IF NOT EXISTS idx_pixel_hr_2s_date ON pixel_hr_2s(date_est, ts_est)")
-        est_tz = timezone(timedelta(hours=-5))
-        hr_cutoff = (datetime.now(est_tz) - timedelta(days=(60 if all_history else max(1, days)))).strftime("%Y-%m-%d")
+        local_tz = get_local_tz()
+        hr_cutoff = (datetime.now(local_tz) - timedelta(days=(60 if all_history else max(1, days)))).strftime("%Y-%m-%d")
         hr_rows = []
         hr_pt = None
         max_pages = 35 if all_history else min(35, max(5, days * 3))
@@ -975,17 +980,17 @@ def sync_google_health(conn: sqlite3.Connection, days: int = 30, all_history: bo
                 phys = (hr_obj.get("sampleTime") or {}).get("physicalTime")
                 bpm = hr_obj.get("beatsPerMinute")
                 if phys and bpm is not None:
-                    dt_est = datetime.fromisoformat(phys.replace("Z", "+00:00")).astimezone(est_tz)
-                    ds_est = dt_est.strftime("%Y-%m-%d")
-                    oldest_hr_ds = ds_est
-                    if ds_est >= hr_cutoff:
-                        hr_rows.append((phys, ds_est, dt_est.replace(tzinfo=None).isoformat(), float(bpm)))
+                    dt_local = datetime.fromisoformat(phys.replace("Z", "+00:00")).astimezone(local_tz)
+                    ds_local = dt_local.strftime("%Y-%m-%d")
+                    oldest_hr_ds = ds_local
+                    if ds_local >= hr_cutoff:
+                        hr_rows.append((phys, ds_local, dt_local.replace(tzinfo=None).isoformat(), float(bpm)))
             hr_pt = hr_resp.get("nextPageToken")
             if not hr_pt or (oldest_hr_ds is not None and oldest_hr_ds < hr_cutoff):
                 break
         if hr_rows:
             conn.executemany(
-                "INSERT OR IGNORE INTO pixel_hr_2s (ts_utc, date_est, ts_est, bpm) VALUES (?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO pixel_hr_2s (ts_utc, date_est, ts_est, bpm) VALUES (?, ?, ?, ?)",
                 hr_rows,
             )
             hr2s_count = len(hr_rows)

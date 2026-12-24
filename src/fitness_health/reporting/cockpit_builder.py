@@ -20,7 +20,9 @@ from __future__ import annotations
 import html
 import json
 import sqlite3
+from datetime import datetime, timezone
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from fitness_health.config import Settings, get_settings
 from fitness_health.db import connect_db
@@ -155,9 +157,20 @@ def _compute_body_battery(
 
 def _collect_live_cockpit_data(settings: Settings, illness: dict[str, Any]) -> dict[str, Any]:
     """Collect comprehensive live, historic, load, sleep, and running-form data from health.db."""
+    now_utc = datetime.now(timezone.utc)
+    try:
+        active_tz = ZoneInfo(settings.timezone)
+    except Exception:
+        active_tz = ZoneInfo("America/New_York")
+    today_local = now_utc.astimezone(active_tz).strftime("%Y-%m-%d")
+    auto_travel = (settings.timezone == "Europe/Madrid") or ("2026-12-26" <= today_local <= "2027-01-09")
+
     data: dict[str, Any] = {
         "has_db": settings.db_path.exists(),
         "date": "Latest",
+        "sync_tz": settings.timezone,
+        "generated_at_iso": now_utc.isoformat(),
+        "auto_travel_mode": auto_travel,
         "sync_times": {},
         "whoop": {},
         "whoop_7d": {},
@@ -1452,6 +1465,54 @@ function updateEvening() {
     : `<strong>Tomorrow Preview:</strong> Tracking for <strong>${zone}</strong> — great window for a morning run or bike spin (6–12 AM).`;
 }
 
+function formatLocalTimestamps() {
+  const viewerTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || LIVE.sync_tz || "UTC";
+  const fmtDateTime = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return new Intl.DateTimeFormat(undefined, {
+      month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+    }).format(d);
+  };
+  const fmtTime = (iso) => {
+    if (!iso) return "";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    return new Intl.DateTimeFormat(undefined, {
+      hour: "numeric", minute: "2-digit", timeZoneName: "short"
+    }).format(d);
+  };
+  const snapEl = document.getElementById("pillSnapshot");
+  if (snapEl && LIVE.generated_at_iso) {
+    snapEl.textContent = "Snapshot: " + fmtDateTime(LIVE.generated_at_iso);
+  }
+  const syncEl = document.getElementById("pillSync");
+  if (syncEl && LIVE.sync_times) {
+    const order = ["garmin", "google_health", "whoop"];
+    const parts = order
+      .filter(k => LIVE.sync_times[k] && LIVE.sync_times[k].at)
+      .map(k => k.toUpperCase() + ": " + fmtTime(LIVE.sync_times[k].at));
+    if (parts.length) syncEl.textContent = parts.join(" · ");
+  }
+  const tzEl = document.getElementById("pillTz");
+  if (tzEl) {
+    const syncTz = LIVE.sync_tz || "America/New_York";
+    tzEl.textContent = viewerTz === syncTz ? ("🌍 " + viewerTz) : ("🌍 Local: " + viewerTz + " (Sync: " + syncTz + ")");
+  }
+}
+
+function initAutoTravelMode() {
+  const chk = document.getElementById("chkTravel");
+  if (!chk) return;
+  const viewerTz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
+  if (LIVE.auto_travel_mode || viewerTz === "Europe/Madrid" || viewerTz === "Atlantic/Canary") {
+    chk.checked = true;
+  }
+}
+
+initAutoTravelMode();
+formatLocalTimestamps();
 populateMeals();
 updateMorningAdvice();
 updateWorkoutSim();
@@ -1658,8 +1719,9 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
         <span class="pill {verdict_cls}">Training Signal: {html.escape(verdict)}</span>
         <span class="pill ok">Illness Risk: {illness['current_risk_pct']:.1f}% ({html.escape(illness['current_alert_level'])})</span>
         <span class="pill">ACWR: {acwr.get('ratio', 1.0):.2f} ({html.escape(str(acwr.get('status', 'Sweet Spot')))})</span>
-        <span class="pill">Snapshot: {html.escape(generated_at)}</span>
-        <span class="pill">{html.escape(sync_summary)} UTC</span>
+        <span class="pill" id="pillSnapshot">Snapshot: {html.escape(generated_at)}</span>
+        <span class="pill" id="pillSync">{html.escape(sync_summary)} UTC</span>
+        <span class="pill" id="pillTz">🌍 {html.escape(settings.timezone)}</span>
       </div>
     </section>
 

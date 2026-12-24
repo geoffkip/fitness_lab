@@ -85,16 +85,33 @@ def test_generate_all_reports_end_to_end(tmp_path):
     assert "2200.0 kcal" in summary_text
     assert "ATE = +2.5%" in summary_text
     cockpit_html = (tmp_path / "reports" / "cockpit.html").read_text()
-    assert "Today's Fitness Lab Cockpit" in cockpit_html
-    assert 'data-tab="morning"' in cockpit_html
-    assert 'data-tab="intraday"' in cockpit_html
-    assert 'data-tab="evening"' in cockpit_html
-    assert "updateWorkoutSim()" in cockpit_html
-    assert "updateGlucoseSim()" in cockpit_html
+    assert "Fitness Lab Daily Cockpit" in cockpit_html
+    for tab in ("morning", "intraday", "form", "trends", "evening"):
+        assert f'data-tab="{tab}"' in cockpit_html
+    assert "Nutrition Score" in cockpit_html
+    assert 'id="themeToggle"' in cockpit_html
+    assert "renderFormChart()" in cockpit_html
+    assert "renderHistoricTrends()" in cockpit_html
     assert "daily_journal" not in cockpit_html
+
+    # Validate every inline <script> block in cockpit.html parses cleanly with Node.js if available
+    import re
+    import shutil
+    import subprocess
+
+    if shutil.which("node"):
+        scripts = re.findall(r"<script>(.*?)</script>", cockpit_html, flags=re.S)
+        assert len(scripts) >= 2
+        for idx, js in enumerate(scripts):
+            js_file = tmp_path / f"cockpit_{idx}.js"
+            js_file.write_text(js)
+            res = subprocess.run(["node", "--check", str(js_file)], capture_output=True, text=True)
+            assert res.returncode == 0, f"JS syntax error in script #{idx}: {res.stderr}"
+
     causal_html = (tmp_path / "reports" / "causal_inference.html").read_text()
     assert 'id="filterInput"' in causal_html
     assert 'id="chartLightbox"' in causal_html
+    assert 'id="themeToggle"' in causal_html
 
 
 def test_create_demo_database(tmp_path):

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24 20:17 UTC",
+  "generated_at": "2026-12-24 22:32 UTC",
   "kpis": {
     "overview": {
       "exists": true,
       "path": "/home/antigravity/health-analytics/health.db",
-      "size_mb": 215.28,
-      "total_rows": 711570,
+      "size_mb": 215.62,
+      "total_rows": 714997,
       "tables": {
         "activities": {
           "rows": 6297,
@@ -166,7 +166,7 @@
           ]
         },
         "pixel_hr_2s": {
-          "rows": 520337,
+          "rows": 523764,
           "min_date": "2026-12-09",
           "max_date": "2026-12-24",
           "columns": [
@@ -179,7 +179,7 @@
         "sync_state": {
           "rows": 4,
           "min_date": "2026-12-06 05:40:56",
-          "max_date": "2026-12-24T20:16:49.258971+00:00",
+          "max_date": "2026-12-24T22:32:26.473972+00:00",
           "columns": [
             "source",
             "last_sync_at",
@@ -204,15 +204,15 @@
       "sync_state": [
         {
           "source": "garmin",
-          "last_sync_at": "2026-12-24T20:16:40.242547+00:00",
+          "last_sync_at": "2026-12-24T22:32:18.332061+00:00",
           "status": "ok",
           "notes": "Synced 100 activities, 2 daily summaries"
         },
         {
           "source": "google_health",
-          "last_sync_at": "2026-12-24T20:16:49.258971+00:00",
+          "last_sync_at": "2026-12-24T22:32:26.473972+00:00",
           "status": "ok",
-          "notes": "Synced 196 days, 1000 glucose, 100 temp, 100 nutrition, 569 pts, 29989 hr2s"
+          "notes": "Synced 196 days, 1000 glucose, 100 temp, 100 nutrition, 569 pts, 30000 hr2s"
         },
         {
           "source": "macroscope",
@@ -222,9 +222,9 @@
         },
         {
           "source": "whoop",
-          "last_sync_at": "2026-12-24T20:16:38.594169+00:00",
+          "last_sync_at": "2026-12-24T22:32:16.699269+00:00",
           "status": "ok",
-          "notes": "Synced 3 cycles, 2 recoveries, 2 sleeps, 2 workouts"
+          "notes": "Synced 3 cycles, 2 recoveries, 2 sleeps, 1 workouts"
         }
       ]
     },
@@ -319,7 +319,7 @@
       }
     },
     "total_figures": 114,
-    "total_duration_sec": 1980.9
+    "total_duration_sec": 1981.38
   },
   "domains": {
     "causal": [
@@ -1775,7 +1775,7 @@
         "name": "run_illness_early_warning",
         "title": "48-Hour Illness & Overtraining Early-Warning Detector",
         "status": "success",
-        "duration_sec": 13.5,
+        "duration_sec": 13.98,
         "figures": [
           "figures/modeling/run_illness_early_warning__illness_early_warning.png"
         ],

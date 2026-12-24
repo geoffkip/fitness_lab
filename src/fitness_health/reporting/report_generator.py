@@ -13,12 +13,12 @@ from typing import Any
 from fitness_health.config import Settings, get_settings
 from fitness_health.db import connect_db, get_database_overview
 from fitness_health.output_store import OutputStore, RunRecord
+from fitness_health.reporting.cockpit_builder import build_cockpit_html
 from fitness_health.reporting.explanations import (
     DATA_SOURCES_GUIDE,
     METHODS_GLOSSARY,
     MODULE_EXPLANATIONS,
 )
-from fitness_health.reporting.simulator_builder import build_simulator_html
 
 DOMAIN_META: dict[str, dict[str, str]] = {
     "causal": {
@@ -485,16 +485,18 @@ INTERACTIVE_UI_HTML = """
 
 def _nav_html(active_slug: str) -> str:
     links = [
+        '<a href="cockpit.html" class="' + ("active" if active_slug == "cockpit" else "") + '">🎯 Cockpit</a>',
         '<a href="index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>',
-        '<a href="simulator.html" class="' + ("active" if active_slug == "simulator" else "") + '">🎛️ Simulator</a>',
         '<a href="guide.html" class="' + ("active" if active_slug == "guide" else "") + '">📖 Guide</a>',
     ]
     for dom, meta in DOMAIN_META.items():
+        if dom == "reporting":
+            continue
         cls = "active" if active_slug == meta["slug"] else ""
         links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {meta["title"].split(" ")[0]}</a>')
     return (
         '<header class="topbar">'
-        '<div class="brand">Fitness Lab Analytics</div>'
+        '<div class="brand">Fitness Lab</div>'
         f'<nav class="nav">{"".join(links)}</nav>'
         '</header>'
     )
@@ -609,7 +611,7 @@ def _render_domain_html(
         <span class="pill">{figs} charts generated</span>
         <span class="pill">Updated {html.escape(generated_at)}</span>
         <a class="btn primary" href="{html.escape(meta['slug'])}.md">View Markdown Report</a>
-        <a class="btn" href="simulator.html">🎛️ What-If Simulator</a>
+        <a class="btn" href="cockpit.html">🎯 Today's Cockpit</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
         <a class="btn" href="{html.escape(meta['notebook'])}">Open Jupyter Notebook</a>
       </div>
@@ -883,10 +885,9 @@ def _render_index_html(
         <span class="pill">{ok}/{len(runs)} Analyses Executed</span>
         <span class="pill">{total_figs} Visual Charts</span>
         <span class="pill">Generated {html.escape(generated_at)}</span>
-        <a class="btn primary" href="simulator.html">🎛️ Launch What-If Simulator</a>
+        <a class="btn primary" href="cockpit.html">🎯 Open Today's Daily Cockpit</a>
         <a class="btn" href="guide.html">📖 Plain-English Guide</a>
         <a class="btn" href="SUMMARY.md">Master Markdown Summary</a>
-        <a class="btn" href="daily_brief.html">Latest Daily Brief</a>
       </div>
     </section>
 
@@ -970,7 +971,7 @@ def _render_guide_html(generated_at: str) -> str:
         <span class="pill ok">{len(DATA_SOURCES_GUIDE)} Wearable Data Sources</span>
         <span class="pill">{len(METHODS_GLOSSARY)} Plain-English Concepts</span>
         <span class="pill">Updated {html.escape(generated_at)}</span>
-        <a class="btn primary" href="simulator.html">🎛️ Launch What-If Simulator</a>
+        <a class="btn primary" href="cockpit.html">🎯 Open Today's Cockpit</a>
         <a class="btn" href="GUIDE.md">View Markdown Guide</a>
         <a class="btn" href="index.html">Back to Executive Dashboard</a>
       </div>
@@ -1010,7 +1011,7 @@ def _render_guide_md(generated_at: str) -> str:
     lines = [
         "# 📖 Plain-English Data, Methods & Metrics Guide",
         "",
-        f"> **Updated:** `{generated_at}` | **Interactive HTML Version:** [`guide.html`](guide.html) | **What-If Simulator:** [`simulator.html`](simulator.html) | **Executive Dashboard:** [`index.html`](index.html)",
+        f"> **Updated:** `{generated_at}` | **Interactive HTML Version:** [`guide.html`](guide.html) | **Daily Cockpit:** [`cockpit.html`](cockpit.html) | **Executive Dashboard:** [`index.html`](index.html)",
         "",
         f"No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our {n_modules} analysis modules.",
         "",
@@ -1067,12 +1068,11 @@ def _render_master_summary_md(
         ])
 
     lines.extend([
-        "## Interactive Reports, What-If Simulator, Guide & Executed Notebooks",
+        "## Interactive Reports, Daily Cockpit, Guide & Executed Notebooks",
         "",
-        "- **Executive HTML Dashboard:** [`reports/index.html`](index.html)",
-        "- **🎛️ Interactive What-If Health Coach & Simulator:** [`reports/simulator.html`](simulator.html)",
+        "- **🎯 Today's Daily Cockpit (Morning / Post-Run / Evening + Simulators):** [`reports/cockpit.html`](cockpit.html)",
+        "- **Executive HTML Dashboard (67-Module Archive):** [`reports/index.html`](index.html)",
         "- **Plain-English Data, Methods & Metrics Guide:** [`reports/GUIDE.md`](GUIDE.md) · [`reports/guide.html`](guide.html)",
-        "- **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)",
         "",
         "| Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |",
         "| :--- | :--- | :--- | :--- | :---: | :---: |",
@@ -1176,17 +1176,17 @@ def generate_all_reports(settings: Settings | None = None) -> list[str]:
     summary_md.write_text(_render_master_summary_md(kpis, runs, fig_map, generated_at))
     written.append(str(summary_md))
 
-    # Interactive What-If Health Coach & Simulator
-    simulator_html = settings.reports_dir / "simulator.html"
-    simulator_html.write_text(
-        build_simulator_html(
-            nav_html=_nav_html("simulator"),
+    # Unified Daily Cockpit (Morning, Intraday/Post-Run, Evening + Simulators)
+    cockpit_html = settings.reports_dir / "cockpit.html"
+    cockpit_html.write_text(
+        build_cockpit_html(
+            nav_html=_nav_html("cockpit"),
             shared_css=SHARED_CSS,
             generated_at=generated_at,
             settings=settings,
         )
     )
-    written.append(str(simulator_html))
+    written.append(str(cockpit_html))
 
     # Plain-English Data, Methods & Metrics Guide (HTML & Markdown)
     guide_html = settings.reports_dir / "guide.html"
@@ -1197,8 +1197,10 @@ def generate_all_reports(settings: Settings | None = None) -> list[str]:
     guide_md.write_text(_render_guide_md(generated_at))
     written.append(str(guide_md))
 
-    # Per-domain HTML & Markdown reports
+    # Per-domain HTML & Markdown reports (skip redundant daily_brief_report wrapper; absorbed into cockpit.html)
     for dom, meta in DOMAIN_META.items():
+        if dom == "reporting":
+            continue
         dom_runs = [r for r in runs if r.domain == dom]
         if not dom_runs:
             continue

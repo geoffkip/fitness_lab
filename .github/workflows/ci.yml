@@ -38,7 +38,7 @@ jobs:
             src/fitness_health/reporting/explanations.py \
             src/fitness_health/reporting/runner.py \
             src/fitness_health/reporting/report_generator.py \
-            src/fitness_health/reporting/simulator_builder.py \
+            src/fitness_health/reporting/cockpit_builder.py \
             tests/
 
       - name: Run pytest suite

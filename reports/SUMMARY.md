@@ -1,6 +1,6 @@
 # Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-23 15:53 UTC` | **Executed Analyses:** `67/67` | **Generated Charts:** `105` | **Database Rows:** `668,513`
+> **Generated:** `2026-12-24 00:04 UTC` | **Executed Analyses:** `67/67` | **Generated Charts:** `105` | **Database Rows:** `678,357`
 
 ## Executive Findings & Actionable Protocol
 
@@ -40,12 +40,11 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 
 > **Actionable Protocol:** Default to the top-80 meal rotation on heavy training days; cut intensity immediately when same-day illness risk crosses 50% or RHR jumps ≥+2 bpm.
 
-## Interactive Reports, What-If Simulator, Guide & Executed Notebooks
+## Interactive Reports, Daily Cockpit, Guide & Executed Notebooks
 
-- **Executive HTML Dashboard:** [`reports/index.html`](index.html)
-- **🎛️ Interactive What-If Health Coach & Simulator:** [`reports/simulator.html`](simulator.html)
+- **🎯 Today's Daily Cockpit (Morning / Post-Run / Evening + Simulators):** [`reports/cockpit.html`](cockpit.html)
+- **Executive HTML Dashboard (67-Module Archive):** [`reports/index.html`](index.html)
 - **Plain-English Data, Methods & Metrics Guide:** [`reports/GUIDE.md`](GUIDE.md) · [`reports/guide.html`](guide.html)
-- **Latest Daily Health Brief:** [`reports/daily_brief.md`](daily_brief.md) · [`reports/daily_brief.html`](daily_brief.html)
 
 | Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
@@ -62,9 +61,9 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 | :--- | :---: | :--- |
 | WHOOP Recovery Score | **71.3%** | 30d avg: 69.3% · Green days: 61.7% (1,528 days) |
 | WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 134.4 ms · Sleep avg: 7.05 h |
-| VO2 Max (Garmin + Pixel Blended) | **50.4** (all-time avg **49.0**) | 🏆 Highest Peak: **53.0** (Garmin peak **53.0** / latest 48.2 · Pixel peak **52.6** / avg 49.4) · 6,295 activities |
+| VO2 Max (Garmin + Pixel Blended) | **50.4** (all-time avg **49.0**) | 🏆 Highest Peak: **53.0** (Garmin peak **53.0** / latest 48.2 · Pixel peak **52.6** / avg 49.4) · 6,297 activities |
 | Dexcom Stelo CGM | **109.8 mg/dL** | TIR (70–140): 91.4% · GMI: 5.94% (37,444 readings across 53 days) |
-| Nutrition Logs | **4,550 meals** | 226 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
+| Nutrition Logs | **4,555 meals** | 226 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
 | WHOOP Journal | **95,263 entries** | 1,123 days across 196 tracked habits |
 
 ## Plain-English Takeaways by Module

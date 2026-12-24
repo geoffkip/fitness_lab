@@ -74,7 +74,8 @@ def test_generate_all_reports_end_to_end(tmp_path):
     written = generate_all_reports(settings)
     assert any(p.endswith("index.html") for p in written)
     assert any(p.endswith("SUMMARY.md") for p in written)
-    assert any(p.endswith("simulator.html") for p in written)
+    assert any(p.endswith("cockpit.html") for p in written)
+    assert not any(p.endswith("simulator.html") for p in written)
     assert any(p.endswith("guide.html") for p in written)
     assert any(p.endswith("GUIDE.md") for p in written)
     assert any(p.endswith("causal_inference.html") for p in written)
@@ -83,10 +84,14 @@ def test_generate_all_reports_end_to_end(tmp_path):
     summary_text = (tmp_path / "reports" / "SUMMARY.md").read_text()
     assert "2200.0 kcal" in summary_text
     assert "ATE = +2.5%" in summary_text
-    sim_html = (tmp_path / "reports" / "simulator.html").read_text()
-    assert "What-If Health Coach" in sim_html
-    assert "updateTraining()" in sim_html
-    assert "updateGlucose()" in sim_html
+    cockpit_html = (tmp_path / "reports" / "cockpit.html").read_text()
+    assert "Today's Fitness Lab Cockpit" in cockpit_html
+    assert 'data-tab="morning"' in cockpit_html
+    assert 'data-tab="intraday"' in cockpit_html
+    assert 'data-tab="evening"' in cockpit_html
+    assert "updateWorkoutSim()" in cockpit_html
+    assert "updateGlucoseSim()" in cockpit_html
+    assert "daily_journal" not in cockpit_html
     causal_html = (tmp_path / "reports" / "causal_inference.html").read_text()
     assert 'id="filterInput"' in causal_html
     assert 'id="chartLightbox"' in causal_html

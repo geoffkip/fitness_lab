@@ -5,7 +5,7 @@
 **Personal multi-wearable health science lab turning 668,513 longitudinal biometric records into causal insights, optimal training budgets, non-invasive glycemic AI, an interactive What-If Coach Simulator, and live web reports.**
 
 [![Live Dashboard](https://img.shields.io/badge/Live_Site-GitHub_Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
-[![What-If Simulator](https://img.shields.io/badge/Interactive-What--If_Simulator-ec4899?style=for-the-badge&logo=html5&logoColor=white)](https://geoffkip.github.io/fitness_lab/simulator.html)
+[![Daily Cockpit](https://img.shields.io/badge/Daily-Health_Cockpit-ec4899?style=for-the-badge&logo=html5&logoColor=white)](https://geoffkip.github.io/fitness_lab/cockpit.html)
 [![Analyses Passing](https://img.shields.io/badge/Analyses-67%2F67%20Passing-10b981?style=for-the-badge&logo=checkmarx&logoColor=white)](https://geoffkip.github.io/fitness_lab/)
 [![Visual Charts](https://img.shields.io/badge/Charts-105%20Generated-38bdf8?style=for-the-badge&logo=plotly&logoColor=white)](reports/SUMMARY.md)
 [![Blended VO2 Max](https://img.shields.io/badge/VO2%20Max%20Blended-50.4%20%7C%20Peak%2053.0-8b5cf6?style=for-the-badge&logo=strava&logoColor=white)](#-vo2-max-spotlight-garmin--pixel-watch-blended)
@@ -18,7 +18,7 @@
 ![Dexcom Stelo](https://img.shields.io/badge/Dexcom%20Stelo-37%2C444%20CGM%20Readings-059669?style=flat-square)
 ![Macroscope](https://img.shields.io/badge/Macroscope-4%2C550%20Meal%20Logs-ea580c?style=flat-square)
 
-**[🌐 Live Web Dashboard](https://geoffkip.github.io/fitness_lab/)** · **[🎛️ What-If Simulator](https://geoffkip.github.io/fitness_lab/simulator.html)** · **[📖 Plain-English Guide](https://geoffkip.github.io/fitness_lab/guide.html)** · **[📝 Master Summary](reports/SUMMARY.md)** · **[💡 Personal Insights](#-what-668513-records--67-models-revealed-about-me)** · **[🖼️ Visual Showcase](#-visual-showcase)** · **[⚡ Quickstart](#-quickstart)**
+**[🎯 Today's Daily Cockpit](https://geoffkip.github.io/fitness_lab/cockpit.html)** · **[🌐 Research Overview](https://geoffkip.github.io/fitness_lab/)** · **[📖 Plain-English Guide](https://geoffkip.github.io/fitness_lab/guide.html)** · **[📝 Master Summary](reports/SUMMARY.md)** · **[💡 Personal Insights](#-what-668513-records--67-models-revealed-about-me)** · **[⚡ Quickstart](#-quickstart)**
 
 </div>
 
@@ -156,11 +156,10 @@ All **67 registered analysis modules** (**100% passing**, **105 visual charts**)
 
 | Resource | Live Web | Repo Source | Description |
 | :--- | :---: | :---: | :--- |
+| **🎯 Today's Daily Cockpit** | [Open Live](https://geoffkip.github.io/fitness_lab/cockpit.html) | [`reports/cockpit.html`](reports/cockpit.html) | Unified Morning / Intraday Post-Run HR / Evening view with live Workout Timing, Meal CGM & Training Budget simulators + Spain Travel Mode |
 | **📊 Executive Dashboard** | [Open Live](https://geoffkip.github.io/fitness_lab/) | [`reports/index.html`](reports/index.html) | Live KPIs, 6-card Executive Protocol, domain hub, and searchable 67-module registry |
-| **🎛️ Interactive What-If Simulator** | [Launch Simulator](https://geoffkip.github.io/fitness_lab/simulator.html) | [`reports/simulator.html`](reports/simulator.html) | Live browser sliders for Training Budget→VO2/Race Times, Tomorrow's Recovery/Safe RL/Illness Risk & Meal CGM Spike Curve |
 | **📖 Plain-English Guide** | [Open Live](https://geoffkip.github.io/fitness_lab/guide.html) | [`reports/GUIDE.md`](reports/GUIDE.md) | Jargon-free guide to every wearable source and all 19 causal, MMM, CGM, RL, and ML methods/metrics |
 | **📝 Master Findings Summary** | — | [`reports/SUMMARY.md`](reports/SUMMARY.md) | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 67 modules |
-| **📋 Latest Daily Health Brief** | [Open Live](https://geoffkip.github.io/fitness_lab/daily_brief.html) | [`reports/daily_brief.md`](reports/daily_brief.md) | Chart-backed readiness, recovery, sleep, and training-load brief (`2026-12-23`) |
 
 ### Domain Reports & Executed Jupyter Notebooks
 
@@ -171,7 +170,6 @@ All **67 registered analysis modules** (**100% passing**, **105 visual charts**)
 | 🩸 **Dexcom Stelo CGM & Glycemic AI** | [`glucose_cgm.html`](https://geoffkip.github.io/fitness_lab/glucose_cgm.html) | [`glucose_cgm.md`](reports/glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24 / 24 | 27 |
 | ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](https://geoffkip.github.io/fitness_lab/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 9 / 9 | 11 |
 | 🧠 **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](https://geoffkip.github.io/fitness_lab/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17 / 17 | 44 |
-| 📋 **Daily Readiness Brief** | [`daily_brief_report.html`](https://geoffkip.github.io/fitness_lab/daily_brief_report.html) | [`daily_brief_report.md`](reports/daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 1 / 1 | 3 |
 
 ---
 
@@ -200,9 +198,9 @@ flowchart LR
         C6["modeling/ (17)\nIllness · RL · HMM · GenAI"]
     end
 
-    subgraph Outputs["Reports, Simulator & CI/CD"]
+    subgraph Outputs["Reports, Daily Cockpit & CI/CD"]
         OS["outputs/manifest.json\nJSON-Aware Highlights"]
-        REP["reports/*.html & simulator.html\n105 Charts · Live GitHub Pages"]
+        REP["reports/cockpit.html & *.html\n105 Charts · Live GitHub Pages"]
         NB["notebooks/01..05*.ipynb\nExecuted with Inline Charts"]
     end
 
@@ -219,7 +217,7 @@ flowchart LR
 fitness_lab/
 ├── .github/workflows/
 │   ├── ci.yml                       # GitHub Actions CI: ruff lint, pytest, and synthetic demo-db smoke test
-│   └── pages.yml                    # Auto-deploys reports/ (Dashboard, Simulator, Guide, 105 charts) to GitHub Pages
+│   └── pages.yml                    # Auto-deploys reports/ (Daily Cockpit, Dashboard, Guide, 105 charts) to GitHub Pages
 ├── pyproject.toml                   # PEP 621 package metadata, optional extras, CLI entrypoint, ruff & pytest config
 ├── Makefile                         # Repeatable targets: install, sync, pipeline, demo-db, run-core, run-all, report, notebooks, test, lint
 ├── README.md                        # Project showcase & documentation (this file)
@@ -235,19 +233,19 @@ fitness_lab/
 │       ├── glucose/                 # Dexcom Stelo CGM, diet sensitivity, SHAP, GlucoFM & 2s HR glucose AI (24)
 │       ├── physiology/              # 2s Pixel HR, post-run HRR, 5-way nutrition, Meal Playbook, Race Predictor, Calibration, Workout Timing (9)
 │       ├── modeling/                # Illness Early-Warning, XGBoost/SHAP, Offline RL, RNN/LSTM, GNN/Graphs, ABM, HMM/GP, GenAI (17)
-│       └── reporting/               # explanations.py (67/67), simulator_builder.py, daily_brief.py, runner.py, report_generator.py, notebook_builder.py
+│       └── reporting/               # cockpit_builder.py, explanations.py (67/67), daily_brief.py, runner.py, report_generator.py, notebook_builder.py
 ├── outputs/
 │   ├── manifest.json                # Master machine-readable registry of every analysis run
 │   ├── summary/kpis_and_findings.json
 │   └── runs/<domain>/<module>/      # Structured metadata.json & stdout.txt per executed module
 ├── reports/
+│   ├── cockpit.html                 # Unified Morning / Intraday Post-Run / Evening Daily Cockpit + Simulators
 │   ├── index.html & SUMMARY.md      # Searchable Executive Dashboard & Master Markdown Summary
-│   ├── simulator.html               # Interactive HTML5+JS What-If Health Coach & Simulator
 │   ├── guide.html & GUIDE.md        # Searchable Plain-English Data, Methods & Metrics Guide
 │   ├── <domain>.html & <domain>.md  # Per-domain interactive HTML (filter + chart lightbox) & Markdown reports
 │   └── figures/<domain>/*.png       # 105 canonical generated charts
 ├── notebooks/                       # 5 executed Jupyter notebooks with inline tables & embedded charts
-└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, simulator, 67/67 explanations, syntax & CLI)
+└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, cockpit, 67/67 explanations, syntax & CLI)
 ```
 
 </details>

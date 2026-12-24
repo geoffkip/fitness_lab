@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Health Cockpit — Fitness Lab</title>
+  <style>
+:root {
+  --bg: #0b0f19;
+  --surface: #121826;
+  --surface-2: #192235;
+  --border: #26324a;
+  --text: #e6edf7;
+  --muted: #93a4bd;
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(11, 15, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+.brand { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+.nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.88rem; }
+.nav a { color: var(--muted); padding: 4px 10px; border-radius: 6px; }
+.nav a:hover, .nav a.active { color: #fff; background: var(--surface-2); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+.hero {
+  background: linear-gradient(135deg, #131c31 0%, #0f172a 60%, #171535 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.02em; }
+.hero p { margin: 0; color: var(--muted); max-width: 820px; }
+.meta-row { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.8rem;
+}
+.pill.ok { border-color: rgba(52,211,153,0.4); color: var(--green); }
+.pill.skip { border-color: rgba(251,191,36,0.4); color: var(--amber); }
+.pill.fail { border-color: rgba(248,113,113,0.4); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+}
+.kpi .label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.65rem; font-weight: 700; margin: 4px 0 2px; color: #fff; }
+.kpi .sub { font-size: 0.8rem; color: var(--muted); }
+.section-title { font-size: 1.35rem; margin: 32px 0 14px; letter-spacing: -0.01em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 6px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 500;
+}
+.btn.primary { background: rgba(56,189,248,0.15); border-color: rgba(56,189,248,0.45); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: #0d1320;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: #cbd5e1; }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: #0a0e17;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: #090d16; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: #94a3b8; max-height: 360px; }
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.explain-item {
+  background: #0f1625;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.explain-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.takeaway-box {
+  background: rgba(52, 211, 153, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.30);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  color: #d1fae5;
+}
+.takeaway-box strong { color: #6ee7b7; }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: #0d1320; border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: var(--text); font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: var(--surface-2); color: #fff;
+  border: 1px solid var(--border); border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+
+.cockpit-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px;
+}
+.tab-btn {
+  flex: 1; min-width: 150px; padding: 11px 16px; border-radius: 9px;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  font-size: 0.94rem; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+}
+.tab-btn:hover { color: #fff; background: var(--surface-2); }
+.tab-btn.active { background: rgba(56,189,248,0.16); border-color: rgba(56,189,248,0.5); color: #fff; }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; margin-bottom: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+.panel h2 { margin: 0 0 6px; font-size: 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.panel-sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 14px; }
+.badge-conf { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); }
+.badge-conf.high { color: var(--green); border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.1); }
+.badge-conf.med { color: var(--amber); border-color: rgba(251,191,36,0.4); background: rgba(251,191,36,0.1); }
+.badge-conf.exp { color: #c4b5fd; border-color: rgba(167,139,250,0.4); background: rgba(167,139,250,0.1); }
+.prox-row { margin-bottom: 10px; }
+.prox-lbl { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
+.prox-bar { height: 9px; border-radius: 999px; background: #0d1320; border: 1px solid var(--border); overflow: hidden; }
+.prox-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #34d399); }
+.control { margin-bottom: 12px; }
+.control label { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 4px; color: var(--text); }
+.val-tag { color: var(--accent); font-weight: 700; font-family: ui-monospace, monospace; }
+input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.9rem; }
+.toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px;
+  font-size: 0.82rem; cursor: pointer; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); user-select: none;
+}
+.result-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin: 12px 0; }
+.metric-box { background: #0d1320; border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+.metric-box .mlbl { font-size: 0.70rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.metric-box .mval { font-size: 1.32rem; font-weight: 700; color: #fff; margin-top: 3px; }
+.metric-box .msub { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+.svg-wrap { background: #0a0f1a; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 10px; overflow-x: auto; }
+.svg-wrap svg { width: 100%; height: auto; display: block; min-width: 320px; }
+.advice-banner { background: rgba(52, 211, 153, 0.09); border: 1px solid rgba(52, 211, 153, 0.32); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; color: #d1fae5; margin-top: 10px; }
+.warn-banner { background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.32); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; color: #fef3c7; margin-top: 10px; }
+.preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.preset-btn { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--accent); font-size: 0.8rem; cursor: pointer; }
+.preset-btn:hover { border-color: var(--accent); background: rgba(56,189,248,0.14); }
+.fresh-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; font-size: 0.8rem; color: var(--muted); }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">Fitness Lab</div><nav class="nav"><a href="cockpit.html" class="active">🎯 Cockpit</a><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a></nav></header>
+  <main class="container">
+    <section class="hero" style="padding:24px 28px;margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+        <div>
+          <h1 style="margin:0 0 6px;font-size:1.75rem;">🎯 Today's Fitness Lab Cockpit</h1>
+          <p style="margin:0;">Read-only daily operating view unifying WHOOP, Garmin, and Pixel Watch 2-second HR — built for Morning decisions, Post-Run response, and Evening recovery planning. Zero server required.</p>
+        </div>
+        <label class="toggle-chip" style="border-color:rgba(251,191,36,0.45);background:rgba(251,191,36,0.1);color:#fef3c7;">
+          <input type="checkbox" id="chkTravel" onchange="updateEvening(); updateMorningAdvice();"> ✈️ Travel / Break Mode (Spain)
+        </label>
+      </div>
+      <div class="fresh-strip">
+        <span class="pill ok">Date: 2026-12-23</span>
+        <span class="pill ok">Illness Risk: 26.5% (LOW)</span>
+        <span class="pill">Peak Fitness Proximity: 92% of Aug–Oct 2026 Peak</span>
+        <span class="pill">Snapshot: 2026-12-24 00:04 UTC</span>
+        <span class="pill">GARMIN: 2026-12-23 22:27 · GOOGLE_HEALTH: 2026-12-23 22:28 · WHOOP: 2026-12-23 22:27 UTC</span>
+      </div>
+    </section>
+
+    <div class="cockpit-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="morning" onclick="switchTab('morning')">🌅 Morning Brief &amp; Simulators</button>
+      <button class="tab-btn" data-tab="intraday" onclick="switchTab('intraday')">🏃 Intraday &amp; Post-Run HR</button>
+      <button class="tab-btn" data-tab="evening" onclick="switchTab('evening')">🌙 Evening &amp; Tomorrow Forecast</button>
+    </div>
+
+    <!-- ==================== TAB 1: MORNING ==================== -->
+    <section id="tab-morning" class="tab-pane active">
+      <div class="kpi-grid" style="margin-bottom:18px;">
+        <div class="kpi">
+          <div class="label">WHOOP Recovery</div>
+          <div class="val">70.0%</div>
+          <div class="sub">7d avg: 73.6% · Green 71.0%</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Blended RHR (Calibrated)</div>
+          <div class="val">40.0 <span style="font-size:0.9rem;color:var(--muted);">bpm</span></div>
+          <div class="sub">Pixel raw: 45.0 (cal: 43.1 bpm)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Blended HRV (Calibrated)</div>
+          <div class="val">134.1 <span style="font-size:0.9rem;color:var(--muted);">ms</span></div>
+          <div class="sub">Pixel raw: 129.4 (cal: 139.8 ms)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Sleep &amp; Restorative</div>
+          <div class="val">7.11 <span style="font-size:0.9rem;color:var(--muted);">h</span></div>
+          <div class="sub">Deep 97.1m · REM 182.4m (avg 241.5m)</div>
+        </div>
+        <div class="kpi">
+          <div class="label">VO2 Max (Blended)</div>
+          <div class="val">50.8</div>
+          <div class="sub">Garmin 49.0 · Pixel 52.6 · Peak 53.0</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Est. Daily Glucose (CGM-free)</div>
+          <div class="val">109.8 <span style="font-size:0.85rem;color:var(--muted);">mg/dL</span></div>
+          <div class="sub">Band: 101–118 · <span style="color:#c4b5fd;">Exploratory</span></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>🤖 Safe RL Recommendation &amp; Optimal Timing <span class="badge-conf high">HIGH</span></h2>
+          <div class="advice-banner" id="morningRlBanner"><strong>🟢 Green — Aerobic or Hard Session Ready:</strong> Safe CMDP favors Aerobic (12–14.5 strain) or Hard/Intervals (14.5+) in the 6 AM–12 PM window. Finish before 8 PM.</div>
+          <div class="result-strip" style="margin-top:14px;">
+            <div class="metric-box"><div class="mlbl">Best Window</div><div class="mval" style="font-size:1.1rem;">6 AM–12 PM</div><div class="msub">Midday #2 (12–3)</div></div>
+            <div class="metric-box"><div class="mlbl">Hard Cutoff</div><div class="mval" style="font-size:1.1rem;color:var(--red);">8:00 PM</div><div class="msub">−5.4% Rec after 8 PM</div></div>
+            <div class="metric-box"><div class="mlbl">Est. LT Pace</div><div class="mval" style="font-size:1.1rem;">8:44/mi</div><div class="msub">VDOT 5K: 19:48</div></div>
+            <div class="metric-box"><div class="mlbl">Half Potential</div><div class="mval" style="font-size:1.1rem;">1:30:53</div><div class="msub">Peak 53: 1:27:01</div></div>
+          </div>
+          <p class="panel-sub" style="margin:6px 0 0;">Daily regime estimate from Pixel RHR (within-era accuracy ±8.5 mg/dL)</p>
+        </div>
+
+        <div class="panel">
+          <h2>🏆 Peak Fitness Proximity (vs. Aug–Oct 2026) <span class="badge-conf med">MEDIUM</span></h2>
+          <p class="panel-sub">Tracks how close your 7-day rolling physiology &amp; last 5 runs are to your 2026 peak (~3–5 weeks away at steady volume).</p>
+          <div class="prox-row"><div class="prox-lbl"><span>Running Efficiency (EF)</span><span>1.128 vs 1.130 (100%)</span></div><div class="prox-bar"><div class="prox-fill" style="width:99.8%;"></div></div></div>
+          <div class="prox-row"><div class="prox-lbl"><span>WHOOP 7d Recovery</span><span>73.6% vs 73.2% (100%)</span></div><div class="prox-bar"><div class="prox-fill" style="width:100.0%;"></div></div></div>
+          <div class="prox-row"><div class="prox-lbl"><span>Garmin VO2 Max</span><span>49.0 vs 50.7 (97%)</span></div><div class="prox-bar"><div class="prox-fill" style="width:96.6%;"></div></div></div>
+          <div class="prox-row"><div class="prox-lbl"><span>Autonomic HRV (7d)</span><span>134.9 vs 146.0 ms (92%)</span></div><div class="prox-bar"><div class="prox-fill" style="width:92.4%;"></div></div></div>
+          <div class="prox-row"><div class="prox-lbl"><span>Resting Heart Rate (7d)</span><span>39.9 vs 37.0 bpm (59%)</span></div><div class="prox-bar"><div class="prox-fill" style="width:58.6%;"></div></div></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE WORKOUT SIMULATOR (WITH NEW TIME-OF-DAY SLIDER!) -->
+      <div class="grid-2">
+        <div class="panel">
+          <h2>⚡ What-If Workout Simulator <span class="badge-conf high">CAUSAL + TIMING</span></h2>
+          <p class="panel-sub">Calibrated from DML (n=1,509), Workout Timing Optimizer (n=1,142), Sleep Architecture DML, and WHOOP Journal AIPW.</p>
+          <div class="control">
+            <label>Planned Workout Today</label>
+            <select id="simSport" onchange="updateWorkoutSim()">
+              <option value="rest">Rest / Easy Mobility (&lt;8 strain)</option>
+              <option value="walk">Long Walk / Sightseeing (60 min)</option>
+              <option value="strength" selected>Strength Training (45 min, +1.75% Rec)</option>
+              <option value="cycle">Cycling Spin (45 min, +1.0% EF bridge)</option>
+              <option value="run_easy">Easy Aerobic Run (40 min, Z2/Z3)</option>
+              <option value="run_hard">Hard / Threshold Run (50 min, Z4+)</option>
+            </select>
+          </div>
+          <div class="control">
+            <label>Workout Start Time (Local) <span class="val-tag" id="lblStartHr">10:00 AM</span></label>
+            <input type="range" id="slStartHr" min="6" max="21" step="0.5" value="10" oninput="updateWorkoutSim()">
+          </div>
+          <div class="control">
+            <label>Tonight's Sleep Target (hrs) <span class="val-tag" id="lblSimSleep">7.5 h</span></label>
+            <input type="range" id="slSimSleep" min="5.5" max="9.5" step="0.25" value="7.5" oninput="updateWorkoutSim()">
+          </div>
+          <div class="control">
+            <label>Daily Sodium Intake (mg) <span class="val-tag" id="lblSimSod">2,200 mg</span></label>
+            <input type="range" id="slSimSod" min="1000" max="5000" step="100" value="2200" oninput="updateWorkoutSim()">
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-chip"><input type="checkbox" id="chkSimSocial" onchange="updateWorkoutSim()"> Family/Friends (+3.8%)</label>
+            <label class="toggle-chip"><input type="checkbox" id="chkSimVideo" onchange="updateWorkoutSim()"> Heavy Video Calls (−4.3%)</label>
+            <label class="toggle-chip"><input type="checkbox" id="chkSimWfh" onchange="updateWorkoutSim()"> WFH Day (−4.4%)</label>
+          </div>
+          <div class="result-strip">
+            <div class="metric-box"><div class="mlbl">Tomorrow Rec</div><div class="mval" id="simOutRec">—</div><div class="msub" id="simOutZone">—</div></div>
+            <div class="metric-box"><div class="mlbl">ΔRHR Overnight</div><div class="mval" id="simOutRhr">—</div><div class="msub" id="simOutRhrAbs">—</div></div>
+            <div class="metric-box"><div class="mlbl">ΔHRV Overnight</div><div class="mval" id="simOutHrv">—</div><div class="msub">Timing + Mode</div></div>
+            <div class="metric-box"><div class="mlbl">Est. Deep/REM</div><div class="mval" id="simOutSleepStage">—</div><div class="msub">vs 241.5m avg</div></div>
+          </div>
+          <div class="advice-banner" id="simWorkoutAdvice"></div>
+        </div>
+
+        <!-- RECOMMENDED DIET & MEAL GLYCEMIC SPIKE SIMULATOR -->
+        <div class="panel">
+          <h2>🥗 Meal Playbook &amp; CGM Spike Simulator <span class="badge-conf med">STELO + MACROS</span></h2>
+          <p class="panel-sub">Pick a top-scored real meal or tweak macros to preview your 3-hour glucose curve &amp; post-meal walk mitigation.</p>
+          <div class="control">
+            <label>Load Top Real Meal (or pick category below)</label>
+            <select id="selMealPreset" onchange="applyMealPreset()">
+              <option value="">— Custom Meal —</option>
+            </select>
+          </div>
+          <div class="control">
+            <label>Food Category (Your Personal Sensitivity)</label>
+            <select id="selFood" onchange="updateGlucoseSim()">
+              <option value="rice">Rice &amp; Noodles / Pasta (+18.2 mg/dL excess)</option>
+              <option value="liquid">Liquid Sugar / Juice (+8.8 mg/dL excess)</option>
+              <option value="bread">Bread / Toast / Pizza / Paella (+6.3 excess)</option>
+              <option value="fruit">Fruit / Yogurt / Oats (+3.8 excess)</option>
+              <option value="protein" selected>Chicken / Salmon / Eggs / Veg (Balanced)</option>
+              <option value="buffered">Nuts / Trail Mix / Dark Choc (−6.0 buffered)</option>
+            </select>
+          </div>
+          <div class="control">
+            <label>Carbs (g) <span class="val-tag" id="lblCarbs">55 g</span></label>
+            <input type="range" id="slCarbs" min="10" max="150" step="5" value="55" oninput="updateGlucoseSim()">
+          </div>
+          <div class="toggle-row">
+            <label class="toggle-chip"><input type="checkbox" id="chkWalk" onchange="updateGlucoseSim()"> 20-Min Post-Meal Walk (Paseo)</label>
+            <label class="toggle-chip"><input type="checkbox" id="chkProtBuf" checked onchange="updateGlucoseSim()"> +30g Protein/Fiber Preload</label>
+          </div>
+          <div class="result-strip">
+            <div class="metric-box"><div class="mlbl">Peak Glucose</div><div class="mval" id="outPeakBg">—</div><div class="msub" id="outDeltaBg">—</div></div>
+            <div class="metric-box"><div class="mlbl">2h Post-Meal</div><div class="mval" id="out2hBg">—</div><div class="msub">Target &lt;140</div></div>
+            <div class="metric-box"><div class="mlbl">Band</div><div class="mval" id="outBgBand">—</div><div class="msub">70–140 Optimal</div></div>
+          </div>
+          <div class="svg-wrap" id="svgGlu"></div>
+          <div class="advice-banner" id="gluAdvice"></div>
+        </div>
+      </div>
+
+      <!-- WEEKLY TRAINING BUDGET -> VO2 & RACE TIMES -->
+      <div class="panel">
+        <h2>📈 Weekly Training Budget → VO2 Max &amp; Race Potential <span class="badge-conf med">BAYESIAN MMM</span></h2>
+        <div class="preset-row">
+          <button class="preset-btn" onclick="applyTrainPreset(1.7, 1.35, 0.41, 1.62)">Actual 2026 Mix</button>
+          <button class="preset-btn" onclick="applyTrainPreset(3.7, 2.3, 0.0, 0.0)">Bayesian 6h VO2 Opt</button>
+          <button class="preset-btn" onclick="applyTrainPreset(3.2, 2.0, 1.2, 1.5)">Balanced Hybrid Pro</button>
+          <button class="preset-btn" onclick="applyTrainPreset(1.2, 4.5, 0.8, 1.0)">Spain Trip Maintenance</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:0;">
+          <div>
+            <div class="control"><label>Running (hrs/wk) <span class="val-tag" id="lblRun">3.2 h</span></label><input type="range" id="slRun" min="0" max="7" step="0.1" value="3.2" oninput="updateTrainingSim()"></div>
+            <div class="control"><label>Walking (hrs/wk) <span class="val-tag" id="lblWalk">2.0 h</span></label><input type="range" id="slWalk" min="0" max="7" step="0.1" value="2.0" oninput="updateTrainingSim()"></div>
+            <div class="control"><label>Cycling (hrs/wk) <span class="val-tag" id="lblCycle">1.2 h</span></label><input type="range" id="slCycle" min="0" max="6" step="0.1" value="1.2" oninput="updateTrainingSim()"></div>
+            <div class="control"><label>Strength (hrs/wk) <span class="val-tag" id="lblStr">1.5 h</span></label><input type="range" id="slStr" min="0" max="5" step="0.1" value="1.5" oninput="updateTrainingSim()"></div>
+          </div>
+          <div>
+            <div class="result-strip" style="margin-top:0;">
+              <div class="metric-box"><div class="mlbl">Projected VO2</div><div class="mval" id="outVo2">—</div><div class="msub" id="outVo2Sub">—</div></div>
+              <div class="metric-box"><div class="mlbl">5K Potential</div><div class="mval" id="out5k">—</div><div class="msub" id="out5kPace">—</div></div>
+              <div class="metric-box"><div class="mlbl">Half Marathon</div><div class="mval" id="outHalf">—</div><div class="msub" id="outHalfPace">—</div></div>
+              <div class="metric-box"><div class="mlbl">Marathon</div><div class="mval" id="outMara">—</div><div class="msub" id="outCadence">—</div></div>
+            </div>
+            <div class="advice-banner" id="trainAdvice"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: INTRADAY / POST-RUN ==================== -->
+    <section id="tab-intraday" class="tab-pane">
+      <div class="panel">
+        <h2>💓 Today's Pixel Watch 2-Second Heart Rate Curve <span class="badge-conf high">HIGH</span></h2>
+        <p class="panel-sub">5-minute aggregated trace from 23,524 samples (00:00–16:53 local time). Hover/read key physiological markers below.</p>
+        <div class="result-strip">
+          <div class="metric-box"><div class="mlbl">Overnight (1–6a)</div><div class="mval">42.0 <span style="font-size:0.85rem;">bpm</span></div><div class="msub">Quiet sleep tone</div></div>
+          <div class="metric-box"><div class="mlbl">Pre-Run Awake</div><div class="mval">56.6 <span style="font-size:0.85rem;">bpm</span></div><div class="msub">9–11 AM baseline</div></div>
+          <div class="metric-box"><div class="mlbl">Run Avg (Pixel)</div><div class="mval">153.7 <span style="font-size:0.85rem;">bpm</span></div><div class="msub">Matches Garmin/WHOOP</div></div>
+          <div class="metric-box"><div class="mlbl">Cardiac Drift</div><div class="mval">+0.1 <span style="font-size:0.85rem;">bpm</span></div><div class="msub">+0.1% (1st→2nd half)</div></div>
+          <div class="metric-box"><div class="mlbl">3–5 PM Baseline</div><div class="mval">57.5 <span style="font-size:0.85rem;">bpm</span></div><div class="msub">Post-run recovery tone</div></div>
+        </div>
+        <div class="svg-wrap" id="svgHrTrace"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>🏃 Latest Run vs. Previous Run <span class="badge-conf high">GARMIN</span></h2>
+          <div id="runCompareBox"></div>
+        </div>
+        <div class="panel">
+          <h2>🍽️ Today's Fuel &amp; Sodium Catch-Up</h2>
+          <div class="result-strip">
+            <div class="metric-box"><div class="mlbl">Logged kcal</div><div class="mval">1,470</div><div class="msub">8 entries</div></div>
+            <div class="metric-box"><div class="mlbl">Protein</div><div class="mval">57g</div><div class="msub">Target ~105–130g</div></div>
+            <div class="metric-box"><div class="mlbl">Carbs</div><div class="mval">145g</div><div class="msub">Refuel post-run</div></div>
+            <div class="metric-box"><div class="mlbl">Sodium</div><div class="mval">380 <span style="font-size:0.8rem;">mg</span></div><div class="msub">Keep &lt;3,000 mg</div></div>
+          </div>
+          <div class="advice-banner" id="fuelAdvice"></div>
+          <p class="panel-sub" style="margin:12px 0 0;">Today's steps so far (Pixel Watch): <strong>9,238</strong> · WHOOP Day Strain: <strong>14.4</strong> / 21</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EVENING ==================== -->
+    <section id="tab-evening" class="tab-pane">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>🌙 Tonight's Bedtime &amp; Sleep Target <span class="badge-conf high">CAUSAL UPLIFT</span></h2>
+          <p class="panel-sub">Calculated from today's WHOOP strain (14.4), back-to-back load, and your ≥80% Sleep Consistency causal gain (+7.4 min sleep).</p>
+          <div class="result-strip">
+            <div class="metric-box"><div class="mlbl">Target Bedtime</div><div class="mval" id="evBedtime">10:30 PM</div><div class="msub">Consistency ≥80%</div></div>
+            <div class="metric-box"><div class="mlbl">Sleep Target</div><div class="mval" id="evSleepTgt">7.5 h</div><div class="msub">vs 7.05h avg</div></div>
+            <div class="metric-box"><div class="mlbl">Projected Wake</div><div class="mval" id="evWake">6:00 AM</div><div class="msub">Aligned w/ AM slot</div></div>
+          </div>
+          <div class="advice-banner" id="evSleepNote"></div>
+        </div>
+
+        <div class="panel">
+          <h2>🔮 Predicted Tomorrow Morning <span class="badge-conf med">MEDIUM</span></h2>
+          <p class="panel-sub">Combines today's actual strain, latest run start hour, logged sodium, and baseline WHOOP recovery.</p>
+          <div class="result-strip">
+            <div class="metric-box"><div class="mlbl">Pred. Recovery</div><div class="mval" id="evPredRec">—</div><div class="msub" id="evPredZone">—</div></div>
+            <div class="metric-box"><div class="mlbl">Pred. RHR</div><div class="mval" id="evPredRhr">—</div><div class="msub">Today: 40.0 bpm</div></div>
+            <div class="metric-box"><div class="mlbl">Pred. HRV</div><div class="mval" id="evPredHrv">—</div><div class="msub">Today: 134.1 ms</div></div>
+          </div>
+          <div class="advice-banner" id="evTomorrowPlan"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>✈️ Break / Travel Preservation Playbook (e.g., Spain Dec 26 – Jan 9) <span class="badge-conf high">n=63 BREAKS</span></h2>
+        <p class="panel-sub">Verified ranking of what best preserves your running efficiency (ΔEF) during 5–45 day breaks from regular running:</p>
+        <div class="grid-3" style="margin-bottom:0;">
+          <div class="metric-box" style="text-align:left;">
+            <div class="mlbl" style="color:var(--green);">🥇 #1 Cycling Cross-Training</div>
+            <div class="mval" style="font-size:1.1rem;">+0.0103 EF / h/wk</div>
+            <div class="msub">p = 0.031 (controlled) · 25–35m hotel bike 1–2×/wk protects your running engine best</div>
+          </div>
+          <div class="metric-box" style="text-align:left;">
+            <div class="mlbl" style="color:var(--accent);">🥈 #2 Strength &amp; Short Runs</div>
+            <div class="mval" style="font-size:1.1rem;">r = +0.275 (p = 0.029)</div>
+            <div class="msub">2 short lifts/wk + 1–2 easy 25–35m morning runs top up your 8.2-wk carryover</div>
+          </div>
+          <div class="metric-box" style="text-align:left;">
+            <div class="mlbl" style="color:var(--amber);">🚶 Sightseeing Walking</div>
+            <div class="mval" style="font-size:1.1rem;">12k–20k steps/day</div>
+            <div class="msub">Great glucose/HRV base &amp; post-paella paseo — pair w/ bike or short run for cardio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Powered by <code>fitness-health report</code> · Explore full 67-module research archive in <a href="index.html">Overview</a> &amp; <a href="guide.html">Plain-English Guide</a>.
+      <br>Updates automatically whenever you run <code>fitness-health pipeline</code> or schedule a daily/intraday sync.
+    </footer>
+  </main>
+
+  <script>
+    const DATA = {"live": {"has_db": true, "date": "2026-12-23", "sync_times": {"whoop": {"at": "2026-12-23T22:27:58.096599+00:00", "status": "ok"}, "garmin": {"at": "2026-12-23T22:27:59.774324+00:00", "status": "ok"}, "google_health": {"at": "2026-12-23T22:28:07.284069+00:00", "status": "ok"}, "macroscope": {"at": "2026-12-06 05:40:56", "status": "ok"}}, "whoop": {"date": "2026-12-23", "recovery": 70.0, "zone": "green", "rhr": 40.0, "hrv": 134.1, "sleep_h": 7.11, "deep_min": 97.1, "rem_min": 182.4, "restorative_min": 279.5, "strain": 14.4, "energy_kcal": 1995.0, "sleep_consistency": null}, "whoop_7d": {"recovery": 73.6, "rhr": 39.9, "hrv": 134.9, "sleep_h": 7.11, "strain": 12.7, "green_pct": 71.0}, "whoop_peak": {"recovery": 73.2, "rhr": 37.0, "hrv": 146.0, "green_pct": 66.0}, "pixel": {"date": "2026-12-23", "steps": 9238, "rhr": 45.0, "rhr_cal": 43.1, "hrv": 129.4, "hrv_cal": 139.8}, "vo2": {"garmin_latest": 49.0, "garmin_peak": 53.0, "pixel_latest": 52.6, "blended_latest": 50.8}, "latest_run": {"date": "2026-12-23", "start_time": "2026-12-23 11:33:27", "name": "Durham Running", "dist_mi": 5.2, "duration_min": 48.8, "pace_str": "9:22/mi", "pace_min": 9.37, "avg_hr": 155.0, "max_hr": 163.0, "cadence": 163.4, "power_w": 345.0, "calories": 667.0, "ef": 1.108, "stride_cm": 104.8, "gct_ms": 277.2, "aerobic_te": 3.6, "te_label": "AEROBIC_BASE", "load": 127.0, "z4_min": 0.0, "vo2_act": 49.0, "elapsed_min": 51.7}, "prev_run": {"date": "2026-12-22", "start_time": "2026-12-22 16:21:23", "name": "Durham Running", "dist_mi": 5.0, "duration_min": 43.2, "pace_str": "8:38/mi", "pace_min": 8.63, "avg_hr": 161.0, "max_hr": 172.0, "cadence": 164.1, "power_w": 372.0, "calories": 626.0, "ef": 1.158, "stride_cm": 113.2, "gct_ms": 270.0, "aerobic_te": 3.9, "te_label": "LACTATE_THRESHOLD", "load": 151.0, "z4_min": 11.8, "vo2_act": 49.0, "elapsed_min": 45.8}, "today_nutrition": {"entries": 8, "kcal": 1470.0, "protein_g": 57.0, "carbs_g": 145.0, "sodium_mg": 380.0}, "hr_trace": [{"min": 0, "label": "00:00", "avg": 43.1, "max": 51.0}, {"min": 5, "label": "00:05", "avg": 61.4, "max": 86.0}, {"min": 10, "label": "00:10", "avg": 60.0, "max": 81.0}, {"min": 15, "label": "00:15", "avg": 44.6, "max": 55.0}, {"min": 20, "label": "00:20", "avg": 41.9, "max": 44.0}, {"min": 25, "label": "00:25", "avg": 43.3, "max": 47.0}, {"min": 30, "label": "00:30", "avg": 58.8, "max": 78.0}, {"min": 35, "label": "00:35", "avg": 41.1, "max": 51.0}, {"min": 40, "label": "00:40", "avg": 40.2, "max": 42.0}, {"min": 45, "label": "00:45", "avg": 40.4, "max": 42.0}, {"min": 50, "label": "00:50", "avg": 41.2, "max": 42.0}, {"min": 55, "label": "00:55", "avg": 42.2, "max": 53.0}, {"min": 60, "label": "01:00", "avg": 40.6, "max": 42.0}, {"min": 65, "label": "01:05", "avg": 40.9, "max": 42.0}, {"min": 70, "label": "01:10", "avg": 41.3, "max": 48.0}, {"min": 75, "label": "01:15", "avg": 41.1, "max": 50.0}, {"min": 80, "label": "01:20", "avg": 40.8, "max": 43.0}, {"min": 85, "label": "01:25", "avg": 40.7, "max": 42.0}, {"min": 90, "label": "01:30", "avg": 46.5, "max": 72.0}, {"min": 95, "label": "01:35", "avg": 40.5, "max": 43.0}, {"min": 100, "label": "01:40", "avg": 43.6, "max": 48.0}, {"min": 105, "label": "01:45", "avg": 44.2, "max": 52.0}, {"min": 110, "label": "01:50", "avg": 47.1, "max": 75.0}, {"min": 115, "label": "01:55", "avg": 41.6, "max": 50.0}, {"min": 120, "label": "02:00", "avg": 40.9, "max": 47.0}, {"min": 125, "label": "02:05", "avg": 39.7, "max": 41.0}, {"min": 130, "label": "02:10", "avg": 39.7, "max": 44.0}, {"min": 135, "label": "02:15", "avg": 41.2, "max": 51.0}, {"min": 140, "label": "02:20", "avg": 40.5, "max": 48.0}, {"min": 145, "label": "02:25", "avg": 40.1, "max": 42.0}, {"min": 150, "label": "02:30", "avg": 39.6, "max": 41.0}, {"min": 155, "label": "02:35", "avg": 39.5, "max": 41.0}, {"min": 160, "label": "02:40", "avg": 39.8, "max": 41.0}, {"min": 165, "label": "02:45", "avg": 39.5, "max": 41.0}, {"min": 170, "label": "02:50", "avg": 40.0, "max": 42.0}, {"min": 175, "label": "02:55", "avg": 45.9, "max": 78.0}, {"min": 180, "label": "03:00", "avg": 41.1, "max": 45.0}, {"min": 185, "label": "03:05", "avg": 44.9, "max": 57.0}, {"min": 190, "label": "03:10", "avg": 42.8, "max": 55.0}, {"min": 195, "label": "03:15", "avg": 40.2, "max": 42.0}, {"min": 200, "label": "03:20", "avg": 44.2, "max": 50.0}, {"min": 205, "label": "03:25", "avg": 41.5, "max": 53.0}, {"min": 210, "label": "03:30", "avg": 42.0, "max": 51.0}, {"min": 215, "label": "03:35", "avg": 44.0, "max": 73.0}, {"min": 220, "label": "03:40", "avg": 58.0, "max": 83.0}, {"min": 225, "label": "03:45", "avg": 39.5, "max": 41.0}, {"min": 230, "label": "03:50", "avg": 39.1, "max": 40.0}, {"min": 235, "label": "03:55", "avg": 39.0, "max": 40.0}, {"min": 240, "label": "04:00", "avg": 40.2, "max": 46.0}, {"min": 245, "label": "04:05", "avg": 39.5, "max": 43.0}, {"min": 250, "label": "04:10", "avg": 40.7, "max": 49.0}, {"min": 255, "label": "04:15", "avg": 42.7, "max": 66.0}, {"min": 260, "label": "04:20", "avg": 39.8, "max": 45.0}, {"min": 265, "label": "04:25", "avg": 39.5, "max": 47.0}, {"min": 270, "label": "04:30", "avg": 40.1, "max": 48.0}, {"min": 275, "label": "04:35", "avg": 40.6, "max": 45.0}, {"min": 280, "label": "04:40", "avg": 40.9, "max": 46.0}, {"min": 285, "label": "04:45", "avg": 44.6, "max": 67.0}, {"min": 290, "label": "04:50", "avg": 42.5, "max": 49.0}, {"min": 295, "label": "04:55", "avg": 45.5, "max": 52.0}, {"min": 300, "label": "05:00", "avg": 45.5, "max": 56.0}, {"min": 305, "label": "05:05", "avg": 43.6, "max": 75.0}, {"min": 310, "label": "05:10", "avg": 42.2, "max": 69.0}, {"min": 315, "label": "05:15", "avg": 42.3, "max": 53.0}, {"min": 320, "label": "05:20", "avg": 41.7, "max": 51.0}, {"min": 325, "label": "05:25", "avg": 41.4, "max": 46.0}, {"min": 330, "label": "05:30", "avg": 42.4, "max": 49.0}, {"min": 335, "label": "05:35", "avg": 43.7, "max": 74.0}, {"min": 340, "label": "05:40", "avg": 43.2, "max": 69.0}, {"min": 345, "label": "05:45", "avg": 38.4, "max": 44.0}, {"min": 350, "label": "05:50", "avg": 38.4, "max": 41.0}, {"min": 355, "label": "05:55", "avg": 38.3, "max": 40.0}, {"min": 360, "label": "06:00", "avg": 38.4, "max": 40.0}, {"min": 365, "label": "06:05", "avg": 39.0, "max": 40.0}, {"min": 370, "label": "06:10", "avg": 39.3, "max": 44.0}, {"min": 375, "label": "06:15", "avg": 42.0, "max": 51.0}, {"min": 380, "label": "06:20", "avg": 42.5, "max": 60.0}, {"min": 385, "label": "06:25", "avg": 42.9, "max": 52.0}, {"min": 390, "label": "06:30", "avg": 47.8, "max": 74.0}, {"min": 395, "label": "06:35", "avg": 41.7, "max": 55.0}, {"min": 400, "label": "06:40", "avg": 40.2, "max": 50.0}, {"min": 405, "label": "06:45", "avg": 40.7, "max": 48.0}, {"min": 410, "label": "06:50", "avg": 44.0, "max": 51.0}, {"min": 415, "label": "06:55", "avg": 47.2, "max": 66.0}, {"min": 420, "label": "07:00", "avg": 40.4, "max": 51.0}, {"min": 425, "label": "07:05", "avg": 42.8, "max": 61.0}, {"min": 430, "label": "07:10", "avg": 46.7, "max": 77.0}, {"min": 435, "label": "07:15", "avg": 42.2, "max": 51.0}, {"min": 440, "label": "07:20", "avg": 54.4, "max": 80.0}, {"min": 445, "label": "07:25", "avg": 48.2, "max": 63.0}, {"min": 450, "label": "07:30", "avg": 47.3, "max": 69.0}, {"min": 455, "label": "07:35", "avg": 39.9, "max": 43.0}, {"min": 460, "label": "07:40", "avg": 39.5, "max": 43.0}, {"min": 465, "label": "07:45", "avg": 45.0, "max": 71.0}, {"min": 470, "label": "07:50", "avg": 40.7, "max": 75.0}, {"min": 475, "label": "07:55", "avg": 45.5, "max": 74.0}, {"min": 480, "label": "08:00", "avg": 39.3, "max": 43.0}, {"min": 485, "label": "08:05", "avg": 38.4, "max": 41.0}, {"min": 490, "label": "08:10", "avg": 51.4, "max": 73.0}, {"min": 495, "label": "08:15", "avg": 50.3, "max": 57.0}, {"min": 500, "label": "08:20", "avg": 54.6, "max": 86.0}, {"min": 505, "label": "08:25", "avg": 74.8, "max": 86.0}, {"min": 510, "label": "08:30", "avg": 66.4, "max": 87.0}, {"min": 515, "label": "08:35", "avg": 57.2, "max": 77.0}, {"min": 520, "label": "08:40", "avg": 61.8, "max": 70.0}, {"min": 525, "label": "08:45", "avg": 63.8, "max": 73.0}, {"min": 530, "label": "08:50", "avg": 67.9, "max": 86.0}, {"min": 535, "label": "08:55", "avg": 54.0, "max": 62.0}, {"min": 540, "label": "09:00", "avg": 53.1, "max": 59.0}, {"min": 545, "label": "09:05", "avg": 58.6, "max": 75.0}, {"min": 550, "label": "09:10", "avg": 55.1, "max": 64.0}, {"min": 555, "label": "09:15", "avg": 56.4, "max": 69.0}, {"min": 560, "label": "09:20", "avg": 56.9, "max": 67.0}, {"min": 565, "label": "09:25", "avg": 61.3, "max": 75.0}, {"min": 570, "label": "09:30", "avg": 58.2, "max": 66.0}, {"min": 575, "label": "09:35", "avg": 56.3, "max": 67.0}, {"min": 580, "label": "09:40", "avg": 57.7, "max": 66.0}, {"min": 585, "label": "09:45", "avg": 58.2, "max": 65.0}, {"min": 590, "label": "09:50", "avg": 55.3, "max": 64.0}, {"min": 595, "label": "09:55", "avg": 56.0, "max": 72.0}, {"min": 600, "label": "10:00", "avg": 55.4, "max": 64.0}, {"min": 605, "label": "10:05", "avg": 52.2, "max": 61.0}, {"min": 640, "label": "10:40", "avg": 68.2, "max": 70.0}, {"min": 645, "label": "10:45", "avg": 60.6, "max": 82.0}, {"min": 650, "label": "10:50", "avg": 56.2, "max": 70.0}, {"min": 655, "label": "10:55", "avg": 53.3, "max": 65.0}, {"min": 660, "label": "11:00", "avg": 52.1, "max": 61.0}, {"min": 665, "label": "11:05", "avg": 52.0, "max": 67.0}, {"min": 670, "label": "11:10", "avg": 49.5, "max": 55.0}, {"min": 675, "label": "11:15", "avg": 47.6, "max": 51.0}, {"min": 690, "label": "11:30", "avg": 127.7, "max": 147.0}, {"min": 695, "label": "11:35", "avg": 152.7, "max": 159.0}, {"min": 700, "label": "11:40", "avg": 149.2, "max": 159.0}, {"min": 705, "label": "11:45", "avg": 152.1, "max": 160.0}, {"min": 710, "label": "11:50", "avg": 158.8, "max": 161.0}, {"min": 715, "label": "11:55", "avg": 158.8, "max": 163.0}, {"min": 720, "label": "12:00", "avg": 158.7, "max": 161.0}, {"min": 725, "label": "12:05", "avg": 157.8, "max": 164.0}, {"min": 730, "label": "12:10", "avg": 146.2, "max": 161.0}, {"min": 735, "label": "12:15", "avg": 155.4, "max": 159.0}, {"min": 740, "label": "12:20", "avg": 156.2, "max": 160.0}, {"min": 745, "label": "12:25", "avg": 154.5, "max": 157.0}, {"min": 775, "label": "12:55", "avg": 71.1, "max": 83.0}, {"min": 780, "label": "13:00", "avg": 77.1, "max": 84.0}, {"min": 785, "label": "13:05", "avg": 79.9, "max": 89.0}, {"min": 790, "label": "13:10", "avg": 83.3, "max": 93.0}, {"min": 795, "label": "13:15", "avg": 81.8, "max": 91.0}, {"min": 800, "label": "13:20", "avg": 69.5, "max": 79.0}, {"min": 805, "label": "13:25", "avg": 69.7, "max": 79.0}, {"min": 810, "label": "13:30", "avg": 69.5, "max": 76.0}, {"min": 815, "label": "13:35", "avg": 72.1, "max": 81.0}, {"min": 820, "label": "13:40", "avg": 68.3, "max": 77.0}, {"min": 825, "label": "13:45", "avg": 69.3, "max": 78.0}, {"min": 830, "label": "13:50", "avg": 67.1, "max": 75.0}, {"min": 835, "label": "13:55", "avg": 64.6, "max": 82.0}, {"min": 840, "label": "14:00", "avg": 62.2, "max": 75.0}, {"min": 845, "label": "14:05", "avg": 58.2, "max": 69.0}, {"min": 850, "label": "14:10", "avg": 55.7, "max": 64.0}, {"min": 855, "label": "14:15", "avg": 58.5, "max": 68.0}, {"min": 860, "label": "14:20", "avg": 58.8, "max": 69.0}, {"min": 865, "label": "14:25", "avg": 58.3, "max": 68.0}, {"min": 870, "label": "14:30", "avg": 62.0, "max": 76.0}, {"min": 875, "label": "14:35", "avg": 76.5, "max": 90.0}, {"min": 880, "label": "14:40", "avg": 71.2, "max": 86.0}, {"min": 885, "label": "14:45", "avg": 56.2, "max": 68.0}, {"min": 890, "label": "14:50", "avg": 63.5, "max": 74.0}, {"min": 895, "label": "14:55", "avg": 73.2, "max": 88.0}, {"min": 900, "label": "15:00", "avg": 64.7, "max": 85.0}, {"min": 905, "label": "15:05", "avg": 68.1, "max": 87.0}, {"min": 910, "label": "15:10", "avg": 58.5, "max": 69.0}, {"min": 915, "label": "15:15", "avg": 56.2, "max": 73.0}, {"min": 920, "label": "15:20", "avg": 47.8, "max": 53.0}, {"min": 925, "label": "15:25", "avg": 49.7, "max": 65.0}, {"min": 930, "label": "15:30", "avg": 49.2, "max": 56.0}, {"min": 935, "label": "15:35", "avg": 50.5, "max": 57.0}, {"min": 940, "label": "15:40", "avg": 51.0, "max": 57.0}, {"min": 945, "label": "15:45", "avg": 51.5, "max": 65.0}, {"min": 950, "label": "15:50", "avg": 63.3, "max": 76.0}, {"min": 955, "label": "15:55", "avg": 61.0, "max": 76.0}, {"min": 960, "label": "16:00", "avg": 57.0, "max": 83.0}, {"min": 965, "label": "16:05", "avg": 53.3, "max": 64.0}, {"min": 970, "label": "16:10", "avg": 55.8, "max": 69.0}, {"min": 975, "label": "16:15", "avg": 56.2, "max": 78.0}, {"min": 980, "label": "16:20", "avg": 64.0, "max": 85.0}, {"min": 985, "label": "16:25", "avg": 60.9, "max": 84.0}, {"min": 990, "label": "16:30", "avg": 59.0, "max": 77.0}, {"min": 995, "label": "16:35", "avg": 51.7, "max": 61.0}, {"min": 1000, "label": "16:40", "avg": 76.1, "max": 92.0}, {"min": 1005, "label": "16:45", "avg": 60.5, "max": 80.0}, {"min": 1010, "label": "16:50", "avg": 50.3, "max": 53.0}], "hr_stats": {"samples": 23524, "start_ts": "00:00", "end_ts": "16:53", "overnight_avg": 42.0, "pre_awake_avg": 56.6, "drift_bpm": 0.1, "drift_pct": 0.1, "run_pixel_avg": 153.7, "post_3pm_avg": 57.5, "run_st_min": 693, "run_en_min": 745}, "cgm_est": {"mean_mgdl": 109.8, "band_lo": 101.0, "band_hi": 118.0, "note": "Daily regime estimate from Pixel RHR (within-era accuracy \u00b18.5 mg/dL)"}, "peak_proximity": {"ef_pct": 99.8, "ef_val": "1.128 vs 1.130", "rec_pct": 100.0, "rec_val": "73.6% vs 73.2%", "vo2_pct": 96.6, "vo2_val": "49.0 vs 50.7", "rhr_pct": 58.6, "rhr_val": "39.9 vs 37.0 bpm", "hrv_pct": 92.4, "hrv_val": "134.9 vs 146.0 ms", "overall_pct": 92.0}}, "meals": [{"slot": "Breakfast", "date": "2026-04-16", "meal": "High-protein breakfast consisting of a Chobani protein yogurt cup with b", "score": 78.5, "kcal": 335.0, "protein_g": 28.0, "fiber_g": 7.0, "sodium_mg": 350.0, "cgm_spike": null}, {"slot": "Breakfast", "date": "2026-04-15", "meal": "A high-protein snack consisting of one 150g container of Chobani Lactose", "score": 76.2, "kcal": 202.0, "protein_g": 22.0, "fiber_g": 8.0, "sodium_mg": 116.0, "cgm_spike": null}, {"slot": "Lunch", "date": "2026-02-06", "meal": "Analysis of a balanced home-cooked meal consisting of a seasoned chicken", "score": 82.8, "kcal": 495.0, "protein_g": 44.0, "fiber_g": 11.0, "sodium_mg": 850.0, "cgm_spike": null}, {"slot": "Lunch", "date": "2026-05-05", "meal": "Analysis of a home-cooked balanced meal featuring pan-seared salmon piec", "score": 80.4, "kcal": 545.0, "protein_g": 38.0, "fiber_g": 6.0, "sodium_mg": 320.0, "cgm_spike": null}, {"slot": "Dinner", "date": "2026-04-27", "meal": "A well-balanced meal featuring a lean protein (seared salmon), complex c", "score": 80.0, "kcal": 495.0, "protein_g": 34.0, "fiber_g": 7.0, "sodium_mg": 490.0, "cgm_spike": null}, {"slot": "Dinner", "date": "2026-05-04", "meal": "A nutritionally balanced meal consisting of a seared salmon fillet, a po", "score": 77.6, "kcal": 610.0, "protein_g": 35.0, "fiber_g": 9.5, "sodium_mg": 295.0, "cgm_spike": null}, {"slot": "Snack", "date": "2026-01-15", "meal": "Analysis of a chocolate protein shake or smoothie based on the residue i", "score": 82.6, "kcal": 150.0, "protein_g": 25.0, "fiber_g": 1.0, "sodium_mg": 250.0, "cgm_spike": 4.7}, {"slot": "Snack", "date": "2026-01-21", "meal": "Analysis of a chocolate-colored smoothie or protein shake, approximately", "score": 78.9, "kcal": 200.0, "protein_g": 25.0, "fiber_g": 1.0, "sodium_mg": 180.0, "cgm_spike": 14.6}], "illness": {"current_date": "2026-12-23", "current_risk_pct": 26.5, "current_alert_level": "LOW"}};
+    const LIVE = DATA.live || {};
+    const MEALS = DATA.meals || [];
+    const ILLNESS = DATA.illness || { current_risk_pct: 26.5, current_alert_level: "LOW" };
+
+    function switchTab(id) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
+    }
+
+    function fmtTime(totalMin) {
+      const s = Math.round(totalMin * 60);
+      const h = Math.floor(s / 3600);
+      const rem = s % 3600;
+      const m = Math.floor(rem / 60);
+      const sec = rem % 60;
+      const pad = n => String(n).padStart(2, '0');
+      return h > 0 ? `${h}:${pad(m)}:${pad(sec)}` : `${m}:${pad(sec)}`;
+    }
+
+    function fmtClock(hrFloat) {
+      const h = Math.floor(hrFloat);
+      const m = Math.round((hrFloat - h) * 60);
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
+    }
+
+    function vdotTimeMin(vdot, distM) {
+      let lo = 10, hi = 420;
+      for (let i = 0; i < 50; i++) {
+        const t = 0.5 * (lo + hi);
+        const v = distM / t;
+        const vo2Cost = -4.60 + 0.182258 * v + 0.000104 * v * v;
+        const pct = 0.8 + 0.1894393 * Math.exp(-0.012778 * t) + 0.2989558 * Math.exp(-0.1932605 * t);
+        if (vo2Cost / pct > vdot) lo = t; else hi = t;
+      }
+      return 0.5 * (lo + hi);
+    }
+
+    function hill(x, k, s=1.2) {
+      if (x <= 0) return 0;
+      const xs = Math.pow(x, s);
+      return xs / (xs + Math.pow(k, s));
+    }
+
+    function updateMorningAdvice() {
+      const travel = document.getElementById('chkTravel').checked;
+      const banner = document.getElementById('morningRlBanner');
+      if (travel) {
+        banner.innerHTML = '<strong>✈️ Travel / Break Mode (Spain):</strong> Aim for <strong>minimum effective dose</strong> — 2–3 easy 25–35 min morning runs (or hotel bike spins) + 2 short lifts across 14 days, plus daily 12k–20k sightseeing steps. Watch tapas sodium (&lt;3g) and take a 15-min <em>paseo</em> after paella/bread.';
+      } else {
+        banner.innerHTML = '<strong>🟢 Green — Aerobic or Hard Session Ready:</strong> Safe CMDP favors Aerobic (12–14.5 strain) or Hard/Intervals (14.5+) in the 6 AM–12 PM window. Finish before 8 PM.';
+      }
+    }
+
+    function updateWorkoutSim() {
+      const sport = document.getElementById('simSport').value;
+      const hr = parseFloat(document.getElementById('slStartHr').value);
+      const slp = parseFloat(document.getElementById('slSimSleep').value);
+      const sod = parseFloat(document.getElementById('slSimSod').value);
+      const social = document.getElementById('chkSimSocial').checked;
+      const video = document.getElementById('chkSimVideo').checked;
+      const wfh = document.getElementById('chkSimWfh').checked;
+
+      document.getElementById('lblStartHr').textContent = fmtClock(hr);
+      document.getElementById('lblSimSleep').textContent = slp.toFixed(2).replace(/\.00$/, '') + ' h';
+      document.getElementById('lblSimSod').textContent = sod.toLocaleString() + ' mg';
+
+      const modeMap = {
+        rest:     { rec: 2.2, rhr: -0.4, hrv: 2.5, rem: 0,    deep: 0,   taxPerHr: 0.03, name: 'Rest / Walk' },
+        walk:     { rec: 1.6, rhr: -0.2, hrv: 1.5, rem: 1.0,  deep: 1.0, taxPerHr: 0.03, name: 'Long Walk' },
+        strength: { rec: 1.75, rhr: -0.26, hrv: 1.2, rem: 1.5, deep: 2.0, taxPerHr: 0.079, name: 'Strength' },
+        cycle:    { rec: -0.8, rhr: 0.4,  hrv: -0.8, rem: 1.5, deep: 1.5, taxPerHr: 0.072, name: 'Cycling' },
+        run_easy: { rec: -2.4, rhr: 0.9,  hrv: -1.3, rem: 3.5, deep: 0.5, taxPerHr: 0.097, name: 'Easy Run' },
+        run_hard: { rec: -4.1, rhr: 1.45, hrv: -1.8, rem: 3.5, deep: 1.0, taxPerHr: 0.097, name: 'Hard Run' },
+      }[sport];
+
+      // Timing penalty vs 10 AM reference (from run_workout_timing_optimizer!)
+      const hrsLater = Math.max(0, hr - 10);
+      const timingRhr = (sport === 'rest' || sport === 'walk') ? 0 : hrsLater * modeMap.taxPerHr;
+      const nightHit = hr >= 20 ? { rec: -4.2, rhr: 0.85, hrv: -2.2, rem: -10.5 } : { rec: 0, rhr: 0, hrv: 0, rem: 0 };
+
+      let dRec = modeMap.rec + (slp - 7.05) * 2.1 + (sod > 3000 ? -2.2 : 0) + (social ? 3.8 : 0) + (video ? -4.3 : 0) + (wfh ? -4.4 : 0) + nightHit.rec - (hrsLater * 0.25);
+      let dRhr = modeMap.rhr + timingRhr + (sod > 3000 ? 0.63 : 0) + (social ? -0.59 : 0) + (wfh ? 0.45 : 0) + nightHit.rhr;
+      let dHrv = modeMap.hrv - hrsLater * 0.23 + (slp - 7.05) * 1.23 + (social ? 2.4 : 0) + (wfh ? -3.1 : 0) + nightHit.hrv;
+
+      const baseRec = (LIVE.whoop && LIVE.whoop.recovery) ? LIVE.whoop.recovery : 71.3;
+      const baseRhr = (LIVE.whoop && LIVE.whoop.rhr) ? LIVE.whoop.rhr : 40.1;
+      const recPred = Math.max(15, Math.min(98, baseRec + dRec));
+      const rhrPred = Math.max(33, Math.min(54, baseRhr + dRhr));
+      const remDeep = Math.max(180, Math.round(241.5 + modeMap.rem + modeMap.deep + (slp - 7.05) * 28 + nightHit.rem));
+
+      const zone = recPred >= 67 ? '🟢 GREEN' : (recPred >= 34 ? '🟡 YELLOW' : '🔴 RED');
+      document.getElementById('simOutRec').textContent = Math.round(recPred) + '%';
+      document.getElementById('simOutZone').textContent = zone;
+      document.getElementById('simOutRhr').textContent = (dRhr >= 0 ? '+' : '') + dRhr.toFixed(2);
+      document.getElementById('simOutRhrAbs').textContent = `~${rhrPred.toFixed(1)} bpm est.`;
+      document.getElementById('simOutHrv').textContent = (dHrv >= 0 ? '+' : '') + dHrv.toFixed(1) + ' ms';
+      document.getElementById('simOutSleepStage').textContent = remDeep + ' m';
+
+      let msg = '';
+      if (hr >= 20 && sport !== 'rest') {
+        msg = '<strong>⚠️ Past 8 PM Hard Cutoff:</strong> Working out at ' + fmtClock(hr) + ' adds a verified overnight recovery hit (−5.4% Rec, −10.5m REM, +1.67 bpm run RHR). Move earlier if possible.';
+      } else if (hr >= 15 && sport.startsWith('run')) {
+        msg = '<strong>Afternoon Run Note:</strong> Your pace stays sharp, but starting at ' + fmtClock(hr) + ' typically adds ~<strong>+' + timingRhr.toFixed(2) + ' bpm</strong> to tomorrow's RHR vs. a morning run.';
+      } else {
+        msg = '<strong>Optimal Execution:</strong> ' + modeMap.name + ' at ' + fmtClock(hr) + ' with ' + slp + 'h sleep positions you for <strong>' + Math.round(recPred) + '% ' + zone + '</strong> tomorrow.';
+      }
+      document.getElementById('simWorkoutAdvice').innerHTML = msg;
+    }
+
+    function applyTrainPreset(r, w, c, s) {
+      document.getElementById('slRun').value = r;
+      document.getElementById('slWalk').value = w;
+      document.getElementById('slCycle').value = c;
+      document.getElementById('slStr').value = s;
+      updateTrainingSim();
+    }
+
+    function updateTrainingSim() {
+      const r = parseFloat(document.getElementById('slRun').value);
+      const w = parseFloat(document.getElementById('slWalk').value);
+      const c = parseFloat(document.getElementById('slCycle').value);
+      const s = parseFloat(document.getElementById('slStr').value);
+      document.getElementById('lblRun').textContent = r.toFixed(1) + ' h';
+      document.getElementById('lblWalk').textContent = w.toFixed(1) + ' h';
+      document.getElementById('lblCycle').textContent = c.toFixed(1) + ' h';
+      document.getElementById('lblStr').textContent = s.toFixed(1) + ' h';
+
+      const vo2Lift = 10.74 * hill(r * 1.0, 5.17) + 6.47 * hill(w * 0.9, 1.91);
+      const baseLift = 10.74 * hill(1.7, 5.17) + 6.47 * hill(1.35 * 0.9, 1.91);
+      const projVo2 = Math.max(46.0, Math.min(56.5, 49.0 + (vo2Lift - baseLift) * 0.95));
+      const t5k = vdotTimeMin(projVo2, 5000);
+      const tHalf = vdotTimeMin(projVo2, 21097.5);
+      const tMara = vdotTimeMin(projVo2, 42195);
+      document.getElementById('outVo2').textContent = projVo2.toFixed(1);
+      document.getElementById('outVo2Sub').textContent = `${(projVo2 - 49.0) >= 0 ? '+' : ''}${(projVo2 - 49.0).toFixed(1)} vs 49.0`;
+      document.getElementById('out5k').textContent = fmtTime(t5k);
+      document.getElementById('out5kPace').textContent = fmtTime(t5k / 3.10686) + '/mi';
+      document.getElementById('outHalf').textContent = fmtTime(tHalf);
+      document.getElementById('outHalfPace').textContent = fmtTime(tHalf / 13.1094) + '/mi';
+      document.getElementById('outMara').textContent = fmtTime(tMara);
+      document.getElementById('outCadence').textContent = c >= 0.8 ? 'Bike +1.7 spm boost' : 'Add 1h bike for EF';
+      document.getElementById('trainAdvice').innerHTML = `<strong>Total: ${(r+w+c+s).toFixed(1)} hrs/wk.</strong> Running carryover half-life is <strong>~8.2 wks</strong> (slow leak); walking is <strong>~3.6 wks</strong>. On breaks, <strong>cycling (+0.0103 EF, p=0.031)</strong> protects running fitness best.`;
+    }
+
+    function populateMeals() {
+      const sel = document.getElementById('selMealPreset');
+      MEALS.forEach((m, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx);
+        opt.textContent = `[${m.slot}] ${m.meal} (Score ${m.score}/100 · ${m.kcal} kcal)`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function applyMealPreset() {
+      const idx = document.getElementById('selMealPreset').value;
+      if (idx === '') return;
+      const m = MEALS[parseInt(idx, 10)];
+      if (!m) return;
+      document.getElementById('slCarbs').value = Math.min(150, Math.max(10, Math.round((m.carbs_g || 40) / 5) * 5));
+      const nm = (m.meal || '').toLowerCase();
+      document.getElementById('selFood').value = nm.includes('rice') || nm.includes('pasta') ? 'rice' : (nm.includes('yogurt') || nm.includes('berries') ? 'fruit' : (nm.includes('shake') || nm.includes('salmon') || nm.includes('chicken') ? 'protein' : 'bread'));
+      updateGlucoseSim();
+    }
+
+    function updateGlucoseSim() {
+      const food = document.getElementById('selFood').value;
+      const carbs = parseFloat(document.getElementById('slCarbs').value);
+      const preBg = 102;
+      const walk = document.getElementById('chkWalk').checked;
+      const buf = document.getElementById('chkProtBuf').checked;
+      document.getElementById('lblCarbs').textContent = carbs + ' g';
+
+      const excess = { rice: 18.2, liquid: 8.8, bread: 6.3, fruit: 3.8, protein: 0.0, buffered: -6.0 }[food];
+      const speed = { rice: 1.0, liquid: 1.35, bread: 0.95, fruit: 1.05, protein: 0.72, buffered: 0.60 }[food];
+      let delta = Math.max(4, (11 + 0.56 * carbs + excess) * (walk ? 0.68 : 1.0) * (buf ? 0.84 : 1.0));
+      const peak = preBg + delta;
+
+      const pts = [];
+      for (let t = 0; t <= 180; t += 10) {
+        const shape = (t / (42 / speed)) * Math.exp(1 - t / (42 / speed));
+        const val = preBg + delta * Math.max(0, shape) * (t > 60 && walk ? 0.72 : 1.0);
+        pts.push({ t, v: val });
+      }
+      const bg2h = pts.find(p => p.t === 120).v;
+      document.getElementById('outPeakBg').textContent = Math.round(peak);
+      document.getElementById('outDeltaBg').textContent = `+${Math.round(delta)} mg/dL`;
+      document.getElementById('out2hBg').textContent = Math.round(bg2h);
+      document.getElementById('outBgBand').textContent = peak <= 140 ? '🟢 Flat' : (peak <= 165 ? '🟡 Mod' : '🔴 High');
+
+      const W = 440, H = 150, pl = 38, pr = 14, pt = 14, pb = 24;
+      const maxY = Math.max(165, Math.ceil(peak / 10) * 10 + 10);
+      const sx = t => pl + (t / 180) * (W - pl - pr);
+      const sy = v => pt + (1 - (v - 70) / (maxY - 70)) * (H - pt - pb);
+      const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${sx(p.t).toFixed(1)},${sy(p.v).toFixed(1)}`).join(' ');
+      const col = peak > 155 ? '#f87171' : (peak > 140 ? '#fbbf24' : '#34d399');
+      let svg = `<svg viewBox="0 0 ${W} ${H}"><rect x="${pl}" y="${sy(140)}" width="${W-pl-pr}" height="${Math.max(0, sy(70)-sy(140))}" fill="rgba(52,211,153,0.08)"/>`;
+      svg += `<line x1="${pl}" y1="${sy(140)}" x2="${W-pr}" y2="${sy(140)}" stroke="#34d399" stroke-dasharray="4 3" opacity="0.6"/>`;
+      svg += `<path d="${path}" fill="none" stroke="${col}" stroke-width="2.6"/>`;
+      [0,60,120,180].forEach(t => { svg += `<text x="${sx(t)}" y="${H-6}" text-anchor="middle" fill="#93a4bd" font-size="10">${t}m</text>`; });
+      [80,110,140].forEach(v => { svg += `<text x="${pl-6}" y="${sy(v)+3}" text-anchor="end" fill="#93a4bd" font-size="10">${v}</text>`; });
+      svg += `</svg>`;
+      document.getElementById('svgGlu').innerHTML = svg;
+      document.getElementById('gluAdvice').innerHTML = peak > 140
+        ? `<strong>Tip:</strong> Projected peak <strong>${Math.round(peak)} mg/dL</strong>. Adding a 20-min post-meal walk cuts ~25–32% off the spike.`
+        : `<strong>Clean response:</strong> Stays comfortably inside your <strong>70–140 mg/dL</strong> optimal band.`;
+    }
+
+    function renderHrTrace() {
+      const trace = LIVE.hr_trace || [];
+      const wrap = document.getElementById('svgHrTrace');
+      if (!trace.length) {
+        wrap.innerHTML = '<p style="color:var(--muted);padding:16px;margin:0;">No 2-second Pixel Watch HR samples synced yet for today. Run <code>fitness-health sync --days 2</code>.</p>';
+        return;
+      }
+      const W = 900, H = 220, pl = 42, pr = 18, pt = 18, pb = 28;
+      const minY = 35, maxY = Math.max(175, Math.ceil(Math.max(...trace.map(d => d.max)) / 10) * 10);
+      const sx = m => pl + (m / 1440) * (W - pl - pr);
+      const sy = v => pt + (1 - (v - minY) / (maxY - minY)) * (H - pt - pb);
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}">`;
+      // Highlight run window if present
+      const hs = LIVE.hr_stats || {};
+      if (hs.run_st_min != null && hs.run_en_min != null) {
+        svg += `<rect x="${sx(hs.run_st_min)}" y="${pt}" width="${Math.max(6, sx(hs.run_en_min)-sx(hs.run_st_min))}" height="${H-pt-pb}" fill="rgba(56,189,248,0.16)"/>`;
+        svg += `<text x="${sx((hs.run_st_min+hs.run_en_min)/2)}" y="${pt+12}" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="bold">RUN</text>`;
+      }
+      // Break path on gaps > 15 min
+      let d = '';
+      for (let i = 0; i < trace.length; i++) {
+        const p = trace[i];
+        const cmd = (i === 0 || p.min - trace[i-1].min > 15) ? 'M' : 'L';
+        d += `${cmd}${sx(p.min).toFixed(1)},${sy(p.avg).toFixed(1)} `;
+      }
+      svg += `<path d="${d}" fill="none" stroke="#34d399" stroke-width="2.2"/>`;
+      [40, 60, 80, 120, 160].forEach(v => {
+        if (v <= maxY) {
+          svg += `<line x1="${pl}" y1="${sy(v)}" x2="${W-pr}" y2="${sy(v)}" stroke="#26324a" stroke-dasharray="3 3"/>`;
+          svg += `<text x="${pl-6}" y="${sy(v)+3}" text-anchor="end" fill="#93a4bd" font-size="10">${v}</text>`;
+        }
+      });
+      [0, 3, 6, 9, 12, 15, 18, 21, 24].forEach(h => {
+        svg += `<text x="${sx(h*60)}" y="${H-8}" text-anchor="middle" fill="#93a4bd" font-size="10">${String(h).padStart(2,'0')}:00</text>`;
+      });
+      svg += `</svg>`;
+      wrap.innerHTML = svg;
+    }
+
+    function renderRunCompare() {
+      const lr = LIVE.latest_run, pr = LIVE.prev_run;
+      const box = document.getElementById('runCompareBox');
+      if (!lr) { box.innerHTML = '<p style="color:var(--muted);">No qualifying Garmin runs found.</p>'; return; }
+      const row = (lbl, a, b) => `<tr><td style="color:var(--muted);">${lbl}</td><td><strong>${a ?? '—'}</strong></td><td>${b ?? '—'}</td></tr>`;
+      box.innerHTML = `<table><thead><tr><th>Metric</th><th>Latest (${lr.date})</th><th>Prev (${pr ? pr.date : '—'})</th></tr></thead><tbody>`
+        + row('Distance', lr.dist_mi + ' mi', pr ? pr.dist_mi + ' mi' : '—')
+        + row('Avg Pace', lr.pace_str, pr ? pr.pace_str : '—')
+        + row('Avg / Max HR', `${lr.avg_hr} / ${lr.max_hr ?? '—'}`, pr ? `${pr.avg_hr} / ${pr.max_hr ?? '—'}` : '—')
+        + row('Aerobic Efficiency (EF)', lr.ef, pr ? pr.ef : '—')
+        + row('Cadence / Power', `${lr.cadence ?? '—'} spm · ${lr.power_w ?? '—'}W`, pr ? `${pr.cadence ?? '—'} spm · ${pr.power_w ?? '—'}W` : '—')
+        + row('Stride / GCT', `${lr.stride_cm ?? '—'} cm · ${lr.gct_ms ?? '—'} ms`, pr ? `${pr.stride_cm ?? '—'} cm · ${pr.gct_ms ?? '—'} ms` : '—')
+        + row('Zone 4+ Time', (lr.z4_min ?? 0) + ' min', pr ? (pr.z4_min ?? 0) + ' min' : '—')
+        + row('Training Effect', `${lr.aerobic_te ?? '—'} (${lr.te_label || ''})`, pr ? `${pr.aerobic_te ?? '—'} (${pr.te_label || ''})` : '—')
+        + `</tbody></table>`;
+
+      const nut = LIVE.today_nutrition || {};
+      const burned = lr.calories || 0;
+      const fuelEl = document.getElementById('fuelAdvice');
+      if (nut.kcal < burned && burned > 0) {
+        fuelEl.className = 'warn-banner';
+        fuelEl.innerHTML = `<strong>Fuel Catch-Up Needed:</strong> Only <strong>${Math.round(nut.kcal)} kcal</strong> logged today vs. <strong>~${Math.round(burned)} kcal</strong> burned on your run. Prioritize a high-protein, low-sodium meal (e.g., chicken bowl or seared salmon).`;
+      } else {
+        fuelEl.className = 'advice-banner';
+        fuelEl.innerHTML = `<strong>Fuel Status:</strong> Keep daily sodium under <strong>3,000 mg</strong> to avoid the +0.63 bpm next-morning RHR bump.`;
+      }
+    }
+
+    function updateEvening() {
+      const travel = document.getElementById('chkTravel').checked;
+      const w = LIVE.whoop || {};
+      const lr = LIVE.latest_run;
+      const strain = w.strain || 10;
+      const b2b = (lr && LIVE.prev_run && lr.date === LIVE.date) ? 1 : 0;
+      const targetSleep = strain >= 14 ? (b2b ? 7.75 : 7.5) : 7.25;
+      document.getElementById('evSleepTgt').textContent = targetSleep.toFixed(2).replace(/\.00$/, '') + ' h';
+      document.getElementById('evBedtime').textContent = targetSleep >= 7.75 ? '10:15 PM' : (targetSleep >= 7.5 ? '10:30 PM' : '10:45 PM');
+      document.getElementById('evWake').textContent = '6:00 AM';
+      document.getElementById('evSleepNote').innerHTML = travel
+        ? `<strong>Travel Sleep Goal:</strong> Hit daylight early to anchor circadian rhythm and protect <strong>${targetSleep}h</strong> sleep (even if dinner is late, keep it lighter and lower-sodium).`
+        : `<strong>Causal Uplift:</strong> After a <strong>${strain.toFixed(1)}</strong> strain day, hitting <strong>≥${targetSleep}h</strong> with ≥80% bedtime consistency gives your largest next-day Green-recovery payoff (X-Learner Qini = 0.129).`;
+
+      // Simple grounded tomorrow forecast from today's actual recovery/strain/run
+      const baseRec = w.recovery || 70;
+      const baseRhr = w.rhr || 40;
+      const baseHrv = w.hrv || 134;
+      const runToday = (lr && lr.date === LIVE.date);
+      const startHr = runToday && lr.start_time.length >= 16 ? parseInt(lr.start_time.slice(11,13),10) : 11;
+      const dRhr = (runToday ? 0.9 + Math.max(0, startHr - 10) * 0.097 : -0.3) + ((LIVE.today_nutrition?.sodium_mg || 0) > 3000 ? 0.63 : 0);
+      const dRec = (runToday ? -2.8 : 1.8) + (b2b ? -2.0 : 0) + (travel ? 2.8 : 0);
+      const pRec = Math.max(20, Math.min(96, baseRec + dRec));
+      const zone = pRec >= 67 ? '🟢 GREEN' : (pRec >= 34 ? '🟡 YELLOW' : '🔴 RED');
+      document.getElementById('evPredRec').textContent = Math.round(pRec) + '%';
+      document.getElementById('evPredZone').textContent = zone;
+      document.getElementById('evPredRhr').textContent = (baseRhr + dRhr).toFixed(1);
+      document.getElementById('evPredHrv').textContent = Math.round(baseHrv - dRhr * 2.4);
+      document.getElementById('evTomorrowPlan').innerHTML = (b2b || pRec < 67)
+        ? `<strong>Tomorrow Preview:</strong> Skip a 3rd straight run — take <strong>Rest/Walk (&lt;8 strain)</strong> or <strong>Moderate Strength (8–12)</strong> so your legs absorb today's load.`
+        : `<strong>Tomorrow Preview:</strong> Tracking for <strong>${zone}</strong> — good window for a morning run or bike spin (6–12 AM).`;
+    }
+
+    populateMeals();
+    updateMorningAdvice();
+    updateWorkoutSim();
+    updateGlucoseSim();
+    updateTrainingSim();
+    renderHrTrace();
+    renderRunCompare();
+    updateEvening();
+  </script>
+</body>
+</html>

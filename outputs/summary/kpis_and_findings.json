@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-23 15:53 UTC",
+  "generated_at": "2026-12-24 00:04 UTC",
   "kpis": {
     "overview": {
       "exists": true,
       "path": "/home/antigravity/health-analytics/health.db",
-      "size_mb": 208.3,
-      "total_rows": 668513,
+      "size_mb": 210.23,
+      "total_rows": 678357,
       "tables": {
         "activities": {
-          "rows": 6295,
+          "rows": 6297,
           "min_date": "2018-09-13",
-          "max_date": "2026-12-22",
+          "max_date": "2026-12-23",
           "columns": [
             "id",
             "source",
@@ -116,7 +116,7 @@
           ]
         },
         "google_data_points": {
-          "rows": 79892,
+          "rows": 79978,
           "min_date": "2015-04-07",
           "max_date": "2026-12-23",
           "columns": [
@@ -144,7 +144,7 @@
           ]
         },
         "nutrition_logs": {
-          "rows": 4550,
+          "rows": 4555,
           "min_date": "1997-06-24",
           "max_date": "2026-12-23",
           "columns": [
@@ -166,7 +166,7 @@
           ]
         },
         "pixel_hr_2s": {
-          "rows": 477701,
+          "rows": 487452,
           "min_date": "2026-12-09",
           "max_date": "2026-12-23",
           "columns": [
@@ -179,7 +179,7 @@
         "sync_state": {
           "rows": 4,
           "min_date": "2026-12-06 05:40:56",
-          "max_date": "2026-12-23T14:38:34.884484+00:00",
+          "max_date": "2026-12-23T22:28:07.284069+00:00",
           "columns": [
             "source",
             "last_sync_at",
@@ -204,15 +204,15 @@
       "sync_state": [
         {
           "source": "garmin",
-          "last_sync_at": "2026-12-23T14:38:19.794749+00:00",
+          "last_sync_at": "2026-12-23T22:27:59.774324+00:00",
           "status": "ok",
-          "notes": "Synced 100 activities, 5 daily summaries"
+          "notes": "Synced 100 activities, 2 daily summaries"
         },
         {
           "source": "google_health",
-          "last_sync_at": "2026-12-23T14:38:34.884484+00:00",
+          "last_sync_at": "2026-12-23T22:28:07.284069+00:00",
           "status": "ok",
-          "notes": "Synced 196 days, 1000 glucose, 100 temp, 100 nutrition, 546 pts, 74944 hr2s"
+          "notes": "Synced 196 days, 1000 glucose, 100 temp, 100 nutrition, 522 pts, 29969 hr2s"
         },
         {
           "source": "macroscope",
@@ -222,9 +222,9 @@
         },
         {
           "source": "whoop",
-          "last_sync_at": "2026-12-23T14:38:17.881340+00:00",
+          "last_sync_at": "2026-12-23T22:27:58.096599+00:00",
           "status": "ok",
-          "notes": "Synced 6 cycles, 5 recoveries, 5 sleeps, 5 workouts"
+          "notes": "Synced 3 cycles, 2 recoveries, 2 sleeps, 3 workouts"
         }
       ]
     },
@@ -249,8 +249,8 @@
       "blended_vo2_latest": 50.4,
       "blended_vo2_avg": 49.0,
       "vo2_highest_peak": 53.0,
-      "activities_total": 6295,
-      "activities_runs": 2714,
+      "activities_total": 6297,
+      "activities_runs": 2716,
       "activities_rides": 320,
       "activities_strength": 930,
       "cgm_readings": 37444,
@@ -258,7 +258,7 @@
       "cgm_mean_mgdl": 109.8,
       "cgm_tir_70_140_pct": 91.4,
       "cgm_gmi": 5.94,
-      "nutrition_entries": 4550,
+      "nutrition_entries": 4555,
       "nutrition_days": 226,
       "nutrition_avg_kcal": 2373.0,
       "nutrition_avg_protein_g": 105.1,

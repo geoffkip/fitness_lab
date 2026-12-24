@@ -474,12 +474,15 @@ def _collect_live_cockpit_data(settings: Settings, illness: dict[str, Any]) -> d
             data["latest_run"] = form_series[-1]
         if len(form_series) >= 2:
             data["prev_run"] = form_series[-2]
-            # Check if latest 2 runs are consecutive days
+            # Check if latest 2 runs are consecutive days (today OR yesterday so next-morning recovery reflects B2B load)
             try:
                 from datetime import date as _date
                 d1 = _date.fromisoformat(form_series[-1]["date"])
                 d2 = _date.fromisoformat(form_series[-2]["date"])
-                data["b2b_runs"] = (d1 - d2).days == 1 and form_series[-1]["date"] == target_date
+                d_tgt = _date.fromisoformat(target_date)
+                days_since_last = (d_tgt - d1).days
+                data["b2b_runs"] = (d1 - d2).days == 1 and 0 <= days_since_last <= 1
+                data["b2b_days_since"] = days_since_last if data["b2b_runs"] else None
             except Exception:
                 pass
 
@@ -824,20 +827,37 @@ def _collect_live_cockpit_data(settings: Settings, illness: dict[str, Any]) -> d
         rhr_28 = (data["whoop_28d"].get("rhr") or 40.5)
         hrv_28 = (data["whoop_28d"].get("hrv") or 136.0)
         slp_perf = wd.get("sleep_performance") or 82.0
+        slp_h_now = wd.get("sleep_h") if wd.get("sleep_h") is not None else 7.0
         ill_risk = float(illness.get("current_risk_pct", 26.5))
 
-        rhr_score = max(0.0, min(100.0, 80.0 - (rhr_now - rhr_28) * 10.0))
-        hrv_score = max(0.0, min(100.0, 75.0 + (hrv_now - hrv_28) * 1.6))
+        rhr_score = max(0.0, min(100.0, 70.0 - (rhr_now - rhr_28) * 10.0))
+        hrv_score = max(0.0, min(100.0, 70.0 + (hrv_now - hrv_28) * 1.8))
+        short_sleep_pen = max(0.0, (6.5 - float(slp_h_now)) * 8.0)
         daily_score = round(
-            max(10.0, min(99.0, 0.45 * rec_now + 0.20 * rhr_score + 0.20 * hrv_score + 0.15 * slp_perf - max(0.0, ill_risk - 40.0) * 0.4))
+            max(
+                10.0,
+                min(
+                    99.0,
+                    0.50 * rec_now
+                    + 0.18 * rhr_score
+                    + 0.18 * hrv_score
+                    + 0.14 * slp_perf
+                    - short_sleep_pen
+                    - max(0.0, ill_risk - 40.0) * 0.4,
+                ),
+            )
         )
         acwr_ratio = float(data["acwr"].get("ratio") or 1.0)
         acwr_score = 92.0 if 0.85 <= acwr_ratio <= 1.25 else (76.0 if acwr_ratio < 0.85 else (60.0 if acwr_ratio <= 1.4 else 38.0))
         rest_score = min(100.0, ((wd.get("restorative_min") or 240.0) / 241.5) * 85.0)
-        b2b_pen = 14.0 if data["b2b_runs"] else 0.0
-        train_score = round(
-            max(10.0, min(99.0, 0.50 * daily_score + 0.28 * acwr_score + 0.22 * rest_score - b2b_pen))
-        )
+        b2b_pen = 12.0 if data["b2b_runs"] else 0.0
+        raw_train = 0.62 * daily_score + 0.22 * acwr_score + 0.16 * rest_score - b2b_pen
+        # Guardrail: on Yellow/Red mornings (<67% WHOOP), ACWR/restorative sleep cannot inflate Training Readiness far above Daily Readiness
+        if rec_now < 67.0:
+            cap = daily_score - 2.0 if data["b2b_runs"] else daily_score + 4.0
+            raw_train = min(raw_train, cap)
+        train_score = round(max(10.0, min(99.0, raw_train)))
+
         if train_score >= 78 and not data["b2b_runs"]:
             verdict, vcol, vsum = "PUSH", "green", "Green light for quality threshold, tempo, or longer aerobic effort before 3 PM."
         elif train_score >= 62:
@@ -847,13 +867,22 @@ def _collect_live_cockpit_data(settings: Settings, illness: dict[str, Any]) -> d
         else:
             verdict, vcol, vsum = "CHILL", "red", "Prioritize rest, mobility, hydration, low sodium (<3g), and ≥7.5h sleep tonight."
 
+        if data["b2b_runs"]:
+            b2b_note = (
+                "Recovery day after back-to-back runs (past 2 days) — favor strength, easy bike, or rest."
+                if data.get("b2b_days_since") == 1
+                else "Back-to-back runs logged (yesterday + today) — legs need a non-impact day next."
+            )
+        else:
+            b2b_note = "No back-to-back running overload."
+
         data["readiness"] = {
             "daily_score": daily_score,
             "training_score": train_score,
             "verdict": verdict,
             "verdict_color": vcol,
             "summary": vsum,
-            "b2b_note": "Back-to-back runs logged (yesterday + today) — legs need a non-impact day next." if data["b2b_runs"] else "No back-to-back running overload.",
+            "b2b_note": b2b_note,
         }
 
         # Suggested Workouts tailored to Verdict & b2b status

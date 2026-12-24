@@ -364,6 +364,26 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "Your real hidden trap is Return Home Days +4 to +7 (55–63% recovery, HRV −10 to −13 ms) when return-flight fatigue collides with work stress and jumping straight back into high strain."
         ),
     ),
+    "run_bedroom_habits_causal": ModuleExplanation(
+        question="How do everyday bedroom and lifestyle micro-habits — cat in bedroom, shared bed, sleep noise, morning sunlight, hot pre-bed showers, stretching, outdoors, and social media — causally affect sleep and recovery?",
+        data="401 to 1,109 WHOOP Journal nights per habit (including 764 cat-in-bedroom nights, 706 shared-bed nights, 727 sleep-noise nights, 355 morning-sunlight nights, 187 stretching days, and 185 social-media days).",
+        method="HC3-robust Year-Fixed-Effects OLS controlling for alcohol, late meals, vacation days, and prior-day strain across Recovery %, RHR, HRV, Total Sleep, Deep, REM, and Sleep Efficiency.",
+        interpretation=(
+            "Verdict on your cat: innocent! Sleeping with a cat in the bedroom associates with +17.3 min more total sleep, +12.0 min more REM, and +2.81% higher Recovery (p = 0.061) with zero efficiency drop (+0.04%). "
+            "Shared bed shows a similar cozy pattern (+15.5 min sleep, +11.8 min REM), and stretching trends positive (+1.65% recovery, +1.24 ms HRV). "
+            "By contrast, social media (+2.03 bpm RHR, −5.50 ms HRV) and sleep noise (+1.41 bpm RHR, −4.04 ms HRV) show quiet sympathetic drags."
+        ),
+    ),
+    "run_alcohol_caffeine_playbook": ModuleExplanation(
+        question="How strongly do alcohol and caffeine impact recovery and running efficiency, and which damage-control habits actually cut the penalty on drinking nights?",
+        data="1,092 fully journaled WHOOP days (233 alcohol days, 810 caffeine days) plus 338 journaled Garmin runs.",
+        method="HC3-robust Year-Fixed-Effects OLS for main alcohol & caffeine effects, plus stratified damage-control interaction tests on alcohol nights (hydration, avoiding late meals, vacation context, screen-in-bed, morning sunlight).",
+        interpretation=(
+            "Alcohol reduces Recovery by −4.26% (p < 0.001), raises RHR +0.87 bpm (p < 0.001), and drops HRV −2.69 ms (p = 0.001). "
+            "The #1 damage-control lever is avoiding late meals on drinking nights: Alcohol without a late meal holds 69.0% Green recovery vs. 55.7% when combined with late food — a massive +13.2% recovery swing (p = 0.001), −1.74 bpm RHR, and +10.4 ms HRV! "
+            "Vacation (+4.8%) and hydration (+3.0%) also cushion the hit. Caffeine boosts running efficiency (+0.0213 EF, p = 0.097) with zero recovery loss (−0.16%), though it quietly elevates overnight RHR (+1.27 bpm, p < 0.001) and lowers HRV (−3.69 ms)."
+        ),
+    ),
 
     # ==================== HEALTH MMM (3) ====================
     "run_health_mmm": ModuleExplanation(
@@ -696,6 +716,45 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "Identical afternoon runs (3–6 PM) raise next-day RHR +1.24 bpm (p = 0.0005) and drop HRV −3.25 ms (p = 0.011) vs. morning runs, while 8 PM+ workouts hit everything at once (−5.40% recovery, +1.67 bpm run RHR, +16.5 sec/mi slower pace, −10.5 min REM). Best window: Morning (6–12) or Midday (12–3); hard cutoff: 8 PM."
         ),
     ),
+    "run_body_composition_performance": ModuleExplanation(
+        question="What is your optimal weight and body-fat sweet spot for VO2 Max, running pace, efficiency, and autonomic recovery?",
+        data="115 observed weight days (2015–2026, range 178.0–197.3 lb, latest 185.3 lb) and 91 body-fat days (2019–2026, latest 13.9%) merged with Garmin VO2 Max, 246 Garmin runs, and WHOOP daily recovery.",
+        method="Interpolates body composition within 45-day windows, fits HR-controlled HC3 OLS for pace per pound and VO2 Max sensitivity, and compares physiological sweet spots across 5 weight tiers.",
+        interpretation=(
+            "You already sit right inside your optimal lean window (latest 185.3 lb, 13.9% body fat): 183–189 lb delivers your highest HRV (146.0 ms at 186–189 lb), lowest RHR (36.7 bpm), and peak Running Efficiency (EF 1.125 at 183–186 lb). "
+            "Within your lean range, small weight fluctuations have no meaningful penalty on VO2 Max (r = −0.061, p = 0.42) or HR-controlled pace (+1.12 sec/mi per lb, p = 0.49). "
+            "Honest data caveat: raw historical body-fat % shows an artificial positive correlation with VO2 Max due to an older scale calibration era (~27% vs. 13.9% modern smart scale)."
+        ),
+    ),
+    "run_training_zone_distribution": ModuleExplanation(
+        question="Are you training in the 80/20 polarized sweet spot or spending too much time in the Zone 3 gray zone — and which HR zone actually builds your VO2 Max best?",
+        data="1,013 Garmin runs (800.7 hours) with HR Zones 1–5 and 558 runs with Running Power Zones 1–5, linked to 28-day VO2 Max changes and 484 next-morning WHOOP recovery days.",
+        method="Aggregates career and year-by-year Easy (Z1–Z2), Gray Zone (Z3), and Hard (Z4–Z5) shares, fits HC3 OLS for next-morning recovery/RHR cost per +10 min in each zone, and models 28-day VO2 Max gains per hour.",
+        interpretation=(
+            "Major training discovery: you spend nearly half your career running time in the Zone 3 gray zone (49.3% Z3, 35.4% Easy Z1–Z2, 15.3% Hard Z4–Z5), and in 2026 Easy Z1–Z2 shrank to just 9.2% while Z3 hit 60.4% and Z4–Z5 jumped to 30.4%! "
+            "Yet Easy Z1–Z2 delivers your highest VO2 Max gain per hour (+0.074 VO2 pts/hr, p = 0.042) AND actively lowers next-morning RHR (−0.333 bpm per 10m, p = 0.0003) with +1.21% recovery. "
+            "Excess Z4–Z5 actually associates with negative 28-day VO2 Max change (−0.163 pts/hr, p = 0.0001) from accumulated fatigue. Power zones show 50.5% Easy on the same runs — signaling cardiac drift into Z3."
+        ),
+    ),
+    "run_treadmill_hills_biomechanics": ModuleExplanation(
+        question="How does treadmill running compare to outdoor running on cadence, ground contact time, efficiency, and recovery — and how much do hills slow you down?",
+        data="758 outdoor runs and 241 treadmill runs from Garmin (545 with full GCT, cadence, stride, vertical oscillation, and power) plus 755 outdoor runs with elevation gain and Grade-Adjusted Pace (GAP).",
+        method="Welch t-tests and HR+distance-controlled HC3 OLS comparing Treadmill vs. Outdoor biomechanics, plus elevation-gain regression and flat/rolling/hilly/steep tier comparisons.",
+        interpretation=(
+            "Hotel and gym treadmill runs are 100% legitimate aerobic training: controlling for HR and distance, treadmill running produces identical aerobic efficiency (EF 1.10 vs. 1.10), higher cadence (+2.27 spm, p < 0.0001), shorter ground contact time (−3.9 ms, p = 0.001), and −2.5 bpm lower average HR (p < 0.0001), with slightly more vertical bounce (+0.54 cm). "
+            "On outdoor hills, every +100 ft/mi of elevation gain slows HR-controlled pace by +52.3 sec/mi (p < 0.0001) and lowers cadence from 163.3 spm (flat) to 152.0 spm (steep 110+ ft/mi)."
+        ),
+    ),
+    "run_overnight_spo2_biometrics": ModuleExplanation(
+        question="How stable is your overnight blood oxygen (SpO2), breathing rate, and skin temperature — and what triggers spikes or dips?",
+        data="25,915 high-resolution overnight Pixel Watch SpO2 readings (74 nights, Oct–Dec 2026) paired with 1,528 nights of WHOOP SpO2, Respiratory Rate, Skin Temperature, and 1,089 journaled nights.",
+        method="Computes nightly Pixel SpO2 distributions (<92% and <90% dip percentages, 5th percentile) and cross-sensor agreement with WHOOP, then fits HC3 OLS on WHOOP breathing rate, skin temp, and SpO2 across alcohol, late meals, high strain, stress, and illness.",
+        interpretation=(
+            "Overnight oxygenation is very healthy: Pixel Watch averages 94.80% (only 0.52% of time <90%, 3.70% <92%, nightly P05 = 92.43%) and WHOOP averages 96.19% (±1.29%). "
+            "Cross-sensor note: Pixel reads 1.66% lower than WHOOP with near-zero night-to-night correlation (r = +0.009), showing minor daily wrist-SpO2 jiggles are mostly optical noise. "
+            "By contrast, WHOOP Respiratory Rate and Skin Temp are crisp physiological signals: late meals are the #1 breathing-rate trigger (+0.364 rpm, p < 0.0001), followed by high strain (+0.138 rpm, p < 0.0001), while illness cleanly spikes Skin Temp (+0.142°C, p = 0.021)."
+        ),
+    ),
 
     # ==================== PREDICTIVE ML, RL, DL & GRAPH AI (17) ====================
     "train_shap_models": ModuleExplanation(
@@ -852,6 +911,16 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% recovery) → Day −1 (70.2%) → "
             "Day 0 onset (+0.47 bpm RHR, −2.36 ms HRV, 67.2% rec) → Day +1 (+1.36 bpm RHR, −5.53 ms HRV, 62.9% rec). Live Dec 23, 2026 status is healthy: 70% recovery, 40 bpm RHR, 134.1 ms HRV, "
             "Illness Risk = 26.5% (LOW). Honest caveat: 24h–48h pre-symptom onset AUC is modest (0.569–0.581 across 7–16 episodes), so treat this as a same-day / early-onset triage gauge rather than a crystal ball."
+        ),
+    ),
+    "run_seasonality_and_slump_fingerprint": ModuleExplanation(
+        question="What is your annual seasonal biological rhythm (summer heat vs. spring/fall peak vs. winter), and what early warning signs appear before past fatigue slumps?",
+        data="1,528 WHOOP days and 749 outdoor Garmin runs across 2020–2026, grouped by calendar month, season, year, and 15 distinct RHR-surge fatigue slumps.",
+        method="Computes monthly/seasonal means and Welch tests for summer heat penalty, tracks multi-year efficiency and RHR evolution, and aligns a 29-day (−14d to +14d) lead-in and comeback curve around every 7d RHR surge ≥ +1.8 bpm above 28d baseline.",
+        interpretation=(
+            "Your peak outdoor running efficiency hits in Spring (May peak: EF 1.126, 9:25/mi) while November is your toughest efficiency month (EF 1.062). "
+            "Summer heat slows outdoor pace by +12.3 sec/mi vs. Fall (9:49/mi vs. 9:36/mi), yet Summer actually brings your lowest resting HR (38.8 bpm) and highest HRV (142.6 ms), whereas Winter has your highest RHR (41.3 bpm) and lowest HRV (138.8 ms). "
+            "Across 15 distinct fatigue slumps, a clear 6-day lead-in warning appears — Recovery slides from 73.3% to 62.3% while sleep drops from 7.11h to 6.88h — and full rebound takes 7–14 days."
         ),
     ),
 }

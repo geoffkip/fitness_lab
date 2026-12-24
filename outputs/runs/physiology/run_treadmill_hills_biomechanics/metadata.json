@@ -1,0 +1,38 @@
+{
+  "analysis_id": "physiology.run_treadmill_hills_biomechanics",
+  "domain": "physiology",
+  "name": "run_treadmill_hills_biomechanics",
+  "module": "fitness_health.physiology.run_treadmill_hills_biomechanics",
+  "title": "Outdoor vs. Treadmill & Hill/Elevation Biomechanics",
+  "description": "Compares 800 outdoor vs. 244 treadmill runs across cadence, GCT, stride, vertical osc, power, EF & recovery, plus hill elevation cost.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-24T05:11:38.128109+00:00",
+  "duration_sec": 4.59,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/physiology/run_treadmill_hills_biomechanics/figures/treadmill_hills_biomechanics.png"
+  ],
+  "highlights": [
+    "=== OUTDOOR VS. TREADMILL & HILL/ELEVATION BIOMECHANICS ===",
+    "Pace (min/mi) : Outdoor= 9.66 vs Treadmill= 9.77 | \u0394(Tread-Out)= +0.11 (p=0.0547)",
+    "Avg HR (bpm) : Outdoor=153.07 vs Treadmill=150.57 | \u0394(Tread-Out)= -2.50 (p=0.0000) ***",
+    "Running EF : Outdoor= 1.10 vs Treadmill= 1.10 | \u0394(Tread-Out)= +0.00 (p=0.4644)",
+    "Cadence (spm) : Outdoor=162.10 vs Treadmill=161.76 | \u0394(Tread-Out)= -0.34 (p=0.2431)",
+    "Stride (cm) : Outdoor=103.53 vs Treadmill=104.94 | \u0394(Tread-Out)= +1.41 (p=0.1845)",
+    "Ground Contact (ms) : Outdoor=286.56 vs Treadmill=284.07 | \u0394(Tread-Out)= -2.49 (p=0.0221) *",
+    "Vert Osc (cm) : Outdoor= 8.93 vs Treadmill= 9.47 | \u0394(Tread-Out)= +0.54 (p=0.0000) ***",
+    "Power (W) : Outdoor=359.26 vs Treadmill=356.79 | \u0394(Tread-Out)= -2.47 (p=0.2926)",
+    "Next-Day Rec (%) : Outdoor= 70.02 vs Treadmill= 67.47 | \u0394(Tread-Out)= -2.55 (p=0.0542)",
+    "\u0394 Next-Day RHR : Outdoor= 0.75 vs Treadmill= 1.11 | \u0394(Tread-Out)= +0.36 (p=0.1288)",
+    "HR+Distance Controlled Treadmill vs Outdoor (n=545): Cadence +2.27 spm (p=0.0000) | GCT -3.9 ms (p=0.0011) | EF +0.0127 (p=0.1306)",
+    "HR+Dist Controlled Pace Cost: +52.3 sec/mi per +100 ft/mi elevation gain (p=0.0000)",
+    "Flat (<35 ft/mi) (n=572): Pace=9.56/mi, Raw EF=1.109, GAP EF=1.109, Cad=163.3",
+    "Rolling (35\u201370) (n=124): Pace=9.87/mi, Raw EF=1.065, GAP EF=1.061, Cad=160.1",
+    "Hilly (70\u2013110) (n= 36): Pace=9.94/mi, Raw EF=1.055, GAP EF=1.048, Cad=155.6",
+    "Steep (110+) (n= 23): Pace=10.55/mi, Raw EF=1.006, GAP EF=1.012, Cad=152.0"
+  ],
+  "stdout_path": "outputs/runs/physiology/run_treadmill_hills_biomechanics/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

@@ -1,0 +1,25 @@
+=== HR & POWER TRAINING ZONE DISTRIBUTION (80/20 POLARIZED AUDIT) ===
+All Runs (n=1013, 800.7 hrs): Z1=3.7%, Z2=31.7%, Z3=49.3%, Z4=13.9%, Z5=1.4%
+3-Zone Split: Easy (Z1–Z2) = 35.4% | Gray Zone (Z3) = 49.3% | Hard (Z4–Z5) = 15.3% (80/20 Polarized benchmark: ~80% Easy / <10% Gray / 10–20% Hard)
+Power Zones (n=558 runs): Easy (P1–P2) = 50.5% | Moderate (P3) = 34.7% | Hard (P4–P5) = 14.8%
+
+--- Year-by-Year HR Zone Distribution ---
+  2020: Easy(Z1-2)= 18.4% | Gray(Z3)= 42.2% | Hard(Z4-5)= 39.4% (101.2h)
+  2021: Easy(Z1-2)= 44.5% | Gray(Z3)= 42.4% | Hard(Z4-5)= 13.1% (165.9h)
+  2022: Easy(Z1-2)= 38.2% | Gray(Z3)= 48.2% | Hard(Z4-5)= 13.6% (209.1h)
+  2023: Easy(Z1-2)= 31.5% | Gray(Z3)= 57.7% | Hard(Z4-5)= 10.8% (146.7h)
+  2024: Easy(Z1-2)= 45.5% | Gray(Z3)= 49.2% | Hard(Z4-5)=  5.3% ( 91.1h)
+  2025: Easy(Z1-2)= 29.9% | Gray(Z3)= 58.5% | Hard(Z4-5)= 11.6% ( 74.8h)
+  2026: Easy(Z1-2)=  9.2% | Gray(Z3)= 60.4% | Hard(Z4-5)= 30.4% ( 11.9h)
+
+--- Next-Morning WHOOP Recovery & RHR Cost per +10 Min in Zone (n=484 run days) ---
+  Easy (Z1–Z2)   : ΔNext-Day Recovery = +1.21% (p=0.0502) | ΔNext-Day RHR = -0.333 bpm (p=0.0003)
+  Gray Zone (Z3) : ΔNext-Day Recovery = +0.79% (p=0.1316) | ΔNext-Day RHR = -0.119 bpm (p=0.1418)
+  Hard (Z4–Z5)   : ΔNext-Day Recovery = +1.61% (p=0.0382) | ΔNext-Day RHR = -0.248 bpm (p=0.1612)
+
+--- 28-Day VO2 Max Gain per +1 Hour/28d in Zone (n=300 obs) ---
+  Easy (Z1–Z2)   : +0.074 VO2 pts / hr (p=0.0419)
+  Gray Zone (Z3) : +0.071 VO2 pts / hr (p=0.0041)
+  Hard (Z4–Z5)   : -0.163 VO2 pts / hr (p=0.0001)
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/physiology/run_training_zone_distribution/figures/training_zone_distribution.png

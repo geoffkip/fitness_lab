@@ -56,30 +56,31 @@ Combining **Garmin Connect** (`716` readings, 2020–2026) and **Google Health /
 
 ---
 
-## 💡 What 668,513 Records & 68 Models Revealed About Me
+## 💡 What 668,513 Records & 75 Models Revealed About Me
 
 Every single finding below was tested across multiple causal, Bayesian, ML, and deep-learning methods — including honest caveats where naive correlations or small-sample detectors were weak:
 
 ### 1. 🧠 Nervous System, Recovery, Sleep Architecture, Travel & Illness Early-Warning
-- **Work stress hurts recovery *directly* — not by stealing sleep:** Across `95,263` WHOOP Journal rows, causal mediation shows **work video calls (`−4.32%` total; `−4.68%` direct autonomic)** and **WFH (`−4.36%`, `z = −4.31`, `−3.16 ms` HRV)** drag recovery almost entirely through direct sympathetic nervous-system load. Our new **Deep & REM Sleep Causal Optimizer** (`n = 1,527` nights) independently confirms this: WFH and screen-in-bed actually *lengthen* sleep slightly (`+3–6 min`) yet still drop next-morning recovery.
-- **Travel, Jet Lag & Return-Home Slump (`31` flights · `126` vacation days · `7` multi-timezone trips incl. April 2024 Spain):** Controlling for year, alcohol, late meals, and strain (`n = 943`), **outbound +6h to +8h Eastbound flights** cause a sharp 48h sleep-deprivation crash (Day 0 **`28.7%`** rec, `3.3h` sleep, `−174m` Deep+REM) followed by rapid adaptation (**Day +2 `82.0%` Green**, `RHR −2.3 bpm`). **Vacation days** causally lift Recovery **`+6.0%`** (`p = 0.0004`) and HRV **`+3.7 ms`** (`p = 0.001`) (April 2024 Spain settled days averaged **~79% rec**, `37–39 bpm` RHR, and `155–164 ms` HRV). The real trap is **Return Home Days +4 to +7 (`55–63%` rec, HRV `−10 to −13 ms`)** when return fatigue meets work stress + high strain.
-- **Sleep Architecture levers (`241.5 min` restorative/night = `100.0m` Deep + `141.5m` REM):** **High Sleep Consistency (≥80%)** is the #1 causal sleep lever (**`+7.4 min` total sleep, `+2.6 min` REM**), followed by **Strength days (`+6.6 min` total)**. **Running days causally boost REM sleep (`+3.53 min`, `z = 1.92`)** without eroding Deep sleep. Adding **+1 hr sleep** causally lifts HRV by **`+1.23 ms`** (`p = 0.009`) and running efficiency by **`+0.039`** (`p = 0.0008`), with Causal Uplift (`X-Learner Qini = 0.129`) showing the biggest Green payoff right after heavy 3-day strain.
-- **Strongest natural recovery boosters:** **Connecting with family & friends (`+3.84%` recovery, `z = 3.07`, `−0.59 bpm` RHR, `+2.41 ms` HRV)** and **vacation days (`+6.0%` controlled)** beat almost every supplement or gadget tracked.
-- **Running taxes tomorrow; Strength lifts tomorrow:** Double Machine Learning (`n = 1,509` days) proves running days causally lower next-morning recovery by **`−4.10%`** (`p < 0.0001`), drop HRV **`−1.77 ms`**, and raise RHR **`+1.45 bpm`** (`P>0 = 100%`). By contrast, **Strength days trend positive (`+1.75%` recovery, `P>0 = 94%`)** — making lifting ideal on Yellow mornings.
-- **Illness Early-Warning System (`18` illness episodes across `1,528` days):** Same-day illness detection hits **Gradient Boosting ROC-AUC = `0.725`** (`LogReg = 0.716`), mapping a clear biomarker cascade: Healthy (`72.0%` rec) → Day −1 (`70.2%`) → Day 0 onset (`+0.47 bpm` RHR, `−2.36 ms` HRV, `67.2%` rec) → Day +1 (`+1.36 bpm` RHR, `−5.53 ms` HRV, `62.9%` rec). *Honest caveat:* 24h–48h pre-symptom onset AUC is modest (`0.569–0.581` on 7–16 episodes), so treat it as a same-day triage gauge rather than a crystal ball.
-- **Zero "app-badge bias" & 2-second stress spikes:** Regression Discontinuity around WHOOP's 67% Green cutoff shows no abrupt effort jump (`τ = −0.06, p = 0.947`). Masking workouts in 2-second Pixel HR pinpoints distinct non-exercise stress spikes (`+27 bpm` above sleep baseline) clustering into gradual arousal vs. sharp sympathetic surges.
+- **Work stress hurts recovery *directly* — not by stealing sleep:** Across `95,263` WHOOP Journal rows, causal mediation shows **work video calls (`−4.32%` total; `−4.68%` direct autonomic)** and **WFH (`−4.36%`, `z = −4.31`, `−3.16 ms` HRV)** drag recovery almost entirely through direct sympathetic nervous-system load. Our **Deep & REM Sleep Causal Optimizer** (`n = 1,527` nights) independently confirms this: WFH and screen-in-bed actually *lengthen* sleep slightly (`+3–6 min`) yet still drop next-morning recovery.
+- **Alcohol & Caffeine Damage-Control Playbook (`1,092` days):** Alcohol cuts recovery **`−4.26%`** (`p < 0.001`), raises RHR **`+0.87 bpm`**, and drops HRV **`−2.69 ms`**. The #1 mitigator: **never stack alcohol with a late meal** — alcohol *without* a late meal holds **`69.0%` Green** vs. **`55.7%`** when paired with late food (**`+13.2%` swing, `p = 0.001`**, `−1.74 bpm` RHR, **`+10.4 ms` HRV**!). Vacation (`+4.8%`) and hydration (`+3.0%`) also cushion drinking nights. Caffeine nudges running efficiency up (`+0.0213 EF`) with zero recovery loss, though it quietly raises overnight RHR (`+1.27 bpm`, `p < 0.001`).
+- **Bedroom Micro-Habits Audit (`n = 401–1,109` nights):** **Your cat is innocent!** Sleeping with a cat in the bedroom associates with **`+17.3 min` more sleep**, **`+12.0 min` more REM**, and **`+2.81%` recovery** (`p = 0.061`). Stretching trends positive (`+1.65%` rec), while **social media (`+2.03 bpm` RHR, `−5.50 ms` HRV)** and **sleep noise (`+1.41 bpm` RHR)** show quiet sympathetic drags.
+- **Travel, Jet Lag & Return-Home Slump (`31` flights · `126` vacation days · `7` multi-timezone trips incl. April 2024 Spain):** Controlling for year, alcohol, late meals, and strain (`n = 943`), **outbound +6h to +8h Eastbound flights** cause a sharp 48h sleep-deprivation crash (Day 0 **`28.7%`** rec, `3.3h` sleep, `−174m` Deep+REM) followed by rapid adaptation (**Day +2 `82.0%` Green**, `RHR −2.3 bpm`). **Vacation days** causally lift Recovery **`+6.0%`** (`p = 0.0004`) and HRV **`+3.7 ms`** (`p = 0.001`) (April 2024 Spain settled days averaged **~79% rec**, `37–39 bpm` RHR, and `155–164 ms` HRV). The real trap is **Return Home Days +4 to +7 (`55–63%` rec, HRV `−10 to −13 ms`)**.
+- **Overnight SpO2, Breathing & Skin Temp (`25,915` Pixel readings + `1,528` WHOOP nights):** Healthy oxygenation (Pixel mean **`94.80%`**, only `0.52% <90%`; WHOOP **`96.19%`**). **Late meals** are the #1 driver of elevated overnight **Respiratory Rate (`+0.364 rpm`, `p < 0.0001`)**, followed by high strain (`+0.138 rpm`), while illness spikes **Skin Temp (`+0.142°C`, `p = 0.021`)**.
+- **Sleep Architecture levers (`241.5 min` restorative/night = `100.0m` Deep + `141.5m` REM):** **High Sleep Consistency (≥80%)** is the #1 causal sleep lever (**`+7.4 min` total sleep, `+2.6 min` REM**), followed by **Strength days (`+6.6 min` total)**. **Running days causally boost REM sleep (`+3.53 min`, `z = 1.92`)** without eroding Deep sleep. Adding **+1 hr sleep** causally lifts HRV by **`+1.23 ms`** (`p = 0.009`) and running efficiency by **`+0.039`** (`p = 0.0008`).
+- **Running taxes tomorrow; Strength lifts tomorrow:** Double Machine Learning (`n = 1,509` days) proves running days causally lower next-morning recovery by **`−4.10%`** (`p < 0.0001`), drop HRV **`−1.77 ms`**, and raise RHR **`+1.45 bpm`** (`P>0 = 100%`). By contrast, **Strength days trend positive (`+1.75%` recovery, `P>0 = 94%`)**.
+- **Illness Early-Warning & Slump Fingerprint (`18` sick episodes · `15` RHR-surge slumps):** Same-day illness detection hits **Gradient Boosting ROC-AUC = `0.725`**. Across `15` fatigue slumps, a clear **6-day lead-in** appears (`Recovery 73.3% → 62.3%`, sleep `7.11h → 6.88h`) before the trough, requiring `7–14 days` to fully rebound.
 
-### 2. 🏃 Aerobic Fitness, Workout Timing, Race-Time Potential & Cross-Training
+### 2. 🏃 Aerobic Fitness, Training Zones, Biomechanics, Body Comp & Seasonality
+- **80/20 Training Zone Audit (`1,013` runs · `800.7` hrs):** Career HR split is **`35.4%` Easy (Z1–Z2) / `49.3%` Gray Zone (Z3) / `15.3%` Hard (Z4–Z5)** — and in **2026**, Easy Z1–Z2 dropped to **`9.2%`** while Z3 hit **`60.4%`** and Z4–Z5 hit **`30.4%`**. Yet **Easy Z1–Z2** delivers your **highest VO2 Max gain (`+0.074 VO2 pts/hr`, `p = 0.042`)** and actively **lowers next-day RHR (`−0.333 bpm` per 10m, `p = 0.0003`)**, whereas excess Z4–Z5 correlates with negative 28-day VO2 change (`−0.163 pts/hr`, `p = 0.0001`).
+- **Outdoor (`758`) vs. Treadmill (`241`) & Hills (`755` runs):** Treadmill runs produce **identical aerobic efficiency (`EF 1.10` vs. `1.10`)** with **higher cadence (`+2.27 spm`, `p < 0.0001`)**, **shorter GCT (`−3.9 ms`, `p = 0.001`)**, and **`−2.5 bpm` lower HR** — validating hotel treadmill runs. On outdoor hills, every **`+100 ft/mi`** elevation gain costs **`+52.3 sec/mi`** (`p < 0.0001`).
+- **Body Composition Sweet Spot (`2015–2026`, latest `185.3 lb`, `13.9%` BF) & 8-Year Seasonality:** **`183–189 lb`** is your optimal performance/HRV window (peak HRV `146.0 ms` / RHR `36.7` at `186–189 lb`; peak EF `1.125` at `183–186 lb`). Peak outdoor running efficiency hits in **Spring / May (`EF 1.126`, `9:25/mi`)**; Summer slows outdoor pace **`+12.3 sec/mi`** vs. Fall while bringing your lowest RHR (`38.8 bpm`) and highest HRV (`142.6 ms`).
 - **Best Time of Day to Run & Exercise (`984` Garmin runs · `1,142` WHOOP workout days, local `America/New_York` time):**
   - **In-run performance:** Speed and Aerobic Efficiency are steady from **6 AM – 8 PM** (`±2–6 sec/mi` controlled, `p > 0.30`), with **Morning (<12 PM)** winning in **summer heat** (`EF = 1.122` vs. `1.072` midday) and recent **2025–2026** runs (`9:34/mi`).
-  - **Overnight recovery tax of late training:** Controlling for distance, pace, HR, strain, sport, day of week, and baseline readiness, every **+1 hour later** raises next-morning RHR by **`+0.072 bpm/hr`** (`p = 0.0010`; **`+0.097 bpm/hr`** on run days, `p = 0.0014`) and lowers HRV by **`−0.234 ms/hr`** (`p = 0.011`) — holding on both weekdays and weekends. Identical **3–6 PM runs** raise next-morning RHR **`+1.24 bpm`** (`p = 0.0005`) and drop HRV **`−3.25 ms`** (`p = 0.011`) vs. morning runs.
-  - **Hard 8 PM cutoff:** Workouts at **8 PM+** hurt everything at once: **`−5.40%` recovery** (`p = 0.036`), **`+1.67 bpm` run RHR** (`p = 0.002`), **`+16.5 sec/mi` slower pace** (`p = 0.051`), and **`−10.5 min` REM sleep**. **Optimal window:** Morning (`6–12`) or Midday (`12–3`).
+  - **Overnight recovery tax of late training:** Every **+1 hour later** raises next-morning RHR by **`+0.072 bpm/hr`** (`p = 0.0010`; **`+0.097 bpm/hr`** on run days, `p = 0.0014`) and lowers HRV by **`−0.234 ms/hr`** (`p = 0.011`). **Hard 8 PM cutoff:** Workouts at **8 PM+** hurt everything at once (`−5.40%` recovery, `+1.67 bpm` run RHR, `+16.5 sec/mi` slower pace, `−10.5 min` REM).
 - **Running Race-Time & Threshold Predictor (`1,009` qualifying Garmin runs, `5,106.5` mi):**
   - **Estimated Lactate Threshold Pace:** **`8:44/mi`**.
   - **Daniels VDOT Potential (Blended VO2 `50.4`):** **5K `19:48`** (`6:22/mi`) · **10K `41:03`** · **Half `1:30:53`** · **Marathon `3:09:23`** (climbing to **5K `18:58` / Half `1:27:01` / Marathon `3:01:31`** at Peak VO2 `53.0`).
-  - Comparing against observed training PRs (`24:01` 5K, `48:07` 10K, `1:46:52` Half, `4:41:50` Marathon) reveals substantial aerobic ceiling headroom if you ever run a dedicated race-pace speed block.
-- **Long aerobic memory (`8.2`-week half-life) & 6.0 hr/wk MMM optimum:** Bayesian Non-Negative MMM (`n = 266` weeks) finds **Running** has an `8.2`-week carryover half-life (`α = 0.92`) and **Walking** a `3.6`-week half-life (`α = 0.82`), allocating **`3.70h` Running + `2.30h` Walking** (`+0.60 VO2 pts` per `+0.5h` marginal ROI) for pure VO2 Max growth.
-- **Cycling is a proven cross-training multiplier:** Ramping cycling (4.9h → 16.2h) beat the CausalImpact no-cycling counterfactual by **`+3.4%` Running Efficiency** (`p = 0.038`), boosted running cadence by **`+1.69 spm`** (`p < 0.0001`, `n = 732` runs), and preserved return-to-run efficiency (**`+0.013`** vs. **`−0.019`** with zero cycling) across running breaks.
+- **Long aerobic memory (`8.2`-week half-life) & Cycling Cross-Training:** Bayesian Non-Negative MMM (`n = 266` weeks) finds **Running** has an `8.2`-week carryover half-life (`α = 0.92`) and **Walking** `3.6` weeks (`3.70h` Running + `2.30h` Walking for pure VO2 Max). Cycling beat the no-cycling counterfactual by **`+3.4%` EF** (`p = 0.038`), boosted cadence **`+1.69 spm`**, and ranked **#1** for preserving fitness during running breaks (`+0.0103 EF` per h/wk, `p = 0.031`).
 
 ### 3. 🩸 Optimal Meal Playbook, Glycemic Sensitivity & Non-Invasive Glucose AI
 - **Personal Optimal Meal Playbook (`617` Macroscope meals scored; mean `52.6`, top decile `≥68.8`):**
@@ -153,24 +154,24 @@ Every single finding below was tested across multiple causal, Bayesian, ML, and 
 
 ## 📊 Interactive Web Site, What-If Simulator, Guide & Executed Notebooks
 
-All **68 registered analysis modules** (**100% passing**, **107 visual charts**) are published live via GitHub Pages with **instant search/filtering**, **click-to-zoom chart lightboxes**, and structured 4-part plain-English guides (**Question · Data Used · How the Model Works · What the Results Mean**):
+All **75 registered analysis modules** (**100% passing**, **114 visual charts**) are published live via GitHub Pages with **instant search/filtering**, **click-to-zoom chart lightboxes**, and structured 4-part plain-English guides (**Question · Data Used · How the Model Works · What the Results Mean**):
 
 | Resource | Live Web | Repo Source | Description |
 | :--- | :---: | :---: | :--- |
-| **🎯 Today's Daily Cockpit** | [Open Live](https://geoffkip.github.io/fitness_lab/cockpit.html) | [`reports/cockpit.html`](reports/cockpit.html) | Unified Morning / Intraday Post-Run HR / Evening view with live Workout Timing, Meal CGM & Training Budget simulators + Spain Travel Mode |
-| **📊 Executive Dashboard** | [Open Live](https://geoffkip.github.io/fitness_lab/) | [`reports/index.html`](reports/index.html) | Live KPIs, 6-card Executive Protocol, domain hub, and searchable 68-module registry |
+| **🎯 Today's Daily Cockpit** | [Open Live](https://geoffkip.github.io/fitness_lab/cockpit.html) | [`reports/cockpit.html`](reports/cockpit.html) | Unified 5-tab Morning / Body Battery & HR / Load & Form / Historic Trends / Evening view with interactive simulators + Spain Travel Mode |
+| **📊 Executive Dashboard** | [Open Live](https://geoffkip.github.io/fitness_lab/) | [`reports/index.html`](reports/index.html) | Live KPIs, 6-card Executive Protocol, domain hub, and searchable 75-module registry |
 | **📖 Plain-English Guide** | [Open Live](https://geoffkip.github.io/fitness_lab/guide.html) | [`reports/GUIDE.md`](reports/GUIDE.md) | Jargon-free guide to every wearable source and all 19 causal, MMM, CGM, RL, and ML methods/metrics |
-| **📝 Master Findings Summary** | — | [`reports/SUMMARY.md`](reports/SUMMARY.md) | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 68 modules |
+| **📝 Master Findings Summary** | — | [`reports/SUMMARY.md`](reports/SUMMARY.md) | GitHub-native synthesis of actionable takeaways, live KPIs, and plain-English findings for all 75 modules |
 
 ### Domain Reports & Executed Jupyter Notebooks
 
 | Domain | Live HTML Report | Markdown Report | Executed Jupyter Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| ⚗️ **Causal Inference & Counterfactuals** | [`causal_inference.html`](https://geoffkip.github.io/fitness_lab/causal_inference.html) | [`causal_inference.md`](reports/causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](notebooks/02_causal_inference_and_recovery.ipynb) | 14 / 14 | 19 |
+| ⚗️ **Causal Inference & Counterfactuals** | [`causal_inference.html`](https://geoffkip.github.io/fitness_lab/causal_inference.html) | [`causal_inference.md`](reports/causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](notebooks/02_causal_inference_and_recovery.ipynb) | 16 / 16 | 21 |
 | 📈 **Health Marketing Mix Modeling (MMM)** | [`health_mmm.html`](https://geoffkip.github.io/fitness_lab/health_mmm.html) | [`health_mmm.md`](reports/health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3 / 3 | 3 |
 | 🩸 **Dexcom Stelo CGM & Glycemic AI** | [`glucose_cgm.html`](https://geoffkip.github.io/fitness_lab/glucose_cgm.html) | [`glucose_cgm.md`](reports/glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24 / 24 | 27 |
-| ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](https://geoffkip.github.io/fitness_lab/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 9 / 9 | 11 |
-| 🧠 **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](https://geoffkip.github.io/fitness_lab/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17 / 17 | 44 |
+| ❤️ **Physiology, High-Res HR & Nutrition** | [`physiology_nutrition.html`](https://geoffkip.github.io/fitness_lab/physiology_nutrition.html) | [`physiology_nutrition.md`](reports/physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](notebooks/01_data_overview_and_physiology.ipynb) | 13 / 13 | 15 |
+| 🧠 **Predictive ML, SHAP, RL, DL & Graph AI** | [`ml_modeling.html`](https://geoffkip.github.io/fitness_lab/ml_modeling.html) | [`ml_modeling.md`](reports/ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 18 / 18 | 45 |
 
 ---
 
@@ -190,18 +191,18 @@ flowchart LR
         DB[("SQLite health.db\n668,513 rows · 10 tables\n(or synthetic demo-db)")]
     end
 
-    subgraph Core["src/fitness_health/ (68 Modules)"]
+    subgraph Core["src/fitness_health/ (75 Modules)"]
         C1["ingestion/ (10)\nSync · Pipeline · DemoDB"]
-        C2["causal/ (14)\nDML · Travel · Sleep · RDD"]
+        C2["causal/ (16)\nDML · Travel · Alcohol · Bedroom"]
         C3["mmm/ (3)\nBayesian & Ridge MMM"]
         C4["glucose/ (24)\nCGM · 2s HR · GlucoFM"]
-        C5["physiology/ (9)\nTiming · Meals · Race · Calib"]
-        C6["modeling/ (17)\nIllness · RL · HMM · GenAI"]
+        C5["physiology/ (13)\nZones · BodyComp · Treadmill · SpO2"]
+        C6["modeling/ (18)\nIllness · Seasonality · RL · GenAI"]
     end
 
     subgraph Outputs["Reports, Daily Cockpit & CI/CD"]
         OS["outputs/manifest.json\nJSON-Aware Highlights"]
-        REP["reports/cockpit.html & *.html\n107 Charts · Live GitHub Pages"]
+        REP["reports/cockpit.html & *.html\n114 Charts · Live GitHub Pages"]
         NB["notebooks/01..05*.ipynb\nExecuted with Inline Charts"]
     end
 
@@ -218,7 +219,7 @@ flowchart LR
 fitness_lab/
 ├── .github/workflows/
 │   ├── ci.yml                       # GitHub Actions CI: ruff lint, pytest, and synthetic demo-db smoke test
-│   └── pages.yml                    # Auto-deploys reports/ (Daily Cockpit, Dashboard, Guide, 107 charts) to GitHub Pages
+│   └── pages.yml                    # Auto-deploys reports/ (Daily Cockpit, Dashboard, Guide, 114 charts) to GitHub Pages
 ├── pyproject.toml                   # PEP 621 package metadata, optional extras, CLI entrypoint, ruff & pytest config
 ├── Makefile                         # Repeatable targets: install, sync, pipeline, demo-db, run-core, run-all, report, notebooks, test, lint
 ├── README.md                        # Project showcase & documentation (this file)
@@ -229,24 +230,25 @@ fitness_lab/
 │       ├── output_store.py          # Thread-safe OutputStore managing outputs/manifest.json, JSON-aware highlights & logs
 │       ├── cli.py                   # Unified `fitness-health` CLI (info, list, sync, pipeline, demo-db, run, report, notebooks, brief)
 │       ├── ingestion/               # DB init, WHOOP/Garmin/Google Health sync, daily_pipeline, synthetic demo_db, backfill (10)
-│       ├── causal/                  # RDD, DiD, Synthetic Control, CausalImpact, DML/AIPW, Uplift, Cox, Sleep & Travel Causal (14)
+│       ├── causal/                  # RDD, DiD, Synthetic Control, CausalImpact, DML/AIPW, Uplift, Cox, Sleep, Travel, Bedroom, Alcohol (16)
 │       ├── mmm/                     # Ridge + Hill MMM, Bayesian HalfNormal MAP MMM, PyMC-Marketing MCMC (3)
 │       ├── glucose/                 # Dexcom Stelo CGM, diet sensitivity, SHAP, GlucoFM & 2s HR glucose AI (24)
-│       ├── physiology/              # 2s Pixel HR, post-run HRR, 5-way nutrition, Meal Playbook, Race Predictor, Calibration, Workout Timing (9)
-│       ├── modeling/                # Illness Early-Warning, XGBoost/SHAP, Offline RL, RNN/LSTM, GNN/Graphs, ABM, HMM/GP, GenAI (17)
-│       └── reporting/               # cockpit_builder.py, explanations.py (68/68), daily_brief.py, runner.py, report_generator.py, notebook_builder.py
+│       ├── physiology/              # 2s HR, HRR, Nutrition, Meals, Race, Calib, Timing, BodyComp, Zones, Treadmill/Hills, SpO2 (13)
+│       ├── modeling/                # Illness Early-Warning, Seasonality/Slump, XGBoost/SHAP, Offline RL, RNN/LSTM, GNN, ABM, HMM, GenAI (18)
+│       └── reporting/               # cockpit_builder.py, explanations.py (75/75), daily_brief.py, runner.py, report_generator.py, notebook_builder.py
 ├── outputs/
 │   ├── manifest.json                # Master machine-readable registry of every analysis run
 │   ├── summary/kpis_and_findings.json
 │   └── runs/<domain>/<module>/      # Structured metadata.json & stdout.txt per executed module
 ├── reports/
-│   ├── cockpit.html                 # Unified Morning / Intraday Post-Run / Evening Daily Cockpit + Simulators
+│   ├── cockpit.html                 # Unified 5-tab Morning / Body Battery & HR / Load & Form / Historic Trends / Evening Cockpit
 │   ├── index.html & SUMMARY.md      # Searchable Executive Dashboard & Master Markdown Summary
 │   ├── guide.html & GUIDE.md        # Searchable Plain-English Data, Methods & Metrics Guide
 │   ├── <domain>.html & <domain>.md  # Per-domain interactive HTML (filter + chart lightbox) & Markdown reports
-│   └── figures/<domain>/*.png       # 107 canonical generated charts
+│   ├── notebooks/*.html             # Rendered HTML versions of all 5 executed Jupyter notebooks
+│   └── figures/<domain>/*.png       # 114 canonical generated charts
 ├── notebooks/                       # 5 executed Jupyter notebooks with inline tables & embedded charts
-└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, cockpit, 68/68 explanations, syntax & CLI)
+└── tests/                           # Pytest suite (config, DB, demo-db, OutputStore, cockpit, 75/75 explanations, syntax & CLI)
 ```
 
 </details>

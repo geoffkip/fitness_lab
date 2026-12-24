@@ -137,7 +137,7 @@ def test_all_registered_modules_have_plain_english_explanations():
     from fitness_health.reporting.runner import ANALYSIS_REGISTRY
 
     reg_names = {s.name for s in ANALYSIS_REGISTRY}
-    assert len(reg_names) == 68
+    assert len(reg_names) == 75
     assert reg_names == set(MODULE_EXPLANATIONS.keys())
     for name, exp in MODULE_EXPLANATIONS.items():
         assert exp.question and exp.data and exp.method and exp.interpretation, f"Incomplete explanation for {name}"

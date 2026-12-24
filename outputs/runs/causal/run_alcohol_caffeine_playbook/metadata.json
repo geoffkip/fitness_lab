@@ -1,0 +1,32 @@
+{
+  "analysis_id": "causal.run_alcohol_caffeine_playbook",
+  "domain": "causal",
+  "name": "run_alcohol_caffeine_playbook",
+  "module": "fitness_health.causal.run_alcohol_caffeine_playbook",
+  "title": "Alcohol & Caffeine Damage-Control Playbook",
+  "description": "Controlled alcohol/caffeine effects, drinking-night damage-control mitigators (hydration, no late meal, vacation), and running EF impact.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-24T05:11:31.644760+00:00",
+  "duration_sec": 6.47,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/causal/run_alcohol_caffeine_playbook/figures/alcohol_caffeine_playbook.png"
+  ],
+  "highlights": [
+    "=== ALCOHOL & CAFFEINE DAMAGE-CONTROL PLAYBOOK ===",
+    "Main Controlled Year-FE Effects (n=1092 days | Alcohol=233, Caffeine=810):",
+    "Alcohol : Rec -4.26 (p=0.000) | RHR +0.87 (p=0.000) | HRV -2.69 (p=0.001) | Sleep -0.04 (p=0.563) | Eff +0.23 (p=0.245) | Strain +0.60 (p=0.057)",
+    "Caffeine : Rec -0.16 (p=0.926) | RHR +1.27 (p=0.000) | HRV -3.69 (p=0.000) | Sleep +0.14 (p=0.138) | Eff -0.21 (p=0.477) | Strain -0.39 (p=0.351)",
+    "Hydrated = YES (n=190) vs Hydrated = NO (n= 43): Rec 69.0% vs 66.0% (\u0394 +3.0%, p=0.217) | \u0394RHR -0.58 | \u0394HRV +2.5 ms",
+    "No Late Meal (n=222) vs Ate Late (n= 11): Rec 69.0% vs 55.7% (\u0394+13.2%, p=0.001) | \u0394RHR -1.74 | \u0394HRV +10.4 ms",
+    "On Vacation (n= 46) vs Workday (n=174): Rec 72.2% vs 67.4% (\u0394 +4.8%, p=0.059) | \u0394RHR -1.74 | \u0394HRV +6.3 ms",
+    "No Screen in Bed (n= 65) vs Screen in Bed (n=168): Rec 66.6% vs 69.0% (\u0394 -2.5%, p=0.312) | \u0394RHR -0.73 | \u0394HRV +0.8 ms",
+    "Morning Sunlight (n= 66) vs No Sunlight (n=166): Rec 68.2% vs 68.4% (\u0394 -0.2%, p=0.931) | \u0394RHR -1.74 | \u0394HRV -0.3 ms",
+    "After Alcohol (n= 93 vs 245): EF 1.079 vs 1.090 (\u0394-0.0106, p=0.291) | Pace 9.89 vs 9.73/mi",
+    "With Caffeine (n=300 vs 38): EF 1.090 vs 1.068 (\u0394+0.0213, p=0.097) | Pace 9.76 vs 9.91/mi"
+  ],
+  "stdout_path": "outputs/runs/causal/run_alcohol_caffeine_playbook/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

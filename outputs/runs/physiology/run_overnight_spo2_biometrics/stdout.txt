@@ -1,0 +1,12 @@
+=== OVERNIGHT SpO2, RESPIRATORY RATE & SKIN-TEMP STABILITY ===
+Pixel High-Res SpO2: 25,915 readings across 74 nights | Mean=94.80% | Nightly P05=92.43% | Min=90.38% | % time <92%=3.70% | % time <90%=0.52%
+Pixel vs WHOOP Overlap (n=74 nights): Pixel Mean (94.79%) vs WHOOP SpO2 (96.45%), r=+0.009 (p=0.9397) | Pixel P05 -> Recovery r=-0.038 (p=0.7480)
+
+WHOOP 4-Year Baselines (n=1528 nights): SpO2=96.19% (±1.29) | Resp Rate=15.30 rpm (±0.45) | Skin Temp=34.08°C (±0.51)
+
+--- Controlled Drivers of Overnight Vitals (n=1089 nights) ---
+  Resp Rate (rpm)  -> alcohol: +0.026 (p=0.404) | late_meal: +0.364 (p=0.000) | high_strain: +0.138 (p=0.000) | stress: -0.298 (p=0.000) | sick: -0.090 (p=0.273)
+  Skin Temp (°C)   -> alcohol: +0.009 (p=0.802) | late_meal: -0.089 (p=0.294) | high_strain: +0.012 (p=0.722) | stress: -0.045 (p=0.158) | sick: +0.142 (p=0.021)
+  WHOOP SpO2 (%)   -> alcohol: -0.132 (p=0.146) | late_meal: -0.229 (p=0.355) | high_strain: +0.131 (p=0.108) | stress: +0.431 (p=0.000) | sick: -0.149 (p=0.416)
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/physiology/run_overnight_spo2_biometrics/figures/overnight_spo2_biometrics.png

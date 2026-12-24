@@ -2181,17 +2181,19 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
           </div>
         </div>
         <div class="advice-banner" style="margin-top:0;">
-          <strong>✈️ Your Personal Travel Curve (7 Trips incl. Apr 2024 Spain):</strong>
+          <strong>✈️ Your Personal Travel &amp; Damage-Control Curve (7 Trips incl. Apr 2024 Spain):</strong>
           <strong>Days 0–1 (Dec 26–27):</strong> Sharp red-eye dip (avg 29% rec, 3.3h sleep) → walk &amp; sunlight only, no hard strain. ·
-          <strong>Days +2 to +13 (Dec 28–Jan 8):</strong> Fast rebound to <strong>~80% Green</strong> &amp; <strong>+3.7 ms HRV</strong> (Vacation boost <strong>+6.0% rec</strong>, p=0.0004; Apr 2024 Spain averaged 79% rec / 155–164 ms HRV). Keep Spanish wine early (−4.7% rec drag). ·
-          <strong>Return Home (Jan 10–14):</strong> Guard against your delayed post-trip slump (55–63% rec) — ease back in with 3–4 light days before 14+ strain runs.
-          (<a href="causal_inference.html#run_travel_impact">Full Travel Study →</a>)
+          <strong>Days +2 to +13 (Dec 28–Jan 8):</strong> Fast rebound to <strong>~80% Green</strong> &amp; <strong>+3.7 ms HRV</strong> (Vacation boost <strong>+6.0% rec</strong>, p=0.0004).
+          <strong>🍷 Spain Wine Rule:</strong> Never stack alcohol + late dinner (drops recovery <strong>69.0% → 55.7%</strong>, −13.2% p=0.001, −10.4 ms HRV!) — finish tapas earlier &amp; hydrate.
+          <strong>🏃 Zone-2 Reminder:</strong> Your 2026 runs drifted to <strong>60% Zone 3 gray zone</strong> — keep Spain runs/hotel treadmill runs truly easy in <strong>Zone 2</strong> (+0.074 VO2/hr, −0.33 bpm next-day RHR). ·
+          <strong>Return Home (Jan 10–14):</strong> Guard against your delayed post-trip slump (55–63% rec) — ease back in with 3–4 light days.
+          (<a href="causal_inference.html#run_travel_impact">Travel Study</a> · <a href="causal_inference.html#run_alcohol_caffeine_playbook">Alcohol Playbook</a> · <a href="physiology_nutrition.html#run_training_zone_distribution">Zone Audit</a>)
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      Powered by <code>fitness-health report</code> · Explore all 68 research modules in <a href="index.html">Overview</a> &amp; <a href="guide.html">Plain-English Guide</a>.
+      Powered by <code>fitness-health report</code> · Explore all 75 research modules in <a href="index.html">Overview</a> &amp; <a href="guide.html">Plain-English Guide</a>.
     </footer>
   </main>
 

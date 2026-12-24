@@ -1,0 +1,31 @@
+{
+  "analysis_id": "causal.run_bedroom_habits_causal",
+  "domain": "causal",
+  "name": "run_bedroom_habits_causal",
+  "module": "fitness_health.causal.run_bedroom_habits_causal",
+  "title": "Bedroom & Micro-Habits Causal Audit",
+  "description": "Year-FE + confounder-controlled causal effects of cat in bedroom, shared bed, sleep noise, morning sunlight, hot shower, stretching, outdoors, and social media.",
+  "tier": "core",
+  "status": "success",
+  "ran_at": "2026-12-24T05:11:31.645560+00:00",
+  "duration_sec": 6.56,
+  "exit_code": 0,
+  "figures": [
+    "outputs/runs/causal/run_bedroom_habits_causal/figures/bedroom_habits_causal.png"
+  ],
+  "highlights": [
+    "=== BEDROOM & MICRO-HABITS CAUSAL AUDIT ===",
+    "Evaluated 8 bedroom/micro-habits with Year-FE + Alcohol/LateMeal/Vacation/Strain controls:",
+    "Cat in Bedroom (n=1053, yes=764): Rec +2.81% (p=0.0614) | RHR +0.96 | HRV -2.17ms | Sleep +17.3m (Deep +0.6m, REM +12.0m, Eff +0.04%)",
+    "Shared Bed (n= 944, yes=706): Rec +1.79% (p=0.3528) | RHR +1.01 | HRV -2.64ms | Sleep +15.5m (Deep -0.5m, REM +11.8m, Eff -0.27%)",
+    "Stretching (n=1089, yes=187): Rec +1.65% (p=0.1820) | RHR -0.14 | HRV +1.24ms | Sleep +0.9m (Deep -1.1m, REM +0.9m, Eff +0.15%)",
+    "Time Outdoors (n=1047, yes=625): Rec +1.36% (p=0.2110) | RHR -0.03 | HRV +0.34ms | Sleep -0.1m (Deep +0.2m, REM -2.4m, Eff +0.03%)",
+    "Hot Shower Pre-Bed (n= 624, yes= 90): Rec +0.41% (p=0.8145) | RHR +0.01 | HRV +0.58ms | Sleep -3.0m (Deep -3.2m, REM +7.1m, Eff +0.32%)",
+    "Morning Sunlight (n=1109, yes=355): Rec +0.23% (p=0.8767) | RHR +1.31 | HRV -2.98ms | Sleep +4.1m (Deep -0.8m, REM +3.9m, Eff +0.41%)",
+    "Sleep Noise / Audio (n= 967, yes=727): Rec -0.74% (p=0.6968) | RHR +1.41 | HRV -4.04ms | Sleep +7.6m (Deep +0.4m, REM +4.1m, Eff -0.09%)",
+    "Social Media (n= 401, yes=185): Rec -1.22% (p=0.5377) | RHR +2.03 | HRV -5.50ms | Sleep -2.9m (Deep -2.2m, REM +6.4m, Eff +0.24%)"
+  ],
+  "stdout_path": "outputs/runs/causal/run_bedroom_habits_causal/stdout.txt",
+  "stderr_tail": "",
+  "extra_artifacts": []
+}

@@ -2,8 +2,8 @@
 
 > 463k+ 2-second Pixel Watch heart-rate analytics, post-run Heart Rate Recovery (HRR), and 5-way Macroscope & Google Health nutrition modeling.
 
-- **Updated:** `2026-12-24 04:45 UTC`
-- **Modules Succeeded:** `9/9`
+- **Updated:** `2026-12-24 05:14 UTC`
+- **Modules Succeeded:** `13/13`
 - **Interactive HTML Version:** [`physiology_nutrition.html`](physiology_nutrition.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb)
@@ -15,11 +15,15 @@
 | `analyze_hr_dec9` | [High-Res HR Deep-Dive Snapshot (Dec 9)](#analyze-hr-dec9) | `success` | 4.4s | 1 |
 | `analyze_hr_today` | [High-Res HR Deep-Dive Snapshot (Dec 7)](#analyze-hr-today) | `success` | 4.5s | 1 |
 | `analyze_post_run_hrr` | [Post-Run Heart Rate Recovery (HRR)](#analyze-post-run-hrr) | `success` | 9.2s | 1 |
+| `run_body_composition_performance` | [Body Composition vs. Running Performance & VO2 Max](#run-body-composition-performance) | `success` | 7.0s | 1 |
 | `run_nutrition_5way` | [5-Way Nutrition Analytics Suite](#run-nutrition-5way) | `success` | 5.3s | 2 |
 | `run_optimal_meal_playbook` | [Personal Optimal Meal Playbook & Recommender](#run-optimal-meal-playbook) | `success` | 11.2s | 1 |
+| `run_overnight_spo2_biometrics` | [Overnight SpO2, Respiratory Rate & Skin-Temp Stability](#run-overnight-spo2-biometrics) | `success` | 4.8s | 1 |
 | `run_pixel_2s_6models` | [Pixel Watch 2-Second HR 6-Model Suite](#run-pixel-2s-6models) | `success` | 36.2s | 2 |
 | `run_race_time_predictor` | [Running Race-Time & Aerobic Threshold Predictor](#run-race-time-predictor) | `success` | 2.3s | 1 |
 | `run_sensor_calibration_audit` | [3-Wearable Sensor Calibration & Agreement Audit](#run-sensor-calibration-audit) | `success` | 4.0s | 1 |
+| `run_training_zone_distribution` | [HR & Power Training Zone Distribution (80/20 Audit)](#run-training-zone-distribution) | `success` | 6.7s | 1 |
+| `run_treadmill_hills_biomechanics` | [Outdoor vs. Treadmill & Hill/Elevation Biomechanics](#run-treadmill-hills-biomechanics) | `success` | 4.6s | 1 |
 | `run_workout_timing_optimizer` | [Circadian Workout Timing & Running Performance Optimizer](#run-workout-timing-optimizer) | `success` | 14.3s | 1 |
 
 ---
@@ -138,6 +142,40 @@
 
 ---
 
+## Body Composition vs. Running Performance & VO2 Max
+
+**Module:** `fitness_health.physiology.run_body_composition_performance` | **Status:** `success` | **Duration:** `7.0s`
+
+- **Question:** What is your optimal weight and body-fat sweet spot for VO2 Max, running pace, efficiency, and autonomic recovery?
+- **Data Used:** 115 observed weight days (2015–2026, range 178.0–197.3 lb, latest 185.3 lb) and 91 body-fat days (2019–2026, latest 13.9%) merged with Garmin VO2 Max, 246 Garmin runs, and WHOOP daily recovery.
+- **How the Model Works:** Interpolates body composition within 45-day windows, fits HR-controlled HC3 OLS for pace per pound and VO2 Max sensitivity, and compares physiological sweet spots across 5 weight tiers.
+
+> **What the Results Mean:** You already sit right inside your optimal lean window (latest 185.3 lb, 13.9% body fat): 183–189 lb delivers your highest HRV (146.0 ms at 186–189 lb), lowest RHR (36.7 bpm), and peak Running Efficiency (EF 1.125 at 183–186 lb). Within your lean range, small weight fluctuations have no meaningful penalty on VO2 Max (r = −0.061, p = 0.42) or HR-controlled pace (+1.12 sec/mi per lb, p = 0.49). Honest data caveat: raw historical body-fat % shows an artificial positive correlation with VO2 Max due to an older scale calibration era (~27% vs. 13.9% modern smart scale).
+
+### Generated Figures
+
+![body composition performance](figures/physiology/run_body_composition_performance__body_composition_performance.png)
+
+<details>
+<summary>Supporting technical metrics (12 lines)</summary>
+
+- `=== BODY COMPOSITION (WEIGHT & BODY FAT %) VS. PERFORMANCE ===`
+- `Observed Weight: n=115 (2015-04-07 to 2026-11-21), mean=188.0 lb, range=178.0–197.3 lb, latest=185.3 lb`
+- `Observed Body Fat: n=91 (2019-06-27 to 2026-11-21), mean=15.5%, range=12.0–27.7%, latest=13.9%`
+- `Weight -> Garmin VO2 Max (n=179): r=-0.061 (p=0.4171), slope=-0.043 VO2/lb`
+- `Body Fat % -> Garmin VO2 Max (n=107): r=+0.671 (p=0.0000), slope=+0.123 VO2/%BF`
+- `Weight -> Running Pace (HR-controlled, n=246 runs): +1.12 sec/mi per +1 lb (p=0.4948) | Weight-EF r=-0.029 (p=0.6505)`
+- `Body Fat % -> Running Pace (HR-controlled, n=136 runs): -2.92 sec/mi per +1% BF (p=0.0000)`
+- `<183 lb (n= 137d): VO2= nan, Rec=71.6%, HRV=138.5ms, RHR=39.9, EF=nan`
+- `183–186 lb (n= 216d): VO2=50.5, Rec=72.2%, HRV=142.4ms, RHR=38.4, EF=1.125`
+- `186–189 lb (n= 131d): VO2=50.5, Rec=72.9%, HRV=146.0ms, RHR=36.7, EF=1.090`
+- `189–192 lb (n= 349d): VO2=51.6, Rec=71.6%, HRV=141.1ms, RHR=40.3, EF=1.124`
+- `192+ lb (n= 122d): VO2=50.4, Rec=72.5%, HRV=142.6ms, RHR=37.8, EF=1.100`
+
+</details>
+
+---
+
 ## 5-Way Nutrition Analytics Suite
 
 **Module:** `fitness_health.physiology.run_nutrition_5way` | **Status:** `success` | **Duration:** `5.3s`
@@ -213,6 +251,35 @@
 - `lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=A lunch plate consisting of half a grilled turkey , score=19, sodium_mg=1.16e+03, protein_g=21`
 - `lowest_scoring_examples [2026-01-31]: date=2026-01-31, meal=Analysis of a hot chocolate with whipped cream and, score=20.3, sodium_mg=535, protein_g=19`
 - `lowest_scoring_examples [2026-01-12]: date=2026-01-12, meal=Visual analysis of a dense slice of chocolate cake, score=23, sodium_mg=150, protein_g=2.5`
+
+</details>
+
+---
+
+## Overnight SpO2, Respiratory Rate & Skin-Temp Stability
+
+**Module:** `fitness_health.physiology.run_overnight_spo2_biometrics` | **Status:** `success` | **Duration:** `4.8s`
+
+- **Question:** How stable is your overnight blood oxygen (SpO2), breathing rate, and skin temperature — and what triggers spikes or dips?
+- **Data Used:** 25,915 high-resolution overnight Pixel Watch SpO2 readings (74 nights, Oct–Dec 2026) paired with 1,528 nights of WHOOP SpO2, Respiratory Rate, Skin Temperature, and 1,089 journaled nights.
+- **How the Model Works:** Computes nightly Pixel SpO2 distributions (<92% and <90% dip percentages, 5th percentile) and cross-sensor agreement with WHOOP, then fits HC3 OLS on WHOOP breathing rate, skin temp, and SpO2 across alcohol, late meals, high strain, stress, and illness.
+
+> **What the Results Mean:** Overnight oxygenation is very healthy: Pixel Watch averages 94.80% (only 0.52% of time <90%, 3.70% <92%, nightly P05 = 92.43%) and WHOOP averages 96.19% (±1.29%). Cross-sensor note: Pixel reads 1.66% lower than WHOOP with near-zero night-to-night correlation (r = +0.009), showing minor daily wrist-SpO2 jiggles are mostly optical noise. By contrast, WHOOP Respiratory Rate and Skin Temp are crisp physiological signals: late meals are the #1 breathing-rate trigger (+0.364 rpm, p < 0.0001), followed by high strain (+0.138 rpm, p < 0.0001), while illness cleanly spikes Skin Temp (+0.142°C, p = 0.021).
+
+### Generated Figures
+
+![overnight spo2 biometrics](figures/physiology/run_overnight_spo2_biometrics__overnight_spo2_biometrics.png)
+
+<details>
+<summary>Supporting technical metrics (7 lines)</summary>
+
+- `=== OVERNIGHT SpO2, RESPIRATORY RATE & SKIN-TEMP STABILITY ===`
+- `Pixel High-Res SpO2: 25,915 readings across 74 nights | Mean=94.80% | Nightly P05=92.43% | Min=90.38% | % time <92%=3.70% | % time <90%=0.52%`
+- `Pixel vs WHOOP Overlap (n=74 nights): Pixel Mean (94.79%) vs WHOOP SpO2 (96.45%), r=+0.009 (p=0.9397) | Pixel P05 -> Recovery r=-0.038 (p=0.7480)`
+- `WHOOP 4-Year Baselines (n=1528 nights): SpO2=96.19% (±1.29) | Resp Rate=15.30 rpm (±0.45) | Skin Temp=34.08°C (±0.51)`
+- `Resp Rate (rpm) -> alcohol: +0.026 (p=0.404) | late_meal: +0.364 (p=0.000) | high_strain: +0.138 (p=0.000) | stress: -0.298 (p=0.000) | sick: -0.090 (p=0.273)`
+- `Skin Temp (°C) -> alcohol: +0.009 (p=0.802) | late_meal: -0.089 (p=0.294) | high_strain: +0.012 (p=0.722) | stress: -0.045 (p=0.158) | sick: +0.142 (p=0.021)`
+- `WHOOP SpO2 (%) -> alcohol: -0.132 (p=0.146) | late_meal: -0.229 (p=0.355) | high_strain: +0.131 (p=0.108) | stress: +0.431 (p=0.000) | sick: -0.149 (p=0.416)`
 
 </details>
 
@@ -324,6 +391,85 @@
 - `device_agreement · HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154`
 - `device_agreement · VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808`
 - `device_agreement · Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924`
+
+</details>
+
+---
+
+## HR & Power Training Zone Distribution (80/20 Audit)
+
+**Module:** `fitness_health.physiology.run_training_zone_distribution` | **Status:** `success` | **Duration:** `6.7s`
+
+- **Question:** Are you training in the 80/20 polarized sweet spot or spending too much time in the Zone 3 gray zone — and which HR zone actually builds your VO2 Max best?
+- **Data Used:** 1,013 Garmin runs (800.7 hours) with HR Zones 1–5 and 558 runs with Running Power Zones 1–5, linked to 28-day VO2 Max changes and 484 next-morning WHOOP recovery days.
+- **How the Model Works:** Aggregates career and year-by-year Easy (Z1–Z2), Gray Zone (Z3), and Hard (Z4–Z5) shares, fits HC3 OLS for next-morning recovery/RHR cost per +10 min in each zone, and models 28-day VO2 Max gains per hour.
+
+> **What the Results Mean:** Major training discovery: you spend nearly half your career running time in the Zone 3 gray zone (49.3% Z3, 35.4% Easy Z1–Z2, 15.3% Hard Z4–Z5), and in 2026 Easy Z1–Z2 shrank to just 9.2% while Z3 hit 60.4% and Z4–Z5 jumped to 30.4%! Yet Easy Z1–Z2 delivers your highest VO2 Max gain per hour (+0.074 VO2 pts/hr, p = 0.042) AND actively lowers next-morning RHR (−0.333 bpm per 10m, p = 0.0003) with +1.21% recovery. Excess Z4–Z5 actually associates with negative 28-day VO2 Max change (−0.163 pts/hr, p = 0.0001) from accumulated fatigue. Power zones show 50.5% Easy on the same runs — signaling cardiac drift into Z3.
+
+### Generated Figures
+
+![training zone distribution](figures/physiology/run_training_zone_distribution__training_zone_distribution.png)
+
+<details>
+<summary>Supporting technical metrics (18 lines)</summary>
+
+- `=== HR & POWER TRAINING ZONE DISTRIBUTION (80/20 POLARIZED AUDIT) ===`
+- `All Runs (n=1013, 800.7 hrs): Z1=3.7%, Z2=31.7%, Z3=49.3%, Z4=13.9%, Z5=1.4%`
+- `3-Zone Split: Easy (Z1–Z2) = 35.4% | Gray Zone (Z3) = 49.3% | Hard (Z4–Z5) = 15.3% (80/20 Polarized benchmark: ~80% Easy / <10% Gray / 10–20% Hard)`
+- `Power Zones (n=558 runs): Easy (P1–P2) = 50.5% | Moderate (P3) = 34.7% | Hard (P4–P5) = 14.8%`
+- `2020: Easy(Z1-2)= 18.4% | Gray(Z3)= 42.2% | Hard(Z4-5)= 39.4% (101.2h)`
+- `2021: Easy(Z1-2)= 44.5% | Gray(Z3)= 42.4% | Hard(Z4-5)= 13.1% (165.9h)`
+- `2022: Easy(Z1-2)= 38.2% | Gray(Z3)= 48.2% | Hard(Z4-5)= 13.6% (209.1h)`
+- `2023: Easy(Z1-2)= 31.5% | Gray(Z3)= 57.7% | Hard(Z4-5)= 10.8% (146.7h)`
+- `2024: Easy(Z1-2)= 45.5% | Gray(Z3)= 49.2% | Hard(Z4-5)= 5.3% ( 91.1h)`
+- `2025: Easy(Z1-2)= 29.9% | Gray(Z3)= 58.5% | Hard(Z4-5)= 11.6% ( 74.8h)`
+- `2026: Easy(Z1-2)= 9.2% | Gray(Z3)= 60.4% | Hard(Z4-5)= 30.4% ( 11.9h)`
+- `--- Next-Morning WHOOP Recovery & RHR Cost per +10 Min in Zone (n=484 run days) ---`
+- `Easy (Z1–Z2) : ΔNext-Day Recovery = +1.21% (p=0.0502) | ΔNext-Day RHR = -0.333 bpm (p=0.0003)`
+- `Gray Zone (Z3) : ΔNext-Day Recovery = +0.79% (p=0.1316) | ΔNext-Day RHR = -0.119 bpm (p=0.1418)`
+- `Hard (Z4–Z5) : ΔNext-Day Recovery = +1.61% (p=0.0382) | ΔNext-Day RHR = -0.248 bpm (p=0.1612)`
+- `--- 28-Day VO2 Max Gain per +1 Hour/28d in Zone (n=300 obs) ---`
+- `Easy (Z1–Z2) : +0.074 VO2 pts / hr (p=0.0419)`
+- `Gray Zone (Z3) : +0.071 VO2 pts / hr (p=0.0041)`
+
+</details>
+
+---
+
+## Outdoor vs. Treadmill & Hill/Elevation Biomechanics
+
+**Module:** `fitness_health.physiology.run_treadmill_hills_biomechanics` | **Status:** `success` | **Duration:** `4.6s`
+
+- **Question:** How does treadmill running compare to outdoor running on cadence, ground contact time, efficiency, and recovery — and how much do hills slow you down?
+- **Data Used:** 758 outdoor runs and 241 treadmill runs from Garmin (545 with full GCT, cadence, stride, vertical oscillation, and power) plus 755 outdoor runs with elevation gain and Grade-Adjusted Pace (GAP).
+- **How the Model Works:** Welch t-tests and HR+distance-controlled HC3 OLS comparing Treadmill vs. Outdoor biomechanics, plus elevation-gain regression and flat/rolling/hilly/steep tier comparisons.
+
+> **What the Results Mean:** Hotel and gym treadmill runs are 100% legitimate aerobic training: controlling for HR and distance, treadmill running produces identical aerobic efficiency (EF 1.10 vs. 1.10), higher cadence (+2.27 spm, p < 0.0001), shorter ground contact time (−3.9 ms, p = 0.001), and −2.5 bpm lower average HR (p < 0.0001), with slightly more vertical bounce (+0.54 cm). On outdoor hills, every +100 ft/mi of elevation gain slows HR-controlled pace by +52.3 sec/mi (p < 0.0001) and lowers cadence from 163.3 spm (flat) to 152.0 spm (steep 110+ ft/mi).
+
+### Generated Figures
+
+![treadmill hills biomechanics](figures/physiology/run_treadmill_hills_biomechanics__treadmill_hills_biomechanics.png)
+
+<details>
+<summary>Supporting technical metrics (17 lines)</summary>
+
+- `=== OUTDOOR VS. TREADMILL & HILL/ELEVATION BIOMECHANICS ===`
+- `Pace (min/mi) : Outdoor= 9.66 vs Treadmill= 9.77 | Δ(Tread-Out)= +0.11 (p=0.0547)`
+- `Avg HR (bpm) : Outdoor=153.07 vs Treadmill=150.57 | Δ(Tread-Out)= -2.50 (p=0.0000) ***`
+- `Running EF : Outdoor= 1.10 vs Treadmill= 1.10 | Δ(Tread-Out)= +0.00 (p=0.4644)`
+- `Cadence (spm) : Outdoor=162.10 vs Treadmill=161.76 | Δ(Tread-Out)= -0.34 (p=0.2431)`
+- `Stride (cm) : Outdoor=103.53 vs Treadmill=104.94 | Δ(Tread-Out)= +1.41 (p=0.1845)`
+- `Ground Contact (ms) : Outdoor=286.56 vs Treadmill=284.07 | Δ(Tread-Out)= -2.49 (p=0.0221) *`
+- `Vert Osc (cm) : Outdoor= 8.93 vs Treadmill= 9.47 | Δ(Tread-Out)= +0.54 (p=0.0000) ***`
+- `Power (W) : Outdoor=359.26 vs Treadmill=356.79 | Δ(Tread-Out)= -2.47 (p=0.2926)`
+- `Next-Day Rec (%) : Outdoor= 70.02 vs Treadmill= 67.47 | Δ(Tread-Out)= -2.55 (p=0.0542)`
+- `Δ Next-Day RHR : Outdoor= 0.75 vs Treadmill= 1.11 | Δ(Tread-Out)= +0.36 (p=0.1288)`
+- `HR+Distance Controlled Treadmill vs Outdoor (n=545): Cadence +2.27 spm (p=0.0000) | GCT -3.9 ms (p=0.0011) | EF +0.0127 (p=0.1306)`
+- `HR+Dist Controlled Pace Cost: +52.3 sec/mi per +100 ft/mi elevation gain (p=0.0000)`
+- `Flat (<35 ft/mi) (n=572): Pace=9.56/mi, Raw EF=1.109, GAP EF=1.109, Cad=163.3`
+- `Rolling (35–70) (n=124): Pace=9.87/mi, Raw EF=1.065, GAP EF=1.061, Cad=160.1`
+- `Hilly (70–110) (n= 36): Pace=9.94/mi, Raw EF=1.055, GAP EF=1.048, Cad=155.6`
+- `Steep (110+) (n= 23): Pace=10.55/mi, Raw EF=1.006, GAP EF=1.012, Cad=152.0`
 
 </details>
 

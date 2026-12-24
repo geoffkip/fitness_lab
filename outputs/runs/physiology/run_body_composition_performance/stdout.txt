@@ -1,0 +1,16 @@
+=== BODY COMPOSITION (WEIGHT & BODY FAT %) VS. PERFORMANCE ===
+Observed Weight: n=115 (2015-04-07 to 2026-11-21), mean=188.0 lb, range=178.0–197.3 lb, latest=185.3 lb
+Observed Body Fat: n=91 (2019-06-27 to 2026-11-21), mean=15.5%, range=12.0–27.7%, latest=13.9%
+Weight -> Garmin VO2 Max (n=179): r=-0.061 (p=0.4171), slope=-0.043 VO2/lb
+Body Fat % -> Garmin VO2 Max (n=107): r=+0.671 (p=0.0000), slope=+0.123 VO2/%BF
+Weight -> Running Pace (HR-controlled, n=246 runs): +1.12 sec/mi per +1 lb (p=0.4948) | Weight-EF r=-0.029 (p=0.6505)
+Body Fat % -> Running Pace (HR-controlled, n=136 runs): -2.92 sec/mi per +1% BF (p=0.0000)
+
+--- Weight Tier Sweet Spot ---
+  <183 lb     (n= 137d): VO2= nan, Rec=71.6%, HRV=138.5ms, RHR=39.9, EF=nan
+  183–186 lb  (n= 216d): VO2=50.5, Rec=72.2%, HRV=142.4ms, RHR=38.4, EF=1.125
+  186–189 lb  (n= 131d): VO2=50.5, Rec=72.9%, HRV=146.0ms, RHR=36.7, EF=1.090
+  189–192 lb  (n= 349d): VO2=51.6, Rec=71.6%, HRV=141.1ms, RHR=40.3, EF=1.124
+  192+ lb     (n= 122d): VO2=50.4, Rec=72.5%, HRV=142.6ms, RHR=37.8, EF=1.100
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/physiology/run_body_composition_performance/figures/body_composition_performance.png

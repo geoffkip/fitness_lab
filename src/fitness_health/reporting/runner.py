@@ -114,6 +114,16 @@ ANALYSIS_REGISTRY: list[AnalysisSpec] = [
         "Year-FE controlled travel effects + Eastbound (+6h/+8h), Westbound (-3h), Return-Home, and April 2024 Spain event studies.",
         tier="core",
     ),
+    AnalysisSpec(
+        "causal", "run_bedroom_habits_causal", "Bedroom & Micro-Habits Causal Audit",
+        "Year-FE + confounder-controlled causal effects of cat in bedroom, shared bed, sleep noise, morning sunlight, hot shower, stretching, outdoors, and social media.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "causal", "run_alcohol_caffeine_playbook", "Alcohol & Caffeine Damage-Control Playbook",
+        "Controlled alcohol/caffeine effects, drinking-night damage-control mitigators (hydration, no late meal, vacation), and running EF impact.",
+        tier="core",
+    ),
     # --- Marketing Mix Modeling (MMM) ---
     AnalysisSpec(
         "mmm", "run_health_mmm", "Health Marketing Mix Model (Ridge + Hill)",
@@ -297,10 +307,35 @@ ANALYSIS_REGISTRY: list[AnalysisSpec] = [
         "Analyzes running pace/efficiency and controlled overnight recovery/RHR/HRV/sleep across local workout start times.",
         tier="core",
     ),
+    AnalysisSpec(
+        "physiology", "run_body_composition_performance", "Body Composition vs. Running Performance & VO2 Max",
+        "11-year weight (2015–2026) and 7-year body fat % analysis vs. VO2 Max, running pace, power (W/kg), EF, and HRV sweet spots.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "physiology", "run_training_zone_distribution", "HR & Power Training Zone Distribution (80/20 Audit)",
+        "Analyzes Garmin HR zones 1–5 (1,037 runs) and Power zones (561 runs), annual polarization, VO2 Max gain, and recovery cost per zone.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "physiology", "run_treadmill_hills_biomechanics", "Outdoor vs. Treadmill & Hill/Elevation Biomechanics",
+        "Compares 800 outdoor vs. 244 treadmill runs across cadence, GCT, stride, vertical osc, power, EF & recovery, plus hill elevation cost.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "physiology", "run_overnight_spo2_biometrics", "Overnight SpO2, Respiratory Rate & Skin-Temp Stability",
+        "High-res overnight Pixel SpO2 stability (25,915 readings) paired with 1,527 WHOOP nights of SpO2, breathing rate, and skin temp drivers.",
+        tier="core",
+    ),
     # --- Predictive ML, RL, DL, Graph & Frontier DS ---
     AnalysisSpec(
         "modeling", "run_illness_early_warning", "48-Hour Illness & Overtraining Early-Warning Detector",
         "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
+        tier="core",
+    ),
+    AnalysisSpec(
+        "modeling", "run_seasonality_and_slump_fingerprint", "8-Year Seasonality, Heat Penalty & Slump Fingerprint",
+        "Monthly biological rhythms (Jan–Dec), summer heat penalty vs. fall peak, year-over-year evolution, and 14-day slump lead-in/comeback curves.",
         tier="core",
     ),
     AnalysisSpec(

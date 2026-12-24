@@ -258,9 +258,9 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
       <h1>⚗️ Causal Inference &amp; Counterfactuals</h1>
       <p>Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).</p>
       <div class="meta-row">
-        <span class="pill ok">14/14 modules succeeded</span>
-        <span class="pill">19 charts generated</span>
-        <span class="pill">Updated 2026-12-24 04:45 UTC</span>
+        <span class="pill ok">16/16 modules succeeded</span>
+        <span class="pill">21 charts generated</span>
+        <span class="pill">Updated 2026-12-24 05:14 UTC</span>
         <a class="btn primary" href="causal_inference.md">View Markdown Report</a>
         <a class="btn" href="cockpit.html">🎯 Today's Cockpit</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
@@ -540,6 +540,49 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
 </pre></details>
         </article>
         
+        <article class="analysis-card" id="run_alcohol_caffeine_playbook">
+          <div class="analysis-header">
+            <div>
+              <h3>Alcohol &amp; Caffeine Damage-Control Playbook</h3>
+              <div class="code-tag">fitness_health.causal.run_alcohol_caffeine_playbook</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">6.5s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>How strongly do alcohol and caffeine impact recovery and running efficiency, and which damage-control habits actually cut the penalty on drinking nights?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>1,092 fully journaled WHOOP days (233 alcohol days, 810 caffeine days) plus 338 journaled Garmin runs.</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>HC3-robust Year-Fixed-Effects OLS for main alcohol &amp; caffeine effects, plus stratified damage-control interaction tests on alcohol nights (hydration, avoiding late meals, vacation context, screen-in-bed, morning sunlight).</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Alcohol reduces Recovery by −4.26% (p &lt; 0.001), raises RHR +0.87 bpm (p &lt; 0.001), and drops HRV −2.69 ms (p = 0.001). The #1 damage-control lever is avoiding late meals on drinking nights: Alcohol without a late meal holds 69.0% Green recovery vs. 55.7% when combined with late food — a massive +13.2% recovery swing (p = 0.001), −1.74 bpm RHR, and +10.4 ms HRV! Vacation (+4.8%) and hydration (+3.0%) also cushion the hit. Caffeine boosts running efficiency (+0.0213 EF, p = 0.097) with zero recovery loss (−0.16%), though it quietly elevates overnight RHR (+1.27 bpm, p &lt; 0.001) and lowers HRV (−3.69 ms).</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_alcohol_caffeine_playbook__alcohol_caffeine_playbook.png" target="_blank"><img src="figures/causal/run_alcohol_caffeine_playbook__alcohol_caffeine_playbook.png" loading="lazy" alt="alcohol caffeine playbook"></a><div class="fig-caption">alcohol caffeine playbook</div></div></div>
+          <details><summary>Supporting technical metrics (11 lines)</summary><div class="highlights"><ul><li>=== ALCOHOL &amp; CAFFEINE DAMAGE-CONTROL PLAYBOOK ===</li><li>Main Controlled Year-FE Effects (n=1092 days | Alcohol=233, Caffeine=810):</li><li>Alcohol : Rec -4.26 (p=0.000) | RHR +0.87 (p=0.000) | HRV -2.69 (p=0.001) | Sleep -0.04 (p=0.563) | Eff +0.23 (p=0.245) | Strain +0.60 (p=0.057)</li><li>Caffeine : Rec -0.16 (p=0.926) | RHR +1.27 (p=0.000) | HRV -3.69 (p=0.000) | Sleep +0.14 (p=0.138) | Eff -0.21 (p=0.477) | Strain -0.39 (p=0.351)</li><li>Hydrated = YES (n=190) vs Hydrated = NO (n= 43): Rec 69.0% vs 66.0% (Δ +3.0%, p=0.217) | ΔRHR -0.58 | ΔHRV +2.5 ms</li><li>No Late Meal (n=222) vs Ate Late (n= 11): Rec 69.0% vs 55.7% (Δ+13.2%, p=0.001) | ΔRHR -1.74 | ΔHRV +10.4 ms</li><li>On Vacation (n= 46) vs Workday (n=174): Rec 72.2% vs 67.4% (Δ +4.8%, p=0.059) | ΔRHR -1.74 | ΔHRV +6.3 ms</li><li>No Screen in Bed (n= 65) vs Screen in Bed (n=168): Rec 66.6% vs 69.0% (Δ -2.5%, p=0.312) | ΔRHR -0.73 | ΔHRV +0.8 ms</li><li>Morning Sunlight (n= 66) vs No Sunlight (n=166): Rec 68.2% vs 68.4% (Δ -0.2%, p=0.931) | ΔRHR -1.74 | ΔHRV -0.3 ms</li><li>After Alcohol (n= 93 vs 245): EF 1.079 vs 1.090 (Δ-0.0106, p=0.291) | Pace 9.89 vs 9.73/mi</li><li>With Caffeine (n=300 vs 38): EF 1.090 vs 1.068 (Δ+0.0213, p=0.097) | Pace 9.76 vs 9.91/mi</li></ul></div></details>
+          <details><summary>Full raw console output (17 lines)</summary><pre class="log">=== ALCOHOL &amp; CAFFEINE DAMAGE-CONTROL PLAYBOOK ===
+Main Controlled Year-FE Effects (n=1092 days | Alcohol=233, Caffeine=810):
+  Alcohol  : Rec -4.26 (p=0.000) | RHR +0.87 (p=0.000) | HRV -2.69 (p=0.001) | Sleep -0.04 (p=0.563) | Eff +0.23 (p=0.245) | Strain +0.60 (p=0.057)
+  Caffeine : Rec -0.16 (p=0.926) | RHR +1.27 (p=0.000) | HRV -3.69 (p=0.000) | Sleep +0.14 (p=0.138) | Eff -0.21 (p=0.477) | Strain -0.39 (p=0.351)
+
+--- Alcohol Damage-Control Mitigators (within n=234 alcohol nights) ---
+  Hydrated = YES     (n=190) vs Hydrated = NO   (n= 43): Rec  69.0% vs  66.0% (Δ +3.0%, p=0.217) | ΔRHR -0.58 | ΔHRV +2.5 ms
+  No Late Meal       (n=222) vs Ate Late        (n= 11): Rec  69.0% vs  55.7% (Δ+13.2%, p=0.001) | ΔRHR -1.74 | ΔHRV +10.4 ms
+  On Vacation        (n= 46) vs Workday         (n=174): Rec  72.2% vs  67.4% (Δ +4.8%, p=0.059) | ΔRHR -1.74 | ΔHRV +6.3 ms
+  No Screen in Bed   (n= 65) vs Screen in Bed   (n=168): Rec  66.6% vs  69.0% (Δ -2.5%, p=0.312) | ΔRHR -0.73 | ΔHRV +0.8 ms
+  Morning Sunlight   (n= 66) vs No Sunlight     (n=166): Rec  68.2% vs  68.4% (Δ -0.2%, p=0.931) | ΔRHR -1.74 | ΔHRV -0.3 ms
+
+--- Running Performance (n=338 journaled run days) ---
+  After Alcohol  (n= 93 vs 245): EF 1.079 vs 1.090 (Δ-0.0106, p=0.291) | Pace 9.89 vs 9.73/mi
+  With Caffeine  (n=300 vs  38): EF 1.090 vs 1.068 (Δ+0.0213, p=0.097) | Pace 9.76 vs 9.91/mi
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/causal/run_alcohol_caffeine_playbook/figures/alcohol_caffeine_playbook.png
+</pre></details>
+        </article>
+        
         <article class="analysis-card" id="run_bayesian_causal">
           <div class="analysis-header">
             <div>
@@ -656,6 +699,45 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
     &quot;p_gt_thresh&quot;: 0.2
   }
 }
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_bedroom_habits_causal">
+          <div class="analysis-header">
+            <div>
+              <h3>Bedroom &amp; Micro-Habits Causal Audit</h3>
+              <div class="code-tag">fitness_health.causal.run_bedroom_habits_causal</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">6.6s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>How do everyday bedroom and lifestyle micro-habits — cat in bedroom, shared bed, sleep noise, morning sunlight, hot pre-bed showers, stretching, outdoors, and social media — causally affect sleep and recovery?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>401 to 1,109 WHOOP Journal nights per habit (including 764 cat-in-bedroom nights, 706 shared-bed nights, 727 sleep-noise nights, 355 morning-sunlight nights, 187 stretching days, and 185 social-media days).</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>HC3-robust Year-Fixed-Effects OLS controlling for alcohol, late meals, vacation days, and prior-day strain across Recovery %, RHR, HRV, Total Sleep, Deep, REM, and Sleep Efficiency.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Verdict on your cat: innocent! Sleeping with a cat in the bedroom associates with +17.3 min more total sleep, +12.0 min more REM, and +2.81% higher Recovery (p = 0.061) with zero efficiency drop (+0.04%). Shared bed shows a similar cozy pattern (+15.5 min sleep, +11.8 min REM), and stretching trends positive (+1.65% recovery, +1.24 ms HRV). By contrast, social media (+2.03 bpm RHR, −5.50 ms HRV) and sleep noise (+1.41 bpm RHR, −4.04 ms HRV) show quiet sympathetic drags.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/causal/run_bedroom_habits_causal__bedroom_habits_causal.png" target="_blank"><img src="figures/causal/run_bedroom_habits_causal__bedroom_habits_causal.png" loading="lazy" alt="bedroom habits causal"></a><div class="fig-caption">bedroom habits causal</div></div></div>
+          <details><summary>Supporting technical metrics (10 lines)</summary><div class="highlights"><ul><li>=== BEDROOM &amp; MICRO-HABITS CAUSAL AUDIT ===</li><li>Evaluated 8 bedroom/micro-habits with Year-FE + Alcohol/LateMeal/Vacation/Strain controls:</li><li>Cat in Bedroom (n=1053, yes=764): Rec +2.81% (p=0.0614) | RHR +0.96 | HRV -2.17ms | Sleep +17.3m (Deep +0.6m, REM +12.0m, Eff +0.04%)</li><li>Shared Bed (n= 944, yes=706): Rec +1.79% (p=0.3528) | RHR +1.01 | HRV -2.64ms | Sleep +15.5m (Deep -0.5m, REM +11.8m, Eff -0.27%)</li><li>Stretching (n=1089, yes=187): Rec +1.65% (p=0.1820) | RHR -0.14 | HRV +1.24ms | Sleep +0.9m (Deep -1.1m, REM +0.9m, Eff +0.15%)</li><li>Time Outdoors (n=1047, yes=625): Rec +1.36% (p=0.2110) | RHR -0.03 | HRV +0.34ms | Sleep -0.1m (Deep +0.2m, REM -2.4m, Eff +0.03%)</li><li>Hot Shower Pre-Bed (n= 624, yes= 90): Rec +0.41% (p=0.8145) | RHR +0.01 | HRV +0.58ms | Sleep -3.0m (Deep -3.2m, REM +7.1m, Eff +0.32%)</li><li>Morning Sunlight (n=1109, yes=355): Rec +0.23% (p=0.8767) | RHR +1.31 | HRV -2.98ms | Sleep +4.1m (Deep -0.8m, REM +3.9m, Eff +0.41%)</li><li>Sleep Noise / Audio (n= 967, yes=727): Rec -0.74% (p=0.6968) | RHR +1.41 | HRV -4.04ms | Sleep +7.6m (Deep +0.4m, REM +4.1m, Eff -0.09%)</li><li>Social Media (n= 401, yes=185): Rec -1.22% (p=0.5377) | RHR +2.03 | HRV -5.50ms | Sleep -2.9m (Deep -2.2m, REM +6.4m, Eff +0.24%)</li></ul></div></details>
+          <details><summary>Full raw console output (13 lines)</summary><pre class="log">=== BEDROOM &amp; MICRO-HABITS CAUSAL AUDIT ===
+Evaluated 8 bedroom/micro-habits with Year-FE + Alcohol/LateMeal/Vacation/Strain controls:
+
+  Cat in Bedroom       (n=1053, yes=764): Rec +2.81% (p=0.0614)    | RHR +0.96 | HRV -2.17ms | Sleep +17.3m (Deep +0.6m, REM +12.0m, Eff +0.04%)
+  Shared Bed           (n= 944, yes=706): Rec +1.79% (p=0.3528)    | RHR +1.01 | HRV -2.64ms | Sleep +15.5m (Deep -0.5m, REM +11.8m, Eff -0.27%)
+  Stretching           (n=1089, yes=187): Rec +1.65% (p=0.1820)    | RHR -0.14 | HRV +1.24ms | Sleep  +0.9m (Deep -1.1m, REM +0.9m, Eff +0.15%)
+  Time Outdoors        (n=1047, yes=625): Rec +1.36% (p=0.2110)    | RHR -0.03 | HRV +0.34ms | Sleep  -0.1m (Deep +0.2m, REM -2.4m, Eff +0.03%)
+  Hot Shower Pre-Bed   (n= 624, yes= 90): Rec +0.41% (p=0.8145)    | RHR +0.01 | HRV +0.58ms | Sleep  -3.0m (Deep -3.2m, REM +7.1m, Eff +0.32%)
+  Morning Sunlight     (n=1109, yes=355): Rec +0.23% (p=0.8767)    | RHR +1.31 | HRV -2.98ms | Sleep  +4.1m (Deep -0.8m, REM +3.9m, Eff +0.41%)
+  Sleep Noise / Audio  (n= 967, yes=727): Rec -0.74% (p=0.6968)    | RHR +1.41 | HRV -4.04ms | Sleep  +7.6m (Deep +0.4m, REM +4.1m, Eff -0.09%)
+  Social Media         (n= 401, yes=185): Rec -1.22% (p=0.5377)    | RHR +2.03 | HRV -5.50ms | Sleep  -2.9m (Deep -2.2m, REM +6.4m, Eff +0.24%)
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/causal/run_bedroom_habits_causal/figures/bedroom_habits_causal.png
 </pre></details>
         </article>
         

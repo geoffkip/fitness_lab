@@ -258,9 +258,9 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
       <h1>🧠 Predictive ML, SHAP, RL, DL &amp; Graph AI</h1>
       <p>XGBoost + SHAP explainability, classic stats &amp; RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.</p>
       <div class="meta-row">
-        <span class="pill ok">17/17 modules succeeded</span>
-        <span class="pill">44 charts generated</span>
-        <span class="pill">Updated 2026-12-24 04:45 UTC</span>
+        <span class="pill ok">18/18 modules succeeded</span>
+        <span class="pill">45 charts generated</span>
+        <span class="pill">Updated 2026-12-24 05:14 UTC</span>
         <a class="btn primary" href="ml_modeling.md">View Markdown Report</a>
         <a class="btn" href="cockpit.html">🎯 Today's Cockpit</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
@@ -2760,6 +2760,57 @@ Saved plot: /home/antigravity/health-analytics/outputs/runs/modeling/run_graph_s
     }
   ]
 }
+</pre></details>
+        </article>
+        
+        <article class="analysis-card" id="run_seasonality_and_slump_fingerprint">
+          <div class="analysis-header">
+            <div>
+              <h3>8-Year Seasonality, Heat Penalty &amp; Slump Fingerprint</h3>
+              <div class="code-tag">fitness_health.modeling.run_seasonality_and_slump_fingerprint</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="pill ok">SUCCESS</span>
+              <span class="pill">4.2s</span>
+              <span class="pill">1 fig(s)</span>
+            </div>
+          </div>
+          
+            <div class="explain-grid">
+              <div class="explain-item"><div class="explain-label">Question Asked</div>What is your annual seasonal biological rhythm (summer heat vs. spring/fall peak vs. winter), and what early warning signs appear before past fatigue slumps?</div>
+              <div class="explain-item"><div class="explain-label">Data Used</div>1,528 WHOOP days and 749 outdoor Garmin runs across 2020–2026, grouped by calendar month, season, year, and 15 distinct RHR-surge fatigue slumps.</div>
+              <div class="explain-item"><div class="explain-label">How the Model Works</div>Computes monthly/seasonal means and Welch tests for summer heat penalty, tracks multi-year efficiency and RHR evolution, and aligns a 29-day (−14d to +14d) lead-in and comeback curve around every 7d RHR surge ≥ +1.8 bpm above 28d baseline.</div>
+            </div>
+            <div class="takeaway-box"><strong>What the Results Mean:</strong> Your peak outdoor running efficiency hits in Spring (May peak: EF 1.126, 9:25/mi) while November is your toughest efficiency month (EF 1.062). Summer heat slows outdoor pace by +12.3 sec/mi vs. Fall (9:49/mi vs. 9:36/mi), yet Summer actually brings your lowest resting HR (38.8 bpm) and highest HRV (142.6 ms), whereas Winter has your highest RHR (41.3 bpm) and lowest HRV (138.8 ms). Across 15 distinct fatigue slumps, a clear 6-day lead-in warning appears — Recovery slides from 73.3% to 62.3% while sleep drops from 7.11h to 6.88h — and full rebound takes 7–14 days.</div>
+            
+          
+          <div class="fig-grid"><div class="fig-box"><a href="figures/modeling/run_seasonality_and_slump_fingerprint__seasonality_and_slump_fingerprint.png" target="_blank"><img src="figures/modeling/run_seasonality_and_slump_fingerprint__seasonality_and_slump_fingerprint.png" loading="lazy" alt="seasonality and slump fingerprint"></a><div class="fig-caption">seasonality and slump fingerprint</div></div></div>
+          <details><summary>Supporting technical metrics (17 lines)</summary><div class="highlights"><ul><li>=== 8-YEAR SEASONALITY, HEAT PENALTY &amp; SLUMP FINGERPRINT ===</li><li>Winter (n=383d): Rec= 71.0%, RHR=41.3, HRV=138.8ms, Sleep=7.07h, Strain=10.9</li><li>Spring (n=368d): Rec= 70.4%, RHR=40.2, HRV=140.2ms, Sleep=7.03h, Strain=10.9</li><li>Summer (n=368d): Rec= 72.0%, RHR=38.8, HRV=142.6ms, Sleep=6.97h, Strain=10.6</li><li>Fall (n=409d): Rec= 71.7%, RHR=40.0, HRV=141.6ms, Sleep=7.10h, Strain=10.6</li><li>Winter (n=152 runs): Pace=9.69/mi, AvgHR=154.5 bpm, EF=1.081</li><li>Spring (n=202 runs): Pace=9.49/mi, AvgHR=152.3 bpm, EF=1.121</li><li>Summer (n=224 runs): Pace=9.81/mi, AvgHR=150.7 bpm, EF=1.098</li><li>Fall (n=171 runs): Pace=9.60/mi, AvgHR=156.1 bpm, EF=1.079</li><li>Summer Heat Penalty vs. Fall: EF +0.0189 (p=0.0195) | Pace +12.3 sec/mi | AvgHR -5.4 bpm</li><li>Summer Heat Penalty vs. Winter: EF +0.0170 (p=0.0391) | Pace +6.9 sec/mi</li><li>Peak Outdoor Efficiency Month: May (EF=1.126, Pace=9.42/mi) | Toughest Month: Nov (EF=1.062, Pace=9.66/mi)</li><li>--- Fatigue / RHR-Surge Slump Fingerprint (n=15 distinct slumps, RHR 7d &gt;= +1.8 bpm above 28d) ---</li><li>Days -14..-7 (Normal): Rec=73.3%, Strain=10.4, Sleep=7.11h</li><li>Days -6..-1 (Lead-In): Rec=62.3%, Strain=10.9, Sleep=6.88h</li><li>Days 0..+3 (Trough): Rec=66.9%, RHR=42.6, HRV=134.8ms</li><li>Days +7..+14 (Comeback): Rec=70.4%, RHR=40.8, HRV=139.7ms</li></ul></div></details>
+          <details><summary>Full raw console output (25 lines)</summary><pre class="log">=== 8-YEAR SEASONALITY, HEAT PENALTY &amp; SLUMP FINGERPRINT ===
+
+--- WHOOP Physiology by Season ---
+  Winter  (n=383d): Rec= 71.0%, RHR=41.3, HRV=138.8ms, Sleep=7.07h, Strain=10.9
+  Spring  (n=368d): Rec= 70.4%, RHR=40.2, HRV=140.2ms, Sleep=7.03h, Strain=10.9
+  Summer  (n=368d): Rec= 72.0%, RHR=38.8, HRV=142.6ms, Sleep=6.97h, Strain=10.6
+  Fall    (n=409d): Rec= 71.7%, RHR=40.0, HRV=141.6ms, Sleep=7.10h, Strain=10.6
+
+--- Outdoor Running Performance by Season ---
+  Winter  (n=152 runs): Pace=9.69/mi, AvgHR=154.5 bpm, EF=1.081
+  Spring  (n=202 runs): Pace=9.49/mi, AvgHR=152.3 bpm, EF=1.121
+  Summer  (n=224 runs): Pace=9.81/mi, AvgHR=150.7 bpm, EF=1.098
+  Fall    (n=171 runs): Pace=9.60/mi, AvgHR=156.1 bpm, EF=1.079
+  Summer Heat Penalty vs. Fall: EF +0.0189 (p=0.0195) | Pace +12.3 sec/mi | AvgHR -5.4 bpm
+  Summer Heat Penalty vs. Winter: EF +0.0170 (p=0.0391) | Pace +6.9 sec/mi
+
+Peak Outdoor Efficiency Month: May (EF=1.126, Pace=9.42/mi) | Toughest Month: Nov (EF=1.062, Pace=9.66/mi)
+
+--- Fatigue / RHR-Surge Slump Fingerprint (n=15 distinct slumps, RHR 7d &gt;= +1.8 bpm above 28d) ---
+  Days -14..-7 (Normal): Rec=73.3%, Strain=10.4, Sleep=7.11h
+  Days -6..-1  (Lead-In): Rec=62.3%, Strain=10.9, Sleep=6.88h
+  Days  0..+3  (Trough):  Rec=66.9%, RHR=42.6, HRV=134.8ms
+  Days +7..+14 (Comeback): Rec=70.4%, RHR=40.8, HRV=139.7ms
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/modeling/run_seasonality_and_slump_fingerprint/figures/seasonality_and_slump_fingerprint.png
 </pre></details>
         </article>
         

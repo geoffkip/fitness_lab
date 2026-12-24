@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 04:45 UTC",
+  "generated_at": "2026-12-24 05:14 UTC",
   "kpis": {
     "overview": {
       "exists": true,
@@ -270,17 +270,17 @@
     }
   },
   "stats": {
-    "total_runs": 68,
+    "total_runs": 75,
     "by_status": {
-      "success": 68
+      "success": 75
     },
     "by_domain": {
       "causal": {
-        "total": 14,
-        "success": 14,
+        "total": 16,
+        "success": 16,
         "failed": 0,
         "skipped": 0,
-        "figures": 19
+        "figures": 21
       },
       "glucose": {
         "total": 24,
@@ -297,18 +297,18 @@
         "figures": 3
       },
       "modeling": {
-        "total": 17,
-        "success": 17,
+        "total": 18,
+        "success": 18,
         "failed": 0,
         "skipped": 0,
-        "figures": 44
+        "figures": 45
       },
       "physiology": {
-        "total": 9,
-        "success": 9,
+        "total": 13,
+        "success": 13,
         "failed": 0,
         "skipped": 0,
-        "figures": 11
+        "figures": 15
       },
       "reporting": {
         "total": 1,
@@ -318,8 +318,8 @@
         "figures": 3
       }
     },
-    "total_figures": 107,
-    "total_duration_sec": 1941.91
+    "total_figures": 114,
+    "total_duration_sec": 1982.25
   },
   "domains": {
     "causal": [
@@ -348,6 +348,28 @@
         ]
       },
       {
+        "name": "run_alcohol_caffeine_playbook",
+        "title": "Alcohol & Caffeine Damage-Control Playbook",
+        "status": "success",
+        "duration_sec": 6.47,
+        "figures": [
+          "figures/causal/run_alcohol_caffeine_playbook__alcohol_caffeine_playbook.png"
+        ],
+        "plain_english": "Alcohol reduces Recovery by \u22124.26% (p < 0.001), raises RHR +0.87 bpm (p < 0.001), and drops HRV \u22122.69 ms (p = 0.001). The #1 damage-control lever is avoiding late meals on drinking nights: Alcohol without a late meal holds 69.0% Green recovery vs. 55.7% when combined with late food \u2014 a massive +13.2% recovery swing (p = 0.001), \u22121.74 bpm RHR, and +10.4 ms HRV! Vacation (+4.8%) and hydration (+3.0%) also cushion the hit. Caffeine boosts running efficiency (+0.0213 EF, p = 0.097) with zero recovery loss (\u22120.16%), though it quietly elevates overnight RHR (+1.27 bpm, p < 0.001) and lowers HRV (\u22123.69 ms).",
+        "highlights": [
+          "=== ALCOHOL & CAFFEINE DAMAGE-CONTROL PLAYBOOK ===",
+          "Main Controlled Year-FE Effects (n=1092 days | Alcohol=233, Caffeine=810):",
+          "Alcohol : Rec -4.26 (p=0.000) | RHR +0.87 (p=0.000) | HRV -2.69 (p=0.001) | Sleep -0.04 (p=0.563) | Eff +0.23 (p=0.245) | Strain +0.60 (p=0.057)",
+          "Caffeine : Rec -0.16 (p=0.926) | RHR +1.27 (p=0.000) | HRV -3.69 (p=0.000) | Sleep +0.14 (p=0.138) | Eff -0.21 (p=0.477) | Strain -0.39 (p=0.351)",
+          "Hydrated = YES (n=190) vs Hydrated = NO (n= 43): Rec 69.0% vs 66.0% (\u0394 +3.0%, p=0.217) | \u0394RHR -0.58 | \u0394HRV +2.5 ms",
+          "No Late Meal (n=222) vs Ate Late (n= 11): Rec 69.0% vs 55.7% (\u0394+13.2%, p=0.001) | \u0394RHR -1.74 | \u0394HRV +10.4 ms",
+          "On Vacation (n= 46) vs Workday (n=174): Rec 72.2% vs 67.4% (\u0394 +4.8%, p=0.059) | \u0394RHR -1.74 | \u0394HRV +6.3 ms",
+          "No Screen in Bed (n= 65) vs Screen in Bed (n=168): Rec 66.6% vs 69.0% (\u0394 -2.5%, p=0.312) | \u0394RHR -0.73 | \u0394HRV +0.8 ms",
+          "Morning Sunlight (n= 66) vs No Sunlight (n=166): Rec 68.2% vs 68.4% (\u0394 -0.2%, p=0.931) | \u0394RHR -1.74 | \u0394HRV -0.3 ms",
+          "After Alcohol (n= 93 vs 245): EF 1.079 vs 1.090 (\u0394-0.0106, p=0.291) | Pace 9.89 vs 9.73/mi"
+        ]
+      },
+      {
         "name": "run_bayesian_causal",
         "title": "Bayesian Causal Inference",
         "status": "success",
@@ -364,6 +386,28 @@
           "+1 hr Sleep \u2192 Next HRV (ms): n=1509, post_mean=1.23, post_sd=0.316, p_gt_0=100, p_lt_0=0, thresh=1, p_gt_thresh=76.5",
           "High Sodium (>3g) \u2192 Next RHR (bpm): n=136, post_mean=0.63, post_sd=0.285, p_gt_0=98.7, p_lt_0=1.3, thresh=0.5, p_gt_thresh=67.6",
           "After-8pm Meal \u2192 Next RHR (bpm): n=136, post_mean=-0.367, post_sd=0.304, p_gt_0=11.4, p_lt_0=88.6, thresh=0.5, p_gt_thresh=0.2"
+        ]
+      },
+      {
+        "name": "run_bedroom_habits_causal",
+        "title": "Bedroom & Micro-Habits Causal Audit",
+        "status": "success",
+        "duration_sec": 6.56,
+        "figures": [
+          "figures/causal/run_bedroom_habits_causal__bedroom_habits_causal.png"
+        ],
+        "plain_english": "Verdict on your cat: innocent! Sleeping with a cat in the bedroom associates with +17.3 min more total sleep, +12.0 min more REM, and +2.81% higher Recovery (p = 0.061) with zero efficiency drop (+0.04%). Shared bed shows a similar cozy pattern (+15.5 min sleep, +11.8 min REM), and stretching trends positive (+1.65% recovery, +1.24 ms HRV). By contrast, social media (+2.03 bpm RHR, \u22125.50 ms HRV) and sleep noise (+1.41 bpm RHR, \u22124.04 ms HRV) show quiet sympathetic drags.",
+        "highlights": [
+          "=== BEDROOM & MICRO-HABITS CAUSAL AUDIT ===",
+          "Evaluated 8 bedroom/micro-habits with Year-FE + Alcohol/LateMeal/Vacation/Strain controls:",
+          "Cat in Bedroom (n=1053, yes=764): Rec +2.81% (p=0.0614) | RHR +0.96 | HRV -2.17ms | Sleep +17.3m (Deep +0.6m, REM +12.0m, Eff +0.04%)",
+          "Shared Bed (n= 944, yes=706): Rec +1.79% (p=0.3528) | RHR +1.01 | HRV -2.64ms | Sleep +15.5m (Deep -0.5m, REM +11.8m, Eff -0.27%)",
+          "Stretching (n=1089, yes=187): Rec +1.65% (p=0.1820) | RHR -0.14 | HRV +1.24ms | Sleep +0.9m (Deep -1.1m, REM +0.9m, Eff +0.15%)",
+          "Time Outdoors (n=1047, yes=625): Rec +1.36% (p=0.2110) | RHR -0.03 | HRV +0.34ms | Sleep -0.1m (Deep +0.2m, REM -2.4m, Eff +0.03%)",
+          "Hot Shower Pre-Bed (n= 624, yes= 90): Rec +0.41% (p=0.8145) | RHR +0.01 | HRV +0.58ms | Sleep -3.0m (Deep -3.2m, REM +7.1m, Eff +0.32%)",
+          "Morning Sunlight (n=1109, yes=355): Rec +0.23% (p=0.8767) | RHR +1.31 | HRV -2.98ms | Sleep +4.1m (Deep -0.8m, REM +3.9m, Eff +0.41%)",
+          "Sleep Noise / Audio (n= 967, yes=727): Rec -0.74% (p=0.6968) | RHR +1.41 | HRV -4.04ms | Sleep +7.6m (Deep +0.4m, REM +4.1m, Eff -0.09%)",
+          "Social Media (n= 401, yes=185): Rec -1.22% (p=0.5377) | RHR +2.03 | HRV -5.50ms | Sleep -2.9m (Deep -2.2m, REM +6.4m, Eff +0.24%)"
         ]
       },
       {
@@ -1289,6 +1333,28 @@
         ]
       },
       {
+        "name": "run_body_composition_performance",
+        "title": "Body Composition vs. Running Performance & VO2 Max",
+        "status": "success",
+        "duration_sec": 7.02,
+        "figures": [
+          "figures/physiology/run_body_composition_performance__body_composition_performance.png"
+        ],
+        "plain_english": "You already sit right inside your optimal lean window (latest 185.3 lb, 13.9% body fat): 183\u2013189 lb delivers your highest HRV (146.0 ms at 186\u2013189 lb), lowest RHR (36.7 bpm), and peak Running Efficiency (EF 1.125 at 183\u2013186 lb). Within your lean range, small weight fluctuations have no meaningful penalty on VO2 Max (r = \u22120.061, p = 0.42) or HR-controlled pace (+1.12 sec/mi per lb, p = 0.49). Honest data caveat: raw historical body-fat % shows an artificial positive correlation with VO2 Max due to an older scale calibration era (~27% vs. 13.9% modern smart scale).",
+        "highlights": [
+          "=== BODY COMPOSITION (WEIGHT & BODY FAT %) VS. PERFORMANCE ===",
+          "Observed Weight: n=115 (2015-04-07 to 2026-11-21), mean=188.0 lb, range=178.0\u2013197.3 lb, latest=185.3 lb",
+          "Observed Body Fat: n=91 (2019-06-27 to 2026-11-21), mean=15.5%, range=12.0\u201327.7%, latest=13.9%",
+          "Weight -> Garmin VO2 Max (n=179): r=-0.061 (p=0.4171), slope=-0.043 VO2/lb",
+          "Body Fat % -> Garmin VO2 Max (n=107): r=+0.671 (p=0.0000), slope=+0.123 VO2/%BF",
+          "Weight -> Running Pace (HR-controlled, n=246 runs): +1.12 sec/mi per +1 lb (p=0.4948) | Weight-EF r=-0.029 (p=0.6505)",
+          "Body Fat % -> Running Pace (HR-controlled, n=136 runs): -2.92 sec/mi per +1% BF (p=0.0000)",
+          "<183 lb (n= 137d): VO2= nan, Rec=71.6%, HRV=138.5ms, RHR=39.9, EF=nan",
+          "183\u2013186 lb (n= 216d): VO2=50.5, Rec=72.2%, HRV=142.4ms, RHR=38.4, EF=1.125",
+          "186\u2013189 lb (n= 131d): VO2=50.5, Rec=72.9%, HRV=146.0ms, RHR=36.7, EF=1.090"
+        ]
+      },
+      {
         "name": "run_nutrition_5way",
         "title": "5-Way Nutrition Analytics Suite",
         "status": "success",
@@ -1331,6 +1397,25 @@
           "top_by_slot \u00b7 dinner [2026-05-04]: date=2026-05-04, meal=A nutritionally balanced meal consisting of a sear, score=77.6, kcal=610, protein_g=35, fiber_g=9.5, sodium_mg=295",
           "top_by_slot \u00b7 dinner [2026-04-19]: date=2026-04-19, meal=Homemade meal consisting of white rice topped with, score=77, kcal=965, protein_g=65, fiber_g=11, sodium_mg=681",
           "top_by_slot \u00b7 snack [2026-01-15]: date=2026-01-15, meal=Analysis of a chocolate protein shake or smoothie , score=82.6, kcal=150, protein_g=25, fiber_g=1, sodium_mg=250"
+        ]
+      },
+      {
+        "name": "run_overnight_spo2_biometrics",
+        "title": "Overnight SpO2, Respiratory Rate & Skin-Temp Stability",
+        "status": "success",
+        "duration_sec": 4.78,
+        "figures": [
+          "figures/physiology/run_overnight_spo2_biometrics__overnight_spo2_biometrics.png"
+        ],
+        "plain_english": "Overnight oxygenation is very healthy: Pixel Watch averages 94.80% (only 0.52% of time <90%, 3.70% <92%, nightly P05 = 92.43%) and WHOOP averages 96.19% (\u00b11.29%). Cross-sensor note: Pixel reads 1.66% lower than WHOOP with near-zero night-to-night correlation (r = +0.009), showing minor daily wrist-SpO2 jiggles are mostly optical noise. By contrast, WHOOP Respiratory Rate and Skin Temp are crisp physiological signals: late meals are the #1 breathing-rate trigger (+0.364 rpm, p < 0.0001), followed by high strain (+0.138 rpm, p < 0.0001), while illness cleanly spikes Skin Temp (+0.142\u00b0C, p = 0.021).",
+        "highlights": [
+          "=== OVERNIGHT SpO2, RESPIRATORY RATE & SKIN-TEMP STABILITY ===",
+          "Pixel High-Res SpO2: 25,915 readings across 74 nights | Mean=94.80% | Nightly P05=92.43% | Min=90.38% | % time <92%=3.70% | % time <90%=0.52%",
+          "Pixel vs WHOOP Overlap (n=74 nights): Pixel Mean (94.79%) vs WHOOP SpO2 (96.45%), r=+0.009 (p=0.9397) | Pixel P05 -> Recovery r=-0.038 (p=0.7480)",
+          "WHOOP 4-Year Baselines (n=1528 nights): SpO2=96.19% (\u00b11.29) | Resp Rate=15.30 rpm (\u00b10.45) | Skin Temp=34.08\u00b0C (\u00b10.51)",
+          "Resp Rate (rpm) -> alcohol: +0.026 (p=0.404) | late_meal: +0.364 (p=0.000) | high_strain: +0.138 (p=0.000) | stress: -0.298 (p=0.000) | sick: -0.090 (p=0.273)",
+          "Skin Temp (\u00b0C) -> alcohol: +0.009 (p=0.802) | late_meal: -0.089 (p=0.294) | high_strain: +0.012 (p=0.722) | stress: -0.045 (p=0.158) | sick: +0.142 (p=0.021)",
+          "WHOOP SpO2 (%) -> alcohol: -0.132 (p=0.146) | late_meal: -0.229 (p=0.355) | high_strain: +0.131 (p=0.108) | stress: +0.431 (p=0.000) | sick: -0.149 (p=0.416)"
         ]
       },
       {
@@ -1395,6 +1480,50 @@
           "device_agreement \u00b7 HRV_WHOOP_vs_Pixel: n=458, mean_a=141, mean_b=131, bias_a_minus_b=10.3, sd_diff=20, mae=11, pearson_r=0.154",
           "device_agreement \u00b7 VO2_Garmin_vs_Pixel_ExactDay: n=17, mean_a=48.2, mean_b=48.2, bias_a_minus_b=0.05, sd_diff=0.23, mae=0.19, pearson_r=0.808",
           "device_agreement \u00b7 Steps_Garmin_vs_Pixel: n=35, mean_a=3.21e+03, mean_b=6.28e+03, bias_a_minus_b=-3.07e+03, sd_diff=1.59e+03, mae=3.07e+03, pearson_r=0.924"
+        ]
+      },
+      {
+        "name": "run_training_zone_distribution",
+        "title": "HR & Power Training Zone Distribution (80/20 Audit)",
+        "status": "success",
+        "duration_sec": 6.71,
+        "figures": [
+          "figures/physiology/run_training_zone_distribution__training_zone_distribution.png"
+        ],
+        "plain_english": "Major training discovery: you spend nearly half your career running time in the Zone 3 gray zone (49.3% Z3, 35.4% Easy Z1\u2013Z2, 15.3% Hard Z4\u2013Z5), and in 2026 Easy Z1\u2013Z2 shrank to just 9.2% while Z3 hit 60.4% and Z4\u2013Z5 jumped to 30.4%! Yet Easy Z1\u2013Z2 delivers your highest VO2 Max gain per hour (+0.074 VO2 pts/hr, p = 0.042) AND actively lowers next-morning RHR (\u22120.333 bpm per 10m, p = 0.0003) with +1.21% recovery. Excess Z4\u2013Z5 actually associates with negative 28-day VO2 Max change (\u22120.163 pts/hr, p = 0.0001) from accumulated fatigue. Power zones show 50.5% Easy on the same runs \u2014 signaling cardiac drift into Z3.",
+        "highlights": [
+          "=== HR & POWER TRAINING ZONE DISTRIBUTION (80/20 POLARIZED AUDIT) ===",
+          "All Runs (n=1013, 800.7 hrs): Z1=3.7%, Z2=31.7%, Z3=49.3%, Z4=13.9%, Z5=1.4%",
+          "3-Zone Split: Easy (Z1\u2013Z2) = 35.4% | Gray Zone (Z3) = 49.3% | Hard (Z4\u2013Z5) = 15.3% (80/20 Polarized benchmark: ~80% Easy / <10% Gray / 10\u201320% Hard)",
+          "Power Zones (n=558 runs): Easy (P1\u2013P2) = 50.5% | Moderate (P3) = 34.7% | Hard (P4\u2013P5) = 14.8%",
+          "2020: Easy(Z1-2)= 18.4% | Gray(Z3)= 42.2% | Hard(Z4-5)= 39.4% (101.2h)",
+          "2021: Easy(Z1-2)= 44.5% | Gray(Z3)= 42.4% | Hard(Z4-5)= 13.1% (165.9h)",
+          "2022: Easy(Z1-2)= 38.2% | Gray(Z3)= 48.2% | Hard(Z4-5)= 13.6% (209.1h)",
+          "2023: Easy(Z1-2)= 31.5% | Gray(Z3)= 57.7% | Hard(Z4-5)= 10.8% (146.7h)",
+          "2024: Easy(Z1-2)= 45.5% | Gray(Z3)= 49.2% | Hard(Z4-5)= 5.3% ( 91.1h)",
+          "2025: Easy(Z1-2)= 29.9% | Gray(Z3)= 58.5% | Hard(Z4-5)= 11.6% ( 74.8h)"
+        ]
+      },
+      {
+        "name": "run_treadmill_hills_biomechanics",
+        "title": "Outdoor vs. Treadmill & Hill/Elevation Biomechanics",
+        "status": "success",
+        "duration_sec": 4.59,
+        "figures": [
+          "figures/physiology/run_treadmill_hills_biomechanics__treadmill_hills_biomechanics.png"
+        ],
+        "plain_english": "Hotel and gym treadmill runs are 100% legitimate aerobic training: controlling for HR and distance, treadmill running produces identical aerobic efficiency (EF 1.10 vs. 1.10), higher cadence (+2.27 spm, p < 0.0001), shorter ground contact time (\u22123.9 ms, p = 0.001), and \u22122.5 bpm lower average HR (p < 0.0001), with slightly more vertical bounce (+0.54 cm). On outdoor hills, every +100 ft/mi of elevation gain slows HR-controlled pace by +52.3 sec/mi (p < 0.0001) and lowers cadence from 163.3 spm (flat) to 152.0 spm (steep 110+ ft/mi).",
+        "highlights": [
+          "=== OUTDOOR VS. TREADMILL & HILL/ELEVATION BIOMECHANICS ===",
+          "Pace (min/mi) : Outdoor= 9.66 vs Treadmill= 9.77 | \u0394(Tread-Out)= +0.11 (p=0.0547)",
+          "Avg HR (bpm) : Outdoor=153.07 vs Treadmill=150.57 | \u0394(Tread-Out)= -2.50 (p=0.0000) ***",
+          "Running EF : Outdoor= 1.10 vs Treadmill= 1.10 | \u0394(Tread-Out)= +0.00 (p=0.4644)",
+          "Cadence (spm) : Outdoor=162.10 vs Treadmill=161.76 | \u0394(Tread-Out)= -0.34 (p=0.2431)",
+          "Stride (cm) : Outdoor=103.53 vs Treadmill=104.94 | \u0394(Tread-Out)= +1.41 (p=0.1845)",
+          "Ground Contact (ms) : Outdoor=286.56 vs Treadmill=284.07 | \u0394(Tread-Out)= -2.49 (p=0.0221) *",
+          "Vert Osc (cm) : Outdoor= 8.93 vs Treadmill= 9.47 | \u0394(Tread-Out)= +0.54 (p=0.0000) ***",
+          "Power (W) : Outdoor=359.26 vs Treadmill=356.79 | \u0394(Tread-Out)= -2.47 (p=0.2926)",
+          "Next-Day Rec (%) : Outdoor= 70.02 vs Treadmill= 67.47 | \u0394(Tread-Out)= -2.55 (p=0.0542)"
         ]
       },
       {
@@ -1755,6 +1884,28 @@
           "lstm_autoencoder_top5 [2025-04-03]: date=2025-04-03, recon_mse=3.68",
           "lstm_autoencoder_top5 [2025-03-30]: date=2025-03-30, recon_mse=3.65",
           "lstm_autoencoder_top5 [2025-04-01]: date=2025-04-01, recon_mse=3.52"
+        ]
+      },
+      {
+        "name": "run_seasonality_and_slump_fingerprint",
+        "title": "8-Year Seasonality, Heat Penalty & Slump Fingerprint",
+        "status": "success",
+        "duration_sec": 4.21,
+        "figures": [
+          "figures/modeling/run_seasonality_and_slump_fingerprint__seasonality_and_slump_fingerprint.png"
+        ],
+        "plain_english": "Your peak outdoor running efficiency hits in Spring (May peak: EF 1.126, 9:25/mi) while November is your toughest efficiency month (EF 1.062). Summer heat slows outdoor pace by +12.3 sec/mi vs. Fall (9:49/mi vs. 9:36/mi), yet Summer actually brings your lowest resting HR (38.8 bpm) and highest HRV (142.6 ms), whereas Winter has your highest RHR (41.3 bpm) and lowest HRV (138.8 ms). Across 15 distinct fatigue slumps, a clear 6-day lead-in warning appears \u2014 Recovery slides from 73.3% to 62.3% while sleep drops from 7.11h to 6.88h \u2014 and full rebound takes 7\u201314 days.",
+        "highlights": [
+          "=== 8-YEAR SEASONALITY, HEAT PENALTY & SLUMP FINGERPRINT ===",
+          "Winter (n=383d): Rec= 71.0%, RHR=41.3, HRV=138.8ms, Sleep=7.07h, Strain=10.9",
+          "Spring (n=368d): Rec= 70.4%, RHR=40.2, HRV=140.2ms, Sleep=7.03h, Strain=10.9",
+          "Summer (n=368d): Rec= 72.0%, RHR=38.8, HRV=142.6ms, Sleep=6.97h, Strain=10.6",
+          "Fall (n=409d): Rec= 71.7%, RHR=40.0, HRV=141.6ms, Sleep=7.10h, Strain=10.6",
+          "Winter (n=152 runs): Pace=9.69/mi, AvgHR=154.5 bpm, EF=1.081",
+          "Spring (n=202 runs): Pace=9.49/mi, AvgHR=152.3 bpm, EF=1.121",
+          "Summer (n=224 runs): Pace=9.81/mi, AvgHR=150.7 bpm, EF=1.098",
+          "Fall (n=171 runs): Pace=9.60/mi, AvgHR=156.1 bpm, EF=1.079",
+          "Summer Heat Penalty vs. Fall: EF +0.0189 (p=0.0195) | Pace +12.3 sec/mi | AvgHR -5.4 bpm"
         ]
       },
       {

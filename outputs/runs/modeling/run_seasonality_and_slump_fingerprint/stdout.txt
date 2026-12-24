@@ -1,0 +1,25 @@
+=== 8-YEAR SEASONALITY, HEAT PENALTY & SLUMP FINGERPRINT ===
+
+--- WHOOP Physiology by Season ---
+  Winter  (n=383d): Rec= 71.0%, RHR=41.3, HRV=138.8ms, Sleep=7.07h, Strain=10.9
+  Spring  (n=368d): Rec= 70.4%, RHR=40.2, HRV=140.2ms, Sleep=7.03h, Strain=10.9
+  Summer  (n=368d): Rec= 72.0%, RHR=38.8, HRV=142.6ms, Sleep=6.97h, Strain=10.6
+  Fall    (n=409d): Rec= 71.7%, RHR=40.0, HRV=141.6ms, Sleep=7.10h, Strain=10.6
+
+--- Outdoor Running Performance by Season ---
+  Winter  (n=152 runs): Pace=9.69/mi, AvgHR=154.5 bpm, EF=1.081
+  Spring  (n=202 runs): Pace=9.49/mi, AvgHR=152.3 bpm, EF=1.121
+  Summer  (n=224 runs): Pace=9.81/mi, AvgHR=150.7 bpm, EF=1.098
+  Fall    (n=171 runs): Pace=9.60/mi, AvgHR=156.1 bpm, EF=1.079
+  Summer Heat Penalty vs. Fall: EF +0.0189 (p=0.0195) | Pace +12.3 sec/mi | AvgHR -5.4 bpm
+  Summer Heat Penalty vs. Winter: EF +0.0170 (p=0.0391) | Pace +6.9 sec/mi
+
+Peak Outdoor Efficiency Month: May (EF=1.126, Pace=9.42/mi) | Toughest Month: Nov (EF=1.062, Pace=9.66/mi)
+
+--- Fatigue / RHR-Surge Slump Fingerprint (n=15 distinct slumps, RHR 7d >= +1.8 bpm above 28d) ---
+  Days -14..-7 (Normal): Rec=73.3%, Strain=10.4, Sleep=7.11h
+  Days -6..-1  (Lead-In): Rec=62.3%, Strain=10.9, Sleep=6.88h
+  Days  0..+3  (Trough):  Rec=66.9%, RHR=42.6, HRV=134.8ms
+  Days +7..+14 (Comeback): Rec=70.4%, RHR=40.8, HRV=139.7ms
+
+Saved chart: /home/antigravity/health-analytics/outputs/runs/modeling/run_seasonality_and_slump_fingerprint/figures/seasonality_and_slump_fingerprint.png

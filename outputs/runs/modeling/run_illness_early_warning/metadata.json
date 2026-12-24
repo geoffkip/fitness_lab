@@ -7,8 +7,8 @@
   "description": "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
   "tier": "core",
   "status": "success",
-  "ran_at": "2026-12-24T13:50:03.730238+00:00",
-  "duration_sec": 14.53,
+  "ran_at": "2026-12-24T16:32:39.773999+00:00",
+  "duration_sec": 13.64,
   "exit_code": 0,
   "figures": [
     "outputs/runs/modeling/run_illness_early_warning/figures/illness_early_warning.png"

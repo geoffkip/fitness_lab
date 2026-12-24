@@ -1,6 +1,6 @@
 # Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-24 16:32 UTC` | **Executed Analyses:** `75/75` | **Generated Charts:** `114` | **Database Rows:** `704,855`
+> **Generated:** `2026-12-24 20:17 UTC` | **Executed Analyses:** `75/75` | **Generated Charts:** `114` | **Database Rows:** `711,570`
 
 ## Executive Findings & Actionable Protocol
 
@@ -62,7 +62,7 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 | WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 133.9 ms · Sleep avg: 7.04 h |
 | VO2 Max (Garmin + Pixel Blended) | **50.4** (all-time avg **49.0**) | 🏆 Highest Peak: **53.0** (Garmin peak **53.0** / latest 48.2 · Pixel peak **52.6** / avg 49.4) · 6,297 activities |
 | Dexcom Stelo CGM | **109.8 mg/dL** | TIR (70–140): 91.4% · GMI: 5.94% (37,444 readings across 53 days) |
-| Nutrition Logs | **4,568 meals** | 227 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
+| Nutrition Logs | **4,575 meals** | 227 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
 | WHOOP Journal | **95,263 entries** | 1,123 days across 196 tracked habits |
 
 ## Plain-English Takeaways by Module

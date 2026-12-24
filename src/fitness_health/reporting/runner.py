@@ -109,6 +109,11 @@ ANALYSIS_REGISTRY: list[AnalysisSpec] = [
         "5-fold cross-fitted AIPW causal effects of habits, exercise, and consistency on Deep vs. REM sleep.",
         tier="core",
     ),
+    AnalysisSpec(
+        "causal", "run_travel_impact", "Travel, Jet-Lag & Timezone-Shift Causal Impact",
+        "Year-FE controlled travel effects + Eastbound (+6h/+8h), Westbound (-3h), Return-Home, and April 2024 Spain event studies.",
+        tier="core",
+    ),
     # --- Marketing Mix Modeling (MMM) ---
     AnalysisSpec(
         "mmm", "run_health_mmm", "Health Marketing Mix Model (Ridge + Hill)",

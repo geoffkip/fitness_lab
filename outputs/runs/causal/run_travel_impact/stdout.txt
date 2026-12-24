@@ -1,0 +1,22 @@
+=== TRAVEL, JET-LAG & TIMEZONE-SHIFT CAUSAL IMPACT ===
+Panel rows: 1528 days (2022-10-17 to 2026-12-23)
+Raw Plane travel (n=31): ΔRecovery = -9.97% (p=0.0461) | ΔHRV = -0.92 ms | ΔDeep+REM = -42.7 min | ΔSteps = +3166/day
+Raw Jet lag (n=32): ΔRecovery = -5.90% (p=0.1632) | ΔHRV = +0.53 ms | ΔDeep+REM = -42.1 min | ΔSteps = +3761/day
+Raw Vacation day (n=126): ΔRecovery = +2.82% (p=0.0800) | ΔHRV = +4.10 ms | ΔDeep+REM = -18.5 min | ΔSteps = +3537/day
+Raw Away from home bed (n=307): ΔRecovery = -0.90% (p=0.4019) | ΔHRV = +2.03 ms | ΔDeep+REM = -6.4 min | ΔSteps = +1504/day
+Raw Car/Train travel (n=40): ΔRecovery = -2.79% (p=0.3005) | ΔHRV = -1.75 ms | ΔDeep+REM = -1.4 min | ΔSteps = +2346/day
+
+--- Controlled Year-FE OLS (controlling for year, alcohol, late meal, prior strain) ---
+FE plane     (n=943): Recovery -8.47% (p=0.0715) | RHR +1.17 bpm (p=0.0753) | HRV -2.03 ms (p=0.3879) | Sleep -0.28h
+FE vacation  (n=943): Recovery +6.03% (p=0.0004) | RHR -0.38 bpm (p=0.1430) | HRV +3.69 ms (p=0.0010) | Sleep +0.05h
+FE away_bed  (n=943): Recovery -2.00% (p=0.2304) | RHR -0.99 bpm (p=0.0000) | HRV +2.53 ms (p=0.0200) | Sleep -0.29h
+FE jet_lag   (n=943): Recovery -3.79% (p=0.3589) | RHR +0.23 bpm (p=0.6796) | HRV -0.00 ms (p=0.9998) | Sleep -0.50h
+FE alcohol   (n=943): Recovery -4.65% (p=0.0002) | RHR +0.91 bpm (p=0.0000) | HRV -2.87 ms (p=0.0005) | Sleep -0.06h
+
+Eastbound (+6h to +8h, n=3 trips): Day 0 Arrival = 28.7% (Δ-44.4%, Sleep 3.26h, ΔDeep+REM -174m) -> Day +2 Adapted = 82.0% (Δ+8.9%, ΔRHR -2.3 bpm)
+Return-Home (-6h to -8h, n=3 trips): Return +1d = 56.0% (Sleep 5.29h) -> Delayed Slump Return +6d = 54.7% (Δ-18.4%, ΔHRV -9.8 ms)
+April 2024 Spain Case Study (Settled Apr 13–21): Mean Recovery = 79.3%, Mean RHR = 38.2 bpm, Mean HRV = 155.6 ms (peak 163.6 ms), Mean Steps = 14,652/day
+
+Saved charts:
+  - /home/antigravity/health-analytics/outputs/runs/causal/run_travel_impact/figures/travel_event_study.png
+  - /home/antigravity/health-analytics/outputs/runs/causal/run_travel_impact/figures/travel_causal_and_spain.png

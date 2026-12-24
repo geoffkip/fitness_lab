@@ -2163,7 +2163,7 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
       <div class="panel">
         <h2>✈️ Break / Travel Preservation Playbook (Spain Dec 26 – Jan 9) <span class="badge-conf high">n=63 BREAKS</span></h2>
         <p class="panel-sub">Verified ranking of what best preserves your running efficiency (ΔEF) during 5–45 day breaks:</p>
-        <div class="grid-3" style="margin-bottom:0;">
+        <div class="grid-3" style="margin-bottom:14px;">
           <div class="metric-box" style="text-align:left;">
             <div class="mlbl" style="color:var(--green);">🥇 #1 Cycling Cross-Training</div>
             <div class="mval" style="font-size:1.1rem;">+0.0103 EF / h/wk</div>
@@ -2172,7 +2172,7 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
           <div class="metric-box" style="text-align:left;">
             <div class="mlbl" style="color:var(--accent);">🥈 #2 Strength &amp; Short Runs</div>
             <div class="mval" style="font-size:1.1rem;">r = +0.275 (p = 0.029)</div>
-            <div class="msub">2 short lifts/wk + 1–2 easy 25–35m morning runs top up your 8.2-wk carryover</div>
+            <div class="msub">2 short lifts/wk + 1–2 easy 25–35m late-morning runs top up your 8.2-wk carryover</div>
           </div>
           <div class="metric-box" style="text-align:left;">
             <div class="mlbl" style="color:var(--amber);">🚶 Sightseeing Walking</div>
@@ -2180,11 +2180,18 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
             <div class="msub">Great glucose/HRV base &amp; post-paella paseo — pair w/ bike or short run for cardio</div>
           </div>
         </div>
+        <div class="advice-banner" style="margin-top:0;">
+          <strong>✈️ Your Personal Travel Curve (7 Trips incl. Apr 2024 Spain):</strong>
+          <strong>Days 0–1 (Dec 26–27):</strong> Sharp red-eye dip (avg 29% rec, 3.3h sleep) → walk &amp; sunlight only, no hard strain. ·
+          <strong>Days +2 to +13 (Dec 28–Jan 8):</strong> Fast rebound to <strong>~80% Green</strong> &amp; <strong>+3.7 ms HRV</strong> (Vacation boost <strong>+6.0% rec</strong>, p=0.0004; Apr 2024 Spain averaged 79% rec / 155–164 ms HRV). Keep Spanish wine early (−4.7% rec drag). ·
+          <strong>Return Home (Jan 10–14):</strong> Guard against your delayed post-trip slump (55–63% rec) — ease back in with 3–4 light days before 14+ strain runs.
+          (<a href="causal_inference.html#run_travel_impact">Full Travel Study →</a>)
+        </div>
       </div>
     </section>
 
     <footer class="footer">
-      Powered by <code>fitness-health report</code> · Explore all 67 research modules in <a href="index.html">Overview</a> &amp; <a href="guide.html">Plain-English Guide</a>.
+      Powered by <code>fitness-health report</code> · Explore all 68 research modules in <a href="index.html">Overview</a> &amp; <a href="guide.html">Plain-English Guide</a>.
     </footer>
   </main>
 

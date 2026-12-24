@@ -516,6 +516,43 @@
       "tier": "core",
       "title": "Deep & REM Sleep Architecture Causal Optimizer"
     },
+    "causal.run_travel_impact": {
+      "analysis_id": "causal.run_travel_impact",
+      "description": "Year-FE controlled travel effects + Eastbound (+6h/+8h), Westbound (-3h), Return-Home, and April 2024 Spain event studies.",
+      "domain": "causal",
+      "duration_sec": 6.7,
+      "exit_code": 0,
+      "extra_artifacts": [],
+      "figures": [
+        "outputs/runs/causal/run_travel_impact/figures/travel_causal_and_spain.png",
+        "outputs/runs/causal/run_travel_impact/figures/travel_event_study.png"
+      ],
+      "highlights": [
+        "=== TRAVEL, JET-LAG & TIMEZONE-SHIFT CAUSAL IMPACT ===",
+        "Raw Plane travel (n=31): \u0394Recovery = -9.97% (p=0.0461) | \u0394HRV = -0.92 ms | \u0394Deep+REM = -42.7 min | \u0394Steps = +3166/day",
+        "Raw Jet lag (n=32): \u0394Recovery = -5.90% (p=0.1632) | \u0394HRV = +0.53 ms | \u0394Deep+REM = -42.1 min | \u0394Steps = +3761/day",
+        "Raw Vacation day (n=126): \u0394Recovery = +2.82% (p=0.0800) | \u0394HRV = +4.10 ms | \u0394Deep+REM = -18.5 min | \u0394Steps = +3537/day",
+        "Raw Away from home bed (n=307): \u0394Recovery = -0.90% (p=0.4019) | \u0394HRV = +2.03 ms | \u0394Deep+REM = -6.4 min | \u0394Steps = +1504/day",
+        "Raw Car/Train travel (n=40): \u0394Recovery = -2.79% (p=0.3005) | \u0394HRV = -1.75 ms | \u0394Deep+REM = -1.4 min | \u0394Steps = +2346/day",
+        "--- Controlled Year-FE OLS (controlling for year, alcohol, late meal, prior strain) ---",
+        "FE plane (n=943): Recovery -8.47% (p=0.0715) | RHR +1.17 bpm (p=0.0753) | HRV -2.03 ms (p=0.3879) | Sleep -0.28h",
+        "FE vacation (n=943): Recovery +6.03% (p=0.0004) | RHR -0.38 bpm (p=0.1430) | HRV +3.69 ms (p=0.0010) | Sleep +0.05h",
+        "FE away_bed (n=943): Recovery -2.00% (p=0.2304) | RHR -0.99 bpm (p=0.0000) | HRV +2.53 ms (p=0.0200) | Sleep -0.29h",
+        "FE jet_lag (n=943): Recovery -3.79% (p=0.3589) | RHR +0.23 bpm (p=0.6796) | HRV -0.00 ms (p=0.9998) | Sleep -0.50h",
+        "FE alcohol (n=943): Recovery -4.65% (p=0.0002) | RHR +0.91 bpm (p=0.0000) | HRV -2.87 ms (p=0.0005) | Sleep -0.06h",
+        "Eastbound (+6h to +8h, n=3 trips): Day 0 Arrival = 28.7% (\u0394-44.4%, Sleep 3.26h, \u0394Deep+REM -174m) -> Day +2 Adapted = 82.0% (\u0394+8.9%, \u0394RHR -2.3 bpm)",
+        "Return-Home (-6h to -8h, n=3 trips): Return +1d = 56.0% (Sleep 5.29h) -> Delayed Slump Return +6d = 54.7% (\u0394-18.4%, \u0394HRV -9.8 ms)",
+        "April 2024 Spain Case Study (Settled Apr 13\u201321): Mean Recovery = 79.3%, Mean RHR = 38.2 bpm, Mean HRV = 155.6 ms (peak 163.6 ms), Mean Steps = 14,652/day"
+      ],
+      "module": "fitness_health.causal.run_travel_impact",
+      "name": "run_travel_impact",
+      "ran_at": "2026-12-24T04:44:44.359812+00:00",
+      "status": "success",
+      "stderr_tail": "",
+      "stdout_path": "outputs/runs/causal/run_travel_impact/stdout.txt",
+      "tier": "core",
+      "title": "Travel, Jet-Lag & Timezone-Shift Causal Impact"
+    },
     "glucose.analyze_lunch_response": {
       "analysis_id": "glucose.analyze_lunch_response",
       "description": "5-minute Stelo CGM response curve following a logged lunch.",
@@ -2682,5 +2719,5 @@
     }
   },
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T03:41:48.465468+00:00"
+  "updated_at": "2026-12-24T04:44:51.068968+00:00"
 }

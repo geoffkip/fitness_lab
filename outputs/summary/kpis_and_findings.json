@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24 03:41 UTC",
+  "generated_at": "2026-12-24 04:45 UTC",
   "kpis": {
     "overview": {
       "exists": true,
@@ -270,17 +270,17 @@
     }
   },
   "stats": {
-    "total_runs": 67,
+    "total_runs": 68,
     "by_status": {
-      "success": 67
+      "success": 68
     },
     "by_domain": {
       "causal": {
-        "total": 13,
-        "success": 13,
+        "total": 14,
+        "success": 14,
         "failed": 0,
         "skipped": 0,
-        "figures": 17
+        "figures": 19
       },
       "glucose": {
         "total": 24,
@@ -318,8 +318,8 @@
         "figures": 3
       }
     },
-    "total_figures": 105,
-    "total_duration_sec": 1935.21
+    "total_figures": 107,
+    "total_duration_sec": 1941.91
   },
   "domains": {
     "causal": [
@@ -604,6 +604,29 @@
           "causal_effects [#8]: behavior=Screen in bed?, n_yes=604, n_total=1100, deep_ate_min=-1.25, deep_se=1.36, deep_z=-0.92, rem_ate_min=5.95",
           "causal_effects [#9]: behavior=Connected with family/friends?, n_yes=177, n_total=1042, deep_ate_min=-2.06, deep_se=1.6, deep_z=-1.29, rem_ate_min=-4.15",
           "causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66"
+        ]
+      },
+      {
+        "name": "run_travel_impact",
+        "title": "Travel, Jet-Lag & Timezone-Shift Causal Impact",
+        "status": "success",
+        "duration_sec": 6.7,
+        "figures": [
+          "figures/causal/run_travel_impact__travel_causal_and_spain.png",
+          "figures/causal/run_travel_impact__travel_event_study.png"
+        ],
+        "plain_english": "Outbound +6h to +8h Eastbound flights cause a sharp 48h sleep-deprivation hit (Day 0 Recovery 28.7%, \u221244% vs baseline, 3.3h sleep, \u2212174m Deep+REM), but you adapt remarkably fast \u2014 rebounding to 82.0% Green (+8.9%, RHR \u22122.3 bpm) by Day +2. Vacation days causally lift Recovery +6.0% (p=0.0004) and HRV +3.7 ms (p=0.001) (during April 2024 Spain settled days you averaged ~79% recovery, 37\u201339 bpm RHR, and 155\u2013164 ms HRV). Your real hidden trap is Return Home Days +4 to +7 (55\u201363% recovery, HRV \u221210 to \u221213 ms) when return-flight fatigue collides with work stress and jumping straight back into high strain.",
+        "highlights": [
+          "=== TRAVEL, JET-LAG & TIMEZONE-SHIFT CAUSAL IMPACT ===",
+          "Raw Plane travel (n=31): \u0394Recovery = -9.97% (p=0.0461) | \u0394HRV = -0.92 ms | \u0394Deep+REM = -42.7 min | \u0394Steps = +3166/day",
+          "Raw Jet lag (n=32): \u0394Recovery = -5.90% (p=0.1632) | \u0394HRV = +0.53 ms | \u0394Deep+REM = -42.1 min | \u0394Steps = +3761/day",
+          "Raw Vacation day (n=126): \u0394Recovery = +2.82% (p=0.0800) | \u0394HRV = +4.10 ms | \u0394Deep+REM = -18.5 min | \u0394Steps = +3537/day",
+          "Raw Away from home bed (n=307): \u0394Recovery = -0.90% (p=0.4019) | \u0394HRV = +2.03 ms | \u0394Deep+REM = -6.4 min | \u0394Steps = +1504/day",
+          "Raw Car/Train travel (n=40): \u0394Recovery = -2.79% (p=0.3005) | \u0394HRV = -1.75 ms | \u0394Deep+REM = -1.4 min | \u0394Steps = +2346/day",
+          "--- Controlled Year-FE OLS (controlling for year, alcohol, late meal, prior strain) ---",
+          "FE plane (n=943): Recovery -8.47% (p=0.0715) | RHR +1.17 bpm (p=0.0753) | HRV -2.03 ms (p=0.3879) | Sleep -0.28h",
+          "FE vacation (n=943): Recovery +6.03% (p=0.0004) | RHR -0.38 bpm (p=0.1430) | HRV +3.69 ms (p=0.0010) | Sleep +0.05h",
+          "FE away_bed (n=943): Recovery -2.00% (p=0.2304) | RHR -0.99 bpm (p=0.0000) | HRV +2.53 ms (p=0.0200) | Sleep -0.29h"
         ]
       }
     ],

@@ -1,6 +1,6 @@
 # Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-24 03:41 UTC` | **Executed Analyses:** `67/67` | **Generated Charts:** `105` | **Database Rows:** `685,348`
+> **Generated:** `2026-12-24 04:45 UTC` | **Executed Analyses:** `68/68` | **Generated Charts:** `107` | **Database Rows:** `685,348`
 
 ## Executive Findings & Actionable Protocol
 
@@ -48,7 +48,7 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 
 | Domain | HTML Report | Markdown Report | Executed Notebook | Passed | Charts |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| ⚗️ Causal Inference & Counterfactuals | [`causal_inference.html`](causal_inference.html) | [`causal_inference.md`](causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb) | 13/13 | 17 |
+| ⚗️ Causal Inference & Counterfactuals | [`causal_inference.html`](causal_inference.html) | [`causal_inference.md`](causal_inference.md) | [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb) | 14/14 | 19 |
 | 📈 Health Marketing Mix Modeling (MMM) | [`health_mmm.html`](health_mmm.html) | [`health_mmm.md`](health_mmm.md) | [`04_health_mmm_and_habit_optimization.ipynb`](../notebooks/04_health_mmm_and_habit_optimization.ipynb) | 3/3 | 3 |
 | 🩸 Dexcom Stelo CGM & Glycemic AI | [`glucose_cgm.html`](glucose_cgm.html) | [`glucose_cgm.md`](glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24/24 | 27 |
 | ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 9/9 | 11 |
@@ -82,6 +82,7 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 - **WHOOP Journal 5-Method Deep Causal Suite** (`run_journal_causal_suite5`): Work video calls (−4.32% total recovery; −4.68% direct autonomic) and WFH (−4.13% total; −4.19% direct autonomic) hurt recovery almost entirely through direct nervous-system stress rather than reduced sleep duration — meaning stress decompression matters as much as bedtime.
 - **Regression Discontinuity Design (RDD)** (`run_rdd_analysis`): No abrupt jump at 67% (τ = −0.06 strain, 95% CI [−1.67, +1.56], p = 0.947) — meaning you pace workouts smoothly based on how you actually feel rather than mechanically over-reacting to a 1-point color change in the app.
 - **Deep & REM Sleep Architecture Causal Optimizer** (`run_sleep_architecture_causal`): High Sleep Consistency (≥80%) is the top causal duration lever (+7.4 min total sleep, +2.6 min REM), followed by Strength training (+6.6 min total sleep). Running days causally boost REM sleep (+3.53 min, z = 1.92) without eroding Deep sleep. Crucially, WFH and screen-in-bed slightly lengthen sleep (+3–6 min) yet still reduce next-morning WHOOP recovery — confirming autonomic stress, not lost sleep stages, explains WFH recovery drops.
+- **Travel, Jet-Lag & Timezone-Shift Causal Impact** (`run_travel_impact`): Outbound +6h to +8h Eastbound flights cause a sharp 48h sleep-deprivation hit (Day 0 Recovery 28.7%, −44% vs baseline, 3.3h sleep, −174m Deep+REM), but you adapt remarkably fast — rebounding to 82.0% Green (+8.9%, RHR −2.3 bpm) by Day +2. Vacation days causally lift Recovery +6.0% (p=0.0004) and HRV +3.7 ms (p=0.001) (during April 2024 Spain settled days you averaged ~79% recovery, 37–39 bpm RHR, and 155–164 ms HRV). Your real hidden trap is Return Home Days +4 to +7 (55–63% recovery, HRV −10 to −13 ms) when return-flight fatigue collides with work stress and jumping straight back into high strain.
 
 ### 📈 Health Marketing Mix Modeling (MMM)
 

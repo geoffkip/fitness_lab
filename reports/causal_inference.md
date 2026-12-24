@@ -2,8 +2,8 @@
 
 > Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).
 
-- **Updated:** `2026-12-24 03:41 UTC`
-- **Modules Succeeded:** `13/13`
+- **Updated:** `2026-12-24 04:45 UTC`
+- **Modules Succeeded:** `14/14`
 - **Interactive HTML Version:** [`causal_inference.html`](causal_inference.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
 - **Companion Notebook:** [`02_causal_inference_and_recovery.ipynb`](../notebooks/02_causal_inference_and_recovery.ipynb)
@@ -25,6 +25,7 @@
 | `run_journal_causal_suite5` | [WHOOP Journal 5-Method Deep Causal Suite](#run-journal-causal-suite5) | `success` | 20.4s | 2 |
 | `run_rdd_analysis` | [Regression Discontinuity Design (RDD)](#run-rdd-analysis) | `success` | 12.7s | 1 |
 | `run_sleep_architecture_causal` | [Deep & REM Sleep Architecture Causal Optimizer](#run-sleep-architecture-causal) | `success` | 53.6s | 1 |
+| `run_travel_impact` | [Travel, Jet-Lag & Timezone-Shift Causal Impact](#run-travel-impact) | `success` | 6.7s | 2 |
 
 ---
 
@@ -508,5 +509,44 @@
 - `causal_effects [#10]: behavior=Experienced stress?, n_yes=320, n_total=840, deep_ate_min=-3.34, deep_se=1.59, deep_z=-2.1, rem_ate_min=1.66`
 - `causal_effects [#11]: behavior=Hydrated sufficiently?, n_yes=720, n_total=1115, deep_ate_min=-3.35, deep_se=1.27, deep_z=-2.64, rem_ate_min=-2.2`
 - `causal_effects [#12]: behavior=Ate close to bedtime?, n_yes=30, n_total=1098, deep_ate_min=-3.74, deep_se=1.29, deep_z=-2.9, rem_ate_min=14.9`
+
+</details>
+
+---
+
+## Travel, Jet-Lag & Timezone-Shift Causal Impact
+
+**Module:** `fitness_health.causal.run_travel_impact` | **Status:** `success` | **Duration:** `6.7s`
+
+- **Question:** How do flights, jet lag, sleeping away from home, vacation days, and multi-timezone trips (+6h/+8h Eastbound, -3h Westbound, and Return Home) affect your recovery, RHR, HRV, and sleep?
+- **Data Used:** 1,500+ WHOOP days with timezone offsets, 943 fully journaled travel days (31 flights, 32 jet-lag days, 126 vacation days, 307 nights away from home), Google Health steps, and 7 major multi-timezone trips including April 2024 Spain (Barcelona / El Campello / Relleu).
+- **How the Model Works:** HC3-robust Year-Fixed-Effects OLS controlling for alcohol, late meals, and prior-day strain, paired with Day -2 to Day +7 pooled timezone-shift event studies (Outbound Eastbound, Outbound Westbound, Return Home) and the April 2024 Spain case study.
+
+> **What the Results Mean:** Outbound +6h to +8h Eastbound flights cause a sharp 48h sleep-deprivation hit (Day 0 Recovery 28.7%, −44% vs baseline, 3.3h sleep, −174m Deep+REM), but you adapt remarkably fast — rebounding to 82.0% Green (+8.9%, RHR −2.3 bpm) by Day +2. Vacation days causally lift Recovery +6.0% (p=0.0004) and HRV +3.7 ms (p=0.001) (during April 2024 Spain settled days you averaged ~79% recovery, 37–39 bpm RHR, and 155–164 ms HRV). Your real hidden trap is Return Home Days +4 to +7 (55–63% recovery, HRV −10 to −13 ms) when return-flight fatigue collides with work stress and jumping straight back into high strain.
+
+### Generated Figures
+
+![travel causal and spain](figures/causal/run_travel_impact__travel_causal_and_spain.png)
+
+![travel event study](figures/causal/run_travel_impact__travel_event_study.png)
+
+<details>
+<summary>Supporting technical metrics (15 lines)</summary>
+
+- `=== TRAVEL, JET-LAG & TIMEZONE-SHIFT CAUSAL IMPACT ===`
+- `Raw Plane travel (n=31): ΔRecovery = -9.97% (p=0.0461) | ΔHRV = -0.92 ms | ΔDeep+REM = -42.7 min | ΔSteps = +3166/day`
+- `Raw Jet lag (n=32): ΔRecovery = -5.90% (p=0.1632) | ΔHRV = +0.53 ms | ΔDeep+REM = -42.1 min | ΔSteps = +3761/day`
+- `Raw Vacation day (n=126): ΔRecovery = +2.82% (p=0.0800) | ΔHRV = +4.10 ms | ΔDeep+REM = -18.5 min | ΔSteps = +3537/day`
+- `Raw Away from home bed (n=307): ΔRecovery = -0.90% (p=0.4019) | ΔHRV = +2.03 ms | ΔDeep+REM = -6.4 min | ΔSteps = +1504/day`
+- `Raw Car/Train travel (n=40): ΔRecovery = -2.79% (p=0.3005) | ΔHRV = -1.75 ms | ΔDeep+REM = -1.4 min | ΔSteps = +2346/day`
+- `--- Controlled Year-FE OLS (controlling for year, alcohol, late meal, prior strain) ---`
+- `FE plane (n=943): Recovery -8.47% (p=0.0715) | RHR +1.17 bpm (p=0.0753) | HRV -2.03 ms (p=0.3879) | Sleep -0.28h`
+- `FE vacation (n=943): Recovery +6.03% (p=0.0004) | RHR -0.38 bpm (p=0.1430) | HRV +3.69 ms (p=0.0010) | Sleep +0.05h`
+- `FE away_bed (n=943): Recovery -2.00% (p=0.2304) | RHR -0.99 bpm (p=0.0000) | HRV +2.53 ms (p=0.0200) | Sleep -0.29h`
+- `FE jet_lag (n=943): Recovery -3.79% (p=0.3589) | RHR +0.23 bpm (p=0.6796) | HRV -0.00 ms (p=0.9998) | Sleep -0.50h`
+- `FE alcohol (n=943): Recovery -4.65% (p=0.0002) | RHR +0.91 bpm (p=0.0000) | HRV -2.87 ms (p=0.0005) | Sleep -0.06h`
+- `Eastbound (+6h to +8h, n=3 trips): Day 0 Arrival = 28.7% (Δ-44.4%, Sleep 3.26h, ΔDeep+REM -174m) -> Day +2 Adapted = 82.0% (Δ+8.9%, ΔRHR -2.3 bpm)`
+- `Return-Home (-6h to -8h, n=3 trips): Return +1d = 56.0% (Sleep 5.29h) -> Delayed Slump Return +6d = 54.7% (Δ-18.4%, ΔHRV -9.8 ms)`
+- `April 2024 Spain Case Study (Settled Apr 13–21): Mean Recovery = 79.3%, Mean RHR = 38.2 bpm, Mean HRV = 155.6 ms (peak 163.6 ms), Mean Steps = 14,652/day`
 
 </details>

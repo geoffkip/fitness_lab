@@ -353,6 +353,17 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
             "yet still reduce next-morning WHOOP recovery — confirming autonomic stress, not lost sleep stages, explains WFH recovery drops."
         ),
     ),
+    "run_travel_impact": ModuleExplanation(
+        question="How do flights, jet lag, sleeping away from home, vacation days, and multi-timezone trips (+6h/+8h Eastbound, -3h Westbound, and Return Home) affect your recovery, RHR, HRV, and sleep?",
+        data="1,500+ WHOOP days with timezone offsets, 943 fully journaled travel days (31 flights, 32 jet-lag days, 126 vacation days, 307 nights away from home), Google Health steps, and 7 major multi-timezone trips including April 2024 Spain (Barcelona / El Campello / Relleu).",
+        method="HC3-robust Year-Fixed-Effects OLS controlling for alcohol, late meals, and prior-day strain, paired with Day -2 to Day +7 pooled timezone-shift event studies (Outbound Eastbound, Outbound Westbound, Return Home) and the April 2024 Spain case study.",
+        interpretation=(
+            "Outbound +6h to +8h Eastbound flights cause a sharp 48h sleep-deprivation hit (Day 0 Recovery 28.7%, −44% vs baseline, 3.3h sleep, −174m Deep+REM), "
+            "but you adapt remarkably fast — rebounding to 82.0% Green (+8.9%, RHR −2.3 bpm) by Day +2. Vacation days causally lift Recovery +6.0% (p=0.0004) and HRV +3.7 ms (p=0.001) "
+            "(during April 2024 Spain settled days you averaged ~79% recovery, 37–39 bpm RHR, and 155–164 ms HRV). "
+            "Your real hidden trap is Return Home Days +4 to +7 (55–63% recovery, HRV −10 to −13 ms) when return-flight fatigue collides with work stress and jumping straight back into high strain."
+        ),
+    ),
 
     # ==================== HEALTH MMM (3) ====================
     "run_health_mmm": ModuleExplanation(

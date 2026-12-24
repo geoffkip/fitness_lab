@@ -270,7 +270,7 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
       <p style="margin:0;">Executed Jupyter notebook rendered with all charts and outputs for instant browser viewing.</p>
       <div class="meta-row">
         <span class="pill ok">5 cells</span>
-        <span class="pill">Updated 2026-12-24 01:48 UTC</span>
+        <span class="pill">Updated 2026-12-24 01:57 UTC</span>
         <a class="btn primary" href="https://github.com/geoffkip/fitness_lab/blob/main/notebooks/03_glucose_cgm_and_glycemic_ai.ipynb" target="_blank" rel="noopener">View .ipynb on GitHub ↗</a>
         <a class="btn" href="../index.html">← Back to Overview</a>
         <a class="btn" href="../cockpit.html">🎯 Today&rsquo;s Cockpit</a>
@@ -278,7 +278,7 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
     </section>
     <div class="nb-md"><h1>03 — Dexcom Stelo CGM Analytics &amp; Non-Invasive Glycemic AI</h1>
 <p>Explores continuous glucose readings from Dexcom Stelo (<code>google_data_points</code>), clinical glycemic metrics (<strong>Mean Glucose</strong>, <strong>GMI</strong> = estimated HbA1c, <strong>TIR 70–140</strong> = % time in optimal range, <strong>CV%</strong> = stability), diurnal curves, meal-level postprandial responses, and non-invasive wearable glucose models.</p>
-<div class="takeaway-box"><strong>New to CGM or ML terms?</strong> See the <a href="../reports/GUIDE.md"><code>Plain-English Data &amp; Methods Guide</code></a>.</div></div>
+<div class="takeaway-box"><strong>New to CGM or ML terms?</strong> See the <a href="../guide.html"><code>Plain-English Data &amp; Methods Guide</code></a>.</div></div>
                 <div class="nb-cell">
                   <div class="nb-in-lbl">In [1]</div>
                   <pre class="nb-code"><code>import json
@@ -553,7 +553,7 @@ pd.DataFrame([
 <li><strong>Strong baseline health:</strong> Mean glucose <strong>109.8 mg/dL</strong>, <strong>91.4% TIR (70–140 mg/dL)</strong>, and <strong>5.94% GMI</strong> across 37,444 readings.</li>
 <li><strong>Food sensitivity:</strong> Rice/Noodles/Pasta (<strong>+52.8 mg/dL</strong>, +18.2 mg/dL excess above expectation) and Liquid Sugar/Juice (<strong>+43.7 mg/dL</strong>) are the sharpest personal spikers.</li>
 <li><strong>Honest caveat on wearable prediction:</strong> Daily Pixel RHR tracks glucose strongly across multi-month eras (<code>r = +0.886</code>, daily LOOCV <code>R² = 0.873</code>, <code>MAE = 4.21 mg/dL</code>), while within-era daily variation is much smaller (<code>r = +0.11–0.13</code>). Intraday, 15-min lagged 2-second HR genuinely tracks live post-meal rises (<code>r = +0.498</code>), reaching <code>MAE = 12.25 mg/dL</code> at 5-minute resolution when paired with meal logs.</li>
-<li>See <a href="../reports/glucose_cgm.html"><code>reports/glucose_cgm.html</code></a> for every CGM &amp; AI benchmark chart.</li>
+<li>See <a href="../glucose_cgm.html"><code>reports/glucose_cgm.html</code></a> for every CGM &amp; AI benchmark chart.</li>
 </ul></div>
     <footer class="footer">
       Rendered from <code>notebooks/03_glucose_cgm_and_glycemic_ai.ipynb</code> by <code>fitness-health report</code>.

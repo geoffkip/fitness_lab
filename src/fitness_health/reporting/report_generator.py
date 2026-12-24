@@ -590,7 +590,18 @@ def _md_to_simple_html(md_text: str) -> str:
         s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
         s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
         s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
-        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+
+        def _rewrite_link(m: re.Match[str]) -> str:
+            label, href = m.group(1), m.group(2)
+            if href == "../reports/GUIDE.md":
+                href = "../guide.html"
+            elif href in ("../reports/daily_brief.html", "../reports/daily_brief_report.html"):
+                href = "../cockpit.html"
+            elif href.startswith("../reports/"):
+                href = "../" + href[len("../reports/"):]
+            return f'<a href="{href}">{label}</a>'
+
+        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _rewrite_link, s)
         return s
 
     out: list[str] = []
@@ -1063,6 +1074,8 @@ def _render_index_html(
 
     domain_cards = []
     for dom, meta in DOMAIN_META.items():
+        if dom == "reporting":
+            continue
         dom_runs = [r for r in runs if r.domain == dom]
         dom_ok = sum(1 for r in dom_runs if r.status == "success")
         dom_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in dom_runs)
@@ -1095,13 +1108,14 @@ def _render_index_html(
     rows_html = []
     for r in runs:
         meta = DOMAIN_META.get(r.domain, {"slug": "index"})
+        row_href = "cockpit.html" if r.domain == "reporting" else f"{meta['slug']}.html#{html.escape(r.name)}"
         rel_figs = fig_map.get(r.analysis_id, [])
         exp = MODULE_EXPLANATIONS.get(r.name)
         summary_cell = exp.interpretation if exp else (r.highlights[0] if r.highlights else "—")
         rows_html.append(
             f"<tr>"
             f"<td><span class='pill'>{html.escape(r.domain)}</span></td>"
-            f"<td><a href='{meta['slug']}.html#{html.escape(r.name)}'><strong>{html.escape(r.title)}</strong></a><br><span class='code-tag'>{html.escape(r.name)}</span></td>"
+            f"<td><a href='{row_href}'><strong>{html.escape(r.title)}</strong></a><br><span class='code-tag'>{html.escape(r.name)}</span></td>"
             f"<td>{_status_pill(r.status)}</td>"
             f"<td>{r.duration_sec:.1f}s</td>"
             f"<td>{len(rel_figs)}</td>"
@@ -1321,6 +1335,8 @@ def _render_master_summary_md(
         "| :--- | :--- | :--- | :--- | :---: | :---: |",
     ])
     for dom, meta in DOMAIN_META.items():
+        if dom == "reporting":
+            continue
         dom_runs = [r for r in runs if r.domain == dom]
         dom_ok = sum(1 for r in dom_runs if r.status == "success")
         dom_figs = sum(len(fig_map.get(r.analysis_id, [])) for r in dom_runs)

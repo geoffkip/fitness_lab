@@ -143,3 +143,41 @@ def test_all_registered_modules_have_plain_english_explanations():
         assert exp.question and exp.data and exp.method and exp.interpretation, f"Incomplete explanation for {name}"
     assert len(DATA_SOURCES_GUIDE) >= 5
     assert len(METHODS_GLOSSARY) >= 15
+
+
+def test_notebook_html_rendering_and_links(tmp_path):
+    from fitness_health.reporting.report_generator import _render_notebook_html
+
+    nb_file = tmp_path / "04_health_mmm_and_habit_optimization.ipynb"
+    nb_file.write_text(
+        json.dumps(
+            {
+                "cells": [
+                    {
+                        "cell_type": "markdown",
+                        "source": [
+                            "# 04 — Health MMM\n\n",
+                            "See [Guide](../reports/GUIDE.md) and [Report](../reports/health_mmm.html).",
+                        ],
+                    },
+                    {
+                        "cell_type": "code",
+                        "execution_count": 1,
+                        "source": ["print('ok')"],
+                        "outputs": [
+                            {"output_type": "display_data", "data": {"image/png": "iVBORw0KGgo="}},
+                        ],
+                    },
+                ],
+                "metadata": {},
+                "nbformat": 4,
+                "nbformat_minor": 5,
+            }
+        )
+    )
+    rendered = _render_notebook_html(nb_file, "2026-12-24 00:00 UTC")
+    assert 'href="../guide.html"' in rendered
+    assert 'href="../health_mmm.html"' in rendered
+    assert "../reports/" not in rendered
+    assert "data:image/png;base64,iVBORw0KGgo=" in rendered
+

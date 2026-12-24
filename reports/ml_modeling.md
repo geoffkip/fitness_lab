@@ -2,7 +2,7 @@
 
 > XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.
 
-- **Updated:** `2026-12-24 01:48 UTC`
+- **Updated:** `2026-12-24 01:57 UTC`
 - **Modules Succeeded:** `17/17`
 - **Interactive HTML Version:** [`ml_modeling.html`](ml_modeling.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)

@@ -1,6 +1,6 @@
 # Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-24 01:48 UTC` | **Executed Analyses:** `67/67` | **Generated Charts:** `105` | **Database Rows:** `683,612`
+> **Generated:** `2026-12-24 01:57 UTC` | **Executed Analyses:** `67/67` | **Generated Charts:** `105` | **Database Rows:** `683,612`
 
 ## Executive Findings & Actionable Protocol
 
@@ -53,7 +53,6 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 | 🩸 Dexcom Stelo CGM & Glycemic AI | [`glucose_cgm.html`](glucose_cgm.html) | [`glucose_cgm.md`](glucose_cgm.md) | [`03_glucose_cgm_and_glycemic_ai.ipynb`](../notebooks/03_glucose_cgm_and_glycemic_ai.ipynb) | 24/24 | 27 |
 | ❤️ Physiology, High-Res HR & Nutrition | [`physiology_nutrition.html`](physiology_nutrition.html) | [`physiology_nutrition.md`](physiology_nutrition.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 9/9 | 11 |
 | 🧠 Predictive ML, SHAP, RL, DL & Graph AI | [`ml_modeling.html`](ml_modeling.html) | [`ml_modeling.md`](ml_modeling.md) | [`05_ml_shap_and_predictive_modeling.ipynb`](../notebooks/05_ml_shap_and_predictive_modeling.ipynb) | 17/17 | 44 |
-| 📋 Daily Readiness & Executive Brief | [`daily_brief_report.html`](daily_brief_report.html) | [`daily_brief_report.md`](daily_brief_report.md) | [`01_data_overview_and_physiology.ipynb`](../notebooks/01_data_overview_and_physiology.ipynb) | 1/1 | 3 |
 
 ## Live Multi-Wearable Snapshot (`health.db`)
 

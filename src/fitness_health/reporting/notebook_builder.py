@@ -291,6 +291,8 @@ def _nb_04_mmm() -> nbformat.NotebookNode:
             "weekly[['running', 'cycling', 'strength', 'walking', 'vo2_max']].describe().round(2).loc[['count','mean','50%','max']]"
         ),
         new_code_cell(
+            "import io\n"
+            "from IPython.display import Image, display\n\n"
             "fig, axes = plt.subplots(1, 2, figsize=(14, 5))\n"
             "x_grid = np.linspace(0, 8, 200)\n"
             "for label, k, s, col in [\n"
@@ -306,7 +308,9 @@ def _nb_04_mmm() -> nbformat.NotebookNode:
             "w_recent[['running', 'cycling', 'strength', 'walking']].plot.area(ax=axes[1], alpha=0.8, color=['#ef4444','#3b82f6','#10b981','#f59e0b'])\n"
             "axes[1].set_title('Weekly Training Modality Mix (Last 52 Weeks)')\n"
             "axes[1].set_ylabel('Hours / Week')\n"
-            "plt.tight_layout(); plt.show()"
+            "plt.tight_layout()\n"
+            "buf = io.BytesIO(); fig.savefig(buf, format='png', dpi=130, bbox_inches='tight'); plt.close(fig)\n"
+            "display(Image(data=buf.getvalue()))"
         ),
         new_code_cell(
             "from fitness_health.reporting.explanations import MODULE_EXPLANATIONS\n"
@@ -370,6 +374,8 @@ def _nb_05_ml_shap() -> nbformat.NotebookNode:
             "print(f'Next-Day Recovery 5-Fold TimeSeriesSplit: MAE = {np.mean(maes):.2f} % pts | R2 = {np.mean(r2s):.3f} (n={len(sub)})')"
         ),
         new_code_cell(
+            "import io\n"
+            "from IPython.display import Image, display\n\n"
             "model_full = xgb.XGBRegressor(n_estimators=180, max_depth=3, learning_rate=0.05, subsample=0.8, random_state=42)\n"
             "model_full.fit(X, y)\n"
             "explainer = shap.TreeExplainer(model_full)\n"
@@ -379,7 +385,9 @@ def _nb_05_ml_shap() -> nbformat.NotebookNode:
             "imp.plot.barh(ax=ax, color='#6366f1', alpha=0.9)\n"
             "ax.set_title('Mean |SHAP| Feature Importance — Next-Day WHOOP Recovery')\n"
             "ax.set_xlabel('Mean |SHAP value| (% recovery points)')\n"
-            "plt.tight_layout(); plt.show()"
+            "plt.tight_layout()\n"
+            "buf = io.BytesIO(); fig.savefig(buf, format='png', dpi=130, bbox_inches='tight'); plt.close(fig)\n"
+            "display(Image(data=buf.getvalue()))"
         ),
         new_code_cell(
             "from fitness_health.reporting.explanations import MODULE_EXPLANATIONS\n"

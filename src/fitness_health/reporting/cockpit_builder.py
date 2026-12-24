@@ -2185,7 +2185,7 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
           <strong>Days 0–1 (Dec 26–27):</strong> Sharp red-eye dip (avg 29% rec, 3.3h sleep) → walk &amp; sunlight only, no hard strain. ·
           <strong>Days +2 to +13 (Dec 28–Jan 8):</strong> Fast rebound to <strong>~80% Green</strong> &amp; <strong>+3.7 ms HRV</strong> (Vacation boost <strong>+6.0% rec</strong>, p=0.0004).
           <strong>🍷 Spain Wine Rule:</strong> Never stack alcohol + late dinner (drops recovery <strong>69.0% → 55.7%</strong>, −13.2% p=0.001, −10.4 ms HRV!) — finish tapas earlier &amp; hydrate.
-          <strong>🏃 Zone-2 Reminder:</strong> Your 2026 runs drifted to <strong>60% Zone 3 gray zone</strong> — keep Spain runs/hotel treadmill runs truly easy in <strong>Zone 2</strong> (+0.074 VO2/hr, −0.33 bpm next-day RHR). ·
+          <strong>🏃 Aerobic Zone Cue:</strong> At ~15 mi/wk, steady <strong>148–158 bpm</strong> (Garmin Z3 / true Karvonen aerobic) is your #1 forward VO2 builder (+0.137/hr, p&lt;0.001) with zero extra RHR tax vs Z2; save strict Z2 (&lt;150 bpm) &amp; cap Z4–Z5 ≤10–14% when ramping to 25–35+ mi/wk. ·
           <strong>Return Home (Jan 10–14):</strong> Guard against your delayed post-trip slump (55–63% rec) — ease back in with 3–4 light days.
           (<a href="causal_inference.html#run_travel_impact">Travel Study</a> · <a href="causal_inference.html#run_alcohol_caffeine_playbook">Alcohol Playbook</a> · <a href="physiology_nutrition.html#run_training_zone_distribution">Zone Audit</a>)
         </div>

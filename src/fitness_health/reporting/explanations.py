@@ -727,13 +727,13 @@ MODULE_EXPLANATIONS: dict[str, ModuleExplanation] = {
         ),
     ),
     "run_training_zone_distribution": ModuleExplanation(
-        question="Are you training in the 80/20 polarized sweet spot or spending too much time in the Zone 3 gray zone — and which HR zone actually builds your VO2 Max best?",
-        data="1,013 Garmin runs (800.7 hours) with HR Zones 1–5 and 558 runs with Running Power Zones 1–5, linked to 28-day VO2 Max changes and 484 next-morning WHOOP recovery days.",
-        method="Aggregates career and year-by-year Easy (Z1–Z2), Gray Zone (Z3), and Hard (Z4–Z5) shares, fits HC3 OLS for next-morning recovery/RHR cost per +10 min in each zone, and models 28-day VO2 Max gains per hour.",
+        question="How do Garmin HR Zones 1–5 compare to your true physiological zones, which zone drives forward VO2 Max gains, and how does the optimal mix shift from 15 mi/wk up to 25+, 30+, 35+, and 40+ mi/wk?",
+        data="1,013 Garmin runs (800.7 hours) with HR Zones 1–5 and 558 runs with Running Power Zones 1–5, linked to forward 28-day VO2 Max changes (n=263 weeks) and single-run WHOOP recovery across mileage tiers (<12 through 40+ mi/wk).",
+        method="Maps personal Garmin HR/pace bands against Karvonen %HRR (RHR ~40, Max ~185), fits reverse-causality-free forward 28-day ΔVO2 OLS holding baseline VO2 constant, compares single-run next-morning recovery cost, and stratifies by weekly mileage (<12, 12–18, 18–25, 25+, 30+, 35+, and 40+ peak weeks).",
         interpretation=(
-            "Major training discovery: you spend nearly half your career running time in the Zone 3 gray zone (49.3% Z3, 35.4% Easy Z1–Z2, 15.3% Hard Z4–Z5), and in 2026 Easy Z1–Z2 shrank to just 9.2% while Z3 hit 60.4% and Z4–Z5 jumped to 30.4%! "
-            "Yet Easy Z1–Z2 delivers your highest VO2 Max gain per hour (+0.074 VO2 pts/hr, p = 0.042) AND actively lowers next-morning RHR (−0.333 bpm per 10m, p = 0.0003) with +1.21% recovery. "
-            "Excess Z4–Z5 actually associates with negative 28-day VO2 Max change (−0.163 pts/hr, p = 0.0001) from accumulated fatigue. Power zones show 50.5% Easy on the same runs — signaling cardiac drift into Z3."
+            "Because your elite 40 bpm RHR widens your Heart Rate Reserve, Garmin's default %MaxHR labels your steady aerobic sweet spot (148–158 bpm, 9:35–9:49/mi) as 'Zone 3' — even though Power Zones rate 50.5% of the same runs as Easy and single Z3 runs cost virtually identical next-day RHR (+0.95 vs +0.80 bpm) to Z2. "
+            "Removing reverse causality, Garmin Z3 is your #1 forward VO2 Max driver (+0.137 VO2 pts/hr, p < 0.0001). "
+            "Mileage changes the optimal mix dramatically: at ~15 mi/wk (12–18), slow Z1–Z2 alone is under-stimulating (VO2 46.2 vs 49.9 on Z3-centered blocks). Above 18–25+ mi/wk, VO2 breaks 50+ (50.2 at 25+, 50.8 at 30+, 52.0 at 35+, 51.5 on 40+ peak weeks) AND recovery rises to 70–80% because your Hard Z4–Z5 share naturally drops to ~10–14% (keeping 86–90% Easy + Steady Z3)."
         ),
     ),
     "run_treadmill_hills_biomechanics": ModuleExplanation(

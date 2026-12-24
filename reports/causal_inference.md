@@ -2,7 +2,7 @@
 
 > Quasi-experimental and doubly-robust causal estimates across WHOOP recovery, journal behaviors (95k+ entries), cycling cross-training, and glycemic dynamics (RDD, DiD, Synthetic Control, CausalImpact, AIPW/DML, Uplift, Cox survival).
 
-- **Updated:** `2026-12-24 05:29 UTC`
+- **Updated:** `2026-12-24 13:50 UTC`
 - **Modules Succeeded:** `16/16`
 - **Interactive HTML Version:** [`causal_inference.html`](causal_inference.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)

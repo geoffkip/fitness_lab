@@ -252,12 +252,13 @@ pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overfl
 
 
 .cockpit-tabs {
-  display: flex; gap: 6px; overflow-x: auto; margin-bottom: 20px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px;
-  box-shadow: var(--shadow);
+  display: flex; gap: 8px; overflow-x: auto; margin-bottom: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 7px;
+  box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; scrollbar-width: thin;
 }
 .tab-btn {
-  flex: 1; min-width: 145px; padding: 10px 14px; border-radius: 10px;
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 10px;
   border: 1px solid transparent; background: transparent; color: var(--muted);
   font-size: 0.88rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
 }
@@ -321,7 +322,7 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
 </style>
 </head>
 <body>
-  <header class="topbar"><div class="brand">🧬 Fitness Lab</div><nav class="nav"><a href="cockpit.html" class="active">🎯 Cockpit</a><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology,</a><a href="ml_modeling.html" class="">🧠 Predictive</a><button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light or dark theme">☀️ Light</button></nav></header>
+  <header class="topbar"><div class="brand">🧬 Fitness Lab</div><nav class="nav"><a href="cockpit.html" class="active">🎯 Cockpit</a><a href="index.html" class="">Overview</a><a href="guide.html" class="">📖 Guide</a><a href="causal_inference.html" class="">⚗️ Causal</a><a href="health_mmm.html" class="">📈 Health</a><a href="glucose_cgm.html" class="">🩸 Dexcom</a><a href="physiology_nutrition.html" class="">❤️ Physiology</a><a href="ml_modeling.html" class="">🧠 Predictive</a><button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light or dark theme">☀️ Light</button></nav></header>
   <main class="container">
     <section class="hero" style="padding:24px 28px;margin-bottom:18px;">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
@@ -338,17 +339,17 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
         <span class="pill ok">Training Signal: BUILD</span>
         <span class="pill ok">Illness Risk: 26.5% (LOW)</span>
         <span class="pill">ACWR: 1.20 (Sweet Spot (0.85–1.25))</span>
-        <span class="pill">Snapshot: 2026-12-24 00:17 UTC</span>
+        <span class="pill">Snapshot: 2026-12-24 01:30 UTC</span>
         <span class="pill">GARMIN: 2026-12-23 22:27 · GOOGLE_HEALTH: 2026-12-23 22:28 · WHOOP: 2026-12-23 22:27 UTC</span>
       </div>
     </section>
 
     <div class="cockpit-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="morning" onclick="switchTab('morning')">🌅 Morning &amp; Readiness</button>
-      <button class="tab-btn" data-tab="intraday" onclick="switchTab('intraday')">⚡ Body Battery &amp; Intraday HR</button>
-      <button class="tab-btn" data-tab="form" onclick="switchTab('form')">🏃 Load &amp; Running Form</button>
-      <button class="tab-btn" data-tab="trends" onclick="switchTab('trends')">📊 Historic Trends (30d / Mo / Yr)</button>
-      <button class="tab-btn" data-tab="evening" onclick="switchTab('evening')">🌙 Evening &amp; Tomorrow</button>
+      <button class="tab-btn active" data-tab="morning" onclick="switchTab('morning')">🌅 Morning</button>
+      <button class="tab-btn" data-tab="intraday" onclick="switchTab('intraday')">⚡ Body Battery &amp; HR</button>
+      <button class="tab-btn" data-tab="form" onclick="switchTab('form')">🏃 Load &amp; Form</button>
+      <button class="tab-btn" data-tab="trends" onclick="switchTab('trends')">📊 Historic Trends</button>
+      <button class="tab-btn" data-tab="evening" onclick="switchTab('evening')">🌙 Evening</button>
     </div>
 
     <!-- ==================== TAB 1: MORNING & READINESS ==================== -->

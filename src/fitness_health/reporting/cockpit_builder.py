@@ -1563,12 +1563,13 @@ def build_cockpit_html(
 
     extra_css = """
 .cockpit-tabs {
-  display: flex; gap: 6px; overflow-x: auto; margin-bottom: 20px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 6px;
-  box-shadow: var(--shadow);
+  display: flex; gap: 8px; overflow-x: auto; margin-bottom: 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 7px;
+  box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; scrollbar-width: thin;
 }
 .tab-btn {
-  flex: 1; min-width: 145px; padding: 10px 14px; border-radius: 10px;
+  flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 10px 16px; border-radius: 10px;
   border: 1px solid transparent; background: transparent; color: var(--muted);
   font-size: 0.88rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.16s ease;
 }
@@ -1663,11 +1664,11 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
     </section>
 
     <div class="cockpit-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="morning" onclick="switchTab('morning')">🌅 Morning &amp; Readiness</button>
-      <button class="tab-btn" data-tab="intraday" onclick="switchTab('intraday')">⚡ Body Battery &amp; Intraday HR</button>
-      <button class="tab-btn" data-tab="form" onclick="switchTab('form')">🏃 Load &amp; Running Form</button>
-      <button class="tab-btn" data-tab="trends" onclick="switchTab('trends')">📊 Historic Trends (30d / Mo / Yr)</button>
-      <button class="tab-btn" data-tab="evening" onclick="switchTab('evening')">🌙 Evening &amp; Tomorrow</button>
+      <button class="tab-btn active" data-tab="morning" onclick="switchTab('morning')">🌅 Morning</button>
+      <button class="tab-btn" data-tab="intraday" onclick="switchTab('intraday')">⚡ Body Battery &amp; HR</button>
+      <button class="tab-btn" data-tab="form" onclick="switchTab('form')">🏃 Load &amp; Form</button>
+      <button class="tab-btn" data-tab="trends" onclick="switchTab('trends')">📊 Historic Trends</button>
+      <button class="tab-btn" data-tab="evening" onclick="switchTab('evening')">🌙 Evening</button>
     </div>
 
     <!-- ==================== TAB 1: MORNING & READINESS ==================== -->

@@ -2,7 +2,7 @@
 
 > Continuous glucose monitoring analytics (TIR, GMI, postprandial spikes, meal glycemic sensitivity) and non-invasive blood glucose prediction from 2-second Pixel Watch HR & diet.
 
-- **Updated:** `2026-12-24 00:17 UTC`
+- **Updated:** `2026-12-24 01:30 UTC`
 - **Modules Succeeded:** `24/24`
 - **Interactive HTML Version:** [`glucose_cgm.html`](glucose_cgm.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)

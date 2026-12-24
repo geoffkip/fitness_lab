@@ -562,7 +562,8 @@ def _nav_html(active_slug: str) -> str:
         if dom == "reporting":
             continue
         cls = "active" if active_slug == meta["slug"] else ""
-        links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {meta["title"].split(" ")[0]}</a>')
+        short_lbl = meta["title"].split(" ")[0].rstrip(",:")
+        links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {short_lbl}</a>')
     links.append('<button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light or dark theme">☀️ Light</button>')
     return (
         '<header class="topbar">'

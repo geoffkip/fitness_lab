@@ -247,6 +247,55 @@ def _collect_live_cockpit_data(settings: Settings, illness: dict[str, Any]) -> d
                 "skin_temp": round(float(w[17]), 1) if w[17] is not None else None,
             }
 
+        # Personalize typical wake & bedtime from last 45 days of WHOOP sleep records
+        def _fmt_min_clock(total_min: int) -> str:
+            m_mod = total_min % (24 * 60)
+            hh24, mm = divmod(m_mod, 60)
+            ampm = "AM" if hh24 < 12 else "PM"
+            hh12 = hh24 % 12 or 12
+            return f"{hh12}:{mm:02d} {ampm}"
+
+        sched_rows = _safe_qa(cur, """
+            SELECT sleep_duration_min, awake_min, raw_json
+            FROM daily_whoop
+            WHERE raw_json IS NOT NULL AND sleep_duration_min IS NOT NULL
+            ORDER BY date DESC LIMIT 45
+        """)
+        bed_mins: list[int] = []
+        wake_mins: list[int] = []
+        for s_min, aw_min, rj in sched_rows:
+            try:
+                j = json.loads(rj)
+                st = j.get("start")
+                if not st:
+                    continue
+                dt_loc = datetime.fromisoformat(str(st).replace("Z", "+00:00")).astimezone(active_tz)
+                b_m = dt_loc.hour * 60 + dt_loc.minute
+                if b_m < 12 * 60:
+                    b_m += 24 * 60
+                in_bed_m = float(s_min) + (float(aw_min) if aw_min is not None else 20.0)
+                w_m = int(round((b_m + in_bed_m) % (24 * 60)))
+                if 300 <= w_m <= 720:
+                    bed_mins.append(b_m)
+                    wake_mins.append(w_m)
+            except Exception:
+                continue
+        if wake_mins:
+            wake_mins.sort()
+            bed_mins.sort()
+            med_wake = int(round(wake_mins[len(wake_mins) // 2] / 15.0) * 15)
+            med_bed = int(round(bed_mins[len(bed_mins) // 2] / 15.0) * 15)
+            med_wake = max(390, min(630, med_wake))
+        else:
+            med_wake, med_bed = 480, 1455
+        data["sleep_schedule"] = {
+            "median_wake_min": med_wake,
+            "median_bed_min": med_bed,
+            "typical_wake_str": _fmt_min_clock(med_wake),
+            "typical_bed_str": _fmt_min_clock(med_bed),
+            "sample_days": len(wake_mins),
+        }
+
         target_date = data["date"]
 
         # 7d & 28d WHOOP baselines
@@ -1433,19 +1482,60 @@ function renderHistoricTrends() {
   }
 }
 
-function updateEvening() {
+function fmtMinClock(totalMin) {
+  let m = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+  const hh24 = Math.floor(m / 60);
+  const mm = m % 60;
+  const ampm = hh24 < 12 ? "AM" : "PM";
+  const hh12 = hh24 % 12 || 12;
+  return `${hh12}:${String(mm).padStart(2, "0")} ${ampm}`;
+}
+
+function initWakeSlider() {
+  const sl = document.getElementById("evWakeSlider");
+  if (!sl) return;
+  const sched = LIVE.sleep_schedule || { median_wake_min: 480, typical_wake_str: "8:00 AM" };
+  const saved = localStorage.getItem("fitness_lab_wake_min");
+  const initVal = saved ? Math.max(390, Math.min(630, parseInt(saved, 10))) : (sched.median_wake_min || 480);
+  sl.value = String(initVal);
+}
+
+function resetWakeDefault() {
+  localStorage.removeItem("fitness_lab_wake_min");
+  const sl = document.getElementById("evWakeSlider");
+  const sched = LIVE.sleep_schedule || { median_wake_min: 480 };
+  if (sl) sl.value = String(sched.median_wake_min || 480);
+  updateEvening();
+}
+
+function updateEvening(fromSlider) {
   const travel = document.getElementById("chkTravel").checked;
   const w = LIVE.whoop || {};
   const lr = LIVE.latest_run;
   const strain = w.strain || 10;
   const b2b = Boolean(LIVE.b2b_runs);
   const targetSleep = strain >= 14 ? (b2b ? 7.75 : 7.5) : 7.25;
+  const sched = LIVE.sleep_schedule || { median_wake_min: 480, typical_wake_str: "8:00 AM", typical_bed_str: "12:15 AM" };
+  const sl = document.getElementById("evWakeSlider");
+  const wakeMin = sl ? parseInt(sl.value, 10) : (sched.median_wake_min || 480);
+  if (fromSlider) {
+    localStorage.setItem("fitness_lab_wake_min", String(wakeMin));
+  }
+  const wakeLbl = document.getElementById("evWakeVal");
+  if (wakeLbl) wakeLbl.textContent = fmtMinClock(wakeMin);
+  // Target bedtime = wake time minus sleep target minus ~20m sleep onset/brief wake buffer
+  const targetBedMin = wakeMin - Math.round(targetSleep * 60) - 20;
+
   document.getElementById("evSleepTgt").textContent = targetSleep.toFixed(2).replace(/\.00$/, "") + " h";
-  document.getElementById("evBedtime").textContent = targetSleep >= 7.75 ? "10:15 PM" : (targetSleep >= 7.5 ? "10:30 PM" : "10:45 PM");
-  document.getElementById("evWake").textContent = "6:00 AM";
+  document.getElementById("evBedtime").textContent = fmtMinClock(targetBedMin);
+  document.getElementById("evWake").textContent = fmtMinClock(wakeMin);
+  const wakeSub = document.getElementById("evWakeSub");
+  if (wakeSub) {
+    wakeSub.textContent = `Your 45d typical: ${sched.typical_wake_str || "8:00 AM"}`;
+  }
   document.getElementById("evSleepNote").innerHTML = travel
-    ? `<strong>Travel Sleep Goal:</strong> Hit morning daylight to anchor circadian rhythm and protect <strong>${targetSleep}h</strong> sleep (keep late Spanish dinners lighter and lower-sodium).`
-    : `<strong>Causal Uplift:</strong> After a <strong>${strain.toFixed(1)}</strong> strain day, hitting <strong>≥${targetSleep}h</strong> with ≥80% bedtime consistency delivers your largest next-day Green-recovery payoff (X-Learner Qini = 0.129).`;
+    ? `<strong>Travel Sleep Goal:</strong> Get daylight within 45 min of your <strong>${fmtMinClock(wakeMin)}</strong> wake-up to anchor Spain time, and aim for lights out by <strong>${fmtMinClock(targetBedMin)}</strong> for <strong>${targetSleep}h</strong> sleep (keep late Spanish dinners lighter and lower-sodium).`
+    : `<strong>Causal Uplift:</strong> Based on your <strong>${fmtMinClock(wakeMin)}</strong> wake target (45d typical bed ${sched.typical_bed_str || "12:15 AM"}) after a <strong>${strain.toFixed(1)}</strong> strain day, lights out by <strong>${fmtMinClock(targetBedMin)}</strong> to hit <strong>≥${targetSleep}h</strong> with ≥80% consistency gives your largest next-day Green-recovery payoff (X-Learner Qini = 0.129).`;
 
   const baseRec = w.recovery || 70;
   const baseRhr = w.rhr || 40;
@@ -1462,7 +1552,7 @@ function updateEvening() {
   document.getElementById("evPredHrv").textContent = Math.round(baseHrv - dRhr * 2.4);
   document.getElementById("evTomorrowPlan").innerHTML = (b2b || pRec < 67)
     ? `<strong>Tomorrow Preview:</strong> Skip a 3rd straight run — take <strong>Strength (8–12 strain)</strong>, a <strong>30m Zone-2 bike spin</strong>, or <strong>Rest/Walk (&lt;8)</strong> so your legs absorb the back-to-back load.`
-    : `<strong>Tomorrow Preview:</strong> Tracking for <strong>${zone}</strong> — great window for a morning run or bike spin (6–12 AM).`;
+    : `<strong>Tomorrow Preview:</strong> Tracking for <strong>${zone}</strong> — great window for a late-morning run or bike spin (9:00–11:30 AM, your peak efficiency window).`;
 }
 
 function formatLocalTimestamps() {
@@ -1512,6 +1602,7 @@ function initAutoTravelMode() {
 }
 
 initAutoTravelMode();
+initWakeSlider();
 formatLocalTimestamps();
 populateMeals();
 updateMorningAdvice();
@@ -2038,11 +2129,21 @@ select { width: 100%; padding: 8px 10px; border-radius: 8px; background: var(--s
       <div class="grid-2">
         <div class="panel">
           <h2>🌙 Tonight&rsquo;s Bedtime &amp; Sleep Target <span class="badge-conf high">CAUSAL UPLIFT</span></h2>
-          <p class="panel-sub">Based on today&rsquo;s WHOOP strain ({w.get('strain',0):.1f}), back-to-back load, and your ≥80% Sleep Consistency causal gain (+7.4 min sleep).</p>
+          <p class="panel-sub">Personalized to your actual 45-day WHOOP wake schedule, today&rsquo;s strain ({w.get('strain',0):.1f}), and your ≥80% Sleep Consistency causal gain (+7.4 min sleep).</p>
+          <div class="control" style="margin-bottom:14px;">
+            <label>
+              <span>⏰ Preferred Wake Time <button type="button" class="preset-btn" style="padding:2px 8px;font-size:0.72rem;margin-left:6px;" onclick="resetWakeDefault()">Reset to 45d avg</button></span>
+              <span class="val-tag" id="evWakeVal">{html.escape(str((live.get('sleep_schedule') or {}).get('typical_wake_str', '8:00 AM')))}</span>
+            </label>
+            <input type="range" id="evWakeSlider" min="390" max="630" step="15" value="{int((live.get('sleep_schedule') or {}).get('median_wake_min', 480))}" oninput="updateEvening(true)">
+            <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--muted);margin-top:2px;">
+              <span>6:30 AM</span><span>8:00 AM</span><span>9:30 AM</span><span>10:30 AM</span>
+            </div>
+          </div>
           <div class="result-strip">
-            <div class="metric-box"><div class="mlbl">Target Bedtime</div><div class="mval" id="evBedtime">10:30 PM</div><div class="msub">Consistency ≥80%</div></div>
+            <div class="metric-box"><div class="mlbl">Target Bedtime</div><div class="mval" id="evBedtime">{html.escape(str((live.get('sleep_schedule') or {}).get('typical_bed_str', '12:15 AM')))}</div><div class="msub">Includes ~20m wind-down</div></div>
             <div class="metric-box"><div class="mlbl">Sleep Target</div><div class="mval" id="evSleepTgt">7.5 h</div><div class="msub">vs 7.05h avg</div></div>
-            <div class="metric-box"><div class="mlbl">Projected Wake</div><div class="mval" id="evWake">6:00 AM</div><div class="msub">AM training slot</div></div>
+            <div class="metric-box"><div class="mlbl">Projected Wake</div><div class="mval" id="evWake">{html.escape(str((live.get('sleep_schedule') or {}).get('typical_wake_str', '8:00 AM')))}</div><div class="msub" id="evWakeSub">Your 45d typical</div></div>
           </div>
           <div class="advice-banner" id="evSleepNote"></div>
         </div>

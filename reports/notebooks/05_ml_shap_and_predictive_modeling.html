@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 — Predictive ML, SHAP Explainability &amp; Multi-Algorithm Benchmarks — Fitness Lab Notebook</title>
+  <style>
+:root {
+  --bg: #0a0e18;
+  --surface: #111827;
+  --surface-2: #182235;
+  --chart-bg: #0b1120;
+  --border: #24324a;
+  --text: #edf2fa;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-2: #818cf8;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --ring-track: #1e293b;
+  --topbar-bg: rgba(10, 14, 24, 0.88);
+  --hero-bg: linear-gradient(135deg, #121c34 0%, #0f172a 58%, #1a1638 100%);
+  --takeaway-bg: rgba(16, 185, 129, 0.10);
+  --takeaway-border: rgba(16, 185, 129, 0.32);
+  --takeaway-text: #d1fae5;
+  --takeaway-strong: #6ee7b7;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+  --radius: 13px;
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --chart-bg: #f8fafc;
+  --border: #dde5f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-2: #4f46e5;
+  --green: #059669;
+  --amber: #d97706;
+  --red: #dc2626;
+  --ring-track: #e2e8f0;
+  --topbar-bg: rgba(255, 255, 255, 0.90);
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #eef2ff 100%);
+  --takeaway-bg: rgba(5, 150, 105, 0.08);
+  --takeaway-border: rgba(5, 150, 105, 0.28);
+  --takeaway-text: #064e3b;
+  --takeaway-strong: #047857;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 22px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text); }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.86rem; }
+.nav a { color: var(--muted); padding: 5px 10px; border-radius: 8px; font-weight: 500; transition: all 0.14s ease; }
+.nav a:hover, .nav a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.theme-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: border-color 0.15s ease;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.container { max-width: 1280px; margin: 0 auto; padding: 26px 22px 64px; }
+.hero {
+  background: var(--hero-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 8px; font-size: 1.95rem; letter-spacing: -0.025em; }
+.hero p { margin: 0; color: var(--muted); max-width: 840px; }
+.meta-row { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.79rem; font-weight: 500;
+}
+.pill.ok { border-color: rgba(16,185,129,0.42); color: var(--green); }
+.pill.skip { border-color: rgba(245,158,11,0.42); color: var(--amber); }
+.pill.fail { border-color: rgba(239,68,68,0.42); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.6rem; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+.kpi .sub { font-size: 0.79rem; color: var(--muted); }
+.section-title { font-size: 1.32rem; margin: 30px 0 14px; letter-spacing: -0.015em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 7px 13px; border-radius: 9px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 600;
+}
+.btn.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: var(--text); }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: var(--chart-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: var(--muted); max-height: 360px; border: 1px solid var(--border); }
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.explain-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.explain-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.takeaway-box {
+  background: var(--takeaway-bg);
+  border: 1px solid var(--takeaway-border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  color: var(--takeaway-text);
+}
+.takeaway-box strong { color: var(--takeaway-strong); }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: #f8fafc; font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: #1e293b; color: #fff;
+  border: 1px solid #334155; border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+
+.nb-md { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+.nb-md h1, .nb-md h2, .nb-md h3 { margin: 0 0 8px; }
+.nb-md p { margin: 6px 0; color: var(--text); }
+.nb-md ul { margin: 6px 0 8px; padding-left: 20px; }
+.nb-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.nb-in-lbl { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; font-family: ui-monospace, monospace; }
+.nb-code { background: var(--pre-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.80rem; margin: 0; color: var(--text); }
+.nb-out { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; overflow-x: auto; font-size: 0.79rem; margin: 10px 0 0; color: var(--muted); max-height: 360px; }
+.nb-html-out { overflow-x: auto; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">🧬 Fitness Lab</div><nav class="nav"><a href="../cockpit.html" class="">🎯 Cockpit</a><a href="../index.html" class="">Overview</a><a href="../guide.html" class="">📖 Guide</a><a href="../causal_inference.html" class="">⚗️ Causal</a><a href="../health_mmm.html" class="">📈 Health</a><a href="../glucose_cgm.html" class="">🩸 Dexcom</a><a href="../physiology_nutrition.html" class="">❤️ Physiology</a><a href="../ml_modeling.html" class="">🧠 Predictive</a><button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light or dark theme">☀️ Light</button></nav></header>
+  <main class="container">
+    <section class="hero" style="padding:24px 28px;margin-bottom:18px;">
+      <h1 style="margin:0 0 6px;font-size:1.68rem;">📓 05 — Predictive ML, SHAP Explainability &amp; Multi-Algorithm Benchmarks</h1>
+      <p style="margin:0;">Executed Jupyter notebook rendered with all charts and outputs for instant browser viewing.</p>
+      <div class="meta-row">
+        <span class="pill ok">5 cells</span>
+        <span class="pill">Updated 2026-12-24 01:48 UTC</span>
+        <a class="btn primary" href="https://github.com/geoffkip/fitness_lab/blob/main/notebooks/05_ml_shap_and_predictive_modeling.ipynb" target="_blank" rel="noopener">View .ipynb on GitHub ↗</a>
+        <a class="btn" href="../index.html">← Back to Overview</a>
+        <a class="btn" href="../cockpit.html">🎯 Today&rsquo;s Cockpit</a>
+      </div>
+    </section>
+    <div class="nb-md"><h1>05 — Predictive ML, SHAP Explainability &amp; Multi-Algorithm Benchmarks</h1>
+<p>Trains a leak-free <code>TimeSeriesSplit</code> XGBoost model (always training on the past and testing on the future) to predict next-day <strong>WHOOP Recovery Score</strong>, explains feature contributions via <strong>SHAP</strong>, and summarizes plain-English findings across all 16 ML, Offline RL, Deep Learning, HMM, ABM, Graph, and Foundation Model suites.</p>
+<div class="takeaway-box"><strong>New to SHAP, Offline RL, HMM, or Conformal Prediction?</strong> See <a href="../reports/GUIDE.md"><code>reports/GUIDE.md</code></a>.</div></div>
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">In [1]</div>
+                  <pre class="nb-code"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import shap
+import xgboost as xgb
+from sklearn.metrics import mean_absolute_error, r2_score
+from sklearn.model_selection import TimeSeriesSplit
+from fitness_health.config import get_settings
+from fitness_health.db import connect_db
+from fitness_health.modeling.train_shap_models import load_daily_panel
+from fitness_health.output_store import OutputStore
+
+plt.style.use(&#x27;seaborn-v0_8-whitegrid&#x27;)
+settings = get_settings()
+
+with connect_db(settings.db_path, readonly=True) as conn:
+    df = load_daily_panel(conn)
+
+df[&#x27;next_recovery&#x27;] = df[&#x27;recovery_score&#x27;].shift(-1)
+feats = [&#x27;recovery_score&#x27;, &#x27;hrv_rmssd_ms&#x27;, &#x27;rhr_bpm&#x27;, &#x27;rhr_vs_med&#x27;, &#x27;sleep_hrs&#x27;,
+         &#x27;sleep_efficiency_pct&#x27;, &#x27;day_strain&#x27;, &#x27;strain_3d_sum&#x27;, &#x27;strain_7d_avg&#x27;,
+         &#x27;run_min&#x27;, &#x27;run_min_7d&#x27;, &#x27;strength_min_14d&#x27;, &#x27;steps&#x27;, &#x27;hrv_14d_avg&#x27;]
+sub = df[feats + [&#x27;next_recovery&#x27;]].dropna(subset=[&#x27;next_recovery&#x27;]).copy()
+X = sub[feats]; y = sub[&#x27;next_recovery&#x27;]
+
+tscv = TimeSeriesSplit(n_splits=5)
+maes, r2s = [], []
+for tr, te in tscv.split(X):
+    model = xgb.XGBRegressor(n_estimators=180, max_depth=3, learning_rate=0.05, subsample=0.8, random_state=42)
+    model.fit(X.iloc[tr], y.iloc[tr])
+    pred = model.predict(X.iloc[te])
+    maes.append(mean_absolute_error(y.iloc[te], pred))
+    r2s.append(r2_score(y.iloc[te], pred))
+print(f&#x27;Next-Day Recovery 5-Fold TimeSeriesSplit: MAE = {np.mean(maes):.2f} % pts | R2 = {np.mean(r2s):.3f} (n={len(sub)})&#x27;)</code></pre>
+                  <pre class="nb-out">Next-Day Recovery 5-Fold TimeSeriesSplit: MAE = 12.42 % pts | R2 = -0.051 (n=1511)
+</pre>
+                </div>
+                
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">In [2]</div>
+                  <pre class="nb-code"><code>model_full = xgb.XGBRegressor(n_estimators=180, max_depth=3, learning_rate=0.05, subsample=0.8, random_state=42)
+model_full.fit(X, y)
+explainer = shap.TreeExplainer(model_full)
+shap_vals = explainer.shap_values(X)
+imp = pd.Series(np.abs(shap_vals).mean(axis=0), index=feats).sort_values(ascending=True)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+imp.plot.barh(ax=ax, color=&#x27;#6366f1&#x27;, alpha=0.9)
+ax.set_title(&#x27;Mean |SHAP| Feature Importance — Next-Day WHOOP Recovery&#x27;)
+ax.set_xlabel(&#x27;Mean |SHAP value| (% recovery points)&#x27;)
+plt.tight_layout(); plt.show()</code></pre>
+                  <pre class="nb-out">/tmp/ipykernel_134581/2628433162.py:11: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.tight_layout(); plt.show()
+</pre>
+                </div>
+                
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">In [3]</div>
+                  <pre class="nb-code"><code>from fitness_health.reporting.explanations import MODULE_EXPLANATIONS
+pd.set_option(&#x27;display.max_colwidth&#x27;, 160)
+store = OutputStore(settings)
+ml_runs = store.list_runs(domain=&#x27;modeling&#x27;)
+pd.DataFrame([
+    {
+        &#x27;module&#x27;: r.name,
+        &#x27;figures&#x27;: len(r.figures),
+        &#x27;plain_english_finding&#x27;: MODULE_EXPLANATIONS[r.name].interpretation if r.name in MODULE_EXPLANATIONS else (r.highlights[0] if r.highlights else &#x27;&#x27;),
+    }
+    for r in ml_runs
+])</code></pre>
+                  <div class="nb-html-out"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>module</th>
+      <th>figures</th>
+      <th>plain_english_finding</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>run_5_extra_analytics</td>
+      <td>1</td>
+      <td>Biggest individual spikes hit +72 to +93 mg/dL (e.g., Chicken Pancit Bihon noodles: +80 mg/dL, iAUC 5,293; Mandarin + Orange Juice: +72.5 mg/dL; large 320g+...</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>run_7_frontier_ds</td>
+      <td>3</td>
+      <td>NOTEARS automatically rediscovers the exact physiological causal chain from raw data without being told biology: HRV → Recovery (+0.692), HRV → RHR (−0.466)...</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>run_9_models</td>
+      <td>3</td>
+      <td>Conformal Prediction delivers tightly calibrated 90% VO2 Max bands (±1.12 pts half-width, 87.9% empirical coverage, MAE = 0.674). Inverse RL reveals your ac...</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>run_abm_simulation</td>
+      <td>2</td>
+      <td>Strategy C (Bike + Strength) maximizes Green days (69.9% vs. 52.1% baseline). Strategy A (Alternating Pro) delivers the best all-around composite (48.9 VO2 ...</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>run_classic_9_ds_cs_suite</td>
+      <td>3</td>
+      <td>Just 3 PCA components explain 63.4% of all daily biometric variation: PC1 (28.5%) is 'Autonomic Readiness' (Recovery +0.55, HRV +0.52, RHR −0.46), and PC2 (...</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>run_classic_stats_ml_and_rag</td>
+      <td>1</td>
+      <td>Accounting for seasonal/yearly baseline shifts via random intercepts confirms HRV is the dominant within-quarter recovery driver (+3.06 ms standardized effe...</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>run_deep_analytics_4</td>
+      <td>2</td>
+      <td>Non-workout daytime HR averages 59.3 bpm (spike threshold 75.2 bpm). Controlling for other factors across 136 Macroscope days, higher dinner sodium (+0.41 b...</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>run_final_models</td>
+      <td>2</td>
+      <td>Weight GP learns a 32.7-day smooth length-scale (14d forecast ≈ 186 lbs). The 4-state HMM cleanly separates 'Peak Fitness' (310d: RHR 38.5, HRV 148, Rec 82....</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>run_genai_5</td>
+      <td>2</td>
+      <td>Conditional Diffusion generates well-calibrated 5-day probabilistic recovery forecasts (median MAE = 12.3%, 71.7% p10–p90 interval coverage, CRPS = 8.39). H...</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>run_graph_suite</td>
+      <td>1</td>
+      <td>During Peak Fitness (Aug–Sep 2026), autonomic coupling tightens dramatically: Recovery↔HRV hits +0.92, Recovery↔RHR −0.75, and RHR↔HRV −0.71. Higher network...</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>run_illness_early_warning</td>
+      <td>1</td>
+      <td>Same-day illness detection reaches ROC-AUC = 0.725 (Gradient Boosting; LogReg = 0.716), revealing a clear physiological cascade: Healthy baseline (72.0% rec...</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>run_ml_suite</td>
+      <td>4</td>
+      <td>The FQI RL policy raises expected multi-day Q-value from 1.96 (observed behavior) to 2.27 (+16% improvement) across every recovery zone — especially on Red ...</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>run_remaining_5</td>
+      <td>2</td>
+      <td>The 1D-CNN/TCN confirms strong next-day RHR spike detection (ROC-AUC = 0.700), while the 2D VAE compresses multi-metric days into a 2D health map that visua...</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>run_rl_suite</td>
+      <td>2</td>
+      <td>Safe CMDP cleanly differentiates by readiness: on Yellow mornings it recommends Rest (&lt;8, 37%) or controlled Aerobic (36%), and on Red mornings it allocates...</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>run_rnn_suite</td>
+      <td>1</td>
+      <td>Sequence models are genuinely strong at warning of next-day RHR spikes (RNN ROC-AUC = 0.807, GRU ROC-AUC = 0.801, 74.2% accuracy), while next-day Yellow/Red...</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>run_sota_suite</td>
+      <td>2</td>
+      <td>Chronos zero-shot forecasts 14-day forward RHR at a 41 bpm median (30d backtest MAE = 3.95 bpm; wider uncertainty during late-2026 regime shifts), Sentence-...</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>train_shap_models</td>
+      <td>12</td>
+      <td>14-day VO2 Max is strongly predictable (CV R² = 0.702, MAE = 1.02 pts) and Pre-Run Pace is moderately predictable (CV R² = 0.337, MAE = 0.54 min/mi). Honest...</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+                </div>
+                <div class="nb-md"><h3>Plain-English Summary &amp; Caveats</h3>
+<ul>
+<li><strong>What is predictable vs. intrinsically noisy?</strong> Medium-horizon fitness (<strong>14d VO2 Max: <code>R² = 0.702</code></strong>, Conformal 90% band <strong>±1.12 pts</strong>) and binary <strong>next-day RHR spikes ≥2 bpm</strong> (<strong>RNN/GRU <code>ROC-AUC = 0.807</code></strong>) are reliably predictable. Raw next-day recovery % has high night-to-night biological variance (<code>MAE ≈ 12.6%</code>), which is why causal estimators, HMM latent states, and Safe RL policies are far more actionable than chasing single-point recovery forecasts.</li>
+<li>Full plain-English guides and all 43 charts across the 16 ML/RL/DL/Graph/ABM/GenAI/SOTA modules live in <a href="../reports/ml_modeling.html"><code>reports/ml_modeling.html</code></a>.</li>
+</ul></div>
+    <footer class="footer">
+      Rendered from <code>notebooks/05_ml_shap_and_predictive_modeling.ipynb</code> by <code>fitness-health report</code>.
+    </footer>
+  </main>
+  
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem("fitness_lab_theme");
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  const btn = document.getElementById("themeToggle");
+  const syncLbl = () => {
+    if (!btn) return;
+    const isLight = root.getAttribute("data-theme") === "light";
+    btn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+  };
+  syncLbl();
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("fitness_lab_theme", next);
+      syncLbl();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 — Health Marketing Mix Modeling (MMM) &amp; Weekly Training Budget Optimization — Fitness Lab Notebook</title>
+  <style>
+:root {
+  --bg: #0a0e18;
+  --surface: #111827;
+  --surface-2: #182235;
+  --chart-bg: #0b1120;
+  --border: #24324a;
+  --text: #edf2fa;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-2: #818cf8;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --ring-track: #1e293b;
+  --topbar-bg: rgba(10, 14, 24, 0.88);
+  --hero-bg: linear-gradient(135deg, #121c34 0%, #0f172a 58%, #1a1638 100%);
+  --takeaway-bg: rgba(16, 185, 129, 0.10);
+  --takeaway-border: rgba(16, 185, 129, 0.32);
+  --takeaway-text: #d1fae5;
+  --takeaway-strong: #6ee7b7;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+  --radius: 13px;
+}
+:root[data-theme="light"] {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --chart-bg: #f8fafc;
+  --border: #dde5f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+  --accent-2: #4f46e5;
+  --green: #059669;
+  --amber: #d97706;
+  --red: #dc2626;
+  --ring-track: #e2e8f0;
+  --topbar-bg: rgba(255, 255, 255, 0.90);
+  --hero-bg: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #eef2ff 100%);
+  --takeaway-bg: rgba(5, 150, 105, 0.08);
+  --takeaway-border: rgba(5, 150, 105, 0.28);
+  --takeaway-text: #064e3b;
+  --takeaway-strong: #047857;
+  --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 11px 22px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; color: var(--text); }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 0.86rem; }
+.nav a { color: var(--muted); padding: 5px 10px; border-radius: 8px; font-weight: 500; transition: all 0.14s ease; }
+.nav a:hover, .nav a.active { color: var(--text); background: var(--surface-2); text-decoration: none; }
+.theme-btn {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 0.82rem; font-weight: 600;
+  cursor: pointer; transition: border-color 0.15s ease;
+}
+.theme-btn:hover { border-color: var(--accent); }
+.container { max-width: 1280px; margin: 0 auto; padding: 26px 22px 64px; }
+.hero {
+  background: var(--hero-bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 8px; font-size: 1.95rem; letter-spacing: -0.025em; }
+.hero p { margin: 0; color: var(--muted); max-width: 840px; }
+.meta-row { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; color: var(--muted); }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px; font-size: 0.79rem; font-weight: 500;
+}
+.pill.ok { border-color: rgba(16,185,129,0.42); color: var(--green); }
+.pill.skip { border-color: rgba(245,158,11,0.42); color: var(--amber); }
+.pill.fail { border-color: rgba(239,68,68,0.42); color: var(--red); }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.kpi .label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi .val { font-size: 1.6rem; font-weight: 800; margin: 4px 0 2px; color: var(--text); }
+.kpi .sub { font-size: 0.79rem; color: var(--muted); }
+.section-title { font-size: 1.32rem; margin: 30px 0 14px; letter-spacing: -0.015em; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 0.9rem; }
+.card-links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.84rem; }
+.btn {
+  display: inline-block; padding: 7px 13px; border-radius: 9px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-weight: 600;
+}
+.btn.primary { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.analysis-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.analysis-header {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.analysis-header h3 { margin: 0; font-size: 1.15rem; }
+.code-tag { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; color: var(--accent-2); }
+.highlights {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.highlights ul { margin: 0; padding-left: 18px; }
+.highlights li { margin: 3px 0; color: var(--text); }
+.fig-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.fig-box {
+  background: var(--chart-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+.fig-box img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+}
+.fig-caption { font-size: 0.78rem; color: var(--muted); margin-top: 6px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--surface-2); color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; }
+tr:last-child td { border-bottom: none; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: 0.84rem; }
+pre.log { background: var(--chart-bg); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.76rem; color: var(--muted); max-height: 360px; border: 1px solid var(--border); }
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.explain-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+}
+.explain-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.takeaway-box {
+  background: var(--takeaway-bg);
+  border: 1px solid var(--takeaway-border);
+  border-radius: 10px;
+  padding: 13px 16px;
+  margin: 10px 0 14px;
+  font-size: 0.92rem;
+  color: var(--takeaway-text);
+}
+.takeaway-box strong { color: var(--takeaway-strong); }
+.filter-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  margin: 14px 0 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px;
+}
+.filter-bar input[type="search"] {
+  flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.9rem;
+}
+.filter-bar input[type="search"]:focus { outline: none; border-color: var(--accent); }
+.filter-count { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
+.lightbox {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(5, 8, 15, 0.92); backdrop-filter: blur(6px);
+  align-items: center; justify-content: center; flex-direction: column; padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.65); }
+.lightbox-cap { margin-top: 12px; color: #f8fafc; font-size: 0.92rem; text-align: center; max-width: 80vw; }
+.lightbox-close {
+  position: fixed; top: 18px; right: 24px; background: #1e293b; color: #fff;
+  border: 1px solid #334155; border-radius: 999px; width: 38px; height: 38px;
+  font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
+.footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; text-align: center; }
+
+
+.nb-md { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+.nb-md h1, .nb-md h2, .nb-md h3 { margin: 0 0 8px; }
+.nb-md p { margin: 6px 0; color: var(--text); }
+.nb-md ul { margin: 6px 0 8px; padding-left: 20px; }
+.nb-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.nb-in-lbl { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; font-family: ui-monospace, monospace; }
+.nb-code { background: var(--pre-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.80rem; margin: 0; color: var(--text); }
+.nb-out { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; overflow-x: auto; font-size: 0.79rem; margin: 10px 0 0; color: var(--muted); max-height: 360px; }
+.nb-html-out { overflow-x: auto; margin-top: 10px; }
+</style>
+</head>
+<body>
+  <header class="topbar"><div class="brand">🧬 Fitness Lab</div><nav class="nav"><a href="../cockpit.html" class="">🎯 Cockpit</a><a href="../index.html" class="">Overview</a><a href="../guide.html" class="">📖 Guide</a><a href="../causal_inference.html" class="">⚗️ Causal</a><a href="../health_mmm.html" class="">📈 Health</a><a href="../glucose_cgm.html" class="">🩸 Dexcom</a><a href="../physiology_nutrition.html" class="">❤️ Physiology</a><a href="../ml_modeling.html" class="">🧠 Predictive</a><button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light or dark theme">☀️ Light</button></nav></header>
+  <main class="container">
+    <section class="hero" style="padding:24px 28px;margin-bottom:18px;">
+      <h1 style="margin:0 0 6px;font-size:1.68rem;">📓 04 — Health Marketing Mix Modeling (MMM) &amp; Weekly Training Budget Optimization</h1>
+      <p style="margin:0;">Executed Jupyter notebook rendered with all charts and outputs for instant browser viewing.</p>
+      <div class="meta-row">
+        <span class="pill ok">5 cells</span>
+        <span class="pill">Updated 2026-12-24 01:48 UTC</span>
+        <a class="btn primary" href="https://github.com/geoffkip/fitness_lab/blob/main/notebooks/04_health_mmm_and_habit_optimization.ipynb" target="_blank" rel="noopener">View .ipynb on GitHub ↗</a>
+        <a class="btn" href="../index.html">← Back to Overview</a>
+        <a class="btn" href="../cockpit.html">🎯 Today&rsquo;s Cockpit</a>
+      </div>
+    </section>
+    <div class="nb-md"><h1>04 — Health Marketing Mix Modeling (MMM) &amp; Weekly Training Budget Optimization</h1>
+<p>Applies Marketing Mix Modeling math (<strong>Geometric Adstock Carryover</strong> = how fitness from this week&#x27;s workouts persists into future weeks + <strong>Hill Saturation</strong> = diminishing returns at very high volume) to Running, Cycling, Strength, and Walking to model <strong>Garmin VO2 Max</strong> and solve for the optimal weekly 6.0-hour training allocation.</p>
+<div class="takeaway-box"><strong>New to Adstock, Hill Saturation, or Bayesian MCMC?</strong> See <a href="../reports/GUIDE.md"><code>reports/GUIDE.md</code></a>.</div></div>
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">In [1]</div>
+                  <pre class="nb-code"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from fitness_health.mmm.run_health_mmm import geometric_adstock, hill_saturation, load_panels
+from fitness_health.output_store import OutputStore
+from fitness_health.config import get_settings
+
+plt.style.use(&#x27;seaborn-v0_8-whitegrid&#x27;)
+settings = get_settings()
+daily, weekly = load_panels()
+print(f&#x27;Weekly VO2 panel: {len(weekly)} weeks | Daily Recovery panel: {len(daily)} days&#x27;)
+weekly[[&#x27;running&#x27;, &#x27;cycling&#x27;, &#x27;strength&#x27;, &#x27;walking&#x27;, &#x27;vo2_max&#x27;]].describe().round(2).loc[[&#x27;count&#x27;,&#x27;mean&#x27;,&#x27;50%&#x27;,&#x27;max&#x27;]]</code></pre>
+                  <pre class="nb-out">Weekly VO2 panel: 365 weeks | Daily Recovery panel: 2548 days
+</pre><div class="nb-html-out"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>running</th>
+      <th>cycling</th>
+      <th>strength</th>
+      <th>walking</th>
+      <th>vo2_max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>365.00</td>
+      <td>365.00</td>
+      <td>365.00</td>
+      <td>365.00</td>
+      <td>266.00</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>2.62</td>
+      <td>0.31</td>
+      <td>0.80</td>
+      <td>0.71</td>
+      <td>48.45</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>2.40</td>
+      <td>0.00</td>
+      <td>0.53</td>
+      <td>0.32</td>
+      <td>48.48</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>7.92</td>
+      <td>3.44</td>
+      <td>3.58</td>
+      <td>5.08</td>
+      <td>52.93</td>
+    </tr>
+  </tbody>
+</table>
+</div></div>
+                </div>
+                
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">In [2]</div>
+                  <pre class="nb-code"><code>fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+x_grid = np.linspace(0, 8, 200)
+for label, k, s, col in [
+    (&#x27;Running (k=2.5h, s=1.4)&#x27;, 2.5, 1.4, &#x27;#ef4444&#x27;),
+    (&#x27;Cycling (k=3.0h, s=1.2)&#x27;, 3.0, 1.2, &#x27;#3b82f6&#x27;),
+    (&#x27;Strength (k=1.8h, s=1.3)&#x27;, 1.8, 1.3, &#x27;#10b981&#x27;),
+    (&#x27;Walking (k=4.0h, s=1.1)&#x27;, 4.0, 1.1, &#x27;#f59e0b&#x27;),
+]:
+    axes[0].plot(x_grid, hill_saturation(x_grid, k, s), lw=2.2, color=col, label=label)
+axes[0].set_title(&#x27;Hill Diminishing-Returns Saturation Curves&#x27;)
+axes[0].set_xlabel(&#x27;Adstocked Weekly Volume (hrs/wk)&#x27;); axes[0].set_ylabel(&#x27;Saturation (0–1)&#x27;); axes[0].legend()
+
+w_recent = weekly.tail(52).set_index(&#x27;dt&#x27;)
+w_recent[[&#x27;running&#x27;, &#x27;cycling&#x27;, &#x27;strength&#x27;, &#x27;walking&#x27;]].plot.area(ax=axes[1], alpha=0.8, color=[&#x27;#ef4444&#x27;,&#x27;#3b82f6&#x27;,&#x27;#10b981&#x27;,&#x27;#f59e0b&#x27;])
+axes[1].set_title(&#x27;Weekly Training Modality Mix (Last 52 Weeks)&#x27;)
+axes[1].set_ylabel(&#x27;Hours / Week&#x27;)
+plt.tight_layout(); plt.show()</code></pre>
+                  
+                </div>
+                
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">In [3]</div>
+                  <pre class="nb-code"><code>from fitness_health.reporting.explanations import MODULE_EXPLANATIONS
+store = OutputStore(settings)
+mmm_runs = store.list_runs(domain=&#x27;mmm&#x27;)
+for r in mmm_runs:
+    print(f&#x27;=== {r.title} [{r.status}] ===&#x27;)
+    if r.name in MODULE_EXPLANATIONS:
+        print(&#x27;  Plain English:&#x27;, MODULE_EXPLANATIONS[r.name].interpretation)
+    for h in r.highlights[:5]:
+        print(&#x27;  [metric]&#x27;, h)</code></pre>
+                  <pre class="nb-out">=== Bayesian Non-Negative MMM vs. Ridge MMM [success] ===
+  Plain English: Achieves R² = 0.335 (MAE = 1.81 pts) with clean, physiologically coherent attribution: Running (β = +10.7, 8.2-wk half-life) and Walking (β = +6.5, 3.6-wk half-life) drive VO2 Max gains. Optimal 6.0 hr/wk VO2 budget: 3.70h Running + 2.30h Walking (+0.60 VO2 pts marginal ROI per +0.5h), vs. your 2026 actual 1.70h Run / 1.35h Walk.
+  [metric] WEEKLY VO2 MAX MMM COMPARISON: UNCONSTRAINED RIDGE vs. BAYESIAN NON-NEGATIVE (MERIDIAN/PYMC STYLE)
+  [metric] Ridge MMM (unconstrained) : n=266 | R²=0.368 | MAE=1.793 pts | Baseline=48.34
+  [metric] Bayesian MMM (HalfNormal&gt;=0): n=266 | R²=0.335 | MAE=1.814 pts | Baseline=43.84 | σ=2.22
+  [metric] Channel | Ridge β Ridge C | Bayes β 90% CI Bayes C | α (HL wks) Sat k
+  [metric] running | +3.756 +1.163 | +10.737 [ 3.27, 6.93] +3.406 | 0.92 ( 8.2w) 5.17h
+=== Health Marketing Mix Model (Ridge + Hill) [success] ===
+  Plain English: Explains R² = 0.368 of weekly VO2 Max (MAE = 1.79 pts). Running has a long 6.6-week aerobic half-life (α = 0.90) and contributes +1.16 VO2 pts above baseline. Note: unconstrained Ridge can assign negative weights to correlated channels (cycling/strength), which is why the Bayesian Non-Negative MMM below is preferred for budget splits.
+  [metric] 1. WEEKLY FITNESS MMM — KPI: GARMIN VO2 MAX (2020–2026)
+  [metric] Observed weeks: 266 | R² = 0.368 | MAE = 1.793 pts | Baseline = 48.34 pts
+  [metric] Channel | Adstock α | Half-Life | Sat k | Beta | Avg Contrib
+  [metric] running | 0.90 | 6.6 wes | 5.37h | +3.756 | +1.163 pts
+  [metric] cycling | 0.85 | 4.3 wes | 0.30h | -2.722 | -0.978 pts
+=== PyMC-Marketing Full NUTS MCMC MMM [success] ===
+  Plain English: Confirms full posterior uncertainty bounds over every channel&#x27;s adstock decay, saturation curve, and weekly VO2 Max contribution — validating the faster MAP approximation with full MCMC convergence diagnostics.
+  [metric] REAL PYMC-MARKETING (v1.6.1) BAYESIAN MCMC MMM — WEEKLY GARMIN VO2 MAX
+  [metric] Weekly grid: 294 weeks (2020-03-02 to 2025-10-13) | raw observed VO2 weeks: 258
+  [metric] Fitting PyMC NUTS sampler (2 chains x 400 draws, tune=400, target_accept=0.90)...
+  [metric] --- Posterior Parameter Summary (PyMC-Marketing MCMC) ---
+  [metric] adstock_alpha[running] 0.859 0.075 0.725 0.956 736.460 505.099 1.006 0.003 0.003
+</pre>
+                </div>
+                <div class="nb-md"><h3>Plain-English Summary &amp; Caveats</h3>
+<ul>
+<li><strong>Why Bayesian Non-Negative MMM matters:</strong> Unconstrained Ridge regression can assign artificial negative weights to strength/cycling when they substitute for running weeks. HalfNormal priors enforce physical realism (β ≥ 0).</li>
+<li><strong>Takeaway:</strong> Running has an <strong>8.2-week</strong> aerobic carryover half-life and Walking <strong>3.6 weeks</strong>. For pure VO2 Max on a 6.0 hr/wk budget, the Bayesian optimum is <strong>3.70h Running + 2.30h Walking</strong> — while retaining strength &amp; cycling for injury resilience, cadence (+1.69 spm), and recovery balance.</li>
+<li>Full MMM response curves and PyMC-Marketing MCMC posteriors are in <a href="../reports/health_mmm.html"><code>reports/health_mmm.html</code></a>.</li>
+</ul></div>
+    <footer class="footer">
+      Rendered from <code>notebooks/04_health_mmm_and_habit_optimization.ipynb</code> by <code>fitness-health report</code>.
+    </footer>
+  </main>
+  
+<div id="chartLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Chart zoom viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-cap" id="lightboxCap"></div>
+</div>
+<script>
+(function(){
+  const input = document.getElementById('filterInput');
+  const countEl = document.getElementById('filterCount');
+  if (input) {
+    const targetSel = input.getAttribute('data-target') || '.analysis-card';
+    const items = Array.from(document.querySelectorAll(targetSel));
+    const update = () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(el => {
+        const match = !q || el.textContent.toLowerCase().includes(q);
+        el.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (countEl) countEl.textContent = shown + ' / ' + items.length + ' shown';
+    };
+    input.addEventListener('input', update);
+    update();
+  }
+  const lb = document.getElementById('chartLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCap');
+  const lbClose = document.getElementById('lightboxClose');
+  if (lb && lbImg) {
+    document.querySelectorAll('.fig-box a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const img = a.querySelector('img');
+        if (!img) return;
+        e.preventDefault();
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.alt || '';
+        lb.classList.add('open');
+      });
+    });
+    const close = () => lb.classList.remove('open');
+    lbClose.addEventListener('click', close);
+    lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const saved = localStorage.getItem("fitness_lab_theme");
+  if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  const btn = document.getElementById("themeToggle");
+  const syncLbl = () => {
+    if (!btn) return;
+    const isLight = root.getAttribute("data-theme") === "light";
+    btn.textContent = isLight ? "🌙 Dark" : "☀️ Light";
+  };
+  syncLbl();
+  if (btn) {
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("fitness_lab_theme", next);
+      syncLbl();
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -552,18 +552,26 @@ INTERACTIVE_UI_HTML = """
 """ + THEME_SCRIPT
 
 
-def _nav_html(active_slug: str) -> str:
+GITHUB_REPO_URL = "https://github.com/geoffkip/fitness_lab"
+
+
+def _notebook_html_href(notebook_rel: str) -> str:
+    """Map ../notebooks/<stem>.ipynb to its GitHub-Pages-hosted HTML copy."""
+    return f"notebooks/{Path(notebook_rel).stem}.html"
+
+
+def _nav_html(active_slug: str, prefix: str = "") -> str:
     links = [
-        '<a href="cockpit.html" class="' + ("active" if active_slug == "cockpit" else "") + '">🎯 Cockpit</a>',
-        '<a href="index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>',
-        '<a href="guide.html" class="' + ("active" if active_slug == "guide" else "") + '">📖 Guide</a>',
+        f'<a href="{prefix}cockpit.html" class="' + ("active" if active_slug == "cockpit" else "") + '">🎯 Cockpit</a>',
+        f'<a href="{prefix}index.html" class="' + ("active" if active_slug == "index" else "") + '">Overview</a>',
+        f'<a href="{prefix}guide.html" class="' + ("active" if active_slug == "guide" else "") + '">📖 Guide</a>',
     ]
     for dom, meta in DOMAIN_META.items():
         if dom == "reporting":
             continue
         cls = "active" if active_slug == meta["slug"] else ""
         short_lbl = meta["title"].split(" ")[0].rstrip(",:")
-        links.append(f'<a href="{meta["slug"]}.html" class="{cls}">{meta["icon"]} {short_lbl}</a>')
+        links.append(f'<a href="{prefix}{meta["slug"]}.html" class="{cls}">{meta["icon"]} {short_lbl}</a>')
     links.append('<button type="button" id="themeToggle" class="theme-btn" aria-label="Toggle light or dark theme">☀️ Light</button>')
     return (
         '<header class="topbar">'
@@ -571,6 +579,170 @@ def _nav_html(active_slug: str) -> str:
         f'<nav class="nav">{"".join(links)}</nav>'
         '</header>'
     )
+
+
+def _md_to_simple_html(md_text: str) -> str:
+    """Lightweight Markdown-to-HTML converter for Jupyter notebook markdown cells."""
+    import re
+
+    def inline_fmt(s: str) -> str:
+        s = html.escape(s)
+        s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+        s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+        s = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+        return s
+
+    out: list[str] = []
+    in_list = False
+    for raw_line in md_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            continue
+        if line.startswith("### "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<h3>{inline_fmt(line[4:])}</h3>")
+        elif line.startswith("## "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<h2>{inline_fmt(line[3:])}</h2>")
+        elif line.startswith("# "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<h1>{inline_fmt(line[2:])}</h1>")
+        elif line.startswith(("- ", "* ")):
+            if not in_list:
+                out.append("<ul>")
+                in_list = True
+            out.append(f"<li>{inline_fmt(line[2:])}</li>")
+        elif line.startswith("> "):
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f'<div class="takeaway-box">{inline_fmt(line[2:])}</div>')
+        else:
+            if in_list:
+                out.append("</ul>")
+                in_list = False
+            out.append(f"<p>{inline_fmt(line)}</p>")
+    if in_list:
+        out.append("</ul>")
+    return "\n".join(out)
+
+
+def _render_notebook_html(nb_path: Path, generated_at: str) -> str:
+    """Render an executed .ipynb file into a themed, self-contained HTML page inside reports/notebooks/."""
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    cells = nb.get("cells") or []
+    title = nb_path.stem.replace("_", " ").title()
+    for c in cells:
+        if c.get("cell_type") == "markdown":
+            src = "".join(c.get("source") or [])
+            for ln in src.splitlines():
+                if ln.strip().startswith("# "):
+                    title = ln.strip()[2:].strip()
+                    break
+            break
+
+    cell_blocks: list[str] = []
+    for idx, cell in enumerate(cells, start=1):
+        ctype = cell.get("cell_type")
+        src = "".join(cell.get("source") or [])
+        if ctype == "markdown":
+            if src.strip():
+                cell_blocks.append(f'<div class="nb-md">{_md_to_simple_html(src)}</div>')
+        elif ctype == "code":
+            ec = cell.get("execution_count")
+            in_lbl = f"In [{ec if ec is not None else idx}]"
+            out_parts: list[str] = []
+            for o in cell.get("outputs") or []:
+                otype = o.get("output_type")
+                if otype == "stream":
+                    txt = "".join(o.get("text") or [])
+                    if txt.strip():
+                        out_parts.append(f'<pre class="nb-out">{html.escape(txt)}</pre>')
+                elif otype in ("display_data", "execute_result"):
+                    odata = o.get("data") or {}
+                    if "image/png" in odata:
+                        b64 = "".join(odata["image/png"]).replace("\n", "")
+                        out_parts.append(
+                            f'<div class="fig-box" style="margin-top:10px;">'
+                            f'<a href="data:image/png;base64,{b64}">'
+                            f'<img src="data:image/png;base64,{b64}" alt="{html.escape(title)} chart {idx}" loading="lazy">'
+                            f'</a><div class="fig-cap">Click chart to zoom · Cell {idx}</div></div>'
+                        )
+                    elif "text/html" in odata:
+                        raw_h = "".join(odata["text/html"])
+                        out_parts.append(f'<div class="nb-html-out">{raw_h}</div>')
+                    elif "text/plain" in odata:
+                        txt = "".join(odata["text/plain"])
+                        if txt.strip() and not txt.strip().startswith("<Figure "):
+                            out_parts.append(f'<pre class="nb-out">{html.escape(txt)}</pre>')
+                elif otype == "error":
+                    ename = o.get("ename", "Error")
+                    evalue = o.get("evalue", "")
+                    out_parts.append(f'<pre class="nb-out" style="color:var(--red);">{html.escape(f"{ename}: {evalue}")}</pre>')
+            outputs_html = "".join(out_parts)
+            cell_blocks.append(
+                f"""
+                <div class="nb-cell">
+                  <div class="nb-in-lbl">{html.escape(in_lbl)}</div>
+                  <pre class="nb-code"><code>{html.escape(src)}</code></pre>
+                  {outputs_html}
+                </div>
+                """
+            )
+
+    gh_url = f"{GITHUB_REPO_URL}/blob/main/notebooks/{nb_path.name}"
+    nb_css = """
+.nb-md { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+.nb-md h1, .nb-md h2, .nb-md h3 { margin: 0 0 8px; }
+.nb-md p { margin: 6px 0; color: var(--text); }
+.nb-md ul { margin: 6px 0 8px; padding-left: 20px; }
+.nb-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.nb-in-lbl { font-size: 0.72rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; font-family: ui-monospace, monospace; }
+.nb-code { background: var(--pre-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; overflow-x: auto; font-size: 0.80rem; margin: 0; color: var(--text); }
+.nb-out { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; overflow-x: auto; font-size: 0.79rem; margin: 10px 0 0; color: var(--muted); max-height: 360px; }
+.nb-html-out { overflow-x: auto; margin-top: 10px; }
+"""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(title)} — Fitness Lab Notebook</title>
+  <style>{SHARED_CSS}\n{nb_css}</style>
+</head>
+<body>
+  {_nav_html("notebooks", prefix="../")}
+  <main class="container">
+    <section class="hero" style="padding:24px 28px;margin-bottom:18px;">
+      <h1 style="margin:0 0 6px;font-size:1.68rem;">📓 {html.escape(title)}</h1>
+      <p style="margin:0;">Executed Jupyter notebook rendered with all charts and outputs for instant browser viewing.</p>
+      <div class="meta-row">
+        <span class="pill ok">{len(cells)} cells</span>
+        <span class="pill">Updated {html.escape(generated_at)}</span>
+        <a class="btn primary" href="{html.escape(gh_url)}" target="_blank" rel="noopener">View .ipynb on GitHub ↗</a>
+        <a class="btn" href="../index.html">← Back to Overview</a>
+        <a class="btn" href="../cockpit.html">🎯 Today&rsquo;s Cockpit</a>
+      </div>
+    </section>
+    {"".join(cell_blocks)}
+    <footer class="footer">
+      Rendered from <code>notebooks/{html.escape(nb_path.name)}</code> by <code>fitness-health report</code>.
+    </footer>
+  </main>
+  {INTERACTIVE_UI_HTML}
+</body>
+</html>
+"""
 
 
 def _status_pill(status: str) -> str:
@@ -684,7 +856,7 @@ def _render_domain_html(
         <a class="btn primary" href="{html.escape(meta['slug'])}.md">View Markdown Report</a>
         <a class="btn" href="cockpit.html">🎯 Today's Cockpit</a>
         <a class="btn" href="guide.html">📖 Data &amp; Methods Guide</a>
-        <a class="btn" href="{html.escape(meta['notebook'])}">Open Jupyter Notebook</a>
+        <a class="btn" href="{html.escape(_notebook_html_href(meta['notebook']))}">📓 Open Notebook</a>
       </div>
     </section>
     <div class="filter-bar">
@@ -914,7 +1086,7 @@ def _render_index_html(
           <div class="card-links">
             <a class="btn primary" href="{meta['slug']}.html">HTML Report</a>
             <a class="btn" href="{meta['slug']}.md">Markdown</a>
-            <a class="btn" href="{meta['notebook']}">Notebook</a>
+            <a class="btn" href="{html.escape(_notebook_html_href(meta['notebook']))}">📓 Notebook</a>
           </div>
         </div>
         """)
@@ -1283,5 +1455,14 @@ def generate_all_reports(settings: Settings | None = None) -> list[str]:
         md_path = settings.reports_dir / f"{meta['slug']}.md"
         md_path.write_text(_render_domain_md(dom, dom_runs, fig_map, generated_at))
         written.append(str(md_path))
+
+    # Render executed Jupyter notebooks to styled HTML inside reports/notebooks/ for GitHub Pages
+    if settings.notebooks_dir.exists():
+        nb_out_dir = settings.reports_dir / "notebooks"
+        nb_out_dir.mkdir(parents=True, exist_ok=True)
+        for nb_path in sorted(settings.notebooks_dir.glob("*.ipynb")):
+            nb_html_path = nb_out_dir / f"{nb_path.stem}.html"
+            nb_html_path.write_text(_render_notebook_html(nb_path, generated_at), encoding="utf-8")
+            written.append(str(nb_html_path))
 
     return written

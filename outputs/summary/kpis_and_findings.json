@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-25 02:16 UTC",
+  "generated_at": "2026-12-25 02:23 UTC",
   "kpis": {
     "overview": {
       "exists": true,
       "path": "/home/antigravity/health-analytics/health.db",
       "size_mb": 216.46,
-      "total_rows": 720398,
+      "total_rows": 721127,
       "tables": {
         "activities": {
           "rows": 6297,
@@ -166,7 +166,7 @@
           ]
         },
         "pixel_hr_2s": {
-          "rows": 529158,
+          "rows": 529887,
           "min_date": "2026-12-09",
           "max_date": "2026-12-24",
           "columns": [
@@ -179,7 +179,7 @@
         "sync_state": {
           "rows": 4,
           "min_date": "2026-12-06 05:40:56",
-          "max_date": "2026-12-25T02:16:21.984832+00:00",
+          "max_date": "2026-12-25T02:23:39.987114+00:00",
           "columns": [
             "source",
             "last_sync_at",
@@ -204,13 +204,13 @@
       "sync_state": [
         {
           "source": "garmin",
-          "last_sync_at": "2026-12-25T02:16:11.959052+00:00",
+          "last_sync_at": "2026-12-25T02:23:32.240783+00:00",
           "status": "ok",
           "notes": "Synced 100 activities, 2 daily summaries"
         },
         {
           "source": "google_health",
-          "last_sync_at": "2026-12-25T02:16:21.984832+00:00",
+          "last_sync_at": "2026-12-25T02:23:39.987114+00:00",
           "status": "ok",
           "notes": "Synced 196 days, 1000 glucose, 100 temp, 100 nutrition, 569 pts, 30000 hr2s"
         },
@@ -222,7 +222,7 @@
         },
         {
           "source": "whoop",
-          "last_sync_at": "2026-12-25T02:16:10.346477+00:00",
+          "last_sync_at": "2026-12-25T02:23:30.672211+00:00",
           "status": "ok",
           "notes": "Synced 3 cycles, 2 recoveries, 2 sleeps, 1 workouts"
         }
@@ -319,7 +319,7 @@
       }
     },
     "total_figures": 114,
-    "total_duration_sec": 1979.58
+    "total_duration_sec": 1975.27
   },
   "domains": {
     "causal": [
@@ -1775,7 +1775,7 @@
         "name": "run_illness_early_warning",
         "title": "48-Hour Illness & Overtraining Early-Warning Detector",
         "status": "success",
-        "duration_sec": 12.18,
+        "duration_sec": 7.87,
         "figures": [
           "figures/modeling/run_illness_early_warning__illness_early_warning.png"
         ],

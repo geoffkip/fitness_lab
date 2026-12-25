@@ -1,6 +1,6 @@
 # 📖 Plain-English Data, Methods & Metrics Guide
 
-> **Updated:** `2026-12-24 22:32 UTC` | **Interactive HTML Version:** [`guide.html`](guide.html) | **Daily Cockpit:** [`cockpit.html`](cockpit.html) | **Executive Dashboard:** [`index.html`](index.html)
+> **Updated:** `2026-12-25 02:16 UTC` | **Interactive HTML Version:** [`guide.html`](guide.html) | **Daily Cockpit:** [`cockpit.html`](cockpit.html) | **Executive Dashboard:** [`index.html`](index.html)
 
 No econometrics or machine-learning background required. This guide explains every wearable data source in `health.db` and translates every statistical, causal, CGM, MMM, and AI concept used across our 75 analysis modules.
 

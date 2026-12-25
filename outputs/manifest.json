@@ -2134,7 +2134,7 @@
       "analysis_id": "modeling.run_illness_early_warning",
       "description": "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
       "domain": "modeling",
-      "duration_sec": 13.98,
+      "duration_sec": 12.18,
       "exit_code": 0,
       "extra_artifacts": [],
       "figures": [
@@ -2159,7 +2159,7 @@
       ],
       "module": "fitness_health.modeling.run_illness_early_warning",
       "name": "run_illness_early_warning",
-      "ran_at": "2026-12-24T22:32:26.645319+00:00",
+      "ran_at": "2026-12-25T02:16:22.241696+00:00",
       "status": "success",
       "stderr_tail": "",
       "stdout_path": "outputs/runs/modeling/run_illness_early_warning/stdout.txt",
@@ -2964,5 +2964,5 @@
     }
   },
   "schema_version": "1.0",
-  "updated_at": "2026-12-24T22:32:40.640477+00:00"
+  "updated_at": "2026-12-25T02:16:34.429950+00:00"
 }

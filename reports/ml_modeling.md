@@ -2,7 +2,7 @@
 
 > XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.
 
-- **Updated:** `2026-12-25 02:23 UTC`
+- **Updated:** `2026-12-25 13:39 UTC`
 - **Modules Succeeded:** `18/18`
 - **Interactive HTML Version:** [`ml_modeling.html`](ml_modeling.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
@@ -22,7 +22,7 @@
 | `run_final_models` | [Gaussian Process, 4-State HMM & Symbolic/PINN](#run-final-models) | `success` | 18.9s | 2 |
 | `run_genai_5` | [5 Generative AI & GAN-Family Health Models](#run-genai-5) | `success` | 90.2s | 2 |
 | `run_graph_suite` | [Dynamic Health Graphs, Graphical Lasso & Node2Vec](#run-graph-suite) | `success` | 20.1s | 1 |
-| `run_illness_early_warning` | [48-Hour Illness & Overtraining Early-Warning Detector](#run-illness-early-warning) | `success` | 7.9s | 1 |
+| `run_illness_early_warning` | [48-Hour Illness & Overtraining Early-Warning Detector](#run-illness-early-warning) | `success` | 11.9s | 1 |
 | `run_ml_suite` | [Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue](#run-ml-suite) | `success` | 7.2s | 4 |
 | `run_remaining_5` | [VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB](#run-remaining-5) | `success` | 13.6s | 2 |
 | `run_rl_suite` | [5 Offline Reinforcement Learning Algorithms](#run-rl-suite) | `success` | 8.7s | 2 |
@@ -427,7 +427,7 @@
 
 ## 48-Hour Illness & Overtraining Early-Warning Detector
 
-**Module:** `fitness_health.modeling.run_illness_early_warning` | **Status:** `success` | **Duration:** `7.9s`
+**Module:** `fitness_health.modeling.run_illness_early_warning` | **Status:** `success` | **Duration:** `11.9s`
 
 - **Question:** Can subtle shifts in RHR, HRV, respiratory rate, skin temperature, and recovery warn of approaching illness 24–48 hours before symptoms hit?
 - **Data Used:** 1,528 WHOOP daily records + 1,036 WHOOP Journal days containing 66 logged sick days across 18 distinct illness onset episodes.
@@ -450,13 +450,13 @@
 - `cv_backtest · Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579`
 - `cv_backtest · 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581`
 - `cv_backtest · 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436`
-- `latest_7d_risk [2026-12-18]: date=2026-12-18, rhr_bpm=38, hrv_rmssd_ms=141, recovery_score=83, stress_index=-0.61, illness_risk_pct=37`
 - `latest_7d_risk [2026-12-19]: date=2026-12-19, rhr_bpm=40, hrv_rmssd_ms=140, recovery_score=85, stress_index=-0.38, illness_risk_pct=31.9`
 - `latest_7d_risk [2026-12-20]: date=2026-12-20, rhr_bpm=41, hrv_rmssd_ms=130, recovery_score=66, stress_index=0.53, illness_risk_pct=14.5`
 - `latest_7d_risk [2026-12-21]: date=2026-12-21, rhr_bpm=41, hrv_rmssd_ms=137, recovery_score=81, stress_index=-0.02, illness_risk_pct=35.6`
 - `latest_7d_risk [2026-12-22]: date=2026-12-22, rhr_bpm=39, hrv_rmssd_ms=134, recovery_score=71, stress_index=-0.44, illness_risk_pct=23.8`
 - `latest_7d_risk [2026-12-23]: date=2026-12-23, rhr_bpm=40, hrv_rmssd_ms=134, recovery_score=70, stress_index=-0.07, illness_risk_pct=26.5`
 - `latest_7d_risk [2026-12-24]: date=2026-12-24, rhr_bpm=40, hrv_rmssd_ms=120, recovery_score=44, stress_index=0.13, illness_risk_pct=9.6`
+- `latest_7d_risk [2026-12-25]: date=2026-12-25, rhr_bpm=40, hrv_rmssd_ms=125, recovery_score=52, stress_index=0.57, illness_risk_pct=33.6`
 
 </details>
 

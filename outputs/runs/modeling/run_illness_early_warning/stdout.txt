@@ -1,5 +1,5 @@
 {
-  "n_total_days": 1529,
+  "n_total_days": 1530,
   "n_journal_days": 1036,
   "n_sick_days": 66,
   "n_sick_episodes": 18,
@@ -73,14 +73,6 @@
   },
   "latest_7d_risk": [
     {
-      "date": "2026-12-18",
-      "rhr_bpm": 38.0,
-      "hrv_rmssd_ms": 140.95,
-      "recovery_score": 83.0,
-      "stress_index": -0.61,
-      "illness_risk_pct": 37.0
-    },
-    {
       "date": "2026-12-19",
       "rhr_bpm": 40.0,
       "hrv_rmssd_ms": 140.04,
@@ -127,9 +119,17 @@
       "recovery_score": 44.0,
       "stress_index": 0.13,
       "illness_risk_pct": 9.6
+    },
+    {
+      "date": "2026-12-25",
+      "rhr_bpm": 40.0,
+      "hrv_rmssd_ms": 124.62,
+      "recovery_score": 52.0,
+      "stress_index": 0.57,
+      "illness_risk_pct": 33.6
     }
   ],
   "current_alert_level": "LOW",
-  "current_date": "2026-12-24",
-  "current_risk_pct": 9.6
+  "current_date": "2026-12-25",
+  "current_risk_pct": 33.6
 }

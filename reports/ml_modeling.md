@@ -2,7 +2,7 @@
 
 > XGBoost + SHAP explainability, classic stats & RAG, signal processing, Offline RL, HMM/Gaussian Processes, 90-day ABM digital twins, GNNs, RNN/LSTM, and Generative AI.
 
-- **Updated:** `2026-12-25 13:39 UTC`
+- **Updated:** `2026-12-25 21:05 UTC`
 - **Modules Succeeded:** `18/18`
 - **Interactive HTML Version:** [`ml_modeling.html`](ml_modeling.html)
 - **Plain-English Data & Methods Guide:** [`GUIDE.md`](GUIDE.md) · [`guide.html`](guide.html)
@@ -22,7 +22,7 @@
 | `run_final_models` | [Gaussian Process, 4-State HMM & Symbolic/PINN](#run-final-models) | `success` | 18.9s | 2 |
 | `run_genai_5` | [5 Generative AI & GAN-Family Health Models](#run-genai-5) | `success` | 90.2s | 2 |
 | `run_graph_suite` | [Dynamic Health Graphs, Graphical Lasso & Node2Vec](#run-graph-suite) | `success` | 20.1s | 1 |
-| `run_illness_early_warning` | [48-Hour Illness & Overtraining Early-Warning Detector](#run-illness-early-warning) | `success` | 11.9s | 1 |
+| `run_illness_early_warning` | [48-Hour Illness & Overtraining Early-Warning Detector](#run-illness-early-warning) | `success` | 12.4s | 1 |
 | `run_ml_suite` | [Offline RL (FQI), Diet NLP & Banister Fitness-Fatigue](#run-ml-suite) | `success` | 7.2s | 4 |
 | `run_remaining_5` | [VAR+IRF, 1D-CNN/TCN, 2D VAE, DTW & Quantile XGB](#run-remaining-5) | `success` | 13.6s | 2 |
 | `run_rl_suite` | [5 Offline Reinforcement Learning Algorithms](#run-rl-suite) | `success` | 8.7s | 2 |
@@ -427,7 +427,7 @@
 
 ## 48-Hour Illness & Overtraining Early-Warning Detector
 
-**Module:** `fitness_health.modeling.run_illness_early_warning` | **Status:** `success` | **Duration:** `11.9s`
+**Module:** `fitness_health.modeling.run_illness_early_warning` | **Status:** `success` | **Duration:** `12.4s`
 
 - **Question:** Can subtle shifts in RHR, HRV, respiratory rate, skin temperature, and recovery warn of approaching illness 24–48 hours before symptoms hit?
 - **Data Used:** 1,528 WHOOP daily records + 1,036 WHOOP Journal days containing 66 logged sick days across 18 distinct illness onset episodes.

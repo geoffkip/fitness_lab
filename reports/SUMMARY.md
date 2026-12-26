@@ -1,6 +1,6 @@
 # Fitness Lab — Master Findings Summary
 
-> **Generated:** `2026-12-25 21:05 UTC` | **Executed Analyses:** `75/75` | **Generated Charts:** `114` | **Database Rows:** `746,134`
+> **Generated:** `2026-12-26 13:14 UTC` | **Executed Analyses:** `75/75` | **Generated Charts:** `114` | **Database Rows:** `771,420`
 
 ## Executive Findings & Actionable Protocol
 
@@ -58,11 +58,11 @@ Personal Meal Health Scoring ranks Chobani yogurt + berries (78.5), home-cooked 
 
 | Metric | Value | Context |
 | :--- | :---: | :--- |
-| WHOOP Recovery Score | **71.3%** | 30d avg: 69.0% · Green days: 61.6% (1,530 days) |
-| WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 134.3 ms · Sleep avg: 7.05 h |
+| WHOOP Recovery Score | **71.2%** | 30d avg: 67.8% · Green days: 61.6% (1,531 days) |
+| WHOOP HRV / RHR | **140.8 ms / 40.1 bpm** | 30d HRV: 133.4 ms · Sleep avg: 7.05 h |
 | VO2 Max (Garmin + Pixel Blended) | **50.4** (all-time avg **49.0**) | 🏆 Highest Peak: **53.0** (Garmin peak **53.0** / latest 48.2 · Pixel peak **52.6** / avg 49.4) · 6,299 activities |
-| Dexcom Stelo CGM | **109.8 mg/dL** | TIR (70–140): 91.4% · GMI: 5.94% (37,444 readings across 53 days) |
-| Nutrition Logs | **4,588 meals** | 228 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
+| Dexcom Stelo CGM | **109.8 mg/dL** | TIR (70–140): 91.4% · GMI: 5.94% (37,444 readings across 55 days) |
+| Nutrition Logs | **4,596 meals** | 228 days · Avg 2373.0 kcal, 105.1g protein, 26.8g fiber |
 | WHOOP Journal | **95,263 entries** | 1,123 days across 196 tracked habits |
 
 ## Plain-English Takeaways by Module

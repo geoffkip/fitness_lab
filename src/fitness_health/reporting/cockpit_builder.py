@@ -327,17 +327,20 @@ def _collect_live_cockpit_data(settings: Settings, illness: dict[str, Any]) -> d
             slp_h = wd.get("sleep_h") or 0.0
             eff = wd.get("sleep_efficiency") or 90.0
             perf = wd.get("sleep_performance") or 80.0
+            deep_m = wd.get("deep_min") or 0.0
+            rem_m = wd.get("rem_min") or 0.0
+            awake_m = wd.get("awake_min") or 0.0
             bullets = []
             if rest_delta >= 15:
-                bullets.append(f"Standout restorative sleep: {rest_m:.0f} min Deep+REM ({rest_delta:+.0f} min above your 241.5m baseline), led by {wd.get('rem_min',0):.0f} min REM.")
+                bullets.append(f"Standout restorative sleep: {rest_m:.0f} min Deep+REM ({rest_delta:+.0f} min above your 241.5m baseline), led by {rem_m:.0f} min REM.")
             elif rest_delta <= -15:
                 bullets.append(f"Lighter restorative sleep: {rest_m:.0f} min Deep+REM ({rest_delta:+.0f} min vs. your 241.5m baseline).")
             else:
-                bullets.append(f"Solid restorative sleep: {rest_m:.0f} min Deep+REM ({wd.get('deep_min',0):.0f}m Deep, {wd.get('rem_min',0):.0f}m REM), right on baseline.")
+                bullets.append(f"Solid restorative sleep: {rest_m:.0f} min Deep+REM ({deep_m:.0f}m Deep, {rem_m:.0f}m REM), right on baseline.")
             if eff >= 92:
-                bullets.append(f"High sleep efficiency ({eff:.1f}%) with only {wd.get('awake_min',0):.0f} min awake — clean sleep consolidation.")
+                bullets.append(f"High sleep efficiency ({eff:.1f}%) with only {awake_m:.0f} min awake — clean sleep consolidation.")
             else:
-                bullets.append(f"Sleep efficiency was {eff:.1f}% ({wd.get('awake_min',0):.0f} min awake).")
+                bullets.append(f"Sleep efficiency was {eff:.1f}% ({awake_m:.0f} min awake).")
             if slp_h < 7.0:
                 bullets.append(f"Duration ({slp_h:.2f}h) ran short of your 7.25–7.5h uplift sweet spot; bank +30 min tonight.")
             else:

@@ -7,8 +7,8 @@
   "description": "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
   "tier": "core",
   "status": "success",
-  "ran_at": "2026-12-29T10:11:36.492029+00:00",
-  "duration_sec": 13.05,
+  "ran_at": "2026-12-29T21:54:54.181237+00:00",
+  "duration_sec": 12.85,
   "exit_code": 0,
   "figures": [
     "outputs/runs/modeling/run_illness_early_warning/figures/illness_early_warning.png"
@@ -28,7 +28,7 @@
     "latest_7d_risk [2026-12-26]: date=2026-12-26, rhr_bpm=43, hrv_rmssd_ms=121, recovery_score=50, stress_index=1.58, illness_risk_pct=50.6",
     "latest_7d_risk [2026-12-27]: date=2026-12-27, rhr_bpm=nan, hrv_rmssd_ms=nan, recovery_score=nan, stress_index=0, illness_risk_pct=76.5",
     "latest_7d_risk [2026-12-28]: date=2026-12-28, rhr_bpm=38, hrv_rmssd_ms=142, recovery_score=95, stress_index=-1.32, illness_risk_pct=63.5",
-    "latest_7d_risk [2026-12-29]: date=2026-12-29, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=80, stress_index=0.67, illness_risk_pct=86.6"
+    "latest_7d_risk [2026-12-29]: date=2026-12-29, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=80, stress_index=0.67, illness_risk_pct=85.8"
   ],
   "stdout_path": "outputs/runs/modeling/run_illness_early_warning/stdout.txt",
   "stderr_tail": "",

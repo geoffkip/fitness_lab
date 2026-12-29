@@ -126,10 +126,10 @@
       "hrv_rmssd_ms": 128.06,
       "recovery_score": 80.0,
       "stress_index": 0.67,
-      "illness_risk_pct": 86.6
+      "illness_risk_pct": 85.8
     }
   ],
   "current_alert_level": "HIGH",
   "current_date": "2026-12-29",
-  "current_risk_pct": 86.6
+  "current_risk_pct": 85.8
 }

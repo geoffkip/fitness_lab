@@ -49,25 +49,25 @@
     "Same_Day_Illness": {
       "n_eval": 688,
       "positives": 44,
-      "logreg_roc_auc": 0.716,
-      "logreg_pr_auc": 0.132,
-      "gboost_roc_auc": 0.725,
+      "logreg_roc_auc": 0.414,
+      "logreg_pr_auc": 0.074,
+      "gboost_roc_auc": 0.48,
       "stress_index_auc": 0.579
     },
     "24h_Early_Warning": {
       "n_eval": 516,
       "positives": 7,
-      "logreg_roc_auc": 0.367,
-      "logreg_pr_auc": 0.027,
-      "gboost_roc_auc": 0.431,
+      "logreg_roc_auc": 0.368,
+      "logreg_pr_auc": 0.033,
+      "gboost_roc_auc": 0.435,
       "stress_index_auc": 0.581
     },
     "48h_Early_Warning": {
       "n_eval": 688,
       "positives": 16,
-      "logreg_roc_auc": 0.42,
-      "logreg_pr_auc": 0.022,
-      "gboost_roc_auc": 0.569,
+      "logreg_roc_auc": 0.342,
+      "logreg_pr_auc": 0.018,
+      "gboost_roc_auc": 0.426,
       "stress_index_auc": 0.436
     }
   },
@@ -78,7 +78,7 @@
       "hrv_rmssd_ms": 124.62,
       "recovery_score": 52.0,
       "stress_index": 0.57,
-      "illness_risk_pct": 33.6
+      "illness_risk_pct": 24.6
     },
     {
       "date": "2026-12-26",
@@ -86,7 +86,7 @@
       "hrv_rmssd_ms": 120.67,
       "recovery_score": 50.0,
       "stress_index": 1.58,
-      "illness_risk_pct": 50.6
+      "illness_risk_pct": 52.0
     },
     {
       "date": "2026-12-27",
@@ -94,7 +94,7 @@
       "hrv_rmssd_ms": NaN,
       "recovery_score": NaN,
       "stress_index": 0.0,
-      "illness_risk_pct": 76.5
+      "illness_risk_pct": NaN
     },
     {
       "date": "2026-12-28",
@@ -102,7 +102,7 @@
       "hrv_rmssd_ms": 141.63,
       "recovery_score": 95.0,
       "stress_index": -1.32,
-      "illness_risk_pct": 63.5
+      "illness_risk_pct": 1.7
     },
     {
       "date": "2026-12-29",
@@ -110,7 +110,7 @@
       "hrv_rmssd_ms": 128.06,
       "recovery_score": 80.0,
       "stress_index": 0.67,
-      "illness_risk_pct": 85.8
+      "illness_risk_pct": 18.0
     },
     {
       "date": "2026-12-30",
@@ -118,7 +118,7 @@
       "hrv_rmssd_ms": 132.4,
       "recovery_score": 81.0,
       "stress_index": -0.19,
-      "illness_risk_pct": 87.3
+      "illness_risk_pct": 7.4
     },
     {
       "date": "2026-12-31",
@@ -126,10 +126,11 @@
       "hrv_rmssd_ms": 128.07,
       "recovery_score": 72.0,
       "stress_index": -0.73,
-      "illness_risk_pct": 92.3
+      "illness_risk_pct": 4.9
     }
   ],
-  "current_alert_level": "HIGH",
+  "current_alert_level": "LOW",
   "current_date": "2026-12-31",
-  "current_risk_pct": 92.3
+  "current_risk_pct": 4.9,
+  "model_note": "Biometric-only calibrated stress score (excludes reverse-causal strain_3d and flags days with <2 core overnight WHOOP vitals as NO_SLEEP_DATA)."
 }

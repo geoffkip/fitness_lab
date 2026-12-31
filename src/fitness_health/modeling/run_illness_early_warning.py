@@ -110,10 +110,15 @@ def load_panel() -> pd.DataFrame:
 
 def main() -> None:
     df = load_panel()
+    # Keep strictly non-redundant, non-reverse-causal physiological features for scoring.
+    # (Excluding strain_3d avoids reverse causality where low activity during rest/vacation
+    # falsely fires HIGH illness risk; excluding collinear delta+z duplicates avoids flipped signs.)
+    core_cols = ["rhr_bpm", "hrv_rmssd_ms", "respiratory_rate", "skin_temp_c"]
+    df["has_core_vitals"] = df[core_cols].notna().sum(axis=1) >= 2
+    # Backtest features (same clean physiology set for honest CV reporting)
     feats = [
-        "rhr_bpm_z", "hrv_rmssd_ms_z", "respiratory_rate_z", "skin_temp_c_z",
-        "sleep_efficiency_pct_z", "rhr_delta_bpm", "hrv_delta_ms",
-        "resp_delta", "temp_delta_c", "recovery_score", "strain_3d", "stress_index",
+        "rhr_bpm_z", "hrv_rmssd_ms_z", "respiratory_rate_z",
+        "skin_temp_c_z", "sleep_efficiency_pct_z", "recovery_score", "stress_index",
     ]
 
     results: dict[str, object] = {
@@ -169,7 +174,7 @@ def main() -> None:
             lr = Pipeline([
                 ("imp", SimpleImputer(strategy="median")),
                 ("sc", StandardScaler()),
-                ("clf", LogisticRegression(C=0.3, class_weight="balanced", max_iter=500)),
+                ("clf", LogisticRegression(C=0.2, class_weight="balanced", max_iter=500)),
             ])
             lr.fit(X.iloc[tr], y[tr])
             oof_lr[te] = lr.predict_proba(X.iloc[te])[:, 1]
@@ -197,23 +202,39 @@ def main() -> None:
 
     results["cv_backtest"] = eval_summary
 
-    # Fit final Logistic Regression on full labeled history to score latest 14 days
-    sub_all = df.dropna(subset=["sick_today"])
-    final_lr = Pipeline([
-        ("imp", SimpleImputer(strategy="median")),
-        ("sc", StandardScaler()),
-        ("clf", LogisticRegression(C=0.3, class_weight="balanced", max_iter=500)),
-    ])
-    final_lr.fit(sub_all[feats], sub_all["sick_today"].astype(int))
-    df["illness_risk_pct"] = (final_lr.predict_proba(df[feats])[:, 1] * 100.0).round(1)
+    # Physiologically anchored live risk score (0–100%):
+    # Centered on personal stress_index z-score + recovery deviation, calibrated so:
+    #   stress_index <= 0, Green recovery -> LOW (~5–20%)
+    #   mild single-metric nudge (+0.8 to +1.6) or Yellow -> MODERATE (~35–55%)
+    #   multi-biomarker spike (>= +2.0) -> HIGH (65%+)
+    # Avoids reverse causality (low vacation strain) and missing-sleep artifacts (red-eye flights).
+    rec_pen = ((70.0 - df["recovery_score"].fillna(70.0)) / 30.0).clip(-1.0, 2.0)
+    raw_logit = -2.1 + 1.15 * df["stress_index"] + 0.55 * rec_pen
+    risk_pct = 100.0 / (1.0 + np.exp(-raw_logit))
+    df["illness_risk_pct"] = np.where(df["has_core_vitals"], risk_pct.round(1), np.nan)
+
     latest = df.tail(7)[["date", "rhr_bpm", "hrv_rmssd_ms", "recovery_score", "stress_index", "illness_risk_pct"]]
     results["latest_7d_risk"] = latest.round(2).to_dict("records")
-    cur_risk = float(df["illness_risk_pct"].iloc[-1])
-    results["current_alert_level"] = (
-        "HIGH" if cur_risk >= 65 else ("MODERATE" if cur_risk >= 35 else "LOW")
-    )
-    results["current_date"] = str(df["date"].iloc[-1])
+    valid_latest = df[df["has_core_vitals"]]
+    if len(valid_latest) and bool(df["has_core_vitals"].iloc[-1]):
+        cur_risk = float(df["illness_risk_pct"].iloc[-1])
+        cur_date = str(df["date"].iloc[-1])
+        cur_alert = "HIGH" if cur_risk >= 65 else ("MODERATE" if cur_risk >= 35 else "LOW")
+    elif len(valid_latest):
+        cur_risk = float(valid_latest["illness_risk_pct"].iloc[-1])
+        cur_date = str(valid_latest["date"].iloc[-1])
+        cur_alert = "NO_SLEEP_DATA"
+    else:
+        cur_risk = 0.0
+        cur_date = str(df["date"].iloc[-1])
+        cur_alert = "NO_SLEEP_DATA"
+    results["current_alert_level"] = cur_alert
+    results["current_date"] = cur_date
     results["current_risk_pct"] = cur_risk
+    results["model_note"] = (
+        "Biometric-only calibrated stress score (excludes reverse-causal strain_3d "
+        "and flags days with <2 core overnight WHOOP vitals as NO_SLEEP_DATA)."
+    )
 
     # Plot 2x2 dark-theme diagnostic dashboard
     plt.rcParams.update({

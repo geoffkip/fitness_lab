@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-29 21:55 UTC",
+  "generated_at": "2026-12-31 22:12 UTC",
   "kpis": {
     "overview": {
       "exists": true,
       "path": "/home/antigravity/health-analytics/health.db",
       "size_mb": 247.22,
-      "total_rows": 883048,
+      "total_rows": 883058,
       "tables": {
         "activities": {
-          "rows": 6322,
+          "rows": 6328,
           "min_date": "2018-09-13",
-          "max_date": "2026-12-29",
+          "max_date": "2026-12-31",
           "columns": [
             "id",
             "source",
@@ -42,9 +42,9 @@
           ]
         },
         "daily_garmin": {
-          "rows": 1490,
+          "rows": 1492,
           "min_date": "2020-04-02",
-          "max_date": "2026-12-29",
+          "max_date": "2026-12-31",
           "columns": [
             "date",
             "steps",
@@ -82,9 +82,9 @@
           ]
         },
         "daily_whoop": {
-          "rows": 1534,
+          "rows": 1536,
           "min_date": "2022-10-17",
-          "max_date": "2026-12-29",
+          "max_date": "2026-12-31",
           "columns": [
             "date",
             "recovery_score",
@@ -179,7 +179,7 @@
         "sync_state": {
           "rows": 4,
           "min_date": "2026-12-06 05:40:56",
-          "max_date": "2026-12-29T21:54:54.027921+00:00",
+          "max_date": "2026-12-31T22:11:50.277871+00:00",
           "columns": [
             "source",
             "last_sync_at",
@@ -204,15 +204,15 @@
       "sync_state": [
         {
           "source": "garmin",
-          "last_sync_at": "2026-12-29T21:54:46.378901+00:00",
+          "last_sync_at": "2026-12-31T22:11:50.158429+00:00",
           "status": "ok",
-          "notes": "Synced 100 activities, 2 daily summaries"
+          "notes": "Synced 100 activities, 5 daily summaries"
         },
         {
           "source": "google_health",
-          "last_sync_at": "2026-12-29T21:54:54.027921+00:00",
-          "status": "ok",
-          "notes": "Synced 197 days, 1000 glucose, 100 temp, 100 nutrition, 564 pts, 29975 hr2s"
+          "last_sync_at": "2026-12-31T22:11:50.277871+00:00",
+          "status": "auth_error",
+          "notes": "HTTP Error 400: Bad Request"
         },
         {
           "source": "macroscope",
@@ -222,24 +222,24 @@
         },
         {
           "source": "whoop",
-          "last_sync_at": "2026-12-29T21:54:44.547112+00:00",
+          "last_sync_at": "2026-12-31T22:11:48.250794+00:00",
           "status": "ok",
-          "notes": "Synced 3 cycles, 2 recoveries, 2 sleeps, 16 workouts"
+          "notes": "Synced 5 cycles, 4 recoveries, 4 sleeps, 27 workouts"
         }
       ]
     },
     "metrics": {
-      "whoop_days": 1534,
+      "whoop_days": 1536,
       "whoop_avg_recovery": 71.3,
-      "whoop_avg_hrv": 140.8,
+      "whoop_avg_hrv": 140.7,
       "whoop_avg_rhr": 40.1,
       "whoop_avg_sleep_hrs": 7.05,
       "whoop_avg_strain": 10.7,
-      "whoop_green_pct": 61.6,
-      "whoop_30d_recovery": 70.0,
-      "whoop_30d_hrv": 133.5,
-      "whoop_30d_rhr": 40.8,
-      "whoop_30d_sleep_hrs": 7.1,
+      "whoop_green_pct": 61.7,
+      "whoop_30d_recovery": 70.9,
+      "whoop_30d_hrv": 133.4,
+      "whoop_30d_rhr": 40.6,
+      "whoop_30d_sleep_hrs": 7.09,
       "garmin_vo2_peak": 53.0,
       "garmin_vo2_avg": 48.7,
       "garmin_vo2_latest": 48.2,
@@ -249,7 +249,7 @@
       "blended_vo2_latest": 50.4,
       "blended_vo2_avg": 49.0,
       "vo2_highest_peak": 53.0,
-      "activities_total": 6322,
+      "activities_total": 6328,
       "activities_runs": 2718,
       "activities_rides": 320,
       "activities_strength": 930,
@@ -319,7 +319,7 @@
       }
     },
     "total_figures": 114,
-    "total_duration_sec": 1980.25
+    "total_duration_sec": 1981.2
   },
   "domains": {
     "causal": [
@@ -1775,7 +1775,7 @@
         "name": "run_illness_early_warning",
         "title": "48-Hour Illness & Overtraining Early-Warning Detector",
         "status": "success",
-        "duration_sec": 12.85,
+        "duration_sec": 13.8,
         "figures": [
           "figures/modeling/run_illness_early_warning__illness_early_warning.png"
         ],
@@ -1789,8 +1789,8 @@
           "cv_backtest \u00b7 Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.716, logreg_pr_auc=0.132, gboost_roc_auc=0.725, stress_index_auc=0.579",
           "cv_backtest \u00b7 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.367, logreg_pr_auc=0.027, gboost_roc_auc=0.431, stress_index_auc=0.581",
           "cv_backtest \u00b7 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.42, logreg_pr_auc=0.022, gboost_roc_auc=0.569, stress_index_auc=0.436",
-          "latest_7d_risk [2026-12-23]: date=2026-12-23, rhr_bpm=40, hrv_rmssd_ms=134, recovery_score=70, stress_index=-0.07, illness_risk_pct=26.5",
-          "latest_7d_risk [2026-12-24]: date=2026-12-24, rhr_bpm=40, hrv_rmssd_ms=120, recovery_score=44, stress_index=0.13, illness_risk_pct=9.6"
+          "latest_7d_risk [2026-12-25]: date=2026-12-25, rhr_bpm=40, hrv_rmssd_ms=125, recovery_score=52, stress_index=0.57, illness_risk_pct=33.6",
+          "latest_7d_risk [2026-12-26]: date=2026-12-26, rhr_bpm=43, hrv_rmssd_ms=121, recovery_score=50, stress_index=1.58, illness_risk_pct=50.6"
         ]
       },
       {

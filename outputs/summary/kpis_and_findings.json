@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31 22:12 UTC",
+  "generated_at": "2026-12-31 22:38 UTC",
   "kpis": {
     "overview": {
       "exists": true,
       "path": "/home/antigravity/health-analytics/health.db",
-      "size_mb": 247.22,
-      "total_rows": 883058,
+      "size_mb": 258.58,
+      "total_rows": 943361,
       "tables": {
         "activities": {
           "rows": 6328,
@@ -64,9 +64,9 @@
           ]
         },
         "daily_google": {
-          "rows": 1800,
+          "rows": 1802,
           "min_date": "2018-09-14",
-          "max_date": "2026-12-29",
+          "max_date": "2026-12-31",
           "columns": [
             "date",
             "steps",
@@ -116,9 +116,9 @@
           ]
         },
         "google_data_points": {
-          "rows": 81489,
+          "rows": 81860,
           "min_date": "2015-04-07",
-          "max_date": "2026-12-29",
+          "max_date": "2026-12-31",
           "columns": [
             "id",
             "data_type",
@@ -166,9 +166,9 @@
           ]
         },
         "pixel_hr_2s": {
-          "rows": 690537,
+          "rows": 750467,
           "min_date": "2026-12-09",
-          "max_date": "2026-12-29",
+          "max_date": "2026-12-31",
           "columns": [
             "ts_utc",
             "date_est",
@@ -179,7 +179,7 @@
         "sync_state": {
           "rows": 4,
           "min_date": "2026-12-06 05:40:56",
-          "max_date": "2026-12-31T22:11:50.277871+00:00",
+          "max_date": "2026-12-31T22:37:50.038177+00:00",
           "columns": [
             "source",
             "last_sync_at",
@@ -204,15 +204,15 @@
       "sync_state": [
         {
           "source": "garmin",
-          "last_sync_at": "2026-12-31T22:11:50.158429+00:00",
+          "last_sync_at": "2026-12-31T22:37:38.195584+00:00",
           "status": "ok",
-          "notes": "Synced 100 activities, 5 daily summaries"
+          "notes": "Synced 100 activities, 4 daily summaries"
         },
         {
           "source": "google_health",
-          "last_sync_at": "2026-12-31T22:11:50.277871+00:00",
-          "status": "auth_error",
-          "notes": "HTTP Error 400: Bad Request"
+          "last_sync_at": "2026-12-31T22:37:50.038177+00:00",
+          "status": "ok",
+          "notes": "Synced 197 days, 1000 glucose, 100 temp, 100 nutrition, 571 pts, 59930 hr2s"
         },
         {
           "source": "macroscope",
@@ -222,9 +222,9 @@
         },
         {
           "source": "whoop",
-          "last_sync_at": "2026-12-31T22:11:48.250794+00:00",
+          "last_sync_at": "2026-12-31T22:37:36.488736+00:00",
           "status": "ok",
-          "notes": "Synced 5 cycles, 4 recoveries, 4 sleeps, 27 workouts"
+          "notes": "Synced 5 cycles, 4 recoveries, 4 sleeps, 22 workouts"
         }
       ]
     },
@@ -319,7 +319,7 @@
       }
     },
     "total_figures": 114,
-    "total_duration_sec": 1981.2
+    "total_duration_sec": 1980.65
   },
   "domains": {
     "causal": [
@@ -1775,7 +1775,7 @@
         "name": "run_illness_early_warning",
         "title": "48-Hour Illness & Overtraining Early-Warning Detector",
         "status": "success",
-        "duration_sec": 13.8,
+        "duration_sec": 13.25,
         "figures": [
           "figures/modeling/run_illness_early_warning__illness_early_warning.png"
         ],

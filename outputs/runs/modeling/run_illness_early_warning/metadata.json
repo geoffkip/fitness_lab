@@ -7,8 +7,8 @@
   "description": "Backtests multi-biomarker pre-illness detection against WHOOP Journal sick episodes and scores live 90d risk.",
   "tier": "core",
   "status": "success",
-  "ran_at": "2026-12-31T22:40:57.946000+00:00",
-  "duration_sec": 9.11,
+  "ran_at": "2027-01-02T16:15:07.306030+00:00",
+  "duration_sec": 12.89,
   "exit_code": 0,
   "figures": [
     "outputs/runs/modeling/run_illness_early_warning/figures/illness_early_warning.png"
@@ -22,13 +22,13 @@
     "cv_backtest \u00b7 Same_Day_Illness: n_eval=688, positives=44, logreg_roc_auc=0.414, logreg_pr_auc=0.074, gboost_roc_auc=0.48, stress_index_auc=0.579",
     "cv_backtest \u00b7 24h_Early_Warning: n_eval=516, positives=7, logreg_roc_auc=0.368, logreg_pr_auc=0.033, gboost_roc_auc=0.435, stress_index_auc=0.581",
     "cv_backtest \u00b7 48h_Early_Warning: n_eval=688, positives=16, logreg_roc_auc=0.342, logreg_pr_auc=0.018, gboost_roc_auc=0.426, stress_index_auc=0.436",
-    "latest_7d_risk [2026-12-25]: date=2026-12-25, rhr_bpm=40, hrv_rmssd_ms=125, recovery_score=52, stress_index=0.57, illness_risk_pct=24.6",
-    "latest_7d_risk [2026-12-26]: date=2026-12-26, rhr_bpm=43, hrv_rmssd_ms=121, recovery_score=50, stress_index=1.58, illness_risk_pct=52",
     "latest_7d_risk [2026-12-27]: date=2026-12-27, rhr_bpm=nan, hrv_rmssd_ms=nan, recovery_score=nan, stress_index=0, illness_risk_pct=nan",
     "latest_7d_risk [2026-12-28]: date=2026-12-28, rhr_bpm=38, hrv_rmssd_ms=142, recovery_score=95, stress_index=-1.32, illness_risk_pct=1.7",
     "latest_7d_risk [2026-12-29]: date=2026-12-29, rhr_bpm=40, hrv_rmssd_ms=128, recovery_score=80, stress_index=0.67, illness_risk_pct=18",
     "latest_7d_risk [2026-12-30]: date=2026-12-30, rhr_bpm=39, hrv_rmssd_ms=132, recovery_score=81, stress_index=-0.19, illness_risk_pct=7.4",
-    "latest_7d_risk [2026-12-31]: date=2026-12-31, rhr_bpm=39, hrv_rmssd_ms=128, recovery_score=72, stress_index=-0.73, illness_risk_pct=4.9"
+    "latest_7d_risk [2026-12-31]: date=2026-12-31, rhr_bpm=39, hrv_rmssd_ms=128, recovery_score=72, stress_index=-0.73, illness_risk_pct=4.9",
+    "latest_7d_risk [2027-01-01]: date=2027-01-01, rhr_bpm=41, hrv_rmssd_ms=122, recovery_score=60, stress_index=0.46, illness_risk_pct=20",
+    "latest_7d_risk [2027-01-02]: date=2027-01-02, rhr_bpm=41, hrv_rmssd_ms=132, recovery_score=76, stress_index=-0.08, illness_risk_pct=9.1"
   ],
   "stdout_path": "outputs/runs/modeling/run_illness_early_warning/stdout.txt",
   "stderr_tail": "",
